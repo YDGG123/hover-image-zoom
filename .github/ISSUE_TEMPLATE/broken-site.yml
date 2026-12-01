@@ -1,0 +1,77 @@
+name: 站点没放大 / 预览异常
+description: 某个网站或某张图悬停没有放大、预览不对，或视频预览误触发
+title: "[站点反馈] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量提供可公开访问的页面；如果页面需要登录或含隐私，请只填域名，并删掉敏感信息。
+
+  - type: input
+    id: page
+    attributes:
+      label: 出问题的页面
+      description: 公开页面地址；不能公开时填域名即可
+      placeholder: https://example.com/article/...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: manager
+    attributes:
+      label: 脚本管理器
+      options:
+        - Tampermonkey
+        - Violentmonkey
+        - ScriptCat
+        - Userscripts (Safari)
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: HoverVista 版本
+      placeholder: 5.9.4
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 鼠标移到哪里、预期看到什么、实际发生了什么
+      placeholder: |
+        1. 打开...
+        2. 鼠标移到...
+        3. 实际...
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 诊断信息
+      description: 打开 HoverVista 设置面板 →「🩺 复制诊断信息」，粘贴到这里
+      render: text
+      placeholder: 粘贴诊断信息...
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图 / 录屏
+      description: 可直接拖入图片或视频
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我确认上面填写的是可公开的页面信息，没有包含登录凭据、Cookie 或个人隐私
+          required: true

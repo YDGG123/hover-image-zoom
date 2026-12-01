@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.3
+// @version      5.9.4
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.3';
+    return '5.9.4';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -409,6 +409,26 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '为当前网站添加悬停放大规则，解决遮罩层挡住鼠标、背景图无法放大等问题。保存后刷新页面生效。': 'Add a hover-zoom rule for this site — fixes overlays blocking the cursor and non-zoomable background images. Refresh the page to apply.',
         '加一条容器规则': 'Add a container rule',
         '自动识别这类站点，避免重复触发。': 'Detects these sites automatically to avoid repeated triggers.',
+        '🐞 这个网站没放大？报告问题': 'Site not zooming? Report it',
+        '打开预填诊断信息的 GitHub Issue': 'Open a GitHub issue prefilled with diagnostics',
+        '复制这条规则的 JSON': 'Copy this rule as JSON',
+        '规则已复制，可粘贴到 Issue 或规则库': 'Rule copied — paste it into an issue or the rule library',
+        '复制失败，请手动复制': 'Copy failed, please copy manually',
+        '已打开反馈页': 'Feedback page opened',
+        '已保存截图并打开反馈页': 'Screenshot saved and feedback page opened',
+        '未能自动打开反馈页，诊断信息已复制，请手动新建 Issue': 'Could not open the feedback page; diagnostics copied — please create the issue manually',
+        // —— 悬停未触发原因（诊断信息用）——
+        '本站放大已关闭': 'Zoom is off for this site',
+        '当前主页被排除': 'Homepage is excluded',
+        '网站自己的图片查看器已打开，脚本主动让位': 'The site’s own image viewer is open; HoverVista stepped aside',
+        '命中视频预览，图片预览让位': 'Video preview matched; image preview stepped aside',
+        '其他 frame 有活动预览，本 frame 让位': 'Another frame has an active preview',
+        '图片被页面遮罩挡住，可在「站点适配」里加规则': 'Image is covered by a page overlay; add a rule in Site fit',
+        '图片是细长条幅，已跳过': 'Image is a thin strip and was skipped',
+        '「按一下才触发」未按触发键': 'Press-to-trigger is on; trigger key not pressed',
+        '图片未通过可放大校验（尺寸/加载/站点规则）': 'Image failed the zoom eligibility check (size/loading/site rule)',
+        '光标下的图片尺寸/可见性不满足条件': 'Image under cursor does not meet size/visibility conditions',
+        '光标下没有找到可预览图片（可能被遮罩挡住或图片未加载）': 'No previewable image under cursor (overlay or not loaded)',
         // —— 历史记录 ——
         '最近悬停看过的图片，最多 60 条，只保存在本机。': 'Recently previewed images — up to 60, stored locally only.',
         '最近看过': 'Recently viewed',
@@ -634,6 +654,20 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
+        // —— 5.9.4 更新说明 / 更新弹窗 ——
+        '本次更新：站点反馈闭环、诊断信息升级、站点规则复制、图片搜索原图还原、GitHub 反馈模板。': 'This update: a site-report loop, richer diagnostics, per-rule copy, sharper image search, and a GitHub issue form.',
+        '🐞 站点反馈闭环：站点适配里新增「这个网站没放大？报告问题」，自动带上完整诊断信息和最近一次未触发原因；只打开编辑页，不自动提交。': '🐞 Site-report loop: “Site not zooming? Report it” in Site fit opens a prefilled issue with full diagnostics and the latest miss reason; it only opens the editor and never submits for you.',
+        '🩺 诊断信息升级：新增脚本管理器与「最近未触发」，并把站点规则数量拆成「生效站点规则 / URL 规则」。': '🩺 Diagnostics upgraded: the userscript manager and “Last miss” are included, and rule counts are split into active site rules and URL rules.',
+        '📋 单条站点规则可复制：导出为带 kind: "site-rule" 的 JSON，直接贴到 Issue 或规则库。': '📋 Copy one site rule: exports JSON with kind: "site-rule" for an issue or the rule library.',
+        '🧾 GitHub 新增「站点没放大 / 预览异常」Issue 表单，手动反馈也能结构化填写。': '🧾 New GitHub issue form for “Site not zooming / preview problem”, so manual reports are structured too.',
+        '兼容与隐私': 'Compatibility & privacy',
+        '🔒 反馈只打开 GitHub 编辑页，不自动提交；诊断信息不含图片地址、页面内容或 Cookie。': '🔒 Reporting only opens the GitHub editor and never submits; diagnostics contain no image URLs, page content, or cookies.',
+        '🧩 规则复制只包含规则本身，不包含页面内容或截图。': '🧩 Rule copy contains only the rule itself — no page content or screenshots.',
+        '本版无新增权限、无协议变更（仍 GPL-3.0）。': 'No new permissions or license changes in this release (still GPL-3.0).',
+        '🐞 站点没放大？当场报告 —— 站点适配新增报告入口，自动带上诊断信息和最近未触发原因。': '🐞 Site not zooming? Report it on the spot — a new entry in Site fit carries diagnostics and the latest miss reason.',
+        '🩺 诊断信息更具体 —— 新增脚本管理器、最近未触发原因；站点规则数量分开统计。': '🩺 Sharper diagnostics — userscript manager, latest miss reason, and separate site-rule counts.',
+        '🔍 图片搜索原图还原 —— 必应 / 百度图片从页面声明的原图字段取图，不再放大缩略图；失败保持缩略图。': '🔍 Sharper image search — Bing / Baidu images use the original URL declared by the page instead of upscaling the thumbnail; on failure the thumbnail stays.',
+        '📋 规则可复制 —— 每条站点规则一键复制 JSON，直接贴到 Issue 或规则库。': '📋 Copy rules — one click per site rule to copy JSON for an issue or the rule library.',
         // —— 5.9.3 更新说明 / 更新弹窗 ——
         '固定倍数不再被压回来': 'Fixed scale stays put',
         '—— 设 2× / 3× 就按这个倍数出图，超出屏幕也不缩；提示会告诉你怎么用滚轮看全。': '— 2× / 3× now stays at that size even past the screen edge; the hint tells you how to scroll to see it all.',
@@ -1285,6 +1319,26 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     let config = { ...defaultConfig };
     let isEnabled = true;
 
+    // 最近一次「悬停没触发」的判断，供诊断信息和站点反馈使用。
+    // 只记原因/元素标签/时间，不记图片地址、页面内容或任何用户数据。
+    let lastHoverMiss = null;
+    function noteHoverMiss(reason, target, specific) {
+        try {
+            const now = Date.now();
+            const next = {
+                reason: String(reason || ''),
+                target: (target && target.tagName) ? String(target.tagName).toLowerCase() : '',
+                at: now,
+                specific: !!specific
+            };
+            // 从“这张图为什么没放大”走向面板时，鼠标会扫过空白区域；
+            // 不要让泛泛的“没找到图片”覆盖掉 12 秒内更具体的失败原因。
+            if (lastHoverMiss && lastHoverMiss.specific && !next.specific && now - lastHoverMiss.at < 12000) return;
+            if (lastHoverMiss && lastHoverMiss.reason === next.reason && lastHoverMiss.target === next.target && now - lastHoverMiss.at < 1500) return;
+            lastHoverMiss = next;
+        } catch (e) { }
+    }
+
     function validateConfig(cfg) {
         const v = { ...cfg };
         for (const [key, [min, max]] of Object.entries(CONFIG_LIMITS)) {
@@ -1827,6 +1881,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // ★ 实际生效的规则表：默认＝内置；规则包加载后替换为「规则包规则（站专属，优先）+ 内置规则」
     let activeHdRules = HD_UPGRADE_RULES;
     let activeCleanRules = URL_RULES;
+    // 原图来源规则：由规则包 source 提供；没有可用 source 时用首期内置声明兜底。
+    let activeSourceRules = [];
 
     // 高清升级入口：等价于旧的「s尺寸目录 → 去 avif → remote/thumb」三步链
     function upgradeImgUrl(url) {
@@ -2013,6 +2069,70 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return nw;   // 无 srcset 时 naturalWidth 即文件像素宽
     }
 
+    // 从属性原文里取出 URL 值；纯数据变换，便于单测。
+    function extractDeclarativeValue(raw, rule, base) {
+        if (!raw || typeof raw !== 'string' || raw.length > rule.maxLength) return '';
+        let val = raw.trim();
+        if (!val) return '';
+        if (rule.type === 'json') {
+            let obj;
+            try { obj = JSON.parse(val); } catch (e) { return ''; }
+            const keys = rule.path.split('.');
+            let cur = obj;
+            for (let k = 0; k < keys.length; k++) {
+                if (cur == null || typeof cur !== 'object' || !Object.prototype.hasOwnProperty.call(cur, keys[k])) { cur = null; break; }
+                cur = cur[keys[k]];
+            }
+            if (typeof cur !== 'string' && typeof cur !== 'number') return '';
+            val = String(cur).trim();
+        } else if (rule.type === 'urlParam') {
+            let u;
+            try { u = new URL(val, base); } catch (e) { return ''; }
+            val = String(u.searchParams.get(rule.param || rule.name) || '').trim();
+            for (let d = 0; d < rule.decode && val && !/^https?:\/\//i.test(val); d++) {
+                try {
+                    const next = decodeURIComponent(val);
+                    if (next === val) break;
+                    val = next;
+                } catch (e) { break; }
+            }
+        }
+        return (val && val.length <= rule.maxLength) ? val : '';
+    }
+
+    // 声明式原图来源：按 source 规则读当前图片（或最近祖先）的属性。
+    // 只返回候选，不改变 fallbackSrc；调用方会把结果放进高清候选池，失败自然保持缩略图。
+    function collectDeclarativeSources(img) {
+        if (!img || !activeSourceRules.length) return [];
+        const base = (img.ownerDocument && img.ownerDocument.baseURI) || location.href;
+        const current = img.currentSrc || img.src || '';
+        const out = [], seen = new Set();
+        for (let i = 0; i < activeSourceRules.length; i++) {
+            const r = activeSourceRules[i];
+            if (!r || r.enabled === false) continue;
+            let el = null;
+            try {
+                el = r.scope === 'self'
+                    ? (img.matches(r.selector) ? img : null)
+                    : (img.closest ? img.closest(r.selector) : null);
+            } catch (e) { continue; }
+            if (!el) continue;
+            let raw = null;
+            try { raw = el.getAttribute(r.attr); } catch (e) { raw = null; }
+            let val = '';
+            try { val = extractDeclarativeValue(raw, r, base); } catch (e) { val = ''; }
+            if (!val) continue;
+            const abs = absUrl(val, base);
+            if (!abs || abs === current || seen.has(abs)) continue;
+            let protocol = '';
+            try { protocol = new URL(abs).protocol; } catch (e) { continue; }
+            if (protocol !== 'http:' && protocol !== 'https:') continue;
+            seen.add(abs);
+            out.push(abs);
+        }
+        return out;
+    }
+
     // srcset 候选 → 按推定像素宽从大到小。已知源图文件像素宽 srcPx 时，丢掉 w 更小的档位：
     // 换上比源图还小的图只会更模糊，属于负升级 —— 宁可没有候选，也不要倒退。
     // x 描述符量纲依赖 sizes，无法与 srcPx 可靠比较，只参与排序、不做丢弃。
@@ -2045,6 +2165,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             let n = 0;
             for (let i = 0; i < list.length && n < cap && out.length < max; i++) if (push(list[i])) n++;
         };
+        // 0) 声明式 source 规则：站点自己暴露的原图字段，置信度高于 data-* 猜测和尺寸变体。
+        try {
+            const declared = collectDeclarativeSources(img);
+            for (let i = 0; i < declared.length && out.length < max; i++) push(declared[i]);
+        } catch (e) { }
         // 1) 懒加载 / 原图属性（每个属性最多贡献 1 个地址）
         for (let i = 0; i < LAZY_SRC_ATTRS.length && out.length < max; i++) {
             let v = null;
@@ -2240,6 +2365,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     const RULE_PACK_MAX_PATTERN = 1000;  // 单个正则 pattern 最大长度
     const RULE_PACK_MAX_REPLACE = 500;   // 单个替换串最大长度
     const RULE_PACK_MAX_PER_DOMAIN = 50; // 单域 clean / hd 各自最多条数
+    // ★ 原图来源声明（source）：只读 DOM 属性/JSON/查询参数，不执行代码。
+    //   与 hd 的 URL 正则链分开：source 产出的地址只进「高清候选池」，不替换首屏 fallback。
+    const SOURCE_RULE_MAX_PER_DOMAIN = 5;
+    const SOURCE_RULE_MAX_SELECTOR = 200;
+    const SOURCE_RULE_MAX_ATTR = 64;
+    const SOURCE_RULE_MAX_PATH = 100;
+    const SOURCE_RULE_MAX_VALUE = 16384;
+    const SOURCE_RULE_MAX_DECODE = 2;
     // 本地规则包「陈旧」阈值：超过它才在启动时后台重校验一次。
     // 云端规则不常变，本地已有通过验签的整包就不必每次启动联网再探一次
     // ——既省流量，也让首屏悬停不必等一个网络往返。
@@ -2356,22 +2489,114 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return candidate.length >= 2 && ('.' + domain + '.').indexOf('.' + candidate + '.') >= 0;
     }
 
+    // 把规则包/内置的一条 source 声明转成内部格式。
+    // 只接受声明式数据：CSS 选择器、属性名、JSON 点路径、查询参数名；不编译正则、不执行代码。
+    function packSourceRuleToInternal(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const id = String(raw.id || '').trim().slice(0, 64);
+        const selector = String(raw.selector || '').trim();
+        const attr = String(raw.attr || '').trim();
+        const scope = raw.scope === 'self' || raw.scope === 'closest' ? raw.scope : '';
+        if (!id || !selector || selector.length > SOURCE_RULE_MAX_SELECTOR || !scope) return null;
+        if (!attr || attr.length > SOURCE_RULE_MAX_ATTR || !/^[A-Za-z_:][-A-Za-z0-9_:.]*$/.test(attr)) return null;
+        const extract = raw.extract;
+        if (!extract || typeof extract !== 'object') return null;
+        const type = extract.type;
+        if (type !== 'raw' && type !== 'json' && type !== 'urlParam') return null;
+        let path = '', param = '', decode = 0;
+        if (type === 'json') {
+            path = String(extract.path || '').trim();
+            if (!path || path.length > SOURCE_RULE_MAX_PATH
+                || !/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/.test(path)) return null;
+        } else if (type === 'urlParam') {
+            param = String(extract.name || '').trim();
+            if (!param || param.length > 64 || !/^[A-Za-z0-9_.-]+$/.test(param)) return null;
+            decode = Math.max(0, Math.min(SOURCE_RULE_MAX_DECODE, Number(extract.decode) || 0));
+        }
+        let maxLength = Number(raw.maxLength);
+        if (!isFinite(maxLength) || maxLength <= 0) maxLength = SOURCE_RULE_MAX_VALUE;
+        maxLength = Math.min(SOURCE_RULE_MAX_VALUE, Math.max(256, Math.floor(maxLength)));
+        return {
+            id: 'src:' + id,
+            name: String(raw.name || id).trim().slice(0, 80) || id,
+            selector, scope, attr, type, path, param, decode, maxLength,
+            enabled: raw.enabled !== false
+        };
+    }
+
+    // 首期内置声明：必应/百度图片搜索。
+    // 规则包一旦为某域提供了合法 source，就优先用规则包版本；否则用这里兜底。
+    // 这不是站点代码分支——引擎仍然是同一套，迁移到规则包时只需搬 JSON。
+    const BUILTIN_SOURCE_RULES = [
+        {
+            domains: ['bing.com'],
+            rule: {
+                id: 'builtin-bing-murl',
+                name: '必应图片原图',
+                selector: 'a.iusc',
+                scope: 'closest',
+                attr: 'm',
+                extract: { type: 'json', path: 'murl' },
+                maxLength: SOURCE_RULE_MAX_VALUE
+            }
+        },
+        {
+            domains: ['baidu.com'],
+            rule: {
+                id: 'builtin-baidu-objurl',
+                name: '百度图片原图',
+                selector: 'img',
+                scope: 'self',
+                attr: 'data-objurl',
+                extract: { type: 'raw' },
+                maxLength: SOURCE_RULE_MAX_VALUE
+            }
+        }
+    ];
+
+    function builtinSourceRulesFor(domain) {
+        const out = [];
+        BUILTIN_SOURCE_RULES.forEach(function (entry) {
+            if (!entry || !entry.domains || !entry.rule) return;
+            if (!entry.domains.some(function (d) { return packDomainMatches(domain, d); })) return;
+            const r = packSourceRuleToInternal(entry.rule);
+            if (r) out.push(r);
+        });
+        return out;
+    }
+
     // 重新计算「实际生效的规则表」：用户规则 > 站专属规则包规则 > 内置规则
     function rebuildEffectiveRules() {
         const domain = currentDomain;
         const pack = rulePackState.current;
         let clean = URL_RULES.slice();
         let hd = HD_UPGRADE_RULES.slice();
+        let source = [];
+        let hasPackSource = false;
         if (pack && Array.isArray(pack.domains)) {
             for (let i = 0; i < pack.domains.length; i++) {
                 const entry = pack.domains[i];
                 if (!entry || !packDomainMatches(domain, entry.domain)) continue;
                 const extraClean = (entry.clean || []).map(packRuleToInternal).filter(Boolean);
                 const extraHd = (entry.hd || []).map(packRuleToInternal).filter(Boolean);
+                const extraSource = (entry.source || []).slice(0, SOURCE_RULE_MAX_PER_DOMAIN)
+                    .map(packSourceRuleToInternal).filter(Boolean);
                 clean = extraClean.concat(clean);   // 站专属命中即停 → 放前面
                 hd = extraHd.concat(hd);            // 顺序全跑 → 站专属先跑
+                if (extraSource.length) {
+                    source = extraSource.concat(source);
+                    hasPackSource = true;
+                }
             }
         }
+        // 规则包没有本站可用的 source 时，用首期内置声明兜底；迁移到规则包后自动以规则包为准。
+        if (!hasPackSource) source = builtinSourceRulesFor(domain);
+        const seenSource = new Set();
+        source = source.filter(function (r) {
+            if (!r || seenSource.has(r.id)) return false;
+            seenSource.add(r.id);
+            return true;
+        });
         // ★ 用户自定义规则优先级最高（用户明确为自己这台机器加的，应当先于一切生效）
         const userRules = (config && config.userUrlRules) || [];
         const userClean = [], userHd = [];
@@ -2391,7 +2616,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
         activeCleanRules = clean;
         activeHdRules = hd;
-        return { clean: clean.length, hd: hd.length, userClean: userClean.length, userHd: userHd.length };
+        activeSourceRules = source;
+        return { clean: clean.length, hd: hd.length, source: source.length, userClean: userClean.length, userHd: userHd.length };
     }
 
     const rulePackState = {
@@ -2553,7 +2779,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 }
                 const domains = files.filter(Boolean).map(function (f) {
                     const o = f.obj;
-                    return { domain: String(o.domain || ''), label: String(o.label || ''), clean: Array.isArray(o.clean) ? o.clean.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], hd: Array.isArray(o.hd) ? o.hd.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [] };
+                    return { domain: String(o.domain || ''), label: String(o.label || ''), clean: Array.isArray(o.clean) ? o.clean.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], hd: Array.isArray(o.hd) ? o.hd.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], source: Array.isArray(o.source) ? o.source.slice(0, SOURCE_RULE_MAX_PER_DOMAIN) : [] };
                 }).filter(function (e) { return e.domain; });
                 const old = rulePackState.current;
                 const oldMeta = rulePackState.meta || {};
@@ -3280,12 +3506,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     function resolveCursorTarget(x, y, t) {
         // 点图选图模式：不触发悬停预览（预览会挡住要点的那张图）
         if (urlPickMode) { zoomFSM.dispatch('HOVER_NONE', { x, y, force: true }); return; }
-        if (!isEnabled || isHomepageZoomDisabled()) { zoomFSM.dispatch('DISMISS'); return; }
+        if (!isEnabled) { noteHoverMiss('本站放大已关闭', t, true); zoomFSM.dispatch('DISMISS'); return; }
+        if (isHomepageZoomDisabled()) { noteHoverMiss('当前主页被排除', t, true); zoomFSM.dispatch('DISMISS'); return; }
         // ★「按住键才触发」闸门只拦「新建」，不在这里收已有预览：
         //   已显示的预览由 FSM 心跳的「光标离开原图 → 淡出」负责收回（即「移开鼠标才收回」）。
         //   因此本函数下面的 HOVER_NONE 分支全部保留原样，闸门只落在「发起 HOVER / 排显示计时器」的点上。
         // 网页自身进入灯箱后：旧的 hover 放大立即收起，且灯箱内部图片不再触发新的放大。
         if (isImageInLightboxMode(t)) {
+            noteHoverMiss('网站自己的图片查看器已打开，脚本主动让位', t, true);
             zoomFSM.dispatch('HOVER_NONE', { x, y, force: true });
             return;
         }
@@ -3296,12 +3524,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         if (t && t.closest && t.closest('.image-zoom-container')) return;
         // ★ 视频悬停预览优先：命中视频/视频卡片时，图片悬停逻辑让位（避免缩略图被顶出来）
         if (videoPreviewModule.handleHover(x, y, t)) {
+            noteHoverMiss('命中视频预览，图片预览让位', t, true);
             zoomFSM.dispatch('HOVER_NONE', { x, y });
             return;
         }
         // 跨 frame 仲裁：别的 frame 有 ACTIVE 预览时本 frame 让位（只拦新触发，不打断已有预览）。
         // 自己已 ACTIVE 时 arbiterCanAcquire 仍为 true（自己的心跳不算「别人」），切图不受影响。
         if (!zoomFSM.hasActiveZoom() && !arbiterCanAcquire()) {
+            noteHoverMiss('其他 frame 有活动预览，本 frame 让位', t, true);
             zoomFSM.dispatch('HOVER_NONE', { x, y });
             return;
         }
@@ -3367,6 +3597,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         // 路径C：遮罩盖图 —— 局部扫描
         if (!img) {
             if (t && t !== document.body && isHoverBlocker(t) && !canPierceBlocker(t) && !isImgCardCover(t, x, y)) {
+                noteHoverMiss('图片被页面遮罩挡住，可在「站点适配」里加规则', t, true);
                 zoomFSM.dispatch('HOVER_NONE', { x, y });
                 return;
             }
@@ -3388,17 +3619,36 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
         // ★ 细长条幅（超宽横幅/超窄竖条）：无放大意义 → 直接判为无目标。
         //   在这里统一收口，路径 A~C 全覆盖；同时避免被标记成已处理图。
-        if (img && isStripLikeImg(img)) img = null;
+        let missNoted = false;
+        if (img && isStripLikeImg(img)) {
+            noteHoverMiss('图片是细长条幅，已跳过', img, true);
+            img = null;
+            missNoted = true;
+        }
 
         // ★「按住键才触发」闸门（只拦新建）：未按住触发键时，本张图不发起 HOVER → 落到下面的 HOVER_NONE。
         //   HOVER_NONE 自带「光标仍在当前预览的源图上就保持」的保活判断 ⇒ 已显示的预览既不会被误收，
         //   也无需额外 force-hide；光标一离开源图，它自然会淡出（正是「移开鼠标才收回」）。
+        if (img && holdTriggerBlocksNew()) {
+            noteHoverMiss('「按一下才触发」未按触发键', img, true);
+        }
         if (img && !holdTriggerBlocksNew()) {
             if (!img.classList.contains('image-zoom-processed')) processImage(img);
             if (img.classList.contains('image-zoom-processed')) {
                 zoomFSM.dispatch('HOVER', { img, x, y });
+                // 已经成功进入预览流程：上一条失败原因不再代表“最近未触发”。
+                if (zoomFSM.state !== 'IDLE') lastHoverMiss = null;
                 return;
             }
+            noteHoverMiss('图片未通过可放大校验（尺寸/加载/站点规则）', img, true);
+        } else if (!img && !missNoted && !(t && t.closest && t.closest('#zoomDockZone, #izModalOverlay, #izIntroOverlay, #izUpdateNotice, #izHelpModal'))) {
+            noteHoverMiss(
+                (t && t.tagName === 'IMG')
+                    ? '光标下的图片尺寸/可见性不满足条件'
+                    : '光标下没有找到可预览图片（可能被遮罩挡住或图片未加载）',
+                t,
+                !!(t && t.tagName === 'IMG')
+            );
         }
         zoomFSM.dispatch('HOVER_NONE', { x, y });
     }
@@ -7355,20 +7605,17 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：脚本菜单入口、固定倍数修复、超屏提示与信息栏、6 项走查修正。</p>
+                            <p class="izn-hnew">本次更新：站点反馈闭环、诊断信息升级、站点规则复制、图片搜索原图还原、GitHub 反馈模板。</p>
                             <div class="izn-hgroup"><h4>新功能与修复</h4><ul>
-                                <li>🧰 脚本菜单入口：菜单里可以隐藏 / 显示悬浮球，或直接打开配置面板；隐藏状态所有网站共用，刷新后保持。</li>
-                                <li>🐛 固定倍数修复：图片加载完不再按屏幕重新校正，固定倍数只认你设的倍率，超出屏幕也不缩；小图仍按「小图预览宽度 / 高度」出图。</li>
-                                <li>💡 超屏提示：会说明「为什么这么大、怎么看全」；信息栏钉在屏幕底部，尺寸 / 来源 / 图说始终可见。</li>
-                                <li>💡 固定模式下「大图能有多大」档位置灰，并注明只对智能自适应生效，避免调了没反应。</li>
-                                <li>🖱️ 关掉滚轮缩放后，按住 Shift 滚动可左右移动超宽预览。</li>
+                                <li>🐞 站点反馈闭环：站点适配里新增「这个网站没放大？报告问题」，自动带上完整诊断信息和最近一次未触发原因；只打开编辑页，不自动提交。</li>
+                                <li>🩺 诊断信息升级：新增脚本管理器与「最近未触发」，并把站点规则数量拆成「生效站点规则 / URL 规则」。</li>
+                                <li>📋 单条站点规则可复制：导出为带 kind: "site-rule" 的 JSON，直接贴到 Issue 或规则库。</li>
+                                <li>🧾 GitHub 新增「站点没放大 / 预览异常」Issue 表单，手动反馈也能结构化填写。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>走查修正</h4><ul>
-                                <li>📱 手机面板顶部：390 宽下域名不再竖排，品牌、保存状态和关闭按钮留在第一行。</li>
-                                <li>🎈 首装弹窗：第一次装只弹介绍，不再紧跟更新说明；介绍文案也精简成「先试、右下角小圆球、没反应看两点」。</li>
-                                <li>🎬 视频：640 宽 + 1px 边框不再被误判成大播放器，能正常预览。</li>
-                                <li>🇬🇧 英文界面：云端规则包状态显示 Not loaded，参数提示气泡也跟随中英切换。</li>
-                                <li>🖼️ 坏图：404 等加载失败的图最多等 4 秒自动收起，不再留空白预览壳。</li>
+                            <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
+                                <li>🔒 反馈只打开 GitHub 编辑页，不自动提交；诊断信息不含图片地址、页面内容或 Cookie。</li>
+                                <li>🧩 规则复制只包含规则本身，不包含页面内容或截图。</li>
+                                <li>本版无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
                     </div>
@@ -7416,9 +7663,10 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🎯 <b>固定倍数不再被压回来</b> —— 设 2× / 3× 就按这个倍数出图，超出屏幕也不缩；提示会告诉你怎么用滚轮看全。</div>
-                    <div class="iz-update-item">🎈 <b>右下角可以收起来了</b> —— 脚本菜单里能隐藏 / 显示悬浮球，也能直接打开设置面板。</div>
-                    <div class="iz-update-item">🧹 <b>几个小毛病一起修了</b> —— 手机面板顶部不挤了；第一次装只弹一个介绍；640 宽视频能预览；英文界面的「未加载」修了。</div>
+                    <div class="iz-update-item">🐞 站点没放大？当场报告 —— 站点适配新增报告入口，自动带上诊断信息和最近未触发原因。</div>
+                    <div class="iz-update-item">🩺 诊断信息更具体 —— 新增脚本管理器、最近未触发原因；站点规则数量分开统计。</div>
+                    <div class="iz-update-item">🔍 图片搜索原图还原 —— 必应 / 百度图片从页面声明的原图字段取图，不再放大缩略图；失败保持缩略图。</div>
+                    <div class="iz-update-item">📋 规则可复制 —— 每条站点规则一键复制 JSON，直接贴到 Issue 或规则库。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -7510,6 +7758,7 @@ const bilibiliVolumeModule = (function() {
                         <div style="font-size:13px;font-weight:600;color:var(--iz-tx-2);">${escapeHtml(r.name)} <span style="font-size:11px;color:var(--iz-tx-muted);font-weight:400;">· ${escapeHtml(r.domains)}</span></div>
                         <div style="font-size:11px;color:var(--iz-tx-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${r.imgMode === 'img' ? 'IMG' : '背景图'} | ${escapeHtml(r.itemSelector)} | ${escapeHtml(r.cardSelector || '无卡片选择器')}</div>
                     </div>
+                    <button class="iz-rule-copy" style="border:none;background:none;color:var(--iz-tx-muted);cursor:pointer;font-size:12px;flex-shrink:0;" title="复制这条规则的 JSON">复制</button>
                     <button class="iz-rule-del" style="border:none;background:none;color:var(--iz-danger);cursor:pointer;font-size:16px;flex-shrink:0;" title="删除">✕</button>
                 </div>`).join('');
         };
@@ -7518,7 +7767,10 @@ const bilibiliVolumeModule = (function() {
             <div class="iz-section-title">🎯 高级：站点规则自定义 <span class="iz-badge">仅本地保存</span></div>
             <div class="iz-exclusion-note" style="margin-bottom:10px;">为当前网站添加悬停放大规则，解决遮罩层挡住鼠标、背景图无法放大等问题。保存后刷新页面生效。</div>
             <div id="izRuleList">${renderList()}</div>
-            <button id="izRuleAddBtn" class="iz-btn-sm primary" style="margin-top:10px;">＋ 为当前网站添加规则</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button id="izRuleAddBtn" class="iz-btn-sm primary">＋ 为当前网站添加规则</button>
+                <button id="izSitefitReportBtn" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-muted);border:none;" title="打开预填诊断信息的 GitHub Issue">🐞 这个网站没放大？报告问题</button>
+            </div>
             <div id="izRuleForm" style="display:none;margin-top:12px;padding:14px;background-color:var(--iz-bg-3);border-radius:var(--iz-r-md);border:1.5px solid var(--iz-bd-2);">
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>规则名称</label><input id="izRuleName" type="text" placeholder="选填" class="iz-rule-input"></div>
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>域名（逗号分隔，留空为当前网站）</label><input id="izRuleDomains" type="text" placeholder="${currentDomain}" class="iz-rule-input"></div>
@@ -7740,6 +7992,17 @@ const bilibiliVolumeModule = (function() {
                 saveCustomRules(rules);
                 listEl.innerHTML = renderList();
                 showSaveToast('规则已删除');
+            } else if (e.target.classList.contains('iz-rule-copy')) {
+                // 只导出这一条，用户可以直接贴到 Issue 或 rules/ 规则库；不含页面内容/截图。
+                const payload = {
+                    app: 'HoverVista',
+                    kind: 'site-rule',
+                    exportedAt: new Date().toISOString(),
+                    rule: rules[idx]
+                };
+                copyText(JSON.stringify(payload, null, 2)).then(function (ok) {
+                    showSaveToast(ok ? '规则已复制，可粘贴到 Issue 或规则库' : '复制失败，请手动复制');
+                });
             } else if (e.target.classList.contains('iz-rule-enabled')) {
                 rules[idx].enabled = e.target.checked;
                 saveCustomRules(rules);
@@ -8311,15 +8574,17 @@ const bilibiliVolumeModule = (function() {
             const hits = ((pack && pack.domains) || []).filter(function (d) { return packDomainMatches(currentDomain, d.domain); });
             const packN = hits.reduce(function (a, d) { return a + ((d.hd || []).length + (d.clean || []).length); }, 0);
             const builtinN = URL_RULES.length + HD_UPGRADE_RULES.length;
+            const sourceN = activeSourceRules.length;
+            const totalN = userN + packN + builtinN + sourceN;
             // 顶部折叠头计数 + ③ 内置兜底条数（合并成单一「图片规则」区后新增）
             const cntEl = $('izRuleCount');
-            if (cntEl) cntEl.textContent = en ? ((userN + packN + builtinN) + ' active') : ((userN + packN + builtinN) + ' 条生效');
+            if (cntEl) cntEl.textContent = en ? (totalN + ' active') : (totalN + ' 条生效');
             const biEl = $('izBuiltinCount');
             if (biEl) biEl.textContent = builtinN + (en ? ' items' : ' 条');
             st.textContent = en
-                ? (currentDomain + ': ' + (userN + packN + builtinN) + ' rules active (① mine ' + userN + ' / ② cloud ' + packN + ' / ③ built-in ' + builtinN + ')')
-                : (currentDomain + '：生效 ' + (userN + packN + builtinN) + ' 条规则'
-                    + '（① 我的 ' + userN + ' / ② 云端 ' + packN + ' / ③ 内置 ' + builtinN + '）');
+                ? (currentDomain + ': ' + totalN + ' rules active (① mine ' + userN + ' / ② cloud ' + packN + ' / ③ built-in ' + builtinN + ' / ④ source ' + sourceN + ')')
+                : (currentDomain + '：生效 ' + totalN + ' 条规则'
+                    + '（① 我的 ' + userN + ' / ② 云端 ' + packN + ' / ③ 内置 ' + builtinN + ' / ④ 原图来源 ' + sourceN + '）');
             const parts = [];
             if (lastRuleHit) {
                 const f = String(lastRuleHit.from), t = String(lastRuleHit.to);
@@ -8584,8 +8849,8 @@ const bilibiliVolumeModule = (function() {
                 else if (meta.lastError && /^sig-|^hash-/.test(meta.lastError)) sig = (en ? '　⚠ Signature check failed (' : '　⚠ 签名校验未通过（') + meta.lastError + (en ? ')' : '）');
                 const err = meta.lastError ? ((en ? '　Last update failed: ' : '　上次更新失败：') + meta.lastError) : '';
                 note.textContent = (en
-                    ? 'The rule pack only supplies regex → replacement data; no code is executed.'
-                    : '规则包只提供「正则 → 替换」的数据，不执行任何代码。') + sig + extra + err;
+                    ? 'The rule pack only supplies rule data (URL rewrite / original-source lookup); no code is executed.'
+                    : '规则包只提供规则数据（URL 改写 / 原图来源），不执行任何代码。') + sig + extra + err;
             }
             refreshPackStatusIfOpen = renderPackStatus;
             renderPackStatus();
@@ -9484,15 +9749,25 @@ const bilibiliVolumeModule = (function() {
             const L = (zh, en) => (isEnUI() ? en : zh);
             const pack = rulePackState.current || null;
             const meta = rulePackState.meta || {};
+            let manager = '-';
+            try {
+                if (typeof GM_info !== 'undefined') {
+                    manager = [GM_info.scriptHandler, GM_info.version].filter(Boolean).join(' ') || '-';
+                }
+            } catch (e) { }
             const lines = [];
             lines.push('===== HoverVista ' + L('诊断信息', 'diagnostics') + ' =====');
             lines.push(L('脚本版本', 'Version') + ': ' + SCRIPT_VERSION + (HV_DEBUG ? ' (debug)' : ''));
+            lines.push(L('脚本管理器', 'Userscript manager') + ': ' + manager);
             lines.push(L('界面语言', 'UI language') + ': ' + getLang() + (globalPrefs.lang === 'zh' || globalPrefs.lang === 'en' ? ' (' + globalPrefs.lang + ')' : ' (auto)'));
             lines.push(L('浏览器', 'Browser') + ': ' + (navigator.userAgent || '-'));
             lines.push(L('当前网站', 'Site') + ': ' + currentDomain);
             lines.push(L('页面地址', 'Page') + ': ' + (function () { try { return location.origin + location.pathname; } catch (e) { return '-'; } })());
             lines.push(L('图片放大', 'Zoom enabled') + ': ' + (isEnabled ? L('已启用', 'yes') : L('已禁用', 'no')));
             lines.push(L('主页策略', 'Homepage') + ': ' + (isHomepageDisabled() ? L('主页不启用', 'excluded') : L('主页正常', 'normal')));
+            lines.push(L('最近未触发', 'Last miss') + ': ' + (lastHoverMiss
+                ? (trText(lastHoverMiss.reason) + (lastHoverMiss.target ? ' [' + lastHoverMiss.target + ']' : '') + ' · ' + new Date(lastHoverMiss.at).toISOString())
+                : L('无记录', 'none')));
             lines.push(L('放大模式', 'Zoom mode') + ': ' + config.zoomMode);
             lines.push(L('预览尺寸', 'Preview size') + ': ' + config.maxWidth + ' × ' + config.maxHeight);
             lines.push(L('显示位置', 'Placement') + ': ' + config.previewPlacement);
@@ -9500,8 +9775,21 @@ const bilibiliVolumeModule = (function() {
             lines.push(L('规则包', 'Rule pack') + ': ' + (pack ? ('v' + (pack.version || '?')) : L('未加载', 'not loaded'))
                 + (pack ? ' / ' + (meta.verified ? L('签名校验通过', 'signature ok') : L('未验证', 'unverified')) : '')
                 + (meta.lastError ? ' / ' + L('上次失败', 'last error') + ': ' + meta.lastError : ''));
-            lines.push(L('本站规则', 'Site rules') + ': ' + L('自定义 ', 'custom ') + (config.userUrlRules || []).length
-                + L(' 条 / 规则包', ' / pack') + ': ' + ((pack && pack.domains && pack.domains.indexOf(currentDomain) >= 0) ? 1 : 0));
+            let siteRuleCount = 0, siteRuleEnabled = 0;
+            try {
+                getCustomRules().forEach(function (r) {
+                    const domains = String(r.domains || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+                    if (!domains.length || domains.some(function (d) { return currentDomain === d || currentDomain.endsWith('.' + d); })) {
+                        siteRuleCount++;
+                        if (r.enabled) siteRuleEnabled++;
+                    }
+                });
+            } catch (e) { }
+            lines.push(L('本站规则', 'Site rules') + ': '
+                + L('站点规则 ', '') + siteRuleEnabled + '/' + siteRuleCount + L(' 条生效', ' enabled')
+                + L(' / URL 规则 ', ' / URL rules ') + (config.userUrlRules || []).length + L(' 条', '')
+                + L(' / 原图来源 ', ' / source rules ') + activeSourceRules.length + L(' 条', '')
+                + L(' / 规则包', ' / pack') + ': ' + ((pack && pack.domains && pack.domains.indexOf(currentDomain) >= 0) ? 1 : 0));
             lines.push(L('键位', 'Keymap') + ': ' + (function () {
                 try {
                     const km = config.keymap || {};
@@ -9603,9 +9891,9 @@ const bilibiliVolumeModule = (function() {
                 });
             }
 
-            // 反馈问题：自动附小尺寸截图（若有预览过图片）+ 预填环境信息的 GitHub Issue
-            $('izFeedbackBtn').addEventListener('click', (e) => {
-                e.stopPropagation();
+            // 反馈问题：自动附小尺寸截图（若有预览过图片）+ 预填诊断信息的 GitHub Issue。
+            // siteReport=true 时按“站点没放大”归类，带上最近一次未触发判断。
+            function openFeedbackIssue(siteReport) {
                 // 1) 截图落盘（本地，不上传任何服务器；GitHub 提交时用户自行拖入）
                 let shotName = '';
                 if (lastPreviewShotData) {
@@ -9618,33 +9906,74 @@ const bilibiliVolumeModule = (function() {
                         }
                     } catch (err) { shotName = ''; }
                 }
-                // 2) 预填 Issue：环境信息 + 截图指引
-                let ver = '', handler = '';
-                try {
-                    if (typeof GM_info !== 'undefined') {
-                        ver = GM_info.script && GM_info.script.version;
-                        handler = (GM_info.scriptHandler || '') + (GM_info.version ? ' ' + GM_info.version : '');
-                    }
-                } catch (err) { }
+
+                // 2) 预填 Issue：问题描述 + 复现步骤 + 完整诊断信息（不自动提交）
+                const pageUrl = (function () {
+                    try { return location.origin + location.pathname; } catch (e) { return currentDomain; }
+                })();
+                const title = siteReport
+                    ? '[站点反馈] ' + currentDomain + ' · 悬停没放大'
+                    : '[反馈] ';
                 const body = [
-                    '### 问题描述', '', '（请在这里描述遇到的问题）', '',
-                    '### 复现步骤', '', '1. ', '2. ', '',
-                    '### 环境信息',
-                    '- 脚本版本: ' + (ver || '未知'),
-                    '- 脚本管理器: ' + (handler || '未知'),
-                    '- 出问题的页面: ' + location.href,
-                    '- User-Agent: ' + navigator.userAgent, '',
+                    '### 问题描述',
+                    '',
+                    siteReport
+                        ? '（请描述：鼠标移到哪张图/哪个位置，预期看到什么，实际发生了什么）'
+                        : '（请在这里描述遇到的问题）',
+                    '',
+                    '### 复现步骤',
+                    '',
+                    '1. 打开：' + pageUrl,
+                    '2. 鼠标移到：',
+                    '3. 实际结果：',
+                    '',
+                    '### 诊断信息',
+                    '<details>',
+                    '<summary>HoverVista 诊断信息（点击展开）</summary>',
+                    '',
+                    '```text',
+                    buildDiagnosticsText(),
+                    '```',
+                    '',
+                    '</details>',
+                    '',
                     '### 附件',
                     shotName
                         ? '已自动保存截图 `' + shotName + '`（在浏览器下载目录），请把该图片拖进上面的编辑框一并提交。'
-                        : '未能自动截图（最近没有预览过图片或图片受跨域保护），可自行截图后拖进编辑框。'
+                        : '未能自动截图（最近没有预览过图片或图片受跨域保护），可自行截图后拖进编辑框。',
+                    '',
+                    '> 只提交公开页面；如果页面需要登录或含隐私，请把网址改成域名，或删掉敏感部分。'
                 ].join('\n');
                 const url = 'https://github.com/YDGG123/hover-image-zoom/issues/new'
-                    + '?title=' + encodeURIComponent('[反馈] ')
-                    + '&body=' + encodeURIComponent(body);
-                try { GM_openInTab(url, { active: true }); } catch (err) { window.open(url, '_blank'); }
+                    + '?title=' + encodeURIComponent(title)
+                    + '&body=' + encodeURIComponent(body)
+                    + (siteReport ? '&labels=bug' : '');
+                let opened = false;
+                try {
+                    if (typeof GM_openInTab === 'function') {
+                        GM_openInTab(url, { active: true });
+                        opened = true;
+                    }
+                } catch (err) { opened = false; }
+                if (!opened) {
+                    try { opened = !!window.open(url, '_blank'); } catch (err) { opened = false; }
+                }
+                if (!opened) {
+                    copyText(buildDiagnosticsText());
+                    showSaveToast('未能自动打开反馈页，诊断信息已复制，请手动新建 Issue');
+                    return;
+                }
                 showSaveToast(shotName ? '已保存截图并打开反馈页' : '已打开反馈页');
+            }
+
+            const feedbackButtons = [$('izFeedbackBtn'), $('izSitefitReportBtn')].filter(Boolean);
+            feedbackButtons.forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    openFeedbackIssue(btn.id === 'izSitefitReportBtn');
+                });
             });
+
             $('izSaveBtn').addEventListener('click', () => {
                 showSaveToast('设置已保存');
                 setTimeout(closePanel, 350);
@@ -9714,6 +10043,8 @@ const bilibiliVolumeModule = (function() {
                 dbgWin.__hvDebug = {
                     gmFetchBlobUrl, upgradeImgUrl, buildHdCandidates, sizeHintOf, probeCandidates, pickBestCandidate,
                     buildSizeVariants, collectElementSources, pickLargestSrcset, absUrl, SIZE_FAMILIES, LAZY_SRC_ATTRS,
+                    collectDeclarativeSources, extractDeclarativeValue, packSourceRuleToInternal,
+                    activeSourceRules: () => activeSourceRules.slice(),
                     isStripLikeImg,                                            // 细长条幅过滤（供端到端验证判据）
                     holdTrigger: () => holdTrigger,                            // ★ 按键才触发：当前设置（enabled/key）
                     holdArmed: () => holdArmed,                                // ★ 按键才触发：闸门此刻是否已打开（预览模式）

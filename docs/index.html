@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.9.3
+   悬景 HoverVista · 产品介绍站 v5.9.4
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -540,7 +540,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
   .reveal{opacity:1;transform:none}
 }
 
-/* —— 以下复刻 HoverVista 5.9.3 配置面板（作用域 .hv-panel） —— */
+/* —— 以下复刻 HoverVista 5.9.4 配置面板（作用域 .hv-panel） —— */
 .hv-panel{
   --iz-bg-1:rgba(255,255,255,.92);--iz-bg-2:rgba(255,255,255,.55);--iz-bg-3:#ffffff;--iz-bg-4:rgba(248,250,252,.8);--iz-bg-5:#f1f5f9;
   --iz-bd-1:rgba(203,213,225,.75);--iz-bd-2:#dbe3ec;
@@ -707,7 +707,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.3</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.4</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -748,7 +748,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     </a>
     <a class="mm-link" href="#changelog">
       <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="mm-txt"><b>更新日志</b><small>5.9.3 改了什么</small></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.9.4 改了什么</small></span>
       <span class="mm-arrow">→</span>
     </a>
     <a class="mm-link" href="rules.html">
@@ -768,7 +768,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.9.3 · 脚本菜单入口 · 固定倍数修复</span>
+      <span class="eyebrow reveal">v5.9.4 · 站点反馈闭环 · 原图还原</span>
       <h1 class="reveal">鼠标停一下，<br>大图就<span class="grad">自己浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转、不打断阅读。悬停即放大、移开即收起；现在还能直接看视频、翻图集、一键打包下载。</p>
       <div class="hero-actions reveal">
@@ -1372,10 +1372,13 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
               <p class="p-sub">为当前网站添加容器规则，解决遮罩层挡住鼠标、背景图无法放大等问题。</p>
               <div class="p-sect">
                 <div class="p-sect-h"><b>我的容器规则 <i>仅本地保存</i></b></div>
-                <div class="p-rule"><div><div class="p-rule-t">.card-media <span style="font-weight:400;color:var(--iz-tx-muted)">· example.com</span></div><div class="p-rule-s">背景图 | .card-media | 卡片 .qtd-theme-card</div></div><span class="p-pill gray">已启用</span></div>
-                <button class="p-btn primary" style="margin-left:0">＋ 为当前网站添加规则</button>
+                <div class="p-rule"><div><div class="p-rule-t">.card-media <span style="font-weight:400;color:var(--iz-tx-muted)">· example.com</span></div><div class="p-rule-s">背景图 | .card-media | 卡片 .qtd-theme-card</div></div><span class="p-pill gray">复制</span><span class="p-pill gray">已启用</span></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                  <button class="p-btn primary" style="margin-left:0">＋ 为当前网站添加规则</button>
+                  <button class="p-btn" style="margin-left:0;background:var(--iz-bg-5);color:var(--iz-tx-muted)">🐞 这个网站没放大？报告问题</button>
+                </div>
               </div>
-              <div class="p-note">不会写选择器？点「🖱️ 拾取选择器」后直接在页面上点一下图片即可自动填写。</div>
+              <div class="p-note">不会写选择器？点「🖱️ 拾取选择器」后直接在页面上点一下图片即可自动填写。<br>报告问题会自动带上诊断信息和最近一次未触发原因；只打开 GitHub 编辑页，不自动提交。</div>
             </section>
 
             <!-- 历史记录 -->
@@ -1463,7 +1466,17 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.9.3<small>最新版本</small></div>
+        <div class="log-ver">v5.9.4<small>最新版本</small></div>
+        <div>
+          <h4>站点反馈闭环 · 图片搜索原图还原</h4>
+          <p>这版把「网站没放大」做成闭环：站点适配区新增「这个网站没放大？报告问题」，点击打开预填好的 GitHub Issue，页面地址、复现步骤空位、完整诊断信息、最近一次未触发原因和截图说明一次带全；只打开编辑页，不自动提交。</p>
+          <p>诊断信息新增脚本管理器（Tampermonkey / Violentmonkey / ScriptCat 等及版本）与「最近未触发」：会记录本站关闭、主页排除、被遮罩挡住、细长条幅、按一下才触发没按键、图片未通过校验等具体原因；从问题图片走向面板时，不会被空白区域的「没找到图片」覆盖。站点规则数量也拆成「站点规则生效数 / URL 规则数 / 原图来源规则数」。</p>
+          <p>图片搜索补上原图还原：必应图片从结果卡的 m JSON 取 murl，百度图片从主图的 data-objurl 取原图；声明式 source 规则只把原图放进高清候选池，加载失败静默保持缩略图，不会出现空白或坏图。首期只覆盖必应/百度，规则已写入签名规则包，脚本内置声明作为兜底，不批量改其它站点。</p>
+          <p>站点规则列表每条新增「复制」，导出为带 kind: "site-rule" 的 JSON，可直接贴到 Issue 或 rules/ 规则库；GitHub 同时新增「站点没放大 / 预览异常」Issue 表单，手动反馈也能结构化填写。</p>
+        </div>
+      </div>
+      <div class="log">
+        <div class="log-ver">v5.9.3</div>
         <div>
           <h4>固定倍数修复 · 悬浮球可隐藏 · 6 处走查修正</h4>
           <p>与 v5.9.2 相比，最明显的变化：固定倍数不再被压回自适应，设 2× / 3× 就按这个倍数出图，超出屏幕也不缩，提示会告诉你怎么用滚轮看全；图片信息栏超屏时自动钉在屏幕底部；固定模式下「大图能有多大」档位置灰并注明只对自适应生效；关掉滚轮缩放还能用 Shift + 滚轮左右移动。</p>
