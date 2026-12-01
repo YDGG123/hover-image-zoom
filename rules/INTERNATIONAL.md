@@ -19,12 +19,19 @@
 
 `verified: pass` 至少需要：
 
-1. 真实页面可打开，并采集到页面上实际使用的图片 URL；
+1. 真实页面可打开并采集到页面上实际使用的图片 URL；页面直连失败时，至少拿到页面实际输出（Jina Reader 文本或站点的 submission JSON），不能只凭猜测；
 2. 规则改写后的 URL 返回 200，且内容类型是图片；
 3. 改写后尺寸大于原图，或至少等于站点公开的最大尺寸；
 4. 在规则文件中记录测试页面和 `verifiedAt`。
 
 页面被 403/Cloudflare 阻断、但规则只处理独立 CDN 域名时，允许用上游插件给出的 canonical CDN 样张做降级验证：必须同时验证改写前后两个 URL 都返回图片、尺寸有提升或等于站点上限，并在 `note` 明确写“站点页不可达，CDN 直测”。这种降级验证不能用于依赖页面 DOM 的 `source` 规则，也不能对外说成页面级验证。
+
+两类补充路径已经实际用于本轮：
+
+- **Jina Reader 页面文本**：站点 TLS 失败但 Reader 能取到页面内容时，用页面里出现的图片 URL 作为页面证据，再对 CDN 做前后尺寸对比；Flickr 走的是这条路径。`note` 写“Jina Reader 页面取样”，不写“页面 DOM 直读”。
+- **站点 submission JSON**：页面被 Cloudflare 阻断，但公开归档保留原页面数据时，用其中的 `preview.resolutions` 作为页面实际使用的缩略图尺寸，再对比原图宿主；Reddit 走的是这条路径。`note` 写“PullPush 归档的 Reddit submission JSON”，不写“官方 API”。
+
+两条路径都必须保留原始页面/数据 URL、改写前后图片 URL 和尺寸，且只能证明对应规则，不自动推广到同站其他 DOM 规则。
 
 ## 在 iMac 上跑国际站
 
