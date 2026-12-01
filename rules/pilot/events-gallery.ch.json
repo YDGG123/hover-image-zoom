@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "events-gallery.ch",
+  "label": "Events-Gallery.ch",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/events-gallery_ch.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://events-gallery.ch/",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20261120_606_27596/mini_17952890882790.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20261120_606_27596/17952890882790.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20261031_606_27595/mini_17935377172344.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20261031_606_27595/17935377172344.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20260919_606_27594/mini_17898970940362.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20260919_606_27594/17898970940362.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20260509_606_27593/mini_17784066185523.jpg",
+      "http://www.events-gallery.ch/Images/Photos/Events/Clubbing/2026/20260509_606_27593/17784066185523.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/events-gallery_ch.js）。proxy 验证：https://events-gallery.ch/ 取样，8 张中 8 张面积变大；示例 320×213 → 600×399；320×213 → 600×399；320×213 → 600×399。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-events-gallery-ch-0",
+      "name": "Events-Gallery.ch 原图",
+      "loop": false,
+      "steps": [
+        [
+          "/mini_",
+          "",
+          "/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

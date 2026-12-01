@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "spinchat.com",
+  "label": "Spinchat",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/spinchat.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://spinchat.com/",
+      "https://p3.spinchat.com/user/mini/e2/90/c60f6bbe-2332794.jpg",
+      "https://p3.spinchat.com/user/full/e2/90/c60f6bbe-2332794.jpg",
+      "https://p3.spinchat.com/user/mini/c6/20/1481d9ec-2442618.jpg",
+      "https://p3.spinchat.com/user/full/c6/20/1481d9ec-2442618.jpg",
+      "https://p4.spinchat.com/user/mini/b7/e7/4863800e-2262391.jpg",
+      "https://p4.spinchat.com/user/full/b7/e7/4863800e-2262391.jpg",
+      "https://p3.spinchat.com/user/mini/c7/78/16772f64-2455038.jpg",
+      "https://p3.spinchat.com/user/full/c7/78/16772f64-2455038.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/spinchat.js）。proxy 验证：https://spinchat.com/ 取样，8 张中 8 张面积变大；示例 90×90 → 373×280；90×90 → 360×640；90×90 → 481×640。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-spinchat-com-0",
+      "name": "Spinchat 原图",
+      "loop": false,
+      "steps": [
+        [
+          "/mini/",
+          "",
+          "/full/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

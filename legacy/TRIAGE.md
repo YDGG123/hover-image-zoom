@@ -4,14 +4,14 @@
 
 ## 先说结论
 
-- 仓库里仍是 **325 个 legacy 域 / 676 条 legacy 规则**；真正经过真实页面/CDN 验证的 pilot 站点有 **37 个**，其中 **33 个**与 legacy 同名，其余是新增站点。
-- **550 条**规则（257 个域）通过结构自测，是“可以先拿真实页面抽测”的候选，不是“已经可用”。
+- 仓库里仍是 **325 个 legacy 域 / 676 条 legacy 规则**；真正经过真实页面/CDN 验证的 pilot 站点有 **65 个**，其中 **35 个**与 legacy 同名，其余是新增站点。
+- **550 条**规则（255 个域）通过结构自测，是“可以先拿真实页面抽测”的候选，不是“已经可用”。
 - **16 条**规则匹配样本但改不出不同 URL，属于死规则或仅作占位；**28 条**规则连样本都构造不出，暂不下结论。
 - **79 条**规则存在 `$1` 后紧跟数字的替换风险（例如 `$1700b` 可能被当成 `$17`），其中 **79 条**引用了不存在的分组；这类规则应优先改成 `${1}700b` 再测。
 
 ## 已通过真实验证的站点
 
-`1688.com`、`51miz.com`、`acfun.cn`、`apple.com`、`baidu.com`、`bangumi.tv`、`behance.net`、`bgm.tv`、`bilibili.com`、`bing.com`、`booth.pm`、`bsky.app`、`chii.in`、`ctrip.com`、`douban.com`、`dribbble.com`、`flickr.com`、`giphy.com`、`github.com`、`imgur.com`、`pexels.com`、`pinterest.com`、`pixabay.com`、`pixiv.net`、`pixivision.net`、`reddit.com`、`taobao.com`、`themoviedb.org`、`unsplash.com`、`v.qq.com`、`wallhaven.cc`、`weibo.com`、`wikimedia.org`、`xiaohongshu.com`、`youtube.com`、`zcool.com.cn`、`zhihu.com`。
+`1688.com`、`51miz.com`、`acfun.cn`、`allocine.fr`、`aol.com`、`apple.com`、`baidu.com`、`bangumi.tv`、`behance.net`、`bgm.tv`、`bilibili.com`、`bing.com`、`blu-ray.com`、`booth.pm`、`bsky.app`、`chii.in`、`ctrip.com`、`douban.com`、`dribbble.com`、`ebay.com`、`escapistmagazine.com`、`events-gallery.ch`、`flickr.com`、`flipkart.com`、`fubiz.net`、`funnyjunk.com`、`giphy.com`、`github.com`、`goodreads.com`、`imgur.com`、`ldlc.com`、`listal.com`、`lostfilm.info`、`lostfilm.tv`、`meetup.com`、`myanimelist.net`、`nofrag.com`、`pexels.com`、`photo-forum.net`、`photoforum.ru`、`photopost.cz`、`pic2.me`、`picturepush.com`、`pinterest.com`、`pixabay.com`、`pixiv.net`、`pixivision.net`、`pokellector.com`、`reddit.com`、`spinchat.com`、`stocksnap.io`、`taobao.com`、`tenor.com`、`themoviedb.org`、`unsplash.com`、`v.qq.com`、`viewbug.com`、`wallhaven.cc`、`weibo.com`、`wikimedia.org`、`wykop.pl`、`xiaohongshu.com`、`youtube.com`、`zcool.com.cn`、`zhihu.com`。
 
 GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhaven 的 5 张样本中 4 张原图返回 200，另 1 张为源站 404，规则命中本身正常。其余站点都至少有一条 `hd` 或 `source` 规则完成页面/CDN 验证。
 
@@ -22,8 +22,8 @@ GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhav
 | legacy 域 | 325 |
 | legacy 规则 | 676 |
 | 其中 hd / source / clean | 673 / 3 / 0 |
-| 已有 v2 pilot 验证 | 37 站（33 个与 legacy 同名） |
-| 结构自测通过 | 550 条 / 257 域 |
+| 已有 v2 pilot 验证 | 65 站（35 个与 legacy 同名） |
+| 结构自测通过 | 550 条 / 255 域 |
 | 匹配但无变化（死规则） | 16 条 |
 | 样本构造不出（未下结论） | 28 条 |
 | 正则/结构非法 | 0 条 |

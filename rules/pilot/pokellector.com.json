@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "pokellector.com",
+  "label": "pokellector",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/pokellector.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://pokellector.com/",
+      "https://den-cards.pokellector.com/442/Mega-Absol-Z-ex.FLO.31.62675.thumb.png",
+      "https://den-cards.pokellector.com/442/Mega-Absol-Z-ex.FLO.31.62675.png",
+      "https://den-cards.pokellector.com/442/Mega-Glimmora-Z-ex.FLO.55.62677.thumb.png",
+      "https://den-cards.pokellector.com/442/Mega-Glimmora-Z-ex.FLO.55.62677.png",
+      "https://den-cards.pokellector.com/442/Mega-Lucario-Z-ex.FLO.58.62674.thumb.png",
+      "https://den-cards.pokellector.com/442/Mega-Lucario-Z-ex.FLO.58.62674.png",
+      "https://den-cards.pokellector.com/442/Mega-Garchomp-Z-ex.FLO.68.62676.thumb.png",
+      "https://den-cards.pokellector.com/442/Mega-Garchomp-Z-ex.FLO.68.62676.png"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/pokellector.js）。proxy 验证：https://pokellector.com/ 取样，8 张中 8 张面积变大；示例 280×391 → 570×795；280×391 → 570×795；280×391 → 570×795。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-pokellector-com-0",
+      "name": "pokellector 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\.thumb\\.",
+          "",
+          "."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

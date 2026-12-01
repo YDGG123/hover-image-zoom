@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "domain": "funnyjunk.com",
+  "label": "Funny Junk",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/funnyjunk.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://funnyjunk.com/",
+      "https://vibes4.funnyjunk.com/thumbnails_160x160/pictures/9d/d7/9dd76e_13522144.jpg",
+      "https://vibes4.funnyjunk.com/large/pictures/9d/d7/9dd76e_13522144.jpg",
+      "https://vibes2.funnyjunk.com/thumbnails_160x160/pictures/1b/a6/1ba659_13522065.jpg",
+      "https://vibes2.funnyjunk.com/large/pictures/1b/a6/1ba659_13522065.jpg",
+      "https://vibes2.funnyjunk.com/thumbnails_160x160/pictures/26/39/2639b9_13523261.jpg",
+      "https://vibes2.funnyjunk.com/large/pictures/26/39/2639b9_13523261.jpg",
+      "https://vibes4.funnyjunk.com/thumbnails_160x160/pictures/cd/51/cd51dc_13523298.jpg",
+      "https://vibes4.funnyjunk.com/large/pictures/cd/51/cd51dc_13523298.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/funnyjunk.js）。proxy 验证：https://funnyjunk.com/ 取样，8 张中 8 张面积变大；示例 160×160 → 1638×2048；160×160 → 1440×1232；160×160 → 1744×1284。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-funnyjunk-com-2",
+      "name": "Funny Junk 原图",
+      "loop": false,
+      "steps": [
+        [
+          "/thumbnails/",
+          "",
+          "/large/"
+        ],
+        [
+          "/thumbnails_160x160/",
+          "",
+          "/large/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -124,7 +124,7 @@
 | `themoviedb.org` | 50 | **pass** | `media.themoviedb.org/t/p/<尺寸段>/` → `/p/original/`；3 张 128×128 → 358×626、1192×837、2560×1440 |
 | `tuchong.com` | 54 | no-match | 首页只有 `s1.tuchong.com/event-banners/`，没有 `/l_`、`/sm/`、`/ft640/` 等内容图路径 |
 | `nasa.gov` | 436 | no-match | 页面图片已是 `assets.science.nasa.gov/...` 原图，未出现 `~thumb`/`~small`/`~medium` |
-| `myanimelist.net` | 171 | no-match | 首页直接用 `cdn.myanimelist.net/images/anime/...` 原图，没有 `/r/<宽>x<高>/` 缩略路径 |
+| `myanimelist.net` | 171 | no-match → **pass** | 首页直接用 `cdn.myanimelist.net/images/anime/...` 原图，没有 `/r/<宽>x<高>/` 缩略路径；后按插件注释样本与 CDN 5/5 张实测补测通过 |
 | `huaban.com` | 0 | no-match | 首页 987 字节，图片由 JS 渲染 |
 | `temu.com` | 0 | no-match | 首页 2.9KB 壳页，无内容图 |
 | `gamekult.com` | 1 | no-match | 只有站点 logo，没有 `_1.jpg` 内容图 |
@@ -144,6 +144,43 @@
 
 批次结论：1 个站点通过并写入 `rules/pilot`；其余 19 个没有可复现收益或被反爬阻断。`themoviedb.org` 的 3 张样本和 1 张横幅均通过代理下载，前后图尺寸已记录在规则 `evidence`。
 
+## 2026-12-01 Hover Zoom+ 332 插件全量核查
+
+静态筛出 **130** 个可做纯 URL 重写的站点插件；每站首页取样，至少 3 张可测样本、至少 2 张面积变大才写入 pilot。云主机直连 + iMac 代理各跑一轮。最终新增 **28** 个域；另有 4 个达到门槛但样本中出现缩小，主动拒绝；`twibooru` 尺寸通过但按 booru 敏感站点策略排除。
+
+| 站点 | 插件 | 结果 | 说明 |
+|---|---|---|---|
+| `allocine.fr` | `allocine.js` | **pass** | 350×135 → 1024×400；350×135 → 1024×400；350×135 → 1024×400 |
+| `aol.com` | `aol.js` | **pass** | 500×250 → 1000×750；500×250 → 1000×750；500×250 → 1000×750 |
+| `blu-ray.com` | `bluray.js` | **pass** | 70×90 → 1168×1497；70×89 → 1180×1500；70×86 → 1620×2000 |
+| `ebay.com` | `ebay.js` | **pass** | 960×686 → 1600×1143；960×686 → 1600×1143；500×500 → 580×580 |
+| `escapistmagazine.com` | `escapistmagazine.js` | **pass** | 1024×603 → 1500×883；1024×603 → 1500×883；400×267 → 1536×1024 |
+| `events-gallery.ch` | `events-gallery_ch.js` | **pass** | 320×213 → 600×399；320×213 → 600×399；320×213 → 600×399 |
+| `flipkart.com` | `flipkart.js` | **pass** | 280×320 → 437×500；280×320 → 437×500；280×318 → 440×500 |
+| `fubiz.net` | `fubiz.js` | **pass** | 440×285 → 1920×1280；440×285 → 1536×1024；440×285 → 880×875 |
+| `funnyjunk.com` | `funnyjunk.js` | **pass** | 160×160 → 1638×2048；160×160 → 1440×1232；160×160 → 1744×1284 |
+| `goodreads.com` | `goodreads.js` | **pass** | 98×148 → 315×475；98×148 → 264×400；98×148 → 265×400 |
+| `ldlc.com` | `ldlc.js` | **pass** | 150×150 → 1136×1136；150×150 → 1000×1000；150×150 → 2000×2000 |
+| `listal.com` | `listal.js` | **pass** | 40×40 → 200×200；80×80 → 1118×1491；80×80 → 400×400 |
+| `lostfilm.info` | `lostfilm.js` | **pass** | 40×60 → 600×889；40×62 → 590×900；40×58 → 600×857 |
+| `lostfilm.tv` | `lostfilmtv.js` | **pass** | 40×40 → 715×330；40×40 → 715×330；40×40 → 715×330 |
+| `meetup.com` | `meetup.js` | **pass** | 80×80 → 1041×1041；80×80 → 1041×1041；80×80 → 1536×1536 |
+| `myanimelist.net` | `myanimelist.js` | **pass** | 100×72 → 900×648；105×157 → 1733×2600；225×318 → 318×450 |
+| `nofrag.com` | `nofrag.js` | **pass** | 1920×1080 → 3840×2160；696×392 → 1920×1080；696×365 → 764×401 |
+| `photo-forum.net` | `photo-forum.js` | **pass** | 594×400 → 1857×1251；706×400 → 1920×1088；599×400 → 1300×868 |
+| `photoforum.ru` | `photoforum.js` | **pass** | 160×240 → 625×937；240×160 → 1500×1000；240×160 → 1500×1000 |
+| `photopost.cz` | `photopost.js` | **pass** | 150×150 → 642×1000；150×150 → 1500×994；150×150 → 4096×3072 |
+| `pic2.me` | `pic2me.js` | **pass** | 280×175 → 1920×1200；280×175 → 2560×1440；280×175 → 2560×1600 |
+| `picturepush.com` | `picturepush.js` | **pass** | 640×495 → 1024×791；100×100 → 768×1024；100×100 → 750×750 |
+| `pokellector.com` | `pokellector.js` | **pass** | 280×391 → 570×795；280×391 → 570×795；280×391 → 570×795 |
+| `spinchat.com` | `spinchat.js` | **pass** | 90×90 → 373×280；90×90 → 360×640；90×90 → 481×640 |
+| `stocksnap.io` | `stocksnap.js` | **pass** | 373×280 → 960×720；210×280 → 960×1280；201×280 → 960×1337 |
+| `tenor.com` | `tenor.js` | **pass** | 165×165 → 374×374；220×165 → 400×300；220×331 → 332×498 |
+| `viewbug.com` | `viewbug.js` | **pass** | 680×1384 → 785×1600；680×453 → 1600×1066；680×906 → 1200×1600 |
+| `wykop.pl` | `wykop.js` | **pass** | 400×300 → 480×360；1200×675 → 1200×675；400×210 → 2400×1260 |
+
+其余 102 个候选：38 个 blocked、56 个 no-match、2 个 fail、2 个 insufficient、4 个 rejected-quality（airbnb / rottentomatoes / cgcookie / myspace）。89 个站点插件依赖 DOM/API，28 个全站插件依赖 DOM/API，25 个全站 CDN 插件缺少跨站作用域，均未强塞进公共包。逐条见 `rules/hoverzoom/README.md` 与 `catalog.json`。
+
 ## 决策
 
 1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
@@ -151,3 +188,4 @@
 3. Hover Zoom+ 规则按 MIT 使用，`SOURCES.json` 记录 `sourceRef: hoverzoom`、commit、源文件；不复制函数型逻辑。
 4. 优先做 7–12（GitHub、B站、京东、微博、小红书、搜狐），再做图片站 14–20。
 5. 20 站里没有 `jd.com` 独立域名文件，旧包用品牌键 `jd`；v2 是否保留品牌键，等京东规则重写时再定。
+6. 2026-12-01 已完成 332 个插件的全量自动化核查；后续只对新增/变更的上游插件逐条验证，不为凑数把 `no-match` 或函数型插件改写成不可复现的规则。

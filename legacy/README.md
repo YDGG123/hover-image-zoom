@@ -20,7 +20,7 @@
 
 ## 可用性分层
 
-`TRIAGE.md` / `TRIAGE.json` 把 325 个 legacy 域逐域分层：只有 37 个 v2 pilot 站点经过真实页面/CDN 验证；其余大多是“结构自测通过、但仍未线上抽测”的候选，另有死规则、替换表达式风险和样本不可用项。先看 `TRIAGE.md`，不要按文件名直接相信旧规则。
+`TRIAGE.md` / `TRIAGE.json` 把 325 个 legacy 域逐域分层：只有 65 个 v2 pilot 站点经过真实页面/CDN 验证；其余大多是“结构自测通过、但仍未线上抽测”的候选，另有死规则、替换表达式风险和样本不可用项。先看 `TRIAGE.md`，不要按文件名直接相信旧规则。
 
 ```bash
 node tools/legacy-triage.mjs

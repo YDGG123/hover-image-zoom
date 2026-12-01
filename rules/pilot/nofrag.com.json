@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "nofrag.com",
+  "label": "Nofrag",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/nofrag.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://nofrag.com/",
+      "https://nofrag.com/wp-content/uploads/2026/11/Deep-Dish-Dungeon-1920x1080.jpg",
+      "https://nofrag.com/wp-content/uploads/2026/11/Deep-Dish-Dungeon.jpg",
+      "https://nofrag.com/wp-content/uploads/2026/12/NoScope-92-PAPERHEAD-696x392.jpg",
+      "https://nofrag.com/wp-content/uploads/2026/12/NoScope-92-PAPERHEAD.jpg",
+      "https://nofrag.com/wp-content/uploads/2026/12/Yager-Dev-696x365.jpg",
+      "https://nofrag.com/wp-content/uploads/2026/12/Yager-Dev.jpg",
+      "https://nofrag.com/wp-content/uploads/2023/11/Half-Life-696x392.jpg",
+      "https://nofrag.com/wp-content/uploads/2023/11/Half-Life.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/nofrag.js）。proxy 验证：https://nofrag.com/ 取样，8 张中 8 张面积变大；示例 1920×1080 → 3840×2160；696×392 → 1920×1080；696×365 → 764×401。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-nofrag-com-1",
+      "name": "Nofrag 原图",
+      "loop": false,
+      "steps": [
+        [
+          "-\\d+x\\d+\\.",
+          "",
+          "."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
