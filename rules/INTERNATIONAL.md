@@ -4,16 +4,16 @@
 
 当前 20 站主清单 + 6 个扩展站点的状态：
 
-- 已验证：21 站（主清单 15 + 扩展 6；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble）。
-- 候选：1 站（Reddit）；GitHub 仍有 blob/source 两条规则留在 candidates。
-- 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
+- 已验证：23 站（主清单 17 + 扩展 6；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit）。
+- 候选规则：GitHub 仍有 blob/source 两条留在 candidates；站点层面无待验证候选。
+- 暂缓：3 站（京东、搜狐、ArtStation）。
 
 ## 发布边界
 
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 21 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 23 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -45,9 +45,9 @@
 | Behance | 已验证 `pass`（CDN 直测） | 1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 |
 | GitHub | 头像 `pass` | 60×60 → 460×460；blob/source 仍候选 |
 | Pinterest | 已验证 `pass` | 736×736 → 1100×1100；550×550 保持 550×550；避免 originals 扩展名 403 |
-| Reddit | 候选，“Prove your humanity”阻断 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
-| ArtStation | 暂缓 | 当前路径写法未匹配真实 URL，需重新取样 |
-| Flickr | 暂缓 | TLS 连接失败，规则复杂 |
+| Reddit | 已验证 `pass`（官方 API 取样） | preview 640/960/1080 → i.redd.it 950/1064/1408/4096；页面仍被 Cloudflare 403 |
+| ArtStation | 暂缓 | Jina 项目 JSON + CDN 实测：large/4k 均 1920×1080，original 403；无提升 |
+| Flickr | 已验证 `pass` | Jina Reader 页面取样；缩略图 75×75 → `_b` 576×1024 |
 
 ## 扩展站点
 

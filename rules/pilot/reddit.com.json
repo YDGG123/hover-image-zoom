@@ -8,9 +8,17 @@
     "license": "MIT",
     "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/reddit.js",
     "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
-    "verified": "untested"
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://api.pullpush.io/reddit/search/submission/?subreddit=pics&size=10&sort=desc",
+      "https://i.redd.it/9snqg5sof9vh1.jpeg",
+      "https://preview.redd.it/9snqg5sof9vh1.jpeg?width=960&crop=smart&auto=webp&s=287c9e61704a98ee81648720514978ecec39242f",
+      "https://i.redd.it/7wuzg5g4e9vh1.jpeg",
+      "https://preview.redd.it/7wuzg5g4e9vh1.jpeg?width=1080&crop=smart&auto=webp&s=6d94efe06d78ce871c6b6708dc532b70f9855052"
+    ]
   },
-  "note": "候选规则：按 Hover Zoom+ MIT 的 Reddit 插件改写；当前网络 TLS 失败，尚未实测。",
+  "note": "Hover Zoom+ MIT：preview.redd.it → i.redd.it 并去 query。Reddit 页面被 Cloudflare 403；用官方 API 的 preview.resolutions 取样，preview 640/960/1080 宽 → i.redd.it 950/1064/1408/4096 宽，均 200。",
   "hd": [
     {
       "id": "hz-reddit-full",

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "flickr.com",
+  "label": "Flickr",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://r.jina.ai/https://www.flickr.com/photos/100881707@N07/55679945127/in/explore-2026-11-30/",
+      "https://live.staticflickr.com/65535/55679945127_888dbccbba_s.jpg",
+      "https://live.staticflickr.com/65535/55679945127_888dbccbba_b.jpg"
+    ]
+  },
+  "note": "第一方规则：Flickr 缩略图后缀 _s/_q/_t/_m/_n/_w/_c/_z → _b。站点直连 TLS 失败，页面内容经 Jina Reader 取样，CDN 直测 75×75 → 576×1024。",
+  "hd": [
+    {
+      "id": "hv-flickr-b",
+      "name": "Flickr 缩略图 → _b 大图",
+      "loop": false,
+      "match": "(?:live|farm\\d*)\\.staticflickr\\.com",
+      "steps": [
+        [
+          "_(?:s|q|t|m|n|w|c|z)\\.(jpe?g|png)$",
+          "i",
+          "_b.$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

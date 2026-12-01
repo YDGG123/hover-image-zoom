@@ -11,7 +11,6 @@
 | 文件 | 来源 | 状态 |
 |---|---|---|
 | `github.com.json` | Hover Zoom+ MIT | 头像已移入 pilot；blob 与 data-canonical-src 两条仍未验证 |
-| `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前“Prove your humanity”阻断 |
 
 已撤回：
 
@@ -24,6 +23,7 @@
 - `behance.net.json`：已通过 CDN 直测，已移入 `rules/pilot/`。
 - `github.com.json`：头像去 query 已移入 `rules/pilot/`；blob/source 仍留候选。
 - `pinterest.com.json`：改用 `1200x` 规则后已验证，已移入 `rules/pilot/`。
+- `reddit.com.json`：用 Reddit 官方 API 的 `preview.resolutions` 验证 preview → i.redd.it 有提升，已移入 `rules/pilot/`。
 
 校验：
 
