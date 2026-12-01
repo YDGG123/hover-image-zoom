@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "pixiv.net",
+  "label": "pixiv",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.pixiv.net/",
+      "https://i.pximg.net/user-profile/img/2022/04/01/16/17/24/22479771_97c982594d139a9df10b06ba1e3cb85d_50.jpg",
+      "https://i.pximg.net/user-profile/img/2022/04/01/16/17/24/22479771_97c982594d139a9df10b06ba1e3cb85d.jpg",
+      "https://i.pximg.net/user-profile/img/2025/07/13/14/38/22/27605379_001513b1ac3e644456759ecdfdb01293_50.jpg",
+      "https://i.pximg.net/user-profile/img/2025/07/13/14/38/22/27605379_001513b1ac3e644456759ecdfdb01293.jpg",
+      "https://i.pximg.net/user-profile/img/2025/06/04/18/28/14/27448880_b3c8d0f25f689c09355c6a3f235403cb_50.jpg",
+      "https://i.pximg.net/user-profile/img/2025/06/04/18/28/14/27448880_b3c8d0f25f689c09355c6a3f235403cb.jpg"
+    ]
+  },
+  "note": "第一方规则：pixiv 首页直接取样，i.pximg.net/user-profile/ 头像的 _50 尺寸后缀 → 原图。4 张 50×50 头像改写后均 200：400×400、640×640、400×400、610×609。只覆盖用户头像；pixiv 作品页 /en/artworks/... 当前返回 403，作品原图规则未验证，不能据此宣称作品页可用。",
+  "hd": [
+    {
+      "id": "hv-pixiv-avatar-original",
+      "name": "pixiv 头像缩略图 → 原图",
+      "loop": false,
+      "match": "i\\.pximg\\.net",
+      "steps": [
+        [
+          "^(?:https?:)?//i\\.pximg\\.net/(user-profile/.+)_\\d+(\\.(?:jpe?g|png|webp|gif|bmp|avif))(?:\\?.*)?$",
+          "i",
+          "https://i.pximg.net/$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

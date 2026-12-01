@@ -171,6 +171,16 @@ const REPORT_ALLOW = new Set([
   'douban.com', 'taobao.com', '1688.com', 'jd', 'weibo.com', 'xiaohongshu.com', 'zcool.com.cn',
 ]);
 
+// Domains already sampled against real pages/CDN and found to have no reproducible
+// benefit. Keep them out of the next-test queue so a batch does not get re-run by
+// accident; they can be reconsidered only after the site or CDN changes.
+const TESTED_NO_BENEFIT = new Set([
+  '699pic.com', 'alibaba-inc.com', 'alibaba.com', 'alimama.com', 'cnu.cc', 'dgtle.com',
+  'fandango.com', 'fengniao.com', 'fliggy.com', 'goofish.com', 'jandan.net', 'mi.com',
+  'ozon.ru', 'plurk.com', 'rottentomatoes.com', 'smzdm.com', 'tumblr.com', 'tuniu.com',
+  'twitch.tv', 'xiaomi.com', 'y.qq.com', 'znzmo.com', 'znztv.com',
+]);
+
 const pilotTotal = pilot.size;
 const summary = {
   generatedAt: new Date().toISOString().slice(0, 10),
@@ -193,6 +203,7 @@ const summary = {
   brandKeys: 0,
   domOnlyDomains: 0,
   noRuleDomains: 0,
+  testedNoBenefitDomains: [...TESTED_NO_BENEFIT].filter((d) => Boolean(manifest.domains[d])).length,
 };
 const domains = [];
 const priority = [];
@@ -292,7 +303,7 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
   domains.push(row);
 
   const DEFERRED = new Set(['jd', 'artstation.com', 'sohu.com', 'flickr.com']);
-  if (REPORT_ALLOW.has(domain) && !pilot.has(domain) && !DEFERRED.has(domain) && domain.includes('.') && domStructural > 0) {
+  if (REPORT_ALLOW.has(domain) && !pilot.has(domain) && !DEFERRED.has(domain) && !TESTED_NO_BENEFIT.has(domain) && domain.includes('.') && domStructural > 0) {
     priority.push(row);
   }
 }
@@ -346,6 +357,14 @@ for (const r of priority.slice(0, 35)) {
 }
 md.push('');
 md.push('这些只是下一批抽测队列。每个域至少要在真实页面取 3 张图，验证改写后 200、内容类型为图片、尺寸更大；通过后才进 `rules/pilot/`。');
+md.push('');
+md.push('## 已真实抽测但未得到收益');
+md.push('');
+md.push('以下域名已经用真实页面/CDN 取样，但没有达到“至少 3 张样本、至少 2 张改写后面积变大”的门槛，暂不进入下一批重复抽测。只有站点结构或 CDN 参数变化时才重新考虑。');
+md.push('');
+md.push([...TESTED_NO_BENEFIT].filter((d) => manifest.domains[d]).sort().map((d) => `\`${d}\``).join('、') + '。');
+md.push('');
+md.push('这包含 2026-12-01 20 站批测中的 16 个未通过站，以及此前确认的 Jandan、SMZDM、Twitch、Ozon、Tuniu、Rotten Tomatoes、Fandango 方向。');
 md.push('');
 md.push('## 不能直接用的类别');
 md.push('');

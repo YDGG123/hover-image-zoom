@@ -48,6 +48,39 @@
 | Pixivision | https://www.pixivision.net/zh/ | `pass`；首页 3 张 1200×630 → 2881×4074 / 2809×3745 / 1500×2122；CDN 需 Referer | 第一方（`i.pximg.net` 去 `/c/` 裁切参数） |
 | Bangumi | https://bangumi.tv/ | `pass`；首页 3 张 100×100 → 1400×1390 / 1200×1200 / 699×1000 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
 | 腾讯视频 | https://v.qq.com/ | `pass`；首页 3 张小封面 175×245 → 770×1080 / 770×1080 / 906×1271 | 第一方（`tv.puui.qpic.cn` 小封面去 `_pic_` 尺寸段） |
+| AcFun | https://www.acfun.cn/ | `pass`；首页 3 张 100×100 → 500×500 / 1024×1024 / 446×445 | 第一方（`imgs.aixifan.com` 去 `imageView2` query） |
+| bgm.tv | https://bgm.tv/ | `pass`；首页 4 张 400×570 → 1366×1948 / 480×678 / 1086×1536 / 2908×4096 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
+| chii.in | https://chii.in/ | `pass`；与 bgm.tv 同 CDN，4 张同上 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
+| pixiv.net | https://www.pixiv.net/ | 头像 `pass`；4 张 50×50 → 400×400 / 640×640 / 400×400 / 610×609；作品页 403 | 第一方（头像 `_50` → 原图） |
+
+## 2026-12-01 20 站批测
+
+对 legacy 优先队列中的 20 个域名做首页取样，每站按 legacy `hd` 规则实际改写并下载前后图片；判定要求至少 3 张样本，至少 2 张改写后面积变大。结果只代表当次首页/样本路径，不自动推广到同站详情页。
+
+| 站点 | 首页图片数 | 结果 | 说明 |
+|---|---:|---|---|
+| `bgm.tv` | 63 | **pass** | `lain.bgm.tv/r/400/pic/cover/...` 去 `/r/`；4 张 400×570 → 1366×1948、480×678、1086×1536、2908×4096 |
+| `chii.in` | 63 | **pass** | 与 bgm.tv 同 CDN；同上 4 张通过 |
+| `pixiv.net` | 40 | **pass（仅头像）** | `user-profile/..._50.jpg` 去 `_50`；4 张 50×50 → 400×400、640×640、400×400、610×609；作品页 403 未验证 |
+| `acfun.cn` | 79 | **pass** | `imgs.aixifan.com/...?imageView2/...` 去 query；3 张 100×100 → 500×500、1024×1024、446×445；批量脚本因 CDN 抓取异常记为 0/0，人工复核通过 |
+| `alibaba.com` | 105 | fail | `ps-alibaba.com-6` 0/4；`_1200x1200` 把 1428×360 压成 1200×303，规则方向不成立 |
+| `699pic.com` | 167 | no-match | 首页 167 张几乎全是 `st-static.699pic.com` UI 图，legacy 规则只匹配 `video_cover/`、`images/...!`，无内容图样本 |
+| `tumblr.com` | 117 | no-match | 页面用 `64.media.tumblr.com/.../s1280x1920/...`，legacy 规则要求 `_<数字>` 后缀；去掉尺寸目录返回 404，未找到可用原图路径 |
+| `fengniao.com` | 250 | insufficient | 仅 2 张原图 200；去 query 后 403，疑似 `auth_key` 失效，不能算通过 |
+| `dgtle.com` | 21 | fail | `ps-dgtle.com-1` 0/4；2000×1124 被改成 1800×1012，反而变小 |
+| `plurk.com` | 160 | fail | `ps-plurk.com-1/2/5` 改写后 404；旧规则路径已失效 |
+| `alimama.com` | 1 | insufficient | 只有 1 张图，样本不足 |
+| `goofish.com` | 1 | insufficient | 只有 1 张图，样本不足 |
+| `znzmo.com` | 2 | no-match | 2 张图，legacy 规则不匹配 |
+| `znztv.com` | 2 | no-match | 2 张图，legacy 规则不匹配 |
+| `y.qq.com` | 4 | no-match | 只有 UI 图标，没有内容图 |
+| `alibaba-inc.com` | 0 | no-match | 首页 13KB，图片由 JS 渲染 |
+| `fliggy.com` | 0 | no-match | 首页 7KB，图片由 JS 渲染 |
+| `mi.com` | 0 | no-match | 首页 8.5KB，图片由 JS 渲染 |
+| `xiaomi.com` | 0 | no-match | 首页 8.5KB，图片由 JS 渲染 |
+| `cnu.cc` | — | no-match | 请求返回 `000`，未取得页面 |
+
+批次结论：4 个站点具备可复现的原图收益，已写入 `rules/pilot`；其余 16 个没有把未验证规则塞进 pilot。`acfun.cn` 的规则已按 3 张人工复核样本登记，后续如 CDN 抓取异常复现，优先检查 Referer/防盗链而不是放宽判定。
 
 ## 决策
 

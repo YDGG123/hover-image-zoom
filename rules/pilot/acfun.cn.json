@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "acfun.cn",
+  "label": "AcFun 弹幕视频网",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.acfun.cn/",
+      "https://imgs.aixifan.com/newUpload/36626547_990371389a27434d95b3d33864915b73.png?imageView2/1/w/100/h/100|imageslim",
+      "https://imgs.aixifan.com/newUpload/36626547_990371389a27434d95b3d33864915b73.png",
+      "https://imgs.aixifan.com/newUpload/57175890_59d241ffe2fa4644b239d4f066f91228.jpg?imageView2/1/w/100/h/100|imageslim",
+      "https://imgs.aixifan.com/newUpload/57175890_59d241ffe2fa4644b239d4f066f91228.jpg",
+      "https://imgs.aixifan.com/newUpload/69790459_344b8453e8da454095a2ac964b1e8c1a.jpg?imageView2/1/w/100/h/100|imageslim",
+      "https://imgs.aixifan.com/newUpload/69790459_344b8453e8da454095a2ac964b1e8c1a.jpg"
+    ]
+  },
+  "note": "第一方规则：AcFun 首页直接取样，imgs.aixifan.com 的 ?imageView2/... 缩略参数 → 去掉 query 的原图。3 张 100×100 缩略图改写后均 200：500×500、1024×1024、446×445。只覆盖 imgs.aixifan.com；首页其他 ali-imgs.acfun.cn / yximgs.com 的静态图标不在此规则内。",
+  "hd": [
+    {
+      "id": "hv-acfun-imageview-original",
+      "name": "AcFun imageView2 缩略图 → 原图",
+      "loop": false,
+      "match": "imgs\\.aixifan\\.com",
+      "steps": [
+        [
+          "^(?:https?:)?//imgs\\.aixifan\\.com/([^?]+)\\?imageView2/[^#]*$",
+          "i",
+          "https://imgs.aixifan.com/$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

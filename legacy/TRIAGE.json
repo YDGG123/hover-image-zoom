@@ -6,11 +6,11 @@
     "hdRules": 673,
     "sourceRules": 3,
     "cleanRules": 0,
-    "pilotTotal": 29,
-    "pilotOverlap": 26,
-    "pilotDomains": 26,
+    "pilotTotal": 33,
+    "pilotOverlap": 30,
+    "pilotDomains": 30,
     "candidateDomains": 0,
-    "structuralDomains": 264,
+    "structuralDomains": 260,
     "structuralRules": 550,
     "noopRules": 16,
     "inconclusiveRules": 28,
@@ -19,36 +19,13 @@
     "groupOverflowSteps": 79,
     "brandKeys": 25,
     "domOnlyDomains": 1,
-    "noRuleDomains": 0
+    "noRuleDomains": 0,
+    "testedNoBenefitDomains": 23
   },
   "priority": [
     {
-      "domain": "alibaba-inc.com",
-      "label": "alibaba-inc.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "alibaba.com",
-      "label": "alibaba.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "alicdn.com",
       "label": "alicdn.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "alimama.com",
-      "label": "alimama.com",
       "hd": 6,
       "structural": 6,
       "noop": 0,
@@ -63,86 +40,6 @@
       "replacementRisk": 0
     },
     {
-      "domain": "fliggy.com",
-      "label": "fliggy.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "goofish.com",
-      "label": "goofish.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "pixiv.net",
-      "label": "pixiv.net",
-      "hd": 6,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "jandan.net",
-      "label": "jandan.net",
-      "hd": 5,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "znzmo.com",
-      "label": "znzmo.com",
-      "hd": 5,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "znztv.com",
-      "label": "znztv.com",
-      "hd": 5,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "twitch.tv",
-      "label": "twitch.tv",
-      "hd": 6,
-      "structural": 4,
-      "noop": 0,
-      "replacementRisk": 2
-    },
-    {
-      "domain": "bgm.tv",
-      "label": "bgm.tv",
-      "hd": 4,
-      "structural": 4,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "chii.in",
-      "label": "chii.in",
-      "hd": 4,
-      "structural": 4,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "smzdm.com",
-      "label": "smzdm.com",
-      "hd": 4,
-      "structural": 4,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "qzone.qq.com",
       "label": "qzone.qq.com",
       "hd": 4,
@@ -151,44 +48,12 @@
       "replacementRisk": 1
     },
     {
-      "domain": "ozon.ru",
-      "label": "ozon.ru",
-      "hd": 3,
-      "structural": 3,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "perplexity.ai",
       "label": "perplexity.ai",
       "hd": 3,
       "structural": 3,
       "noop": 0,
       "replacementRisk": 0
-    },
-    {
-      "domain": "tuniu.com",
-      "label": "tuniu.com",
-      "hd": 3,
-      "structural": 3,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "fandango.com",
-      "label": "fandango.com",
-      "hd": 5,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 3
-    },
-    {
-      "domain": "rottentomatoes.com",
-      "label": "rottentomatoes.com",
-      "hd": 5,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 3
     },
     {
       "domain": "bestbuy.ca",
@@ -215,14 +80,6 @@
       "replacementRisk": 1
     },
     {
-      "domain": "mi.com",
-      "label": "mi.com",
-      "hd": 3,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "sciencedirect.com",
       "label": "sciencedirect.com",
       "hd": 3,
@@ -239,68 +96,12 @@
       "replacementRisk": 0
     },
     {
-      "domain": "xiaomi.com",
-      "label": "xiaomi.com",
-      "hd": 3,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "699pic.com",
-      "label": "699pic.com",
-      "hd": 2,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "acfun.cn",
-      "label": "acfun.cn",
-      "hd": 2,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "tumblr.com",
-      "label": "tumblr.com",
-      "hd": 2,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "twitter.com",
       "label": "twitter.com",
       "hd": 2,
       "structural": 2,
       "noop": 0,
       "replacementRisk": 0
-    },
-    {
-      "domain": "plurk.com",
-      "label": "plurk.com",
-      "hd": 5,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "y.qq.com",
-      "label": "y.qq.com",
-      "hd": 5,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 4
-    },
-    {
-      "domain": "cnu.cc",
-      "label": "cnu.cc",
-      "hd": 2,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 1
     },
     {
       "domain": "discord.com",
@@ -391,14 +192,6 @@
       "replacementRisk": 0
     },
     {
-      "domain": "dgtle.com",
-      "label": "dgtle.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "dianping.com",
       "label": "dianping.com",
       "hd": 1,
@@ -433,14 +226,6 @@
     {
       "domain": "fanart.tv",
       "label": "fanart.tv",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "fengniao.com",
-      "label": "fengniao.com",
       "hd": 1,
       "structural": 1,
       "noop": 0,
@@ -843,7 +628,7 @@
     {
       "domain": "acfun.cn",
       "label": "acfun.cn",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 2,
       "source": 0,
@@ -2057,7 +1842,7 @@
     {
       "domain": "bgm.tv",
       "label": "bgm.tv",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 4,
       "source": 0,
@@ -2669,7 +2454,7 @@
     {
       "domain": "chii.in",
       "label": "chii.in",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 4,
       "source": 0,
@@ -7652,7 +7437,7 @@
     {
       "domain": "pixiv.net",
       "label": "pixiv.net",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 6,
       "source": 0,
