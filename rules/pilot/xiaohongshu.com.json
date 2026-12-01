@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "xiaohongshu.com",
+  "label": "小红书",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.xiaohongshu.com/explore"
+    ]
+  },
+  "note": "第一方规则：把 sns-webpic-qc 的处理图还原为 sns-img-qc 原图，保留 spectrum / notes_pre_post 子路径；头像去掉 imageView2 查询。真实探索页取样 640×853 → 1080×1440、640×1138 → 1080×1920、640×485 → 1060×804，头像 60×60 → 545×545。",
+  "hd": [
+    {
+      "id": "hv-xhs-webpic-original",
+      "name": "webpic 处理图 → sns-img 原图",
+      "loop": false,
+      "match": "sns-webpic-qc\\.xhscdn\\.com",
+      "steps": [
+        [
+          "^https?://sns-webpic-qc\\.xhscdn\\.com/[^/]+/[^/]+/(.+?)(?:![^?]+)?(?:\\?.*)?$",
+          "i",
+          "https://sns-img-qc.xhscdn.com/$1"
+        ]
+      ]
+    },
+    {
+      "id": "hv-xhs-avatar-query",
+      "name": "头像去 imageView2 查询",
+      "loop": false,
+      "match": "sns-avatar-qc\\.xhscdn\\.com",
+      "steps": [
+        [
+          "^(https?://sns-avatar-qc\\.xhscdn\\.com/[^?]+).*",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

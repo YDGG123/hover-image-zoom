@@ -11,8 +11,6 @@
 | 文件 | 来源 | 状态 |
 |---|---|---|
 | `github.com.json` | Hover Zoom+ MIT | 头像去 query 已验证更大（60→460），blob/source 尚未复测 |
-| `weibo.com.json` | Hover Zoom+ MIT | 待微博真实页复测；移动端会跳登录 |
-| `xiaohongshu.com.json` | 第一方独立规则 | 待小红书真实页复测；未登录会跳登录 |
 | `imgur.com.json` | Hover Zoom+ MIT | 待 Imgur 真实页复测；当前网络 TLS 失败 |
 | `behance.net.json` | Hover Zoom+ MIT | 待 Behance 真实页复测；当前网络代理 502 |
 | `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前网络 TLS EOF |
@@ -23,6 +21,8 @@
 
 - `sohu.com.json`：真实首页取样后，去掉 `q_` 段得到 557×371，比 640×426 的缩略图更小，规则无效；等重新取样后再写。
 - `bilibili.com.json`：已验证，已移入 `rules/pilot/`。
+- `weibo.com.json`：已验证，已移入 `rules/pilot/`。
+- `xiaohongshu.com.json`：已验证，已移入 `rules/pilot/`。
 
 校验：
 

@@ -18,8 +18,8 @@
 | 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 候选已写，待实测；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
 | 8 | B 站 | https://www.bilibili.com/ | 样板 `pass`；真实首页 13 张命中，抽检 672×378 → 2558×1439 | 第一方 `hdslb.com` 后缀规则 |
 | 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 暂缓；旧版真实回归通过，但 `n1/s1200` 已是 1200×1200，未找到更大原图 | 独立 `360buyimg.com` 尺寸段 |
-| 10 | 微博 | https://m.weibo.cn/ | 候选已写，待实测；移动端会跳登录 | Hover Zoom+ MIT（`sinaimg`） |
-| 11 | 小红书 | https://www.xiaohongshu.com/explore | 候选已写，待实测；未登录会跳登录 | 独立 `xhscdn.com` `!` 后缀 |
+| 10 | 微博 | https://m.weibo.cn/ | 样板 `pass`；匿名移动端取样 480×928 → 720×1392、360×839 → 750×1748、头像 180×180 → 1080×1080 | Hover Zoom+ MIT（`sinaimg`） |
+| 11 | 小红书 | https://www.xiaohongshu.com/explore | 样板 `pass`；登录后探索页取样 640×853 → 1080×1440、640×1138 → 1080×1920、头像 60×60 → 545×545 | 第一方 `sns-img-qc` 原图 |
 | 12 | 搜狐 | https://www.sohu.com/ | 待重写；实测原图比缩略图更小，候选已撤回 | 重新取样 `itc.cn` |
 | 13 | 站酷 | https://www.zcool.com.cn/ | 样板 `pass`；真实首页 520×390 → 1200×900 / 1322×991 | 第一方 `img.zcool.cn` 处理段 |
 | 14 | ArtStation | https://www.artstation.com/ | 暂缓；当前代理 502，且现有 Hover Zoom+ 路径写法未匹配真实 URL | 重新取样 `original/` |

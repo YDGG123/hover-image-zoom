@@ -8,9 +8,13 @@
     "license": "MIT",
     "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/weibo.js",
     "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
-    "verified": "untested"
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://m.weibo.cn/"
+    ]
   },
-  "note": "候选规则：按 Hover Zoom+ MIT 的微博插件改写为声明式规则，尚未逐站实测；覆盖 sinaimg.cn 的 thumb/orj/mw/crop/square 形态。",
+  "note": "第一方验证的微博规则：按 Hover Zoom+ MIT 的微博插件改写为声明式规则；真实移动端取样 orj360/orj480 → original，480×928 → 720×1392、360×839 → 750×1748，头像 crop 180×180 → 1080×1080。",
   "hd": [
     {
       "id": "hz-weibo-sinaimg-size",
