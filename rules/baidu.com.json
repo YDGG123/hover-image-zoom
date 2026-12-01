@@ -53,5 +53,18 @@
       ]
     }
   ],
-  "clean": []
+  "clean": [],
+  "source": [
+    {
+      "id": "baidu-image-objurl",
+      "name": "百度图片原图",
+      "selector": "img",
+      "scope": "self",
+      "attr": "data-objurl",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ]
 }

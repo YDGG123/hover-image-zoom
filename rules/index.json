@@ -1,7 +1,7 @@
 {
  "pack": "hovervista-rules",
- "version": 2026092403,
- "updatedAt": "2026-09-24T14:42:00+08:00",
+ "version": 2026120101,
+ "updatedAt": "2026-12-01T00:00:00+08:00",
  "domains": [
   "115.com",
   "123rf.com",
@@ -47,6 +47,7 @@
   "bgm.tv",
   "bilibili.com",
   "biligame.com",
+  "bing.com",
   "book.qq.com",
   "booking.com",
   "booth.pm",
@@ -363,7 +364,7 @@
   "aucfan.com": "648666d19f5b80b033ca559e0aff2d9213c933ab3362995afa2180ff39ed0bb3",
   "auctions.yahoo.co.jp": "769c38310553ae118b3922636bc949af18a6854527ce647cd4199b00d37de032",
   "aweidao1.com": "ee2c99069969772f7c9e62a7b905f0462258a9c6c9a4fcf900f7075a3345b323",
-  "baidu.com": "c98d0eb2cffd4ae92235640cbd9b58080e1722962536e719528dd42a1933983a",
+  "baidu.com": "494e7e47429bb65d6de46074965bef0423190e07913d30163df0b6e90d4a33ea",
   "bandcamp.com": "1021a2f7cafb7b2e4fe36188adbddf05c6a9e38f6d1fe9d6e3ced2b1c9863015",
   "bangumi.tv": "78ad830e50af01fdf394c596b9adda93a93feabece3017d8f239fda560f94024",
   "batdongsan.com.vn": "b99b78e07c682acfb788c7869af03421d525bbb5a6dceac3b765489653234f8f",
@@ -373,6 +374,7 @@
   "bgm.tv": "77e65edb9a0c978614df47eb98cb12bd69aaabb388fd033534e97268af49e7f1",
   "bilibili.com": "d8d56d2de9bf8fcdb2a2c08091e371a72aec74517daace886ae3e936bd21f5ea",
   "biligame.com": "5229ad2cd845619a2fbe66f0e840a1cee19cf8f1d6edc9ec3ca381ab02846e16",
+  "bing.com": "060ca31b7f4b63bb84fcd45fdfba2d4de729e526a6526f550b9ab3485a792aed",
   "book.qq.com": "c53280336c964f160b01e77a599b65ee549e2f1b22846d55ed677a2e9a6020e1",
   "booking.com": "22ef0de3b665a5c54d01a9f6bd67357f5776a790e74d8e4f7e78f03d64c9b77d",
   "booth.pm": "21d6529254328ff9604526776d7b159446845fe0b818898a9b6fca11b80a4eac",
@@ -830,6 +832,10 @@
   "biligame.com": {
    "clean": 0,
    "hd": 4
+  },
+  "bing.com": {
+   "clean": 0,
+   "hd": 0
   },
   "book.qq.com": {
    "clean": 0,
@@ -1953,5 +1959,5 @@
   }
  },
  "alg": "ECDSA-P256-SHA256",
- "signature": "6SVeWCLA2+D2KoE6fmvADssvfnEK3kZUPdiZQaWxk4UwLR/WMxGpslVjNX4gNFibEDbG10ylk9K09oRD2XiJYw=="
+ "signature": "DGm8RLCa/y4J4VYLsgdL6yos14yhQmUtclr1Lr4UBHGlslcgfyHWrHtB+bXiSAeAdzUEiJuzzUDqTfDsiVSuiA=="
 }

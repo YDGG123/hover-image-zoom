@@ -1,0 +1,21 @@
+{
+  "domain": "bing.com",
+  "label": "必应",
+  "note": "必应图片搜索：从结果卡 a.iusc 的 m JSON 读取 murl。",
+  "hd": [],
+  "clean": [],
+  "source": [
+    {
+      "id": "bing-image-murl",
+      "name": "必应图片原图",
+      "selector": "a.iusc",
+      "scope": "closest",
+      "attr": "m",
+      "extract": {
+        "type": "json",
+        "path": "murl"
+      },
+      "maxLength": 16384
+    }
+  ]
+}

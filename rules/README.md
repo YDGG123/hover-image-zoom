@@ -2,12 +2,13 @@
 
 > 供 `HoverVista-5.9+` 使用：把「站点专属的图片地址变换规则」做成可更新数据。
 
-**站点数：324　规则条数：673（全部在 `hd`）　`clean` 规则：0（原因见下）**
+**站点数：325　规则条数：673（全部在 `hd`；`source` 2 条另计）　`clean` 规则：0（原因见下）**
 
 > 上表数字与 `index.json` 的 `stats` 同源，可用 `探针/hv-rulepack-guard.sh` 一键复算校验（签名/哈希/stats 三者一致才算绿）。
 > ⚠️ 本文件里的手写清单**容易过期**，一切以 `index.json` 为准（原先此处手写了 24 站的表，早已与 327 域的现实脱节，故删除）。
 > 2026-09-24 变更：**Turner 三站退役**（`tbs.com` / `tntdrama.com` / `trutv.com`，三域 301 到 Squarespace，旧规则无标的）⇒ 327→324 域；
 > `cameo.com` 新增 `ps-cameo.com-3`（现形态 `cdn2.cameo.com/resizer/…`）⇒ +1 条；批量修掉 52 条「替换值吃掉扩展名分隔点」的规则 ⇒ 条数不变。
+> 2026-12-01 变更：新增 `bing.com` 的 `source`（1 条），`baidu.com` 增加 `source`（1 条）；324→325 域，`hd`/`clean` 条数不变。
 
 ## 上线方式
 
@@ -32,12 +33,21 @@ https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/rules/<domain>.j
  "note": "来源说明",
  "hd":   [ { "id": "r1", "name": "原图还原", "loop": false,
              "steps": [ ["正则pattern", "flags", "替换串"] ] } ],
- "clean": []
+ "clean": [],
+ "source": [
+   { "id": "cover", "selector": "a.card", "scope": "closest",
+     "attr": "data-original", "extract": { "type": "raw" } }
+ ]
 }
 ```
 
 - `hd`：**顺序全跑**，把缩略图地址升级成原图（对应脚本 `upgradeImgUrl`）。
 - `clean`：**命中即停**，清理背景图地址（对应 `cleanBgUrl`）。
+- `source`（可选，5.9.4+）：从页面 DOM 读原图候选，结果只进高清候选池；加载失败保持缩略图，不替换首屏 `fallbackSrc`。
+  - `scope: "self"` 只看当前 `<img>`；`scope: "closest"` 找最近祖先。
+  - `extract` 支持 `raw`、`json`（点路径，如 `murl`）、`urlParam`（查询参数，可配 `decode: 0..2`）。
+  - 单域最多 5 条；`selector` ≤200、`attr` ≤64、`path` ≤100，只接受 `http/https` 结果。
+  - 5.9.4 的必应/百度 `source` 已写入签名规则包；脚本内置声明仍作为取不到规则包时的兜底。
 - `steps` 用 `[pattern, flags, replace]` 三元组，由 `new RegExp(pattern, flags)` 编译。
 - `match`（可选）：`new RegExp(match, 'i')`，用于限定规则的适用域名。
   ⚠️ **不写 `match` 的规则对任何 URL 都执行**（管线是 `if (r.match && !r.match.test(u)) continue;`），
