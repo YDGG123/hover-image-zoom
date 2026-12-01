@@ -4,8 +4,8 @@
 
 当前 20 站的状态：
 
-- 已验证：12 站（含 YouTube 封面、Imgur）。
-- 候选：4 站（GitHub、Behance、Reddit、Pinterest）。
+- 已验证：13 站（含 YouTube 封面、Imgur、Behance）。
+- 候选：3 站（GitHub、Reddit、Pinterest）。
 - 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
 
 ## 发布边界
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 12 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 13 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -42,6 +42,7 @@
 |---|---|---|
 | YouTube 封面 | 已验证 `pass` | 视频页 480×360 → maxresdefault 1280×720 |
 | Imgur | 已验证 `pass` | 435×534 → 1062×1306、435×580 → 1536×2048 |
+| Behance | 已验证 `pass`（CDN 直测） | 1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 |
 | Reddit | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
 | Pinterest | 候选，页面可打开 | 736×736 缩略图对应 `originals/*.png` 1100×1100；仅改目录保留 `.jpg` 会 403，需补扩展名处理 |
 | Behance | 候选，代理返回 403 | 用浏览器带正常会话取样，验证 source / Adobe size |

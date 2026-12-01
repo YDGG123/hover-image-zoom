@@ -8,9 +8,15 @@
     "license": "MIT",
     "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/behance.js",
     "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
-    "verified": "untested"
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://mir-s3-cdn-cf.behance.net/project_modules/source/ab6b9d110379207.5feb7a078e087.jpg",
+      "https://mir-s3-cdn-cf.behance.net/project_modules/1400_opt_1/ab6b9d110379207.5feb7a078e087.jpg",
+      "https://cdn.cp.adobe.io/content/2/rendition/42c303e0-7a3a-4f55-a7c8-db4a1d289dc7/version/0/format/jpg/dimension/width/size/0"
+    ]
   },
-  "note": "候选规则：按 Hover Zoom+ MIT 的 Behance 插件改写；当前网络无法访问 Behance，尚未实测。",
+  "note": "基于 Hover Zoom+ MIT 的 Behance 规则改写；站点页当前 403，按上游样本 URL 直测 CDN：project_modules 1400×934 → source 2048×1367，Adobe size/200 200×112 → size/0 3840×2160。",
   "hd": [
     {
       "id": "hz-behance-source",
