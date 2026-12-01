@@ -29,7 +29,7 @@
 | 16 | Flickr | https://www.flickr.com/ | 暂缓；规则复杂，当前代理 502 | 页面 DOM / 暂缓接口 |
 | 17 | Imgur | https://imgur.com/ | 候选已写，待实测 | Hover Zoom+ MIT（去 query） |
 | 18 | Reddit | https://www.reddit.com/ | 候选已写，待实测；当前 TLS EOF | Hover Zoom+ MIT（preview → i） |
-| 19 | YouTube 封面 | https://www.youtube.com/ | 候选已写，待实测；当前 TLS EOF | 独立 `i.ytimg.com` 封面规则 |
+| 19 | YouTube 封面 | https://www.youtube.com/watch?v=dQw4w9WgXcQ | 样板 `pass`；页面含 hqdefault/maxresdefault，480×360 → 1280×720 | 第一方 `i.ytimg.com` 封面规则 |
 | 20 | Pinterest | https://www.pinterest.com/ | 候选已写，待实测；当前代理 502 | Hover Zoom+ MIT（`originals/`） |
 
 ## 决策

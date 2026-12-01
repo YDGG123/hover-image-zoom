@@ -1,17 +1,19 @@
 # 国际站规则验证策略
 
-当前 20 站里，国际站不能在 `vm` 或 iMac 的当前网络下完成页面级验证：
+国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-- ArtStation、Behance、Pinterest、Flickr：代理 502 / 连接超时。
-- YouTube、Reddit、Imgur：TLS EOF / 连接超时。
-- iMac 本地网络同样全部超时，不是云端单点问题。
+当前 20 站的状态：
+
+- 已验证：11 站（含 YouTube 封面）。
+- 候选：5 站（GitHub、Imgur、Behance、Reddit、Pinterest）。
+- 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
 
 ## 发布边界
 
-- 国际站规则只放 `rules/candidates/`，保持 `verified: untested`。
+- 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 10 个已验证站点足够支撑第一版 v2 试点，国际站不阻塞发布。
+- 当前 11 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -24,33 +26,26 @@
 
 只有 CDN 直链测试、没有页面证据的，只能算预检，不能升级为 `pass`。不能用搜索引擎缩略图、缓存图或他人截图代替真实页面取样。
 
-## 有国际出口时怎么跑
+## 在 iMac 上跑国际站
 
-优先顺序：YouTube → Imgur → Reddit → Pinterest → Behance；ArtStation、Flickr 暂缓。
+1. 先确认系统代理可用；命令行测试时显式设置 `HTTPS_PROXY` / `HTTP_PROXY`（值取 macOS 系统代理配置）。
+2. 打开目标页面，采集 `img.currentSrc || img.src`；YouTube 这类 SPA 可以直接用视频页 HTML 里的 `i.ytimg.com` 缩略图字段。
+3. 对每个候选规则执行同样的改写，抓取改写前后的尺寸。
+4. 把页面 URL、样张 URL、改写前后尺寸写进对应 JSON 的 `evidence` 和 `note`。
+5. 先在候选目录跑 `node tools/rule-v2-check.mjs --dir rules/candidates`，再移入 `rules/pilot/` 跑 `--public`。
 
-1. 在一台能访问国际站的机器上打开目标页面，采集 `img.currentSrc || img.src`。
-2. 对每个候选规则执行同样的改写，抓取改写前后的尺寸。
-3. 把页面 URL、样张 URL、改写前后尺寸写进对应 JSON 的 `evidence` 和 `note`。
-4. 先在候选目录跑 `node tools/rule-v2-check.mjs --dir rules/candidates`，再移入 `rules/pilot/` 跑 `--public`。
-
-可用出口：
-
-- iMac 上已配置且可用的可信代理；
-- 香港/新加坡等地的云主机；
-- 手机热点或漫游网络。
-
-登录墙仍然按浏览器接管流程处理，不保存账号密码；登录只用于取样，不改变站点规则。
+不要在 `vm` 上直接判断国际站不可达：`vm` 没有 iMac 的系统代理，结果会受出口影响。
 
 ## 当前状态
 
 | 站点 | 状态 | 下一步 |
 |---|---|---|
-| YouTube 封面 | 候选，TLS 阻断 | 有出口后先做缩略图直链预检，再补页面证据 |
-| Imgur | 候选，TLS 阻断 | 有出口后验证去 query |
-| Reddit | 候选，TLS 阻断 | 有出口后验证 preview → i.redd.it |
-| Pinterest | 候选，代理 502 | 有出口后验证 originals |
-| Behance | 候选，代理 502 | 有出口后验证 source / Adobe size |
-| ArtStation | 暂缓 | 现有路径写法未匹配真实 URL，需重新取样 |
-| Flickr | 暂缓 | 规则复杂，页面不可达 |
+| YouTube 封面 | 已验证 `pass` | 视频页 480×360 → maxresdefault 1280×720 |
+| Imgur | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证去 query |
+| Reddit | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
+| Pinterest | 候选，代理请求不稳定 | 换浏览器或重试后验证 originals |
+| Behance | 候选，代理返回 403 | 用浏览器带正常会话取样，验证 source / Adobe size |
+| ArtStation | 暂缓 | 当前路径写法未匹配真实 URL，需重新取样 |
+| Flickr | 暂缓 | TLS 连接失败，规则复杂 |
 
 矩阵总表见 `pilot/TEST-MATRIX.md`。

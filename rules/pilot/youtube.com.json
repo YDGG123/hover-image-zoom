@@ -6,9 +6,13 @@
     "origin": "first-party",
     "sourceRef": "hovervista",
     "license": "GPL-3.0-or-later",
-    "verified": "untested"
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    ]
   },
-  "note": "候选规则：YouTube 缩略图文件名的尺寸前缀替换为 maxresdefault；不依赖第三方规则，当前网络 TLS 失败，尚未实测。",
+  "note": "第一方验证：视频页含 hqdefault/maxresdefault 缩略图；hqdefault 480×360 替换为 maxresdefault 1280×720，改写后 URL 返回 200 image/jpeg。",
   "hd": [
     {
       "id": "hv-youtube-maxres",
