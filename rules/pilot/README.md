@@ -39,7 +39,7 @@
 
 GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 仍在候选。
 
-Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用官方 API 的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
+Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
 
 20 站主清单和 6 个扩展站点（共 26 站）的状态见 `TEST-MATRIX.md`。
 

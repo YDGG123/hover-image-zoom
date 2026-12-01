@@ -23,7 +23,7 @@
 - `behance.net.json`：已通过 CDN 直测，已移入 `rules/pilot/`。
 - `github.com.json`：头像去 query 已移入 `rules/pilot/`；blob/source 仍留候选。
 - `pinterest.com.json`：改用 `1200x` 规则后已验证，已移入 `rules/pilot/`。
-- `reddit.com.json`：用 Reddit 官方 API 的 `preview.resolutions` 验证 preview → i.redd.it 有提升，已移入 `rules/pilot/`。
+- `reddit.com.json`：用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 验证 preview → i.redd.it 有提升，已移入 `rules/pilot/`。
 
 校验：
 

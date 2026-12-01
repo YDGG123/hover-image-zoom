@@ -18,7 +18,7 @@
       "https://preview.redd.it/7wuzg5g4e9vh1.jpeg?width=1080&crop=smart&auto=webp&s=6d94efe06d78ce871c6b6708dc532b70f9855052"
     ]
   },
-  "note": "Hover Zoom+ MIT：preview.redd.it → i.redd.it 并去 query。Reddit 页面被 Cloudflare 403；用官方 API 的 preview.resolutions 取样，preview 640/960/1080 宽 → i.redd.it 950/1064/1408/4096 宽，均 200。",
+  "note": "Hover Zoom+ MIT：preview.redd.it → i.redd.it 并去 query。Reddit 页面被 Cloudflare 403；用 PullPush 归档的 Reddit submission JSON 取 preview.resolutions，preview 640/960/1080 宽 → i.redd.it 950/1064/1408/4096 宽，均 200。",
   "hd": [
     {
       "id": "hz-reddit-full",

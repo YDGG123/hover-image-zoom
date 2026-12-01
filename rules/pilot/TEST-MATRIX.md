@@ -28,7 +28,7 @@
 | 15 | Behance | https://www.behance.net/ | 样板 `pass`（CDN 直测）；1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 | Hover Zoom+ MIT（`source/`） |
 | 16 | Flickr | https://www.flickr.com/ | `pass`；Jina Reader 页面取样 + CDN 直测，75×75 → 576×1024 | 第一方（缩略图 → `_b`） |
 | 17 | Imgur | https://imgur.com/ | 样板 `pass`；435×534 → 1062×1306、435×580 → 1536×2048 | Hover Zoom+ MIT（去 `_d` 与 query） |
-| 18 | Reddit | https://www.reddit.com/ | `pass`（官方 API 取样）；preview 640/960/1080 → i 950/1064/1408/4096；页面仍 403 | Hover Zoom+ MIT（preview → i） |
+| 18 | Reddit | https://www.reddit.com/ | `pass`（Reddit submission JSON 取样）；preview 640/960/1080 → i 950/1064/1408/4096；页面仍 403 | Hover Zoom+ MIT（preview → i） |
 | 19 | YouTube 封面 | https://www.youtube.com/watch?v=dQw4w9WgXcQ | 样板 `pass`；页面含 hqdefault/maxresdefault，480×360 → 1280×720 | 第一方 `i.ytimg.com` 封面规则 |
 | 20 | Pinterest | https://www.pinterest.com/ | 样板 `pass`；页面 srcset 含 736x/1200x，736×736 → 1100×1100；550×550 保持 550×550 | Hover Zoom+ MIT（尺寸段 → `1200x`） |
 
