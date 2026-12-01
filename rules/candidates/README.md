@@ -10,6 +10,7 @@
 
 | 文件 | 来源 | 状态 |
 |---|---|---|
+| `github.com.json` | Hover Zoom+ MIT | 头像已移入 pilot；blob 与 data-canonical-src 两条仍未验证 |
 | `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前“Prove your humanity”阻断 |
 
 已撤回：

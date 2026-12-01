@@ -5,7 +5,7 @@
 当前 20 站的状态：
 
 - 已验证：15 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest）。
-- 候选：1 站（Reddit）。
+- 候选：1 站（Reddit）；GitHub 仍有 blob/source 两条规则留在 candidates。
 - 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
 
 ## 发布边界
