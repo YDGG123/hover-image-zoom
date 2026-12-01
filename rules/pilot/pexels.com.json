@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "pexels.com",
+  "label": "Pexels",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/pexels.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://images.pexels.com/photos/6873905/pexels-photo-6873905.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+      "https://images.pexels.com/photos/6873905/pexels-photo-6873905.jpeg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT：去掉 -small/-medium 与 query。站点页当前 403 Cloudflare，CDN 直测 501×750 → 3874×5803。",
+  "hd": [
+    {
+      "id": "hz-pexels-strip-query",
+      "name": "Pexels 去尺寸后缀与 query",
+      "loop": false,
+      "match": "images\\.pexels\\.com",
+      "steps": [
+        [
+          "^(https?://images\\.pexels\\.com/.+?)(?:-small|-medium)?(\\.(?:jpe?g|png))(?:\\?.*)?$",
+          "i",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

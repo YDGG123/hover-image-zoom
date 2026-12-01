@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "pixabay.com",
+  "label": "Pixabay",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/pixabay.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://cdn.pixabay.com/photo/2018/05/26/10/53/strawberries-3431119_640.jpg",
+      "https://cdn.pixabay.com/photo/2018/05/26/10/53/strawberries-3431119_1280.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT：640/960_720 等尺寸后缀改为 1280。站点页当前 403 Cloudflare，CDN 直测 427×640 → 853×1280。",
+  "hd": [
+    {
+      "id": "hz-pixabay-1280",
+      "name": "Pixabay 尺寸后缀 → 1280",
+      "loop": false,
+      "match": "cdn\\.pixabay\\.com",
+      "steps": [
+        [
+          "(?:__340|__480|_640|_960_720|_180|_340|_48x48)(\\.(?:jpe?g|png))(?:\\?.*)?$",
+          "i",
+          "_1280$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

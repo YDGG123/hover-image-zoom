@@ -28,10 +28,16 @@
 | `douban.com.json` | `hd` 两条 | 只迁移实测的 `/view` / `/pview` 尺寸段 |
 | `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
 | `1688.com.json` | `hd` 一条 | 与淘宝同源的阿里系 CDN 后缀 |
+| `unsplash.com.json` | `hd` 一条 | `images.unsplash.com` 去 query；2000×3000 → 4672×7008 |
+| `pexels.com.json` | `hd` 一条 | 去 `-small/-medium` 与 query；501×750 → 3874×5803 |
+| `pixabay.com.json` | `hd` 一条 | 640/960_720 等后缀 → 1280；427×640 → 853×1280 |
+| `bsky.app.json` | `hd` 一条 | `feed_thumbnail/avatar/banner` → `feed_fullsize`；1000×1000 → 2400×2400 |
+| `giphy.com.json` | `hd` 一条 | 100/200/200w 预览 → `giphy`；100×100 → 480×480 |
+| `dribbble.com.json` | `hd` 一条 | 去 `_teaser/_1x.._4x` 与 query；1200×900 → 1600×1200 |
 
-GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 版本暂放 `rules/candidates/github.com.json`，目前只验证了头像去 query。
+GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 仍在候选。
 
-20 站的优先级和状态见 `TEST-MATRIX.md`。
+20 站主清单和 6 个扩展站点的状态见 `TEST-MATRIX.md`。
 
 候选规则放在 `rules/candidates/`，`verified` 仍为 `untested`，不会进入公共包；只有完成真实页面验证后才移到本目录。
 
@@ -46,4 +52,4 @@ node tools/rule-v2-check.mjs --public
 
 ## 后续
 
-样板通过后，再按 20 站清单逐站迁移；迁移完成的规则才进入 `rules/<domain>.json` 并更新 `rules/index.json` 与签名。不要直接把这几个样板文件当成线上规则提交。
+样板通过后，再按 20 站主清单和扩展站点逐站迁移；迁移完成的规则才进入 `rules/<domain>.json` 并更新 `rules/index.json` 与签名。不要直接把这几个样板文件当成线上规则提交。

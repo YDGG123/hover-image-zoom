@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "bsky.app",
+  "label": "Bluesky",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/bluesky_a.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://bsky.app/profile/bsky.app",
+      "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreiau3zyexluy3ri4q4az2fiiagzsmn5x4drfv2pttv7z4bzxd7nopu",
+      "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreiau3zyexluy3ri4q4az2fiiagzsmn5x4drfv2pttv7z4bzxd7nopu"
+    ]
+  },
+  "note": "Hover Zoom+ MIT：feed_thumbnail/avatar/banner 等 → feed_fullsize。真实个人页取样 1000×1000 → 2400×2400。",
+  "hd": [
+    {
+      "id": "hz-bluesky-fullsize",
+      "name": "Bluesky 缩略图 → fullsize",
+      "loop": false,
+      "match": "cdn\\.bsky\\.app",
+      "steps": [
+        [
+          "^(https?://cdn\\.bsky\\.app/img/)(?:feed_thumbnail|avatar_thumbnail|avatar|banner)/",
+          "i",
+          "$1feed_fullsize/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

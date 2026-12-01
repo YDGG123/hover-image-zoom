@@ -32,6 +32,17 @@
 | 19 | YouTube 封面 | https://www.youtube.com/watch?v=dQw4w9WgXcQ | 样板 `pass`；页面含 hqdefault/maxresdefault，480×360 → 1280×720 | 第一方 `i.ytimg.com` 封面规则 |
 | 20 | Pinterest | https://www.pinterest.com/ | 样板 `pass`；页面 srcset 含 736x/1200x，736×736 → 1100×1100；550×550 保持 550×550 | Hover Zoom+ MIT（尺寸段 → `1200x`） |
 
+## 扩展站点（20 站主清单外）
+
+| 站点 | 测试地址 | 当前状态 | 目标规则来源 |
+|---|---|---|---|
+| Unsplash | https://unsplash.com/ | `pass`（CDN 直测）；2000×3000 → 4672×7008；站点页 401 Cloudflare | Hover Zoom+ MIT（去 query） |
+| Pexels | https://www.pexels.com/ | `pass`（CDN 直测）；501×750 → 3874×5803；站点页 403 Cloudflare | Hover Zoom+ MIT（去尺寸后缀与 query） |
+| Pixabay | https://pixabay.com/ | `pass`（CDN 直测）；427×640 → 853×1280；站点页 403 Cloudflare | Hover Zoom+ MIT（后缀 → 1280） |
+| Bluesky | https://bsky.app/profile/bsky.app | `pass`；1000×1000 → 2400×2400 | Hover Zoom+ MIT（fullsize） |
+| GIPHY | https://giphy.com/ | `pass`；100×100/200×200 → 480×480 | Hover Zoom+ MIT（预览 → giphy） |
+| Dribbble | https://dribbble.com/ | `pass`（CDN 直测）；1200×900 → 1600×1200；站点页 202 空响应 | Hover Zoom+ MIT（去预览后缀与 query） |
+
 ## 决策
 
 1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。

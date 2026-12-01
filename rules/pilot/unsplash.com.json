@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "unsplash.com",
+  "label": "Unsplash",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/unsplash.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://images.unsplash.com/photo-1713769931183-1537d9a8126b?w=2000&auto=format&fit=crop&q=60",
+      "https://images.unsplash.com/photo-1713769931183-1537d9a8126b"
+    ]
+  },
+  "note": "Hover Zoom+ MIT：去掉 images.unsplash.com 的 query。站点页当前 401 Cloudflare，CDN 直测 2000×3000 → 4672×7008。",
+  "hd": [
+    {
+      "id": "hz-unsplash-strip-query",
+      "name": "Unsplash 去掉 query",
+      "loop": false,
+      "match": "images\\.unsplash\\.com",
+      "steps": [
+        [
+          "^(https?://images\\.unsplash\\.com/[^?]+).*",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

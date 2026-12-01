@@ -2,9 +2,9 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前 20 站的状态：
+当前 20 站主清单 + 6 个扩展站点的状态：
 
-- 已验证：15 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest）。
+- 已验证：21 站（主清单 15 + 扩展 6；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble）。
 - 候选：1 站（Reddit）；GitHub 仍有 blob/source 两条规则留在 candidates。
 - 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
 
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 15 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 21 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -48,5 +48,16 @@
 | Reddit | 候选，“Prove your humanity”阻断 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
 | ArtStation | 暂缓 | 当前路径写法未匹配真实 URL，需重新取样 |
 | Flickr | 暂缓 | TLS 连接失败，规则复杂 |
+
+## 扩展站点
+
+| 站点 | 状态 | 验证结果 |
+|---|---|---|
+| Unsplash | 已验证 `pass`（CDN 直测） | 2000×3000 → 4672×7008；站点页 401 |
+| Pexels | 已验证 `pass`（CDN 直测） | 501×750 → 3874×5803；站点页 403 |
+| Pixabay | 已验证 `pass`（CDN 直测） | 427×640 → 853×1280；站点页 403 |
+| Bluesky | 已验证 `pass` | 1000×1000 → 2400×2400 |
+| GIPHY | 已验证 `pass` | 100×100/200×200 → 480×480 |
+| Dribbble | 已验证 `pass`（CDN 直测） | 1200×900 → 1600×1200；站点页 202 空响应 |
 
 矩阵总表见 `pilot/TEST-MATRIX.md`。
