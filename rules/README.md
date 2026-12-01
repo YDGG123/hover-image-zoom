@@ -155,6 +155,7 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 - `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
 - `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
 - `rules/pilot/`：六个第一方样板（Bing/百度/知乎/豆瓣/淘宝/1688），当前**不在** `index.json` 中，不会上线。
+- `rules/candidates/`：已写 v2 结构但未完成真实页面验证的候选规则；不能进入公共包。
 - `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。
 
 ```bash

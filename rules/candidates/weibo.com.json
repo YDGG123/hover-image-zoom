@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "weibo.com",
+  "label": "微博",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/weibo.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "untested"
+  },
+  "note": "候选规则：按 Hover Zoom+ MIT 的微博插件改写为声明式规则，尚未逐站实测；覆盖 sinaimg.cn 的 thumb/orj/mw/crop/square 形态。",
+  "hd": [
+    {
+      "id": "hz-weibo-sinaimg-size",
+      "name": "微博图片尺寸路径 → original",
+      "loop": true,
+      "match": "sinaimg\\.cn",
+      "steps": [
+        [
+          "/thumb\\d+/",
+          "",
+          "/original/"
+        ],
+        [
+          "/(?:orj|mw)\\d+/",
+          "",
+          "/original/"
+        ],
+        [
+          "/crop[^/]*/",
+          "",
+          "/original/"
+        ],
+        [
+          "/square[^/]*/",
+          "",
+          "/original/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -15,17 +15,17 @@
 | 4 | 豆瓣 | https://www.douban.com/ | 样板 `pass` | 第一方 `hd`（仅 view/pview） |
 | 5 | 淘宝 | https://s.taobao.com/search?q=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
 | 6 | 1688 | https://s.1688.com/selloffer/offer_search.htm?keywords=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
-| 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 待重写；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
-| 8 | B 站 | https://www.bilibili.com/ | 待重写；旧版真实回归通过 | 独立 `hdslb.com` 后缀规则 |
+| 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 候选已写，待实测；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
+| 8 | B 站 | https://www.bilibili.com/ | 候选已写，待实测；旧版真实回归通过 | 独立 `hdslb.com` 后缀规则 |
 | 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 待重写；旧版真实回归通过 | 独立 `360buyimg.com` 尺寸段 |
-| 10 | 微博 | https://m.weibo.cn/ | 待重写；旧版移动端未出预览 | Hover Zoom+ MIT（`sinaimg`） |
-| 11 | 小红书 | https://www.xiaohongshu.com/explore | 待重写；旧版真实回归通过 | 独立 `xhscdn.com` `!` 后缀 |
-| 12 | 搜狐 | https://www.sohu.com/ | 待重写；旧版真实回归通过 | 独立 `itc.cn` 图片 query |
+| 10 | 微博 | https://m.weibo.cn/ | 候选已写，待实测；旧版移动端未出预览 | Hover Zoom+ MIT（`sinaimg`） |
+| 11 | 小红书 | https://www.xiaohongshu.com/explore | 候选已写，待实测；旧版真实回归通过 | 独立 `xhscdn.com` `!` 后缀 |
+| 12 | 搜狐 | https://www.sohu.com/ | 候选已写，待实测；旧版真实回归通过 | 独立 `itc.cn` 图片 query |
 | 13 | 站酷 | https://www.zcool.com.cn/ | 待重写；旧版未实测 | 独立页面取样 |
 | 14 | ArtStation | https://www.artstation.com/ | 待重写 | Hover Zoom+ MIT（`original/`） |
 | 15 | Behance | https://www.behance.net/ | 待重写 | Hover Zoom+ MIT（`source/`） |
 | 16 | Flickr | https://www.flickr.com/ | 待重写；规则复杂 | 页面 DOM / 暂缓接口 |
-| 17 | Imgur | https://imgur.com/ | 待重写 | Hover Zoom+ MIT（去 query） |
+| 17 | Imgur | https://imgur.com/ | 候选已写，待实测 | Hover Zoom+ MIT（去 query） |
 | 18 | Reddit | https://www.reddit.com/ | 待重写 | Hover Zoom+ MIT（preview → i） |
 | 19 | YouTube 封面 | https://www.youtube.com/ | 待重写 | 独立 `i.ytimg.com` 封面规则 |
 | 20 | Pinterest | https://www.pinterest.com/ | 待重写 | Hover Zoom+ MIT（`originals/`） |

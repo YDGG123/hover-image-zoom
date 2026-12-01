@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "domain": "bilibili.com",
+  "label": "哔哩哔哩",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "untested",
+    "evidence": [
+      "https://www.bilibili.com/"
+    ]
+  },
+  "note": "候选规则：独立观察 hdslb.com 的 @尺寸 后缀，去掉 @ 段；尚未用 v2 规则重跑真实页面。",
+  "hd": [
+    {
+      "id": "hv-bilibili-hdslb-suffix",
+      "name": "去掉 hdslb 的 @尺寸 后缀",
+      "loop": false,
+      "match": "hdslb\\.com",
+      "steps": [
+        [
+          "(@[^?]+)(?=\\?|$)",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

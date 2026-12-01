@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "domain": "sohu.com",
+  "label": "搜狐",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "untested",
+    "evidence": [
+      "https://www.sohu.com/"
+    ]
+  },
+  "note": "候选规则：去掉 itc.cn 图片的 q_* 处理段，保留 images 路径；尚未用 v2 规则重跑真实页面。",
+  "hd": [
+    {
+      "id": "hv-sohu-itc-strip-q",
+      "name": "去掉 itc.cn 的 q_* 处理段",
+      "loop": false,
+      "match": "itc\\.cn",
+      "steps": [
+        [
+          "^(https?://[^/]+)/q_[^/]+/(images\\d+/.*)$",
+          "i",
+          "$1/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

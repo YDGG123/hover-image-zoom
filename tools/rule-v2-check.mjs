@@ -16,7 +16,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const rulesDir = path.join(root, 'rules');
-const pilotDir = path.join(rulesDir, 'pilot');
+const dirIndex = process.argv.indexOf('--dir');
+const pilotDir = dirIndex >= 0 && process.argv[dirIndex + 1]
+  ? path.resolve(root, process.argv[dirIndex + 1])
+  : path.join(rulesDir, 'pilot');
 const sourcesPath = path.join(rulesDir, 'SOURCES.json');
 const publicMode = process.argv.includes('--public');
 
@@ -268,7 +271,7 @@ const files = fs.existsSync(pilotDir)
   : [];
 
 if (files.length === 0) {
-  fail('rules/pilot/ 下没有 v2 样板文件');
+  fail(`${path.relative(root, pilotDir)} 下没有 v2 规则文件`);
 }
 
 let ruleCount = 0;
@@ -276,7 +279,7 @@ for (const name of files) {
   const file = path.join(pilotDir, name);
   const data = readJson(file);
   if (!data) continue;
-  const where = `rules/pilot/${name}`;
+  const where = path.relative(root, file).replaceAll('\\', '/');
   if (data.schemaVersion !== 2) fail(`${where}: schemaVersion 必须是 2`);
   if (!isNonEmptyString(data.domain, 255)) fail(`${where}: domain 非法`);
   if (!sources) continue;
@@ -287,8 +290,8 @@ for (const name of files) {
   if (Array.isArray(data.hd)) ruleCount += checkUrlRules(data.hd, origin, `${where}.hd`);
   if (Array.isArray(data.clean)) ruleCount += checkUrlRules(data.clean, origin, `${where}.clean`);
   if (data.source !== undefined) ruleCount += checkSourceRules(data.source, origin, `${where}.source`);
-  if (source && origin === 'first-party' && data.provenance.verified !== 'pass' && publicMode) {
-    fail(`${where}: 公共包中的第一方规则必须 verified=pass`);
+  if (source && publicMode && data.provenance.verified !== 'pass') {
+    fail(`${where}: 公共包中的规则必须 verified=pass`);
   }
 }
 

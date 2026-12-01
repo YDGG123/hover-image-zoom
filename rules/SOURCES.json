@@ -27,6 +27,7 @@
       "origin": "upstream",
       "license": "MIT",
       "url": "https://github.com/extesy/hoverzoom",
+      "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
       "allowedInPublicPack": true,
       "note": "Hover Zoom+ 站点插件；保留 MIT 许可证与版权声明。"
     },

@@ -24,6 +24,8 @@ GitHub 暂不作为第一方样板：现有 `rules/github.com.json` 的两条 `h
 
 20 站的优先级和状态见 `TEST-MATRIX.md`。
 
+候选规则放在 `rules/candidates/`，`verified` 仍为 `untested`，不会进入公共包；只有完成真实页面验证后才移到本目录。
+
 ## 校验
 
 ```bash

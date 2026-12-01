@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "domain": "github.com",
+  "label": "GitHub",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/github.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "untested"
+  },
+  "note": "候选规则：按 Hover Zoom+ MIT 的 GitHub 插件改写为声明式规则，尚未逐站实测。",
+  "hd": [
+    {
+      "id": "hz-github-blob-raw",
+      "name": "blob 页面 → raw 文件",
+      "loop": false,
+      "match": "github\\.com",
+      "steps": [
+        [
+          "//github\\.com/([^/]+/[^/]+)/blob/([^?]+?\\.(?:jpe?g|png|gif|webp))",
+          "i",
+          "//raw.githubusercontent.com/$1/$2"
+        ]
+      ]
+    },
+    {
+      "id": "hz-github-avatar-query",
+      "name": "头像去掉 query",
+      "loop": false,
+      "match": "githubusercontent\\.com",
+      "steps": [
+        [
+          "^(https?://avatars\\d*\\.githubusercontent\\.com/[^?]+).*",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": [],
+  "source": [
+    {
+      "id": "hz-github-canonical",
+      "name": "data-canonical-src 原图",
+      "selector": "img[data-canonical-src]",
+      "scope": "self",
+      "attr": "data-canonical-src",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ]
+}
