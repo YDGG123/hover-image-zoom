@@ -24,11 +24,11 @@
 | 11 | 小红书 | https://www.xiaohongshu.com/explore | 样板 `pass`；登录后探索页取样 640×853 → 1080×1440、640×1138 → 1080×1920、头像 60×60 → 545×545 | 第一方 `sns-img-qc` 原图 |
 | 12 | 搜狐 | https://www.sohu.com/ | 待重写；实测原图比缩略图更小，候选已撤回 | 重新取样 `itc.cn` |
 | 13 | 站酷 | https://www.zcool.com.cn/ | 样板 `pass`；真实首页 520×390 → 1200×900 / 1322×991 | 第一方 `img.zcool.cn` 处理段 |
-| 14 | ArtStation | https://www.artstation.com/ | 暂缓；当前代理 502，且现有 Hover Zoom+ 路径写法未匹配真实 URL | 重新取样 `original/` |
+| 14 | ArtStation | https://www.artstation.com/ | 暂缓；样本 `original/` 返回 403，`large/4k` 均 1500×2000，无提升 | 重新取样 `original/` |
 | 15 | Behance | https://www.behance.net/ | 样板 `pass`（CDN 直测）；1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 | Hover Zoom+ MIT（`source/`） |
-| 16 | Flickr | https://www.flickr.com/ | 暂缓；规则复杂，当前代理 502 | 页面 DOM / 暂缓接口 |
+| 16 | Flickr | https://www.flickr.com/ | 暂缓；站点 TLS 失败，规则依赖复杂页面/API | 页面 DOM / 暂缓接口 |
 | 17 | Imgur | https://imgur.com/ | 样板 `pass`；435×534 → 1062×1306、435×580 → 1536×2048 | Hover Zoom+ MIT（去 `_d` 与 query） |
-| 18 | Reddit | https://www.reddit.com/ | 候选已写，待实测；当前 TLS EOF | Hover Zoom+ MIT（preview → i） |
+| 18 | Reddit | https://www.reddit.com/ | 候选；`Prove your humanity` 阻断，JSON 端点也 403 | Hover Zoom+ MIT（preview → i） |
 | 19 | YouTube 封面 | https://www.youtube.com/watch?v=dQw4w9WgXcQ | 样板 `pass`；页面含 hqdefault/maxresdefault，480×360 → 1280×720 | 第一方 `i.ytimg.com` 封面规则 |
 | 20 | Pinterest | https://www.pinterest.com/ | 样板 `pass`；页面 srcset 含 736x/1200x，736×736 → 1100×1100；550×550 保持 550×550 | Hover Zoom+ MIT（尺寸段 → `1200x`） |
 
