@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "wn.com",
+  "label": "wn.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L82994",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "http://cdn5.wn.com/ph/img/8e/bb/d92ffd8931411fff77efcbcf6713-small.jpg",
+      "http://cdn5.wn.com/ph/img/8e/bb/d92ffd8931411fff77efcbcf6713-large.jpg",
+      "https://cdn9.wn.com/pd/ea/ec/aa2271cb084c409efbfaf426d528_small.jpg",
+      "https://cdn9.wn.com/pd/ea/ec/aa2271cb084c409efbfaf426d528_large.jpg",
+      "https://ecdn7.wn.com/ph/img/c2/8c/87c67c08d194727b672adb0833d6-grande.jpg",
+      "https://ecdn7.wn.com/ph/img/c2/8c/87c67c08d194727b672adb0833d6-large.jpg",
+      "http://cdn.wn.com/ph/img/12/79/7c18679b47a22f2a4b8c664648d2-small.jpg",
+      "http://cdn.wn.com/ph/img/12/79/7c18679b47a22f2a4b8c664648d2-large.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 82994 行的纯 URL 重写；按源注释样本实测 4 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-wn-com-82994",
+      "name": "wn.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/[0-9a-f]{20,}[-_])(?:small|medium|grande)(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1large$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

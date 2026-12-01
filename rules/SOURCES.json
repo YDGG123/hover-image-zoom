@@ -35,8 +35,10 @@
       "origin": "upstream",
       "license": "Apache-2.0",
       "url": "https://github.com/qsniyg/maxurl",
+      "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+      "version": "2026.11.0",
       "allowedInPublicPack": true,
-      "note": "Image Max URL；保留 Apache-2.0 NOTICE 与版权声明。"
+      "note": "Image Max URL；仅迁移 src/userscript.ts 中的纯 URL 重写，保留 Apache-2.0 许可证与版权声明。"
     }
   }
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "trends.com.cn",
+  "label": "trends.com.cn（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L75472",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "http://cdn7.trends.com.cn/Fni7F2z66cOlb3SeBCiWk5Fbz7jU-tweb.album.jpeg",
+      "http://cdn7.trends.com.cn/Fni7F2z66cOlb3SeBCiWk5Fbz7jU",
+      "http://cdn7.trends.com.cn/FoNOlkPcSWJtouTkWrxKl9GKBKhZ-tweb.list.jpeg",
+      "http://cdn7.trends.com.cn/FoNOlkPcSWJtouTkWrxKl9GKBKhZ",
+      "http://cdn7.trends.com.cn/FgXqmQ9F9JEYQSDfgFwQt6Eum3hx-tweb.article",
+      "http://cdn7.trends.com.cn/FgXqmQ9F9JEYQSDfgFwQt6Eum3hx"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 75472 行的纯 URL 重写；按源注释样本实测 3 组，2 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-trends-com-cn-75472",
+      "name": "trends.com.cn 原图",
+      "loop": false,
+      "steps": [
+        [
+          "-tweb\\.[a-z]+(?:\\.[^/.]*)?(?:[?#].*)?$",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

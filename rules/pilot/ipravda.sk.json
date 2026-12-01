@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "domain": "ipravda.sk",
+  "label": "ipravda.sk（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L61430",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://ipravda.sk/res/2018/05/03/thumbs/rok-2008-spevacka-adele-na-fotografii-z-new-yorku-stvorec.jpg",
+      "https://ipravda.sk/res/2018/05/03/rok-2008-spevacka-adele-na-fotografii-z-new-yorku.jpg",
+      "https://ipravda.sk/res/2017/06/07/thumbs/selena-gomez_01-nestandard1.jpg",
+      "https://ipravda.sk/res/2017/06/07/selena-gomez_01.jpg",
+      "https://ipravda.sk/res/2015/05/18/thumbs/jennifer-lopez-galeria.jpeg",
+      "https://ipravda.sk/res/2015/05/18/jennifer-lopez.jpeg",
+      "http://ipravda.sk/res/2018/07/17/thumbs/herecka-meryl-streep-na-premiere-filmu-mamma-mia-here-we-go-again-clanokW.jpg",
+      "http://ipravda.sk/res/2018/07/17/herecka-meryl-streep-na-premiere-filmu-mamma-mia-here-we-go-again.jpg",
+      "http://ipravda.sk/res/2008/11/07/thumbs/28933-juraj-jakubisko-clanok.jpg",
+      "http://ipravda.sk/res/2008/11/07/28933-juraj-jakubisko.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 61430 行的纯 URL 重写；按源注释样本实测 5 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-ipravda-sk-61430",
+      "name": "ipravda.sk 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/thumbs\\/([^/]*)-(?:stvorec|nestandard[0-9]*|galeria|clanokW?|strednaW?|malaW?)(\\.[^/.]*)$",
+          "",
+          "/$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

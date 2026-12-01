@@ -41,5 +41,7 @@ THE SOFTWARE.
 ## Image Max URL
 
 - 项目：https://github.com/qsniyg/maxurl
-- 许可证：Apache-2.0
-- 当前规则包尚未直接引入其规则；如后续使用，需保留 NOTICE 与版权声明。
+- 使用版本：`2026.11.0`，提交 `585ccd66b10426a1f6ebe430095989cd556b50fe`
+- 许可证：Apache-2.0，全文见 `licenses/Apache-2.0.txt`
+- 用途：`rules/pilot/` 中 35 个域的纯 URL 重写规则；`rules/maxurl/` 保留提取目录和验证记录。
+- 版权：Copyright (c) qsniyg and contributors.

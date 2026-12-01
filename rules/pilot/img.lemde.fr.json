@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.lemde.fr",
+  "label": "img.lemde.fr（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L91172",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://img.lemde.fr/2018/09/21/0/0/5203/3601/688/0/60/0/4fe60ea_5389858-01-06.jpg",
+      "https://img.lemde.fr/2018/09/21/0/0/0/0/0/0/0/0/4fe60ea_5389858-01-06.jpg",
+      "https://img.lemde.fr/2023/04/12/434/0/2240/1493/1440/960/60/0/4252195_1681309483888-ifn-53140422-1.jpg",
+      "https://img.lemde.fr/2023/04/12/0/0/0/0/0/0/0/0/4252195_1681309483888-ifn-53140422-1.jpg",
+      "https://img.lemde.fr/2017/06/16/0/0/2381/3189/930/1248/30/0/3088bc4_12436-1k4ygco.jiw08dunmi.jpg",
+      "https://img.lemde.fr/2017/06/16/0/0/0/0/0/0/0/0/3088bc4_12436-1k4ygco.jiw08dunmi.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 91172 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-lemde-fr-91172",
+      "name": "img.lemde.fr 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]*\\/[0-9]{4}\\/+(?:[0-9]{2}\\/+){2})(?:[0-9]+\\/+){8}([0-9a-f]+_[0-9]+-[^/?#]+\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$10/0/0/0/0/0/0/0/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

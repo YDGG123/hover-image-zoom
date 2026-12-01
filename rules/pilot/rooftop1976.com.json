@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "rooftop1976.com",
+  "label": "rooftop1976.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L47275",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://rooftop1976.com/news/assets_c/2021/11/1127event_2-thumb-autox600-225620.jpg",
+      "https://rooftop1976.com/news/1127event_2.jpg",
+      "https://rooftop1976.com/news/assets_c/2021/11/1127event_3_s-thumb-autox627-225616.jpg",
+      "https://rooftop1976.com/news/1127event_3_s.jpg",
+      "https://rooftop1976.com/news/assets_c/2021/11/1127event_1-thumb-autox600-225622.jpg",
+      "https://rooftop1976.com/news/1127event_1.jpg",
+      "https://rooftop1976.com/news/assets_c/2021/11/motn_1-thumb-600xauto-225624.jpg",
+      "https://rooftop1976.com/news/motn_1.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 47275 行的纯 URL 重写；按源注释样本实测 4 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-rooftop1976-com-47275",
+      "name": "rooftop1976.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/news)\\/+assets_[^/]*\\/+[0-9]{4}\\/+[0-9]{2}\\/+([^-/]*)-.*(\\.[^/.]*)$",
+          "",
+          "$1/$2$3"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

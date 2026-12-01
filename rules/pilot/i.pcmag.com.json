@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "i.pcmag.com",
+  "label": "i.pcmag.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L119067",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://i.pcmag.com/imagery/reviews/01LG7X66NKFgNRZSIDI1qsc-3..v1635091908.jpg",
+      "https://i.pcmag.com/imagery/reviews/01LG7X66NKFgNRZSIDI1qsc-3.jpg",
+      "https://i.pcmag.com/imagery/reviews/03J6CWwKPjxtSTrbEzXWvz8-1.fit_scale.size_760x427.v1620319451.png",
+      "https://i.pcmag.com/imagery/reviews/03J6CWwKPjxtSTrbEzXWvz8-1.png",
+      "https://i.pcmag.com/imagery/articles/01RFCmjWG934ohNRfD3Kewt-1.fit_lim.size_900x600.v1692284730.jpg",
+      "https://i.pcmag.com/imagery/articles/01RFCmjWG934ohNRfD3Kewt-1.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 119067 行的纯 URL 重写；按源注释样本实测 3 组，2 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-i-pcmag-com-119067",
+      "name": "i.pcmag.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/imagery\\/+[a-z]+\\/+[-0-9a-zA-Z]{10,}(?:\\/+[^/.]+)?)\\.+(?:(?:size_[^/.]+|(?:fit|fill)(?:_[^/.]+)?|v?[0-9]{10})\\.+)+([^/.]+)(?:[?#].*)?$",
+          "",
+          "$1.$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

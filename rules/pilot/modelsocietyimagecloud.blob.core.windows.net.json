@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "modelsocietyimagecloud.blob.core.windows.net",
+  "label": "modelsocietyimagecloud.blob.core.windows.net（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L130915",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/nature-vintage-style-photo-by-photographer-rafa-Small.jpg",
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/nature-vintage-style-photo-by-photographer-rafa-FullSize.jpg",
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/nature-sensual-photo-by-photographer-rafa-Medium4u3.jpg",
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/nature-sensual-photo-by-photographer-rafa-FullSizeu3.jpg",
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/que-studio-lighting-artwork-by-photographer-edsger-Small.jpg",
+      "https://modelsocietyimagecloud.blob.core.windows.net/modelsociety-imagecloud-image/que-studio-lighting-artwork-by-photographer-edsger-FullSize.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 130915 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-modelsocietyimagecloud-blob-core-windows-n-130915",
+      "name": "modelsocietyimagecloud.blob.core.windows.net 原图",
+      "loop": false,
+      "steps": [
+        [
+          "-(?:Small|Medium[0-9]*)(u[0-9]+)?(\\.[a-z]+)(?:[?#].*)?$",
+          "",
+          "-FullSize$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

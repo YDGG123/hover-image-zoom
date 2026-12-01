@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "theplancollection.com",
+  "label": "theplancollection.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L112220",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.theplancollection.com/Upload/Designers/142/1162/Plan1421162MainImage_14_9_2016_13_891_593.jpg",
+      "https://www.theplancollection.com/Upload/Designers/142/1162/Plan1421162MainImage_14_9_2016_13.jpg",
+      "https://www.theplancollection.com/Upload/Designers/142/1162/Plan1421162Image_14_9_2016_1336_35_891_593.jpg",
+      "https://www.theplancollection.com/Upload/Designers/142/1162/Plan1421162Image_14_9_2016_1336_35.jpg",
+      "https://www.theplancollection.com/Upload/Designers/141/1148/Plan1411148MainImage_2_11_2017_12_267_241.jpg",
+      "https://www.theplancollection.com/Upload/Designers/141/1148/Plan1411148MainImage_2_11_2017_12.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 112220 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-theplancollection-com-112220",
+      "name": "theplancollection.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/upload\\/+designers\\/+[0-9]+\\/+[0-9]+\\/+[^/.]+_[0-9]{4}(?:_[0-9_]+)?)_(?:891_593|267_241|381_251|467_200)(\\.[^/.]+)(?:[?#].*)?$",
+          "i",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

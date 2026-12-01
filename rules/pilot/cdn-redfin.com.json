@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn-redfin.com",
+  "label": "cdn-redfin.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L84959",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://ssl.cdn-redfin.com/photo/235/mbphoto/592/genMid.1000421592_O.jpg",
+      "https://ssl.cdn-redfin.com/photo/235/bigphoto/592/1000421592_O.jpg",
+      "https://ssl.cdn-redfin.com/photo/45/mbphoto/497/genMid.PW19042497_0.jpg",
+      "https://ssl.cdn-redfin.com/photo/45/bigphoto/497/PW19042497_0.jpg",
+      "https://ssl.cdn-redfin.com/photo/40/mbphoto/790/genMid.18-414790_1_6.jpg",
+      "https://ssl.cdn-redfin.com/photo/40/bigphoto/790/18-414790_1_6.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 84959 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-redfin-com-84959",
+      "name": "cdn-redfin.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/photo\\/+[0-9]+\\/+)[^/]*\\/+([0-9]+\\/+)[^/.]*\\.((?:[0-9A-Z]+-)?[0-9A-Z]+_[0-9A-Z]+(?:_[0-9A-Z]+)?\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1bigphoto/$2$3"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

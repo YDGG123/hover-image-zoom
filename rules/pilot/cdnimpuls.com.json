@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdnimpuls.com",
+  "label": "cdnimpuls.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L75790",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://cdnimpuls.com/www.tej.al/media3/-400-229-5af07701ee93a.png",
+      "https://cdnimpuls.com/www.tej.al/media3/5af07701ee93a.png",
+      "https://cdnimpuls.com/v.xing.al/media3/-640-0-5b4c84a8d02f1.png",
+      "https://cdnimpuls.com/v.xing.al/media3/5b4c84a8d02f1.png",
+      "https://cdnimpuls.com/o.anabel.al/media/-200-0-14165474411416509206938_image_galleryimage_santa_monica_ca_october_2.jpg",
+      "https://cdnimpuls.com/o.anabel.al/media/14165474411416509206938_image_galleryimage_santa_monica_ca_october_2.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 75790 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdnimpuls-com-75790",
+      "name": "cdnimpuls.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/-[0-9]+-[0-9]+-([0-9a-f]+(?:_[^/]*)?\\.[^/.]*)$",
+          "",
+          "/$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
