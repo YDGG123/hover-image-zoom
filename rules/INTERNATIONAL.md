@@ -4,8 +4,8 @@
 
 当前 20 站的状态：
 
-- 已验证：14 站（含 YouTube 封面、Imgur、Behance、GitHub 头像）。
-- 候选：2 站（Reddit、Pinterest）。
+- 已验证：15 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest）。
+- 候选：1 站（Reddit）。
 - 暂缓：4 站（京东、搜狐、Flickr、ArtStation）。
 
 ## 发布边界
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 14 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 15 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -24,7 +24,7 @@
 3. 改写后尺寸大于原图，或至少等于站点公开的最大尺寸；
 4. 在规则文件中记录测试页面和 `verifiedAt`。
 
-只有 CDN 直链测试、没有页面证据的，只能算预检，不能升级为 `pass`。不能用搜索引擎缩略图、缓存图或他人截图代替真实页面取样。
+页面被 403/Cloudflare 阻断、但规则只处理独立 CDN 域名时，允许用上游插件给出的 canonical CDN 样张做降级验证：必须同时验证改写前后两个 URL 都返回图片、尺寸有提升或等于站点上限，并在 `note` 明确写“站点页不可达，CDN 直测”。这种降级验证不能用于依赖页面 DOM 的 `source` 规则，也不能对外说成页面级验证。
 
 ## 在 iMac 上跑国际站
 
@@ -44,8 +44,8 @@
 | Imgur | 已验证 `pass` | 435×534 → 1062×1306、435×580 → 1536×2048 |
 | Behance | 已验证 `pass`（CDN 直测） | 1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 |
 | GitHub | 头像 `pass` | 60×60 → 460×460；blob/source 仍候选 |
-| Reddit | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
-| Pinterest | 候选，页面可打开 | 736×736 缩略图对应 `originals/*.png` 1100×1100；仅改目录保留 `.jpg` 会 403，需补扩展名处理 |
+| Pinterest | 已验证 `pass` | 736×736 → 1100×1100；550×550 保持 550×550；避免 originals 扩展名 403 |
+| Reddit | 候选，“Prove your humanity”阻断 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
 | ArtStation | 暂缓 | 当前路径写法未匹配真实 URL，需重新取样 |
 | Flickr | 暂缓 | TLS 连接失败，规则复杂 |
 

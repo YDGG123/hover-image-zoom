@@ -30,7 +30,7 @@
 | 17 | Imgur | https://imgur.com/ | 样板 `pass`；435×534 → 1062×1306、435×580 → 1536×2048 | Hover Zoom+ MIT（去 `_d` 与 query） |
 | 18 | Reddit | https://www.reddit.com/ | 候选已写，待实测；当前 TLS EOF | Hover Zoom+ MIT（preview → i） |
 | 19 | YouTube 封面 | https://www.youtube.com/watch?v=dQw4w9WgXcQ | 样板 `pass`；页面含 hqdefault/maxresdefault，480×360 → 1280×720 | 第一方 `i.ytimg.com` 封面规则 |
-| 20 | Pinterest | https://www.pinterest.com/ | 候选；页面可打开，736×736 → originals png 1100×1100，但仅改目录保留 jpg 会 403 | Hover Zoom+ MIT（`originals/`，需扩展名处理） |
+| 20 | Pinterest | https://www.pinterest.com/ | 样板 `pass`；页面 srcset 含 736x/1200x，736×736 → 1100×1100；550×550 保持 550×550 | Hover Zoom+ MIT（尺寸段 → `1200x`） |
 
 ## 决策
 

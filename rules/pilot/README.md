@@ -24,6 +24,7 @@
 | `imgur.com.json` | `hd` 一条 | 去掉 `i.imgur.com` 的 `_d` 缩略标记与 query；435×534 → 1062×1306、435×580 → 1536×2048 |
 | `behance.net.json` | `hd` 两条 | `projects/max_808` 等 → `source`，`adobe.io` 的 `size/N` → `size/0`；1400×934 → 2048×1367、200×112 → 3840×2160 |
 | `github.com.json` | `hd` 一条 | `avatars.githubusercontent.com` 去 query；60×60 → 460×460。blob/source 两条仍在候选 |
+| `pinterest.com.json` | `hd` 一条 | `736x/550x` 等尺寸段 → `1200x`，避开原图扩展名 403；736×736 → 1100×1100，550×550 保持 550×550 |
 | `douban.com.json` | `hd` 两条 | 只迁移实测的 `/view` / `/pview` 尺寸段 |
 | `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
 | `1688.com.json` | `hd` 一条 | 与淘宝同源的阿里系 CDN 后缀 |
