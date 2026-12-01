@@ -2,13 +2,14 @@
 
 > 供 `HoverVista-5.9+` 使用：把「站点专属的图片地址变换规则」做成可更新数据。
 
-**站点数：325　规则条数：673（全部在 `hd`；`source` 2 条另计）　`clean` 规则：0（原因见下）**
+**站点数：325　规则条数：673（全部在 `hd`；`source` 3 条另计）　`clean` 规则：0（原因见下）**
 
 > 上表数字与 `index.json` 的 `stats` 同源，可用 `探针/hv-rulepack-guard.sh` 一键复算校验（签名/哈希/stats 三者一致才算绿）。
 > ⚠️ 本文件里的手写清单**容易过期**，一切以 `index.json` 为准（原先此处手写了 24 站的表，早已与 327 域的现实脱节，故删除）。
 > 2026-09-24 变更：**Turner 三站退役**（`tbs.com` / `tntdrama.com` / `trutv.com`，三域 301 到 Squarespace，旧规则无标的）⇒ 327→324 域；
 > `cameo.com` 新增 `ps-cameo.com-3`（现形态 `cdn2.cameo.com/resizer/…`）⇒ +1 条；批量修掉 52 条「替换值吃掉扩展名分隔点」的规则 ⇒ 条数不变。
 > 2026-12-01 变更：新增 `bing.com` 的 `source`（1 条），`baidu.com` 增加 `source`（1 条）；324→325 域，`hd`/`clean` 条数不变。
+> 2026-12-01 修复：`bing.com` 再补 1 条 `href` 的 `mediaurl` 兜底，覆盖 `www.bing.com` 无 `m` 属性的图片页；`source` 共 3 条。
 
 ## 上线方式
 

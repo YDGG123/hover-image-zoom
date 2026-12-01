@@ -1,7 +1,7 @@
 {
  "pack": "hovervista-rules",
- "version": 2026120101,
- "updatedAt": "2026-12-01T00:00:00+08:00",
+ "version": 2026120102,
+ "updatedAt": "2026-12-01T19:20:00+08:00",
  "domains": [
   "115.com",
   "123rf.com",
@@ -374,7 +374,7 @@
   "bgm.tv": "77e65edb9a0c978614df47eb98cb12bd69aaabb388fd033534e97268af49e7f1",
   "bilibili.com": "d8d56d2de9bf8fcdb2a2c08091e371a72aec74517daace886ae3e936bd21f5ea",
   "biligame.com": "5229ad2cd845619a2fbe66f0e840a1cee19cf8f1d6edc9ec3ca381ab02846e16",
-  "bing.com": "060ca31b7f4b63bb84fcd45fdfba2d4de729e526a6526f550b9ab3485a792aed",
+  "bing.com": "bc9411e22322b2f58cc8fd09934e965d0ea076ae4af530dc9b7c070478ca31f2",
   "book.qq.com": "c53280336c964f160b01e77a599b65ee549e2f1b22846d55ed677a2e9a6020e1",
   "booking.com": "22ef0de3b665a5c54d01a9f6bd67357f5776a790e74d8e4f7e78f03d64c9b77d",
   "booth.pm": "21d6529254328ff9604526776d7b159446845fe0b818898a9b6fca11b80a4eac",
@@ -1959,5 +1959,5 @@
   }
  },
  "alg": "ECDSA-P256-SHA256",
- "signature": "DGm8RLCa/y4J4VYLsgdL6yos14yhQmUtclr1Lr4UBHGlslcgfyHWrHtB+bXiSAeAdzUEiJuzzUDqTfDsiVSuiA=="
+ "signature": "O3jhgwVWmXVC+2muuhnBt7b2gUHWMKVc9vyfctXAGzzYR/vrz++WzO/O9gelljJPesdQ0c763PNnQLdqJE8A4g=="
 }
