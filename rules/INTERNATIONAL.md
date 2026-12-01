@@ -2,9 +2,9 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前 20 站主清单 + 6 个扩展站点的状态：
+当前 20 站主清单 + 7 个扩展站点的状态：
 
-- 已验证：23 站（主清单 17 + 扩展 6；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit）。
+- 已验证：24 站（主清单 17 + 扩展 7；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons）。
 - 候选规则：GitHub 仍有 blob/source 两条留在 candidates；站点层面无待验证候选。
 - 暂缓：3 站（京东、搜狐、ArtStation）。
 
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 23 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 24 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -66,5 +66,6 @@
 | Bluesky | 已验证 `pass` | 1000×1000 → 2400×2400 |
 | GIPHY | 已验证 `pass` | 100×100/200×200 → 480×480 |
 | Dribbble | 已验证 `pass`（CDN 直测） | 1200×900 → 1600×1200；站点页 202 空响应 |
+| Wikimedia Commons | 已验证 `pass` | Commons API 取样；960×640 → 3000×2000；去 `/thumb/` 与尺寸前缀 |
 
 矩阵总表见 `pilot/TEST-MATRIX.md`。

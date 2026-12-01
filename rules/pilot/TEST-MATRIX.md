@@ -42,6 +42,7 @@
 | Bluesky | https://bsky.app/profile/bsky.app | `pass`；1000×1000 → 2400×2400 | Hover Zoom+ MIT（fullsize） |
 | GIPHY | https://giphy.com/ | `pass`；100×100/200×200 → 480×480 | Hover Zoom+ MIT（预览 → giphy） |
 | Dribbble | https://dribbble.com/ | `pass`（CDN 直测）；1200×900 → 1600×1200；站点页 202 空响应 | Hover Zoom+ MIT（去预览后缀与 query） |
+| Wikimedia Commons | https://commons.wikimedia.org/ | `pass`；Commons API 取样，960×640 → 3000×2000 | 第一方（去 `/thumb/` 与尺寸前缀） |
 
 ## 决策
 
