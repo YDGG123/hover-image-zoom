@@ -17,6 +17,7 @@
 | `baidu.com.json` | `source` 一条 | 只迁移已手写的 `data-objurl` 规则；旧 `hd` 规则不放进样板 |
 | `zhihu.com.json` | `hd` 两条 | 知乎 `zhimg.com` 尺寸目录与尺寸后缀 |
 | `bilibili.com.json` | `hd` 一条 | 去掉 `hdslb.com` 的 `@尺寸` 段；真实首页 13 张图命中，抽检 672×378 → 2558×1439 |
+| `zcool.com.cn.json` | `hd` 一条 | 去掉 `img.zcool.cn` 的 `x-oss-process`；抽检 520×390 → 1200×900 / 1322×991 |
 | `douban.com.json` | `hd` 两条 | 只迁移实测的 `/view` / `/pview` 尺寸段 |
 | `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
 | `1688.com.json` | `hd` 一条 | 与淘宝同源的阿里系 CDN 后缀 |

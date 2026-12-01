@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "domain": "zcool.com.cn",
+  "label": "站酷",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.zcool.com.cn/"
+    ]
+  },
+  "note": "第一方规则：去掉 img.zcool.cn 的 x-oss-process 处理段；真实首页取样 520×390 缩略图还原为 1200×900 / 1322×991。",
+  "hd": [
+    {
+      "id": "hv-zcool-strip-oss-process",
+      "name": "去掉 x-oss-process 处理段",
+      "loop": false,
+      "match": "zcool\\.cn",
+      "steps": [
+        [
+          "[?&]x-oss-process=[^&]+",
+          "",
+          ""
+        ],
+        [
+          "\\?$",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

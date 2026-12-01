@@ -14,6 +14,10 @@
 | `weibo.com.json` | Hover Zoom+ MIT | 待微博真实页复测；移动端会跳登录 |
 | `xiaohongshu.com.json` | 第一方独立规则 | 待小红书真实页复测；未登录会跳登录 |
 | `imgur.com.json` | Hover Zoom+ MIT | 待 Imgur 真实页复测；当前网络 TLS 失败 |
+| `behance.net.json` | Hover Zoom+ MIT | 待 Behance 真实页复测；当前网络代理 502 |
+| `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前网络 TLS EOF |
+| `pinterest.com.json` | Hover Zoom+ MIT | 待 Pinterest 真实页复测；当前网络代理 502 |
+| `youtube.com.json` | 第一方独立规则 | 待 YouTube 真实页复测；当前网络 TLS EOF |
 
 已撤回：
 

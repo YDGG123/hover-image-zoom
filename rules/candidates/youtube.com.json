@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "domain": "youtube.com",
+  "label": "YouTube",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "untested"
+  },
+  "note": "候选规则：YouTube 缩略图文件名的尺寸前缀替换为 maxresdefault；不依赖第三方规则，当前网络 TLS 失败，尚未实测。",
+  "hd": [
+    {
+      "id": "hv-youtube-maxres",
+      "name": "缩略图 → maxresdefault",
+      "loop": false,
+      "match": "ytimg\\.com",
+      "steps": [
+        [
+          "^(https?://i\\.ytimg\\.com/vi/[^/]+/)(?:hqdefault|mqdefault|sddefault|default)\\.jpg",
+          "i",
+          "$1maxresdefault.jpg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

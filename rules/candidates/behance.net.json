@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "domain": "behance.net",
+  "label": "Behance",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/behance.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "untested"
+  },
+  "note": "候选规则：按 Hover Zoom+ MIT 的 Behance 插件改写；当前网络无法访问 Behance，尚未实测。",
+  "hd": [
+    {
+      "id": "hz-behance-source",
+      "name": "项目缩略图 → source",
+      "loop": false,
+      "match": "behance\\.net",
+      "steps": [
+        [
+          "/(projects|project_modules|user|team)/[^/]+/",
+          "i",
+          "/$1/source/"
+        ]
+      ]
+    },
+    {
+      "id": "hz-behance-adobe-size",
+      "name": "Adobe CDN size → 0",
+      "loop": false,
+      "match": "adobe\\.io",
+      "steps": [
+        [
+          "/size/\\d+",
+          "i",
+          "/size/0"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

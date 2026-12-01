@@ -17,22 +17,22 @@
 | 6 | 1688 | https://s.1688.com/selloffer/offer_search.htm?keywords=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
 | 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 候选已写，待实测；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
 | 8 | B 站 | https://www.bilibili.com/ | 样板 `pass`；真实首页 13 张命中，抽检 672×378 → 2558×1439 | 第一方 `hdslb.com` 后缀规则 |
-| 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 待重写；旧版真实回归通过 | 独立 `360buyimg.com` 尺寸段 |
+| 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 暂缓；旧版真实回归通过，但 `n1/s1200` 已是 1200×1200，未找到更大原图 | 独立 `360buyimg.com` 尺寸段 |
 | 10 | 微博 | https://m.weibo.cn/ | 候选已写，待实测；移动端会跳登录 | Hover Zoom+ MIT（`sinaimg`） |
 | 11 | 小红书 | https://www.xiaohongshu.com/explore | 候选已写，待实测；未登录会跳登录 | 独立 `xhscdn.com` `!` 后缀 |
 | 12 | 搜狐 | https://www.sohu.com/ | 待重写；实测原图比缩略图更小，候选已撤回 | 重新取样 `itc.cn` |
-| 13 | 站酷 | https://www.zcool.com.cn/ | 待重写；旧版未实测 | 独立页面取样 |
-| 14 | ArtStation | https://www.artstation.com/ | 待重写 | Hover Zoom+ MIT（`original/`） |
-| 15 | Behance | https://www.behance.net/ | 待重写 | Hover Zoom+ MIT（`source/`） |
-| 16 | Flickr | https://www.flickr.com/ | 待重写；规则复杂 | 页面 DOM / 暂缓接口 |
+| 13 | 站酷 | https://www.zcool.com.cn/ | 样板 `pass`；真实首页 520×390 → 1200×900 / 1322×991 | 第一方 `img.zcool.cn` 处理段 |
+| 14 | ArtStation | https://www.artstation.com/ | 暂缓；当前代理 502，且现有 Hover Zoom+ 路径写法未匹配真实 URL | 重新取样 `original/` |
+| 15 | Behance | https://www.behance.net/ | 候选已写，待实测；当前代理 502 | Hover Zoom+ MIT（`source/`） |
+| 16 | Flickr | https://www.flickr.com/ | 暂缓；规则复杂，当前代理 502 | 页面 DOM / 暂缓接口 |
 | 17 | Imgur | https://imgur.com/ | 候选已写，待实测 | Hover Zoom+ MIT（去 query） |
-| 18 | Reddit | https://www.reddit.com/ | 待重写 | Hover Zoom+ MIT（preview → i） |
-| 19 | YouTube 封面 | https://www.youtube.com/ | 待重写 | 独立 `i.ytimg.com` 封面规则 |
-| 20 | Pinterest | https://www.pinterest.com/ | 待重写 | Hover Zoom+ MIT（`originals/`） |
+| 18 | Reddit | https://www.reddit.com/ | 候选已写，待实测；当前 TLS EOF | Hover Zoom+ MIT（preview → i） |
+| 19 | YouTube 封面 | https://www.youtube.com/ | 候选已写，待实测；当前 TLS EOF | 独立 `i.ytimg.com` 封面规则 |
+| 20 | Pinterest | https://www.pinterest.com/ | 候选已写，待实测；当前代理 502 | Hover Zoom+ MIT（`originals/`） |
 
 ## 决策
 
-1. 不把 14 个待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
+1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
 2. 每个站点先在真实页面取样，规则标 `verified: pass` 后才进入 `--public` 校验。
 3. Hover Zoom+ 规则按 MIT 使用，`SOURCES.json` 记录 `sourceRef: hoverzoom`、commit、源文件；不复制函数型逻辑。
 4. 优先做 7–12（GitHub、B站、京东、微博、小红书、搜狐），再做图片站 14–20。
