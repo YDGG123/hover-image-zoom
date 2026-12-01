@@ -17,7 +17,7 @@
 | 4 | 豆瓣 | https://www.douban.com/ | 样板 `pass` | 第一方 `hd`（仅 view/pview） |
 | 5 | 淘宝 | https://s.taobao.com/search?q=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
 | 6 | 1688 | https://s.1688.com/selloffer/offer_search.htm?keywords=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
-| 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 头像 `pass`（60×60 → 460×460）；blob/source 仍在候选 | Hover Zoom+ MIT（头像去 query） |
+| 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 头像 `pass`（60×60 → 460×460）；blob/source 已测：source 无放大收益、blob 503 阻断，均未入 pilot | Hover Zoom+ MIT（头像去 query） |
 | 8 | B 站 | https://www.bilibili.com/ | 样板 `pass`；真实首页 13 张命中，抽检 672×378 → 2558×1439 | 第一方 `hdslb.com` 后缀规则 |
 | 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 暂缓；旧版真实回归通过，但 `n1/s1200` 已是 1200×1200，未找到更大原图 | 独立 `360buyimg.com` 尺寸段 |
 | 10 | 微博 | https://m.weibo.cn/ | 样板 `pass`；匿名移动端取样 480×928 → 720×1392、360×839 → 750×1748、头像 180×180 → 1080×1080 | Hover Zoom+ MIT（`sinaimg`） |

@@ -5,7 +5,7 @@
 当前规则库已验证 36 站；本文件关注国际/跨区站点，已登记 31 个（原 30 个 + `apple.com`）：
 
 - 已验证：31 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
-- 候选规则：GitHub 仍有 blob/source 两条留在 candidates；站点层面无待验证候选。
+- 候选规则：GitHub blob/source 两条已收口为 `fail`（source 无放大收益、blob 503 阻断）；站点层面无待验证候选。
 - 暂缓：3 站（京东、搜狐、ArtStation）。
 
 ## 发布边界
@@ -50,7 +50,7 @@
 | YouTube 封面 | 已验证 `pass` | 视频页 480×360 → maxresdefault 1280×720 |
 | Imgur | 已验证 `pass` | 435×534 → 1062×1306、435×580 → 1536×2048 |
 | Behance | 已验证 `pass`（CDN 直测） | 1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 |
-| GitHub | 头像 `pass` | 60×60 → 460×460；blob/source 仍候选 |
+| GitHub | 头像 `pass` | 60×60 → 460×460；blob/source 已测不通过，未入 pilot |
 | Pinterest | 已验证 `pass` | 736×736 → 1100×1100；550×550 保持 550×550；避免 originals 扩展名 403 |
 | Reddit | 已验证 `pass`（Reddit submission JSON 取样） | preview 640/960/1080 → i.redd.it 950/1064/1408/4096；页面仍被 Cloudflare 403 |
 | ArtStation | 暂缓 | Jina 项目 JSON + CDN 实测：large/4k 均 1920×1080，original 403；无提升 |

@@ -23,7 +23,7 @@
 | `youtube.com.json` | `hd` 一条 | `hqdefault/mqdefault/sddefault/default` → `maxresdefault`；480×360 → 1280×720 |
 | `imgur.com.json` | `hd` 一条 | 去掉 `i.imgur.com` 的 `_d` 缩略标记与 query；435×534 → 1062×1306、435×580 → 1536×2048 |
 | `behance.net.json` | `hd` 两条 | `projects/max_808` 等 → `source`，`adobe.io` 的 `size/N` → `size/0`；1400×934 → 2048×1367、200×112 → 3840×2160 |
-| `github.com.json` | `hd` 一条 | `avatars.githubusercontent.com` 去 query；60×60 → 460×460。blob/source 两条仍在候选 |
+| `github.com.json` | `hd` 一条 | `avatars.githubusercontent.com` 去 query；60×60 → 460×460。blob/source 两条已测：source 无放大收益、blob 503 阻断 |
 | `pinterest.com.json` | `hd` 一条 | `736x/550x` 等尺寸段 → `1200x`，避开原图扩展名 403；736×736 → 1100×1100，550×550 保持 550×550 |
 | `douban.com.json` | `hd` 两条 | 只迁移实测的 `/view` / `/pview` 尺寸段 |
 | `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
@@ -50,13 +50,13 @@
 | `apple.com.json` | `hd` 一条 | `is1-ssl.mzstatic.com` 的 `1250x668sr` 首页横幅 → `3000x1600sr`；3 张 1250×668 → 3000×1600 |
 | `ctrip.com.json` | `hd` 一条 | `dimg04.c-ctrip.com` 的 `_C_160_160` 后缀 → 原图；160×160 → 4000×2667、1920×1280、2500×1667 |
 
-GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 仍在候选。
+GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 两条已收口为不通过，不再作为待验证候选。
 
 Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
 
 主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 36 个文件 / 41 条规则（含 3 条 `source`）。
 
-候选规则放在 `rules/candidates/`，`verified` 仍为 `untested`，不会进入公共包；只有完成真实页面验证后才移到本目录。
+候选规则放在 `rules/candidates/`，`verified` 不是 `pass` 的不会进入公共包；GitHub 两条已收口为 `fail`，当前没有待验证的第三方开源候选。
 
 ## 校验
 
