@@ -18,6 +18,14 @@
 3. 新的 v2 规则在 `rules/pilot/` 通过真实页面验证后，才替换对应站点；
 4. 下一次公共规则包发布前，必须确认没有未改写的 legacy 文件进入 `rules/index.json`。
 
+## 可用性分层
+
+`TRIAGE.md` / `TRIAGE.json` 把 325 个 legacy 域逐域分层：只有 25 个 v2 pilot 站点经过真实页面/CDN 验证；其余大多是“结构自测通过、但仍未线上抽测”的候选，另有死规则、替换表达式风险和样本不可用项。先看 `TRIAGE.md`，不要按文件名直接相信旧规则。
+
+```bash
+node tools/legacy-triage.mjs
+```
+
 ## MANIFEST
 
 `photoshow-4.92.2/MANIFEST.json` 只包含域名、文件路径、哈希和条数，不包含规则正文。

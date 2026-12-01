@@ -43,6 +43,7 @@
 | GIPHY | https://giphy.com/ | `pass`；100×100/200×200 → 480×480 | Hover Zoom+ MIT（预览 → giphy） |
 | Dribbble | https://dribbble.com/ | `pass`（CDN 直测）；1200×900 → 1600×1200；站点页 202 空响应 | Hover Zoom+ MIT（去预览后缀与 query） |
 | Wikimedia Commons | https://commons.wikimedia.org/ | `pass`；Commons API 取样，960×640 → 3000×2000 | 第一方（去 `/thumb/` 与尺寸前缀） |
+| Wallhaven | https://wallhaven.cc/ | `pass`；首页 5 张缩略图，300×200 → 3840×1634 / 3840×2160 / 2074×1166 / 4928×3280；1 张源站原图 404 | 第一方（`th` small/lg → `w` full jpg） |
 
 ## 决策
 

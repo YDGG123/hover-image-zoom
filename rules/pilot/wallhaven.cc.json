@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "domain": "wallhaven.cc",
+  "label": "Wallhaven",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://wallhaven.cc/",
+      "https://th.wallhaven.cc/small/9o/9oe8yd.jpg",
+      "https://w.wallhaven.cc/full/9o/wallhaven-9oe8yd.jpg",
+      "https://w.wallhaven.cc/full/gw/wallhaven-gw1rqe.jpg",
+      "https://w.wallhaven.cc/full/yq/wallhaven-yqkl97.jpg",
+      "https://w.wallhaven.cc/full/ly/wallhaven-lygg6r.jpg"
+    ]
+  },
+  "note": "第一方规则：首页缩略图 th.wallhaven.cc/(small|lg)/xx/id.jpg → w.wallhaven.cc/full/xx/wallhaven-id.jpg。5 张样本中 4 张原图为 200，300×200 → 3840×1634 / 3840×2160 / 2074×1166 / 4928×3280；d8vvlo 对应原图 404，属于源站缺图，不改变规则命中。完整 full PNG 404 时也回退到 .jpg。",
+  "hd": [
+    {
+      "id": "hv-wallhaven-full",
+      "name": "Wallhaven 缩略图 → 原图 JPG",
+      "loop": false,
+      "match": "(?:th|w)\\.wallhaven\\.cc",
+      "steps": [
+        [
+          "^https?://th\\.wallhaven\\.cc/(?:small|lg)/([0-9a-z]{2})/([0-9a-z]+)\\.(?:jpe?g|png)(?:\\?.*)?$",
+          "i",
+          "https://w.wallhaven.cc/full/$1/wallhaven-$2.jpg"
+        ],
+        [
+          "^https?://w\\.wallhaven\\.cc/full/([0-9a-z]{2})/wallhaven-([0-9a-z]+)\\.png(?:\\?.*)?$",
+          "i",
+          "https://w.wallhaven.cc/full/$1/wallhaven-$2.jpg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

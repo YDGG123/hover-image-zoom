@@ -37,12 +37,13 @@
 | `flickr.com.json` | `hd` 一条 | 缩略图 `_s/_q/_t/_m/_n/_w/_c/_z` → `_b`；75×75 → 576×1024 |
 | `reddit.com.json` | `hd` 一条 | `preview.redd.it` → `i.redd.it` 并去 query；preview 640/960/1080 → i 950/1064/1408/4096 |
 | `wikimedia.org.json` | `hd` 一条 | `thumb.wikimedia.org` / `upload.../thumb/` 去 `/thumb/` 与 `960px-`；960×640 → 3000×2000 |
+| `wallhaven.cc.json` | `hd` 一条 | `th.wallhaven.cc/(small|lg)/xx/id.jpg` → `w.wallhaven.cc/full/xx/wallhaven-id.jpg`；300×200 → 3840×1634、3840×2160、4928×3280；5 张样本 4 张原图 200，另 1 张源站 404 |
 
 GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 仍在候选。
 
 Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
 
-20 站主清单和 7 个扩展站点（共 27 站）的状态见 `TEST-MATRIX.md`。
+20 站主清单和 8 个扩展站点（共 28 站）的状态见 `TEST-MATRIX.md`。
 
 候选规则放在 `rules/candidates/`，`verified` 仍为 `untested`，不会进入公共包；只有完成真实页面验证后才移到本目录。
 
