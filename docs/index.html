@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.9.2
+   悬景 HoverVista · 产品介绍站 v5.9.3
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -77,6 +77,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 
 .shell{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
 .section{padding:clamp(56px,7vw,96px) 0}
+section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;font-family:var(--font-d);
   font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
@@ -111,6 +112,38 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .nav-links a{font-size:13.5px;color:var(--muted);padding:8px 12px;border-radius:9px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:var(--paper-2)}
 .nav-cta{display:flex;align-items:center;gap:8px;margin-left:8px}
+.icon-btn.nav-menu-btn{display:none;flex-shrink:0}
+.nav-menu-btn .mm-close{display:none}
+.nav-menu-btn.is-open .mm-open{display:none}
+.nav-menu-btn.is-open .mm-close{display:block}
+.mobile-menu{
+  display:none;position:absolute;top:calc(100% + 10px);right:20px;
+  width:min(300px,calc(100vw - 40px));max-height:calc(100vh - var(--nav-h) - 24px);max-height:calc(100dvh - var(--nav-h) - 24px);
+  overflow:auto;padding:8px;background:var(--card);border:1px solid var(--line-2);border-radius:20px;
+  box-shadow:var(--sh-2),0 0 0 1px rgba(255,255,255,.55) inset;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;
+  transition:opacity .22s var(--ease),transform .28s var(--ease),visibility .28s;z-index:3
+}
+:root[data-theme="dark"] .mobile-menu{box-shadow:var(--sh-2),0 0 0 1px rgba(255,255,255,.06) inset}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none}
+.mm-head{display:flex;align-items:center;justify-content:space-between;padding:7px 11px 8px;font-family:var(--font-d);font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--faint)}
+.mm-link,.mm-theme{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:0;border-radius:12px;background:none;color:var(--ink-2);font:inherit;text-align:left;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+.mm-link:hover,.mm-theme:hover{background:var(--paper-2);transform:translateX(2px)}
+.mm-link:active,.mm-theme:active{transform:scale(.99)}
+.mm-ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink);flex-shrink:0}
+.mm-ico svg{width:16px;height:16px;display:block}
+.mm-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mm-txt b{font-family:var(--font-d);font-size:13.5px;font-weight:600;color:var(--ink)}
+.mm-txt small{font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-arrow{margin-left:auto;color:var(--faint);font-size:13px;transition:transform .2s,color .2s}
+.mm-link:hover .mm-arrow{transform:translateX(3px);color:var(--accent-ink)}
+.mm-theme{display:none;margin-top:2px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;padding-top:11px}
+.mm-theme .mm-txt small{white-space:normal}
+.mm-switch{margin-left:auto;width:34px;height:20px;border-radius:999px;background:var(--line-2);padding:2px;flex-shrink:0;transition:background .2s}
+.mm-switch i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.mm-theme[aria-pressed="true"] .mm-switch{background:var(--accent)}
+.mm-theme[aria-pressed="true"] .mm-switch i{transform:translateX(14px)}
+@media(max-width:1080px){.icon-btn.nav-menu-btn{display:grid}.mobile-menu{display:block}}
 .icon-btn{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:border-color .2s,color .2s,transform .2s}
 .icon-btn:hover{border-color:var(--accent-line);color:var(--accent-ink)}
 .icon-btn:active{transform:scale(.95)}
@@ -133,7 +166,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
     radial-gradient(58% 62% at 88% 8%,color-mix(in srgb,var(--accent-2) 12%,transparent),transparent 62%),
     radial-gradient(46% 58% at 4% 96%,var(--accent-soft),transparent 60%);
 }
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,64px);align-items:center;width:100%;padding:clamp(28px,5vw,56px) 0}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,64px);align-items:center;width:100%;padding:clamp(28px,5vw,56px) clamp(20px,4vw,32px)}
 .hero h1{font-size:clamp(34px,4.9vw,60px);font-weight:700;line-height:1.06;margin:20px 0 0}
 .hero h1 .grad{background:linear-gradient(96deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{max-width:46ch;font-size:clamp(15px,1.3vw,17px)}
@@ -371,13 +404,44 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 /* ============================ 安装 / FAQ ============================ */
 .duo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,42px);align-items:start}
 .install{display:flex;flex-direction:column;gap:12px}
+.install-lead{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:10px}
 .step{display:flex;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);box-shadow:var(--sh-1)}
 .step-n{width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--font-d);font-weight:700;font-size:12.5px;flex-shrink:0}
 .step b{font-family:var(--font-d);font-size:14px;font-weight:600;display:block;margin-bottom:3px}
 .step p{font-size:12.5px;color:var(--muted)}
-.stores{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.store{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-d);font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:11px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);transition:border-color .2s,color .2s,transform .2s}
-.store:hover{border-color:var(--accent-line);color:var(--accent-ink);transform:translateY(-2px)}
+.install-choice{
+  padding:16px;border:1px solid var(--accent-line);border-radius:var(--r-md);
+  background:linear-gradient(135deg,var(--accent-soft),var(--card) 64%);
+  box-shadow:0 12px 28px -24px var(--accent-line)
+}
+.choice-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:11px}
+.choice-head b{display:block;font-family:var(--font-d);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.choice-head p{font-size:12px;color:var(--muted);line-height:1.55}
+.channels{display:flex;flex-direction:column;gap:8px}
+.channel{display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid var(--line-2);border-radius:13px;background:var(--card);color:var(--ink-2);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.channel:hover{border-color:var(--accent-line);box-shadow:var(--sh-1);transform:translateY(-2px)}
+.channel:active{transform:scale(.995)}
+.channel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.channel-primary{background:linear-gradient(135deg,var(--accent-soft),var(--card) 70%);border-color:var(--accent-line)}
+.channel-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;font-family:var(--font-d);font-size:10.5px;font-weight:700;letter-spacing:-.02em;background:var(--paper-3);color:var(--muted)}
+.channel-ico svg{width:17px;height:17px;display:block}
+.channel-ico.gf{background:#e8f3ea;color:#2f6b44}
+.channel-ico.sc{background:#fbf1e4;color:#8a5a1f}
+.channel-ico.gh{background:var(--paper-3);color:var(--ink-2)}
+:root[data-theme="dark"] .channel-ico.gf{background:rgba(110,231,183,.14);color:#86efac}
+:root[data-theme="dark"] .channel-ico.sc{background:rgba(251,191,36,.13);color:#fcd34d}
+.channel-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.channel-copy b{display:flex;align-items:center;gap:6px;font-family:var(--font-d);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.channel-copy em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:2px 6px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
+.channel-copy small{font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channel-go{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-family:var(--font-d);font-size:11px;font-weight:700;color:#fff;background:#2563eb;border-radius:999px;padding:6px 9px;white-space:nowrap;box-shadow:0 4px 10px -7px rgba(37,99,235,.9);transition:background .2s,transform .2s}
+.channel:hover .channel-go{background:#1d4ed8;transform:translateX(2px)}
+.channel-go svg{width:12px;height:12px;display:block}
+.step-perm{font-size:10.5px;color:var(--faint);line-height:1.55;margin-top:9px}
+.step-perm code{font-size:10px}
+.choice-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+.choice-foot a{color:var(--accent-ink);font-weight:600;text-decoration:none}
+.choice-foot a:hover{text-decoration:underline}
 .faq{display:flex;flex-direction:column;gap:8px}
 .qa{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);overflow:hidden}
 .qa summary{list-style:none;cursor:pointer;padding:14px 16px;font-family:var(--font-d);font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -440,13 +504,43 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   .hero-stats{flex-wrap:wrap;gap:20px}
   .log{grid-template-columns:1fr;gap:8px}
 }
+@media(max-width:600px){
+  .nav-in{gap:8px}
+  .brand{gap:8px;font-size:14px}
+  .brand-mark{width:26px;height:26px}
+  .brand-slogan,.brand small{display:none}
+  .brand-name{white-space:nowrap;gap:5px}
+  .nav-cta{gap:6px;margin-left:auto}
+  .nav-cta .icon-btn{width:32px;height:32px}
+  .nav-cta .btn{padding:9px 12px;font-size:13px}
+  #themeToggle{display:none}
+  .mm-theme{display:flex}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hero-stat b{font-size:20px}
+  .hero-stat span{font-size:clamp(10px,2.7vw,11px);line-height:1.5;white-space:nowrap}
+  .channel-copy small{font-size:10.5px}
+}
+@media(max-width:360px){
+  .hero-stat span{white-space:normal;font-size:10px}
+  .p-saved{display:none}
+  .p-close{margin-left:auto}
+  .install-choice{padding:13px}
+  .channel{padding:9px 8px;gap:7px}
+  .channel-ico{width:30px;height:30px;border-radius:9px;font-size:9.5px}
+  .channel-copy b{font-size:12.5px}
+  .channel-copy small{font-size:10px}
+  .channel-go{font-size:10px;padding:5px 7px;gap:3px}
+}
+@media(max-width:340px){
+  .brand-en{display:none}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
 
-/* —— 以下复刻 HoverVista 5.9.1 配置面板（作用域 .hv-panel） —— */
+/* —— 以下复刻 HoverVista 5.9.3 配置面板（作用域 .hv-panel） —— */
 .hv-panel{
   --iz-bg-1:rgba(255,255,255,.92);--iz-bg-2:rgba(255,255,255,.55);--iz-bg-3:#ffffff;--iz-bg-4:rgba(248,250,252,.8);--iz-bg-5:#f1f5f9;
   --iz-bd-1:rgba(203,213,225,.75);--iz-bd-2:#dbe3ec;
@@ -582,6 +676,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 .p-btn.danger{background:var(--iz-danger-soft);color:var(--iz-danger)}
 .hv-toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) translateY(8px);background:rgba(15,23,42,.9);color:#fff;font-size:12px;padding:8px 15px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
 .hv-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){
+  .p-top{flex-wrap:wrap;gap:8px;padding:12px 14px}
+  .p-name{white-space:nowrap;font-size:13px}
+  .p-saved{order:3;margin-left:auto;font-size:10px;padding:3px 7px}
+  .p-close{order:4}
+  .p-scope{order:5;width:100%;margin-left:0;text-align:center;white-space:normal;overflow-wrap:anywhere}
+}
 @media(max-width:860px){
   .p-body{flex-direction:column}
   .p-nav{width:100%;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--iz-bd-1);padding:8px}
@@ -606,7 +707,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.2</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.3</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -622,7 +723,44 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
       <a class="btn btn-primary" href="#install">安装脚本</a>
+      <button class="icon-btn nav-menu-btn" id="menuToggle" type="button" title="导航菜单" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="mm-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="mm-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
     </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-head"><span>导航</span><span>MENU</span></div>
+    <a class="mm-link" href="#features">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></span>
+      <span class="mm-txt"><b>功能演示</b><small>13 项能力，边看边玩</small></span>
+      <span class="mm-arrow">→</span>
+    </a>
+    <a class="mm-link" href="#panel">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h12M20 17h.01"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span>
+      <span class="mm-txt"><b>配置面板</b><small>八个分区，实时可点</small></span>
+      <span class="mm-arrow">→</span>
+    </a>
+    <a class="mm-link" href="#install">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span>
+      <span class="mm-txt"><b>安装</b><small>三步装好，两分钟</small></span>
+      <span class="mm-arrow">→</span>
+    </a>
+    <a class="mm-link" href="#changelog">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.9.3 改了什么</small></span>
+      <span class="mm-arrow">→</span>
+    </a>
+    <a class="mm-link" href="rules.html">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+      <span class="mm-txt"><b>规则库</b><small>324 个站点规则</small></span>
+      <span class="mm-arrow">→</span>
+    </a>
+    <button class="mm-theme" id="mobileMenuTheme" type="button" aria-pressed="false">
+      <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+      <span class="mm-txt"><b>深色模式</b><small id="mmThemeState">当前：浅色</small></span>
+      <span class="mm-switch" aria-hidden="true"><i></i></span>
+    </button>
   </div>
 </nav>
 
@@ -630,7 +768,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.9.2 · 按一下才触发 · 总开关快捷键</span>
+      <span class="eyebrow reveal">v5.9.3 · 脚本菜单入口 · 固定倍数修复</span>
       <h1 class="reveal">鼠标停一下，<br>大图就<span class="grad">自己浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转、不打断阅读。悬停即放大、移开即收起；现在还能直接看视频、翻图集、一键打包下载。</p>
       <div class="hero-actions reveal">
@@ -642,7 +780,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
       </div>
       <div class="hero-stats reveal">
         <div class="hero-stat"><b>13</b><span>个动作可自定义快捷键</span></div>
-        <div class="hero-stat"><b>327+</b><span>站点规则内置</span></div>
+        <div class="hero-stat"><b>324</b><span>站点规则内置</span></div>
         <div class="hero-stat"><b>0</b><span>依赖 · 不上传任何数据</span></div>
       </div>
     </div>
@@ -922,7 +1060,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
           <div class="chain" id="chainBox">
             <div class="chain-row"><span class="chain-n">1</span><div><div class="chain-t">我的规则（优先）</div><div class="chain-s">你自己加的 / 点图选图生成的</div></div><span class="chain-tag">本地</span></div>
             <div class="chain-row"><span class="chain-n">2</span><div><div class="chain-t">云端规则包</div><div class="chain-s">按站点下发 · 带签名校验</div></div><span class="chain-tag">可回滚</span></div>
-            <div class="chain-row"><span class="chain-n">3</span><div><div class="chain-t">内置兜底</div><div class="chain-s">327+ 站点规则，装完即可用</div></div><span class="chain-tag">随脚本更新</span></div>
+            <div class="chain-row"><span class="chain-n">3</span><div><div class="chain-t">内置兜底</div><div class="chain-s">324 个站点规则，装完即可用</div></div><span class="chain-tag">随脚本更新</span></div>
           </div>
           <button class="btn btn-primary" id="chainBtn" style="margin-top:16px">演示一次命中</button>
           <div class="bk-json" id="chainOut">点击按钮，看缩略图地址怎么被换成原图地址 →</div>
@@ -1042,7 +1180,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
               </div>
               <div class="p-sect">
                 <div class="p-sect-h"><b>规则与数据概况</b></div>
-                <div class="p-rule"><div><div class="p-rule-t">我的规则</div><div class="p-rule-s">云端规则包与本站命中情况见「图片规则」</div></div><span class="p-pill gray">0 条</span></div>
+                <div class="p-rule"><div><div class="p-rule-t">我的规则</div><div class="p-rule-s">云端规则包与本站命中情况见「图片规则」</div></div><span class="p-pill gray">1 条</span></div>
                 <div class="p-rule"><div><div class="p-rule-t">云端规则包</div><div class="p-rule-s">签名校验状态与更新入口在「图片规则」</div></div><span class="p-pill">已加载</span></div>
               </div>
               <div class="p-sect">
@@ -1065,7 +1203,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
                   </button>
                   <button class="p-mcard" data-val="fixed" type="button">
                     <div class="p-vis same"><span></span><span></span><span></span></div>
-                    <span class="pn">固定倍数</span><span class="pd">始终按你设的倍率，每次大小都一样</span>
+                    <span class="pn">固定倍数</span><span class="pd">始终按你设的倍率，超出屏幕也不缩</span>
                   </button>
                 </div>
               </div>
@@ -1172,9 +1310,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
             <section class="p-view" data-view="fixed">
               <h3 class="p-title">固定模式参数</h3>
               <p class="p-sub">这些设置只在「固定倍数」模式下生效。</p>
-              <div class="p-note" style="margin-bottom:12px">当前是<b>智能自适应</b>模式，下面 5 项不生效。</div>
+              <div class="p-note" style="margin-bottom:12px">当前是<b>智能自适应</b>模式，下面 5 项不生效。倍率按图片在当前页面的显示大小算；同一张图在缩略图页和大图页，放大结果会不一样。</div>
               <div class="p-grid2">
-                <div class="p-param"><label>大图放大倍数</label><div class="p-slider-row"><input type="range" class="p-slider" data-param="scale" min="1" max="5" step="0.1" value="2"><input type="number" class="p-num" data-param="scale" value="2" min="1" max="5" step="0.1"><span class="p-unit">×</span></div></div>
+                <div class="p-param"><label>放大倍数</label><div class="p-slider-row"><input type="range" class="p-slider" data-param="scale" min="1" max="5" step="0.1" value="2"><input type="number" class="p-num" data-param="scale" value="2" min="1" max="5" step="0.1"><span class="p-unit">×</span></div></div>
                 <div class="p-param"><label>大图最小倍数</label><div class="p-slider-row"><input type="range" class="p-slider" data-param="minScale" min="1" max="3" step="0.1" value="1.4"><input type="number" class="p-num" data-param="minScale" value="1.4" min="1" max="3" step="0.1"><span class="p-unit">×</span></div></div>
                 <div class="p-param"><label>小图判定阈值</label><div class="p-slider-row"><input type="range" class="p-slider" data-param="smallImgThreshold" min="100" max="500" step="10" value="280"><input type="number" class="p-num" data-param="smallImgThreshold" value="280" min="100" max="500" step="10"><span class="p-unit">px</span></div></div>
                 <div class="p-param"><label>小图目标宽度</label><div class="p-slider-row"><input type="range" class="p-slider" data-param="smallImgWidth" min="300" max="1000" step="10" value="500"><input type="number" class="p-num" data-param="smallImgWidth" value="500" min="300" max="1000" step="10"><span class="p-unit">px</span></div></div>
@@ -1215,7 +1353,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
               <p class="p-sub">从上到下依次生效：① 我的规则 → ② 云端规则包 → ③ 内置兜底。</p>
               <div class="p-sect">
                 <div class="p-sect-h"><b>本站生效情况</b></div>
-                <div class="p-note">example.com：生效 340 条规则（① 我的 1 / ② 云端 12 / ③ 内置 327）。<br>✅ 最近一次命中【缩略图转原图】<span style="opacity:.7">…/thumb/240x160/x.jpg → …/x.jpg</span></div>
+                <div class="p-note">example.com：生效 337 条规则（① 我的 1 / ② 云端 12 / ③ 内置 324）。<br>✅ 最近一次命中【缩略图转原图】<span style="opacity:.7">…/thumb/240x160/x.jpg → …/x.jpg</span></div>
               </div>
               <div class="p-sect">
                 <div class="p-sect-h"><b>我的规则 <i>优先</i></b></div>
@@ -1224,7 +1362,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
               </div>
               <div class="p-sect">
                 <div class="p-sect-h"><b>云端规则包</b></div>
-                <div class="p-rule"><div><div class="p-rule-t">v2026091601</div><div class="p-rule-s">按站点下发 · 签名校验通过 · 自动更新</div></div><span class="p-pill">已加载</span></div>
+                <div class="p-rule"><div><div class="p-rule-t">v2026092403</div><div class="p-rule-s">按站点下发 · 签名校验通过 · 自动更新</div></div><span class="p-pill">已加载</span></div>
               </div>
             </section>
 
@@ -1272,28 +1410,35 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
     <div>
       <span class="eyebrow reveal">Install · 安装</span>
       <h2 class="h2 reveal">三步装好，<em>两分钟</em></h2>
-      <div class="install reveal" style="margin-top:26px">
+      <p class="install-lead reveal">先装一个脚本管理器，再从下面三个地址任选一个。</p>
+      <div class="install reveal" style="margin-top:16px">
         <div class="step"><span class="step-n">1</span><div><b>装一个用户脚本管理器</b><p>Tampermonkey / Violentmonkey / ScriptCat 任选其一，浏览器扩展商店即可安装。</p></div></div>
-        <div class="step"><span class="step-n">2</span><div><b>点击安装悬景</b><p>在下方任选一个渠道安装；管理器会提示权限，这里是 <code>GM_listValues</code>（用于枚举配置项）。</p></div></div>
+        <div class="install-choice">
+          <div class="choice-head">
+            <span class="step-n">2</span>
+            <div><b>选一个安装地址</b><p>三个地址都是同一个脚本，任选一个就行。</p></div>
+          </div>
+          <div class="channels">
+            <a class="channel channel-primary" href="https://greasyfork.org/zh-CN/scripts/553648" target="_blank" rel="noopener">
+              <span class="channel-ico gf">GF</span>
+              <span class="channel-copy"><b>Greasy Fork <em>常用</em></b><small>一键安装 · 自动更新</small></span>
+              <span class="channel-go">去安装 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="channel" href="https://scriptcat.org/zh-CN/script-show-page/7717" target="_blank" rel="noopener">
+              <span class="channel-ico sc">SC</span>
+              <span class="channel-copy"><b>ScriptCat</b><small>一键安装 · 国内访问稳</small></span>
+              <span class="channel-go">去安装 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="channel" href="https://github.com/YDGG123/hover-image-zoom" target="_blank" rel="noopener">
+              <span class="channel-ico gh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 4.5-1.4 4.5-5a4 4 0 00-1.1-2.8c.1-1 .1-2-.2-2.9 0 0-1.3-.4-3.7 1.4a9 9 0 00-5 0C6.6 4.4 5.3 4.8 5.3 4.8c-.3.9-.3 1.9-.2 2.9A4 4 0 004 10.5c0 3.6 1.7 4.7 4.5 5-.6.6-.6 1.2-.5 2V21"/></svg></span>
+              <span class="channel-copy"><b>GitHub</b><small>源码仓库 · 手动安装</small></span>
+              <span class="channel-go">去仓库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
+          <p class="step-perm">管理器会提示权限，这里是 <code>GM_listValues</code>（用于枚举配置项）。</p>
+          <div class="choice-foot"><span>只想先看站点规则？</span><a href="rules.html">打开规则库 →</a></div>
+        </div>
         <div class="step"><span class="step-n">3</span><div><b>打开任意网页，把鼠标放到图片上</b><p>大图自动浮出。右下角悬浮球可随时开关本站功能、调参数。</p></div></div>
-      </div>
-      <div class="stores reveal">
-        <a class="store" href="https://greasyfork.org/zh-CN/scripts/553648" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-          Greasy Fork
-        </a>
-        <a class="store" href="https://scriptcat.org/zh-CN/script-show-page/7717" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l9 6-9 6-9-6z"/><path d="M3 15l9 6 9-6"/></svg>
-          ScriptCat
-        </a>
-        <a class="store" href="https://github.com/YDGG123/hover-image-zoom" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 4.5-1.4 4.5-5a4 4 0 00-1.1-2.8c.1-1 .1-2-.2-2.9 0 0-1.3-.4-3.7 1.4a9 9 0 00-5 0C6.6 4.4 5.3 4.8 5.3 4.8c-.3.9-.3 1.9-.2 2.9A4 4 0 004 10.5c0 3.6 1.7 4.7 4.5 5-.6.6-.6 1.2-.5 2V21"/></svg>
-          GitHub
-        </a>
-        <a class="store" href="https://ydgg123.github.io/hover-image-zoom/rules.html">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
-          规则库
-        </a>
       </div>
     </div>
 
@@ -1318,7 +1463,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.9.2<small>最新版本</small></div>
+        <div class="log-ver">v5.9.3<small>最新版本</small></div>
+        <div>
+          <h4>固定倍数修复 · 悬浮球可隐藏 · 6 处走查修正</h4>
+          <p>与 v5.9.2 相比，最明显的变化：固定倍数不再被压回自适应，设 2× / 3× 就按这个倍数出图，超出屏幕也不缩，提示会告诉你怎么用滚轮看全；图片信息栏超屏时自动钉在屏幕底部；固定模式下「大图能有多大」档位置灰并注明只对自适应生效；关掉滚轮缩放还能用 Shift + 滚轮左右移动。</p>
+          <p>右下角悬浮球可以收起来了：脚本管理器菜单新增「隐藏悬浮球 / 显示悬浮球」与「打开配置面板」，隐藏状态全局保存、刷新后保持。</p>
+          <p>另外修了 6 处走查问题：手机面板顶部不再挤成竖排、固定倍率说明改成按当前显示大小算、640 宽视频不再被边框误判、英文规则包状态不再夹中文、首装只弹介绍不叠更新说明、坏图空白预览最多 4 秒自动收起。首装介绍也精简成三步上手：先试一下、右下角小圆球、没反应看两点，快捷键移到「使用说明」。</p>
+        </div>
+      </div>
+      <div class="log">
+        <div class="log-ver">v5.9.2</div>
         <div>
           <h4>按一下才触发 · 总开关快捷键 · 一处改处处同步</h4>
           <p>新增「按一下键才触发」：按一下触发键（默认 h）给一次可放大的许可，移到图上才弹出，用完再按 —— 适合图片密集、容易误触发的页面，也可当作「手动确认」模式；新增悬浮预览总开关快捷键（默认 g），一键启用 / 停用本站放大，等价于点面板总开关或右下角控制球。同一设置在面板多处可改：总开关快捷键并入「启用图片放大」卡片，「触发与交互」区也有一份「触发方式」，两项快捷键同时并进「键位」区（共 15 项）。修复：一次按键只放行一次显示（弹出后移到别的图不再自动弹、图集翻页也要重按，并给出提示）；英文界面下少数提示仍显示中文已修。</p>
@@ -1402,21 +1556,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   /* ---------- 主题 ---------- */
   var root = document.documentElement;
   var themeBtn = document.getElementById("themeToggle");
+  var menuThemeBtn = document.getElementById("mobileMenuTheme");
   function syncTheme(){
     var dark = root.getAttribute("data-theme") === "dark";
     var meta = document.querySelector('meta[name="theme-color"]');
     if(meta) meta.setAttribute("content", dark ? "#141318" : "#f7f5f0");
     if(themeBtn) themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    if(menuThemeBtn){
+      menuThemeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      var state = document.getElementById("mmThemeState");
+      if(state) state.textContent = dark ? "当前：深色" : "当前：浅色";
+    }
   }
-  if(themeBtn){
-    themeBtn.addEventListener("click", function(){
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try{ localStorage.setItem("hv-theme", next); }catch(e){}
-      syncTheme();
-      showToast(next === "dark" ? "🌙 已切到深色" : "☀️ 已切到浅色");
-    });
+  function toggleTheme(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem("hv-theme", next); }catch(e){}
+    syncTheme();
+    showToast(next === "dark" ? "🌙 已切到深色" : "☀️ 已切到浅色");
   }
+  if(themeBtn) themeBtn.addEventListener("click", toggleTheme);
+  if(menuThemeBtn) menuThemeBtn.addEventListener("click", toggleTheme);
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   if(mq && !root.getAttribute("data-theme")){
     root.setAttribute("data-theme", mq.matches ? "dark" : "light");
@@ -1430,6 +1590,45 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;bac
   function onScroll(){ if(nav) nav.classList.toggle("scrolled", window.scrollY > 20); }
   window.addEventListener("scroll", onScroll, { passive:true });
   onScroll();
+
+  /* ---------- 移动端导航菜单 ---------- */
+  var menuBtn = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    if(!menuBtn || !mobileMenu) return;
+    menuBtn.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+    mobileMenu.classList.toggle("open", open);
+    mobileMenu.setAttribute("aria-hidden", open ? "false" : "true");
+    try{ mobileMenu.inert = !open; }catch(e){}
+  }
+  if(menuBtn && mobileMenu){
+    setMenu(false);
+    menuBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      setMenu(!mobileMenu.classList.contains("open"));
+    });
+    mobileMenu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){ setMenu(false); });
+    });
+    document.addEventListener("click", function(e){
+      if(!mobileMenu.classList.contains("open")) return;
+      if(mobileMenu.contains(e.target) || menuBtn.contains(e.target)) return;
+      setMenu(false);
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && mobileMenu.classList.contains("open")){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setMenu(false);
+      }
+    });
+    window.addEventListener("hashchange", function(){ setMenu(false); });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 1080) setMenu(false);
+    });
+  }
 
   /* ---------- 滚动揭示 ---------- */
   var reveals = document.querySelectorAll(".reveal");

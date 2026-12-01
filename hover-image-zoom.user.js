@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.2
+// @version      5.9.3
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -12,6 +12,8 @@
 // @grant        GM_setClipboard
 // @grant        GM_xmlhttpRequest
 // @grant        GM_openInTab
+// @grant        GM_registerMenuCommand
+// @grant        GM_unregisterMenuCommand
 // @connect      raw.githubusercontent.com
 // @connect      cdn.jsdelivr.net
 // @connect      fastly.jsdelivr.net
@@ -43,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.2';
+    return '5.9.3';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -73,6 +75,12 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     })();
     function saveGlobalPrefs() {
         try { storageSet(GLOBAL_PREFS_KEY, Object.assign({}, globalPrefs)); } catch (e) { }
+    }
+
+    // 悬浮球显隐（全局偏好，跨网站共享）：不爱看悬浮球的用户一次关掉，处处清净；
+    // 关掉后的入口统一收进脚本管理器菜单（隐藏/显示悬浮球、打开配置面板）。
+    function isDockHidden() {
+        return globalPrefs.hideDock === true;
     }
 
     // 历史记录（最近悬停看过的图片；只存本机 GM 存储，不上传）
@@ -234,7 +242,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '尺寸按每张图自动算，尽量用满屏幕': 'Size is computed per image to fill the screen',
         '每张图不一样': 'Varies per image',
         '固定倍数': 'Fixed scale',
-        '始终按你设的倍率，每次大小都一样': 'Always uses your fixed scale — same size every time',
+        '始终按你设的倍率，超出屏幕也不缩': 'Always uses your fixed scale — even past the screen edge',
+        '固定倍数按你设的倍率出图，可能超出屏幕；这些档位只在「智能自适应」下生效。': 'Fixed scale uses your multiplier and may overflow the screen; these presets apply to Adaptive only.',
+        '固定倍数已超出屏幕，滚轮缩小可看全图': 'Fixed scale overflows the screen — scroll down to see the whole image',
+        '固定倍数已超出屏幕：滚轮上下移动，Shift + 滚轮左右移动': 'Fixed scale overflows the screen — wheel to pan vertically, Shift + wheel horizontally',
+        '图片超出屏幕，Shift + 滚轮左右移动': 'Image overflows the screen — Shift + wheel to pan horizontally',
+        '滚动滚轮缩放图片': 'Scroll to zoom the preview',
+        '图片超出屏幕，滚动滚轮查看其余部分': 'Image is larger than the screen — scroll to see the rest',
         '每张图都一样': 'Same for every image',
         '大图能有多大': 'How big it can get',
         '方块大小就是大图大小': 'Block size = preview size',
@@ -291,6 +305,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '这些设置只在「固定倍数」模式下生效': 'These settings only apply in fixed-scale mode',
         '模式，下面 5 项不生效。': 'mode, so the 5 settings below are inactive.',
         '放大倍数': 'Zoom factor',
+        '按图片在当前页面显示的大小计算倍率。': 'The factor applies to the image size currently shown on the page.',
+        '倍率按图片在当前页面的显示大小算；同一张图在缩略图页和大图页，放大结果会不一样。': 'The factor uses the image size currently shown on the page, so the same image can look different on a thumbnail page and a full-size page.',
         '大图最大宽度': 'Max width',
         '大图最大高度': 'Max height',
         // —— 键位 ——
@@ -431,15 +447,20 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         // —— 首次介绍面板 / 使用说明 / 更新说明 ——
         'HoverVista · 设置只保存在本机': 'HoverVista · settings are stored locally only',
         '欢迎使用': 'Welcome',
+        '欢迎使用悬景': 'Welcome to HoverVista',
         '知道了': 'Got it',
-        '知道了，开始使用': 'Got it, let’s go',
-        '装好就能用：把鼠标停在网页图片上，稍停一下，大图自动弹出。不用点击，也不用离开当前页面。': 'Ready to use: rest the cursor on an image and the preview pops up. No clicking, no leaving the page.',
+        '开始看图': 'Start viewing',
+        '· 鼠标停一下就放大': '· Hover to zoom',
+        '装好就能用：把鼠标停在网页图片上，稍停一下，大图自动弹出；移开鼠标就收起。不用点击，也不会离开当前页面。': 'Ready to use: rest the cursor on an image and the preview pops up; move away and it collapses. No clicking, no leaving the page.',
         '想换放大后的观感与位置：去「显示与样式」调放大模式与显示位置。': 'To change how the preview looks or sits: open “Display” and adjust zoom mode and placement.',
         '站首页不想启用：在「总览」开「主页不启用」，内容页不受影响。': 'Do not want it on homepages? Turn on “Homepage only” exclusion in “Overview”; inner pages keep working.',
-        '❓ 图没反应？三步排查': '❓ No response? Three checks',
-        '① 看右下角悬浮球是否已开启；② 太小的图（图标、按钮）会被自动跳过，属正常；③ 只有个别网站不行？打开设置用「帮我找大图」点一下那张图，按提示加条规则，再刷新页面即可。': '① Check the floating ball at the bottom-right; ② tiny images (icons, buttons) are skipped by design; ③ if only one site fails, open settings, use “Find a larger image”, click that image and add a rule, then refresh.',
-        '⌨️ 常用快捷键（预览显示时按）': '⌨️ Common shortcuts (while the preview is shown)',
-        '悬停图片 → 自动放大；移开鼠标即收起。预览时滚轮可缩放，图集页面用 ← → 翻页，按 z 可把整组图打包下载。右下角悬浮球随时开关本站功能。': 'Hover an image → it zooms; move away → it collapses. Use the wheel to zoom, ← → to flip through a gallery, and z to download the whole set as a ZIP. The floating ball toggles this site anytime.',
+        '① 先试一下': '① Try it',
+        '停在图片上 → 弹出大图；移开 → 收起。滚轮放大缩小，按 Esc 关闭。': 'Rest on an image → the preview appears; move away → it collapses. Scroll to zoom, press Esc to close.',
+        '② 右下角的小圆球': '② The small ball at the bottom-right',
+        '放大镜按钮开关本站放大；旁边的小齿轮打开设置面板。': 'The magnifier toggles zoom on this site; the gear beside it opens settings.',
+        '③ 没反应？先看这两点': '③ No response? Two things to check',
+        '放大镜按钮是不是关着；图标、按钮这类小图会自动跳过，属正常。只有某个网站不行，再打开「站点适配」，点一下那张图，按提示加条规则。': 'Is the magnifier turned off? Icons and buttons are skipped by design. If only one site fails, open “Site fit”, click that image and add a rule as prompted.',
+        '更多用法和快捷键，在面板的「使用说明」里。': 'More usage tips and shortcuts are under “Guide” in the panel.',
         '本次更新：': 'What’s new:',
         '全新配置面板': 'All-new settings panel',
         '视频悬停预览': 'Video hover preview',
@@ -476,9 +497,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '防盗链图片自动绕过；智能高清升级按需选档，省流量。': 'Hotlink-protected images are bypassed; HD upgrade picks a tier on demand to save bandwidth.',
         '——去「站点适配」点一下那张图，加条规则即可。': '— open “Site fit”, click that image and add a rule.',
         '：规则导出后自动填好 Issue 内容。': ': the export fills the issue form for you.',
-        '随时开/关本站放大，也能打开设置面板。': 'Toggle zoom for this site anytime, or open the settings panel.',
+        '随时开/关本站放大，也能打开设置面板；隐藏后可从脚本菜单恢复。': 'Toggle zoom for this site anytime, or open the settings panel; if hidden, restore it from the script menu.',
         '很多站的缩略图自带更大的原图，脚本会': 'Many sites ship a larger original behind the thumbnail — the script will',
-        '关掉后，滚轮恢复为上下平移。': 'When off, the wheel scrolls the page instead.',
+        '关掉后，滚轮恢复为上下平移；按住 Shift 滚轮可左右平移。': 'When off, the wheel pans vertically; hold Shift and scroll to pan horizontally.',
         '——每个网站一套，互不干扰。': '— one set per site, fully independent.',
         '整组打包成 ZIP 下载 ·': 'download the whole set as a ZIP ·',
         '低分辨率图高倍放大不再出现': 'Low-resolution images no longer break down when zoomed',
@@ -488,6 +509,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '旋转 / 翻转后外壳框': 'The hull frame after rotate / flip',
         '，停留片刻即放大预览；': ', rest a moment and the preview appears;',
         '缩放（或上下平移），': 'zoom (or scroll),',
+        '鼠标悬停任意图片，停留片刻即放大预览；滚轮缩放，关掉滚轮缩放后上下平移、按住 Shift 左右平移。': 'Hover any image — the preview appears after a moment; scroll to zoom. With wheel zoom off, scroll to pan vertically and hold Shift to pan horizontally.',
         '一键提交规则到官方': 'Submit a rule to the project',
         '不再被站点样式染色': 'No longer stained by site styles',
         '🔒 规则包已验签': '🔒 Rule pack verified',
@@ -612,6 +634,27 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
+        // —— 5.9.3 更新说明 / 更新弹窗 ——
+        '固定倍数不再被压回来': 'Fixed scale stays put',
+        '—— 设 2× / 3× 就按这个倍数出图，超出屏幕也不缩；提示会告诉你怎么用滚轮看全。': '— 2× / 3× now stays at that size even past the screen edge; the hint tells you how to scroll to see it all.',
+        '右下角可以收起来了': 'The floating ball can be hidden',
+        '—— 脚本菜单里能隐藏 / 显示悬浮球，也能直接打开设置面板。': '— hide / show the floating ball or open the settings panel from the script menu.',
+        '几个小毛病一起修了': 'A few rough edges fixed',
+        '—— 手机面板顶部不挤了；第一次装只弹一个介绍；640 宽视频能预览；英文界面的「未加载」修了。': '— the mobile panel header no longer crowds; first install shows one intro only; 640px videos preview; the leftover “Not loaded” in the English UI is fixed.',
+        // —— 5.9.3 使用说明（更新说明 tab）——
+        '本次更新：脚本菜单入口、固定倍数修复、超屏提示与信息栏、6 项走查修正。': 'This update: script menu entry, fixed-scale fix, oversize hints & info bar, and six walkthrough fixes.',
+        '新功能与修复': 'New & fixed',
+        '走查修正': 'Walkthrough fixes',
+        '🧰 脚本菜单入口：菜单里可以隐藏 / 显示悬浮球，或直接打开配置面板；隐藏状态所有网站共用，刷新后保持。': '🧰 Script menu entry: hide / show the floating ball or open the settings panel from the menu; the hidden state is shared across sites and survives reloads.',
+        '🐛 固定倍数修复：图片加载完不再按屏幕重新校正，固定倍数只认你设的倍率，超出屏幕也不缩；小图仍按「小图预览宽度 / 高度」出图。': '🐛 Fixed-scale fix: the preview is no longer re-fitted to the screen after loading; it uses only your multiplier and may overflow the screen. Small images still follow the small-image width / height presets.',
+        '💡 超屏提示：会说明「为什么这么大、怎么看全」；信息栏钉在屏幕底部，尺寸 / 来源 / 图说始终可见。': '💡 Oversize hint: explains why it is this big and how to see it all; the info bar pins to the bottom of the screen so size / source / caption stay visible.',
+        '💡 固定模式下「大图能有多大」档位置灰，并注明只对智能自适应生效，避免调了没反应。': '💡 In fixed mode the “How big it can get” presets are greyed out with a note that they apply to Adaptive only, so nobody wonders why changing them does nothing.',
+        '🖱️ 关掉滚轮缩放后，按住 Shift 滚动可左右移动超宽预览。': '🖱️ With wheel zoom off, hold Shift and scroll to pan a too-wide preview left and right.',
+        '📱 手机面板顶部：390 宽下域名不再竖排，品牌、保存状态和关闭按钮留在第一行。': '📱 Mobile panel header: at 390px the domain no longer stacks vertically; the brand, saved state and close button stay on the first row.',
+        '🎈 首装弹窗：第一次装只弹介绍，不再紧跟更新说明；介绍文案也精简成「先试、右下角小圆球、没反应看两点」。': '🎈 First-run popup: a fresh install shows only the intro, with no update notice right after; the intro is now just “try it, the floating ball, two checks if nothing happens”.',
+        '🎬 视频：640 宽 + 1px 边框不再被误判成大播放器，能正常预览。': '🎬 Video: a 640px video with a 1px border is no longer mistaken for a large player and previews normally.',
+        '🇬🇧 英文界面：云端规则包状态显示 Not loaded，参数提示气泡也跟随中英切换。': '🇬🇧 English UI: the cloud rule pack shows “Not loaded”, and parameter tooltips follow the language too.',
+        '🖼️ 坏图：404 等加载失败的图最多等 4 秒自动收起，不再留空白预览壳。': '🖼️ Broken images: a 404 or failed image is dismissed after at most 4 seconds, with no blank preview shell left behind.',
         // —— 5.9.2 使用说明 tab ——
         '键盘也能开关：按一下快捷键（默认 ': 'Keyboard toggle: press ',
         '）即可启用 / 停用本站放大，等价于点控制球。': ' to enable / disable zoom on this site — same as the floating ball.',
@@ -641,7 +684,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         [/^总开关快捷键已设为「(.+)」$/, (m) => 'Master switch shortcut set to ' + m[1]],
         [/^已开启「按一下才触发」：翻页前先按一下 (.+)$/, (m) => '“Press-to-trigger” is on: press ' + m[1] + ' first to page']
     ];
-    const I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'alt'];
+    const I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'alt', 'data-tip'];
 
     // ★ 译文只在**英文界面**生效：中文界面一律返回原文。
     //   这条判断必须放在 trText 内部（而不是只放在 applyI18nDeep 里）——
@@ -680,7 +723,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         });
         const els = [];
         if (root.nodeType === 1) els.push(root);
-        if (root.querySelectorAll) root.querySelectorAll('[title],[placeholder],[aria-label],[alt]').forEach(function (e) { els.push(e); });
+        if (root.querySelectorAll) root.querySelectorAll('[title],[placeholder],[aria-label],[alt],[data-tip]').forEach(function (e) { els.push(e); });
         els.forEach(function (el) {
             I18N_ATTRS.forEach(function (a) {
                 const v = el.getAttribute && el.getAttribute(a);
@@ -705,7 +748,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (n.__hvI18nOrig != null) { n.nodeValue = n.__hvI18nOrig; delete n.__hvI18nOrig; delete n.__hvI18n; }
         }
         const els = [root];
-        root.querySelectorAll('[title],[placeholder],[aria-label],[alt]').forEach(function (e) { els.push(e); });
+        root.querySelectorAll('[title],[placeholder],[aria-label],[alt],[data-tip]').forEach(function (e) { els.push(e); });
         els.forEach(function (el) {
             const o = el.__hvI18nAttrOrig;
             if (!o) return;
@@ -2683,13 +2726,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 if (box && box.classList.contains('image-zoom-container') && activeInst && activeInst.wheelZoom) {
                     const currentZoom = Number.isFinite(activeInst.currentZoom) ? activeInst.currentZoom : 1;
                     const visualW = parseFloat(imgEl.style.width) || box.clientWidth || w;
-                    // 必须按「裁剪后」比例 cw/ch 重算容器与图片尺寸，并等比收进可用空间（不超视口，信息栏高度一并预留）。
+                    // 必须按「裁剪后」比例 cw/ch 重算容器与图片尺寸；自适应模式再等比收进可用空间（不超视口，信息栏高度一并预留）。
+                    // 固定倍数不收缩：裁剪只改比例，不改用户设定的倍率。
                     const scale = Math.max(0.01, visualW / Math.max(1, w));
                     const availW = Math.max(160, window.innerWidth - 60);
                     const availH = Math.max(160, window.innerHeight - 60 - capbarReserve());
                     let nw = Math.max(1, Math.round(cw * scale));
                     let nh = Math.max(1, Math.round(ch * scale));
-                    const kFit = Math.min(1, availW / nw, availH / nh);
+                    const kFit = config.zoomMode === 'fixed' ? 1 : Math.min(1, availW / nw, availH / nh);
                     if (kFit < 1) { nw = Math.max(1, Math.round(nw * kFit)); nh = Math.max(1, Math.round(nh * kFit)); }
                     activeInst.zoomBaseW = Math.max(1, nw / currentZoom);
                     activeInst.zoomBaseH = Math.max(1, nh / currentZoom);
@@ -3153,6 +3197,38 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 if (bar) bar.style.opacity = box.classList.contains('hv-nocap') ? '0' : '1';
             }
             updateCaption(inst, box, bar);
+            syncCapbarPin(inst);
+        } catch (e) { }
+    }
+
+    // ★ 信息栏钉底：固定倍数允许大图超出屏幕，原来跟在图下方的信息栏会一起跑出屏幕。
+    //   一旦预览超出视口，就把信息栏改钉到屏幕底部中间，随时能看到尺寸/来源/图说。
+    //   （容器带 transform，position:fixed 会以容器为参照，所以这里用「换算成容器内坐标」的办法）
+    function syncCapbarPin(inst) {
+        try {
+            const c = inst && inst.container;
+            if (!c || !c.isConnected) return;
+            const bar = c.querySelector('.hv-capbar');
+            if (!bar) return;
+            // 旋转/翻转时信息栏本来就是隐藏的，不做换算
+            const rot = ((Number(inst.rotation) || 0) % 360 + 360) % 360;
+            if (rot || inst.flipH || inst.flipV) return;
+            const rect = c.getBoundingClientRect();
+            const vw = window.innerWidth, vh = window.innerHeight;
+            const over = rect.bottom > vh + 2 || rect.top < -2 || rect.right > vw + 2 || rect.left < -2;
+            if (!over) {
+                bar.style.top = ''; bar.style.left = ''; bar.style.right = ''; bar.style.width = '';
+                bar.style.transform = ''; bar.style.boxSizing = '';
+                return;
+            }
+            // 先定宽度（图说可能换行、高度会变），再按真实高度算纵向位置
+            bar.style.boxSizing = 'border-box';
+            bar.style.left = 'calc(50% - ' + Math.round(inst.panX || 0) + 'px)';
+            bar.style.right = 'auto';
+            bar.style.width = Math.min(560, vw - 24) + 'px';
+            bar.style.transform = 'translateX(-50%)';
+            const bh = bar.offsetHeight || 40;
+            bar.style.top = Math.round(vh - 12 - bh - rect.top) + 'px';
         } catch (e) { }
     }
 
@@ -3634,6 +3710,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const S = Object.freeze({ IDLE:'IDLE', PENDING:'PENDING', SHOWING:'SHOWING', ACTIVE:'ACTIVE', FADING:'FADING' });
         let state = S.IDLE;
         let instance = null;      // 唯一活实例
+        let oversizeHintShown = false;   // 固定倍数超屏说明每次开页只提示一次，避免每张图都弹
         let generation = 0;       // 代际计数：每次目标变化/离开/切换 +1，旧异步任务据此丢弃
         let currentAbort = null;  // 当前在途媒体加载的取消控制器（leave/switch 时 abort）
         let pendingImg = null;    // PENDING 中等待的图
@@ -4082,20 +4159,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     const targetW = Math.max(config.smallImgWidth, rect.width * effScale);
                     const targetH = Math.max(config.smallImgHeight, rect.height * effScale);
                     const fit = Math.min(targetW / rect.width, targetH / rect.height);
-                    const caps = stepCaps();
-                    boxW = Math.min(Math.round(rect.width * fit), caps.w);
-                    boxH = Math.min(Math.round(rect.height * fit), caps.h);
+                    boxW = Math.round(rect.width * fit);
+                    boxH = Math.round(rect.height * fit);
                 } else {
                     const effScale = Math.max(config.scale || 1, config.minScale || 1);
                     boxW = Math.round(rect.width * effScale);
                     boxH = Math.round(rect.height * effScale);
-                    // ★ 按档位上限限制（跟随视口档宽度不设限；小视口下四档才有区分，见 stepCaps）
-                    const caps = stepCaps();
-                    if (boxW > caps.w || boxH > caps.h) {
-                        const fit = Math.min(caps.w / boxW, caps.h / boxH);
-                        boxW = Math.round(boxW * fit);
-                        boxH = Math.round(boxH * fit);
-                    }
+                    // ★ 固定倍数：只按「用户设的倍数」出图，允许一次放大就超出屏幕（屏幕限制只管自适应模式）。
+                    //   想看得更全，用滚轮缩小；这是产品语义，不要在这里加视口上限。
                 }
                 // wheel 缩放模式建立独立缩放坐标系：
                 // zoom=1 的宽度等于原缩略图渲染宽度，高度严格按实际图片比例推导。
@@ -4278,7 +4349,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         }
                         // ★ 兜底：滚轮模式下高清图/大比例图加载后，仍须遵守「自适应初始放大不超视口」语义。
                         //   无黑边竖图不会触发 cropBlackBars 的 kFit，这里统一把初始盒收进可用空间（含 capbar 预留）。
-                        {
+                        //   固定倍数不走这一步：那个模式就是允许一次放大就超出屏幕（要看全用滚轮缩小）。
+                        if (config.zoomMode !== 'fixed') {
                             const capRes = capbarReserve();
                             const follow = (sizeStepIndex() === 3);
                             // ★ 跟随视口档：宽度基本不设限（仅在极端横图超过视口宽时兜底），纵向用「页面高度 − 信息栏」；
@@ -4341,16 +4413,21 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     cropBlackBars(zoomedImg);
                     updateImageInfo(inst);
                     // 信息栏构建完成后再校正一次尺寸：用实际信息栏高度重算可用高度并等比校正；仅「初始未缩放」时生效，不干扰滚轮。
+                    // 固定倍数不参与校正：它的尺寸只认倍数，超出屏幕是预期行为。
                     try {
-                        if (inst.wheelZoom && Math.abs(Number(inst.currentZoom) - Number(inst.initialZoom)) < 0.001) {
+                        if (config.zoomMode !== 'fixed' && inst.wheelZoom && Math.abs(Number(inst.currentZoom) - Number(inst.initialZoom)) < 0.001) {
                             // ★ 必须用 stepCaps() 按档位取框（此时 capbarReserve() 已能拿到实际信息栏高度）；
                             //   若对所有档统一用「视口−边距−信息栏」，小/中/大三档会被一起放大到同一上限 → 档位被抹平。
                             const caps2 = stepCaps();
                             const availW2 = caps2.w, availH2 = caps2.h;
                             const curW = inst.container.offsetWidth, curH = inst.container.offsetHeight;
                             if (curW > 0 && curH > 0) {
-                                const k2 = Math.min(availW2 / curW, availH2 / curH);
-                                if (Math.abs(k2 - 1) > 0.01) {
+                                // ★ 只许「收缩」，不许「放大」：这一步的职责是信息栏撑高后把超出可用区的初始盒收回来。
+                                //   早先无条件按 caps 等比缩放（k2 可 > 1），会把固定倍数的盒子撑到档位上限 ——
+                                //   真实站点（默认开滚轮）上固定 2× 因此与智能自适应得到一模一样的尺寸，
+                                //   表现为「切到固定倍数没生效」（issue #8）。
+                                const k2 = Math.min(1, availW2 / curW, availH2 / curH);
+                                if (k2 < 0.99) {
                                     const nw = Math.max(1, Math.round(curW * k2));
                                     const nh = Math.max(1, Math.round(curH * k2));
                                     inst.container.style.setProperty('width', nw + 'px', 'important');
@@ -4383,9 +4460,27 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     // ★ 防盗链绕过兜底：URL 无尺寸指令（无升级候选）且尚未用脚本身份抓取过时，
                     //   原图直连失败就直接用 GM 身份重新抓取（带 referer 被 403 的典型防盗链场景）。
                     if (hdCandidates.length === 0 && !zoomedImg.__zoomBlobUrl) {
+                        // ★ 源图已经明确加载失败（complete 且 0×0）时，GM 抓取只给 4 秒机会：
+                        //   正常防盗链救图通常 1 秒内就有结果；万一脚本管理器迟迟不回调，
+                        //   也不要把空白预览壳挂到 15 秒超时，4 秒后直接按失败收起重试。
+                        const alreadyBroken = !!(inst.sourceImg && inst.sourceImg.complete &&
+                            !(inst.sourceImg.naturalWidth > 0 && inst.sourceImg.naturalHeight > 0));
+                        let gmTimer = null;
+                        if (alreadyBroken) {
+                            gmTimer = setTimeout(() => {
+                                if (inst.generation !== generation || instance !== inst) return;
+                                FSM.dispatch('ERROR', inst);
+                            }, 4000);
+                        }
                         gmFetchBlobUrl(fallbackSrc)
-                            .then((blobUrl) => applyHiRes(fallbackSrc, blobUrl))
-                            .catch(() => { FSM.dispatch('ERROR', inst); });
+                            .then((blobUrl) => {
+                                if (gmTimer) clearTimeout(gmTimer);
+                                applyHiRes(fallbackSrc, blobUrl);
+                            })
+                            .catch(() => {
+                                if (gmTimer) clearTimeout(gmTimer);
+                                FSM.dispatch('ERROR', inst);
+                            });
                         return;
                     }
                     FSM.dispatch('ERROR', inst);
@@ -4545,10 +4640,29 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 recordHistory(inst);
                 // ★ 反馈截图：留一份小尺寸快照（仅本地，供面板「反馈问题」附带）
                 capturePreviewShot(inst);
-                // 图片超出视口时提示当前滚轮操作（1200ms 后自动消失，避免遮挡）
-                if (inst.container.offsetHeight > window.innerHeight && !inst.toastShown) {
+                // 图片超出视口时提示当前滚轮操作（自动消失，避免遮挡）
+                // ★ 固定倍数按倍率出图、允许超出屏幕，必须把「为什么这么大 + 怎么看全」说清楚；
+                //   否则用户会以为又没生效或者样式坏了。
+                const overW = inst.container.offsetWidth > window.innerWidth + 1;
+                const overH = inst.container.offsetHeight > window.innerHeight + 1;
+                if ((overW || overH) && !inst.toastShown) {
                     inst.toastShown = true;
-                    showToast(config.wheelZoom ? '滚动滚轮缩放图片' : '图片超出屏幕，滚动滚轮查看其余部分', 800);
+                    const fixedMode = config.zoomMode === 'fixed';
+                    // 固定倍数用户多半是有意设的倍率：详细说明每次开页只说一遍，不逐图打扰。
+                    if (!fixedMode || !oversizeHintShown) {
+                        if (fixedMode) oversizeHintShown = true;
+                        let msg;
+                        if (fixedMode) {
+                            msg = config.wheelZoom
+                                ? '固定倍数已超出屏幕，滚轮缩小可看全图'
+                                : '固定倍数已超出屏幕：滚轮上下移动，Shift + 滚轮左右移动';
+                        } else if (config.wheelZoom) {
+                            msg = '滚动滚轮缩放图片';
+                        } else {
+                            msg = overH ? '图片超出屏幕，滚动滚轮查看其余部分' : '图片超出屏幕，Shift + 滚轮左右移动';
+                        }
+                        showToast(msg, 1100);
+                    }
                 }
                 state = S.ACTIVE;
                 // ★ 预览真正显示 = 这次许可**当场用掉**（闸门重新关上）：一次按键只放行「一次显示」，
@@ -4671,6 +4785,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     if (bar) bar.style.opacity = hideCap ? '0' : '1';
                 } catch (e) { }
                 // 不在这里 clamp 锚点：滚轮放大后允许超出视口 + 平移查看；收拢只发生在 createInstance 与高清换图重算尺寸后。
+                inst.panX = 0;
                 inst.panY = 0;
 
                 im.style.setProperty('width', iw + 'px', 'important');
@@ -4714,6 +4829,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         hull.style.setProperty('bottom', 'auto', 'important');
                     }
                 } catch (e) { }
+                // 尺寸变了，信息栏可能要改钉到屏幕底部（超出屏幕时仍可见）
+                syncCapbarPin(inst);
                 return true;
             },
             // 乘法步进缩放（键盘 +/- 与滚轮共用同一条路径）
@@ -4878,13 +4995,29 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             pan(e) {
                 if (!instance) return;
                 const c = instance.container, im = instance.imgEl;
+                const horizontal = !!e.shiftKey;
                 const move = e.deltaY > 0 ? -config.scrollSpeed : config.scrollSpeed;
+                // ★ Shift + 滚轮：左右移动。固定倍数常把超宽图顶出屏幕左右边界，
+                //   关掉「滚轮缩放」后原来的滚轮只能上下，超宽部分永远看不到。
+                if (horizontal) {
+                    const overX = c.offsetWidth - window.innerWidth;
+                    if (overX > 0) {
+                        const limit = overX / 2; // 居中定位下，左右各溢出 overX/2
+                        let x = (instance.panX || 0) + move;
+                        x = Math.max(-limit, Math.min(limit, x));
+                        instance.panX = x;
+                        c.style.transform = buildPanTransform(instance, x, instance.panY || 0);
+                        syncCapbarPin(instance);
+                    }
+                    return;
+                }
                 // 情况1：img 超出容器 → 容器内平移 img
                 const imgOverflow = im.offsetHeight - c.clientHeight;
                 if (imgOverflow > 0) {
                     const minTop = Math.min(0, -imgOverflow);
                     const cur = parseFloat(im.style.top) || 0;
                     im.style.top = Math.max(minTop, Math.min(0, cur + move)) + 'px';
+                    syncCapbarPin(instance);
                     return;
                 }
                 // 情况2：容器超出视口 → 整体平移容器，查看溢出部分
@@ -4894,10 +5027,21 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     let cur = (instance.panY || 0) + move;
                     cur = Math.max(-limit, Math.min(limit, cur));
                     instance.panY = cur;
-                    c.style.transform = `translate(-50%, calc(-50% + ${cur}px))`;
+                    c.style.transform = buildPanTransform(instance, instance.panX || 0, cur);
+                    syncCapbarPin(instance);
                 }
             }
         };
+
+        // 平移时保留旋转/翻转，避免一滚轮就把用户转好的方向打回原样。
+        function buildPanTransform(inst, x, y) {
+            const rot = ((Number(inst.rotation) || 0) % 360 + 360) % 360;
+            const tf = ['translate(calc(-50% + ' + (x || 0) + 'px), calc(-50% + ' + (y || 0) + 'px))'];
+            if (rot) tf.push('rotate(' + rot + 'deg)');
+            if (inst.flipH) tf.push('scaleX(-1)');
+            if (inst.flipV) tf.push('scaleY(-1)');
+            return tf.join(' ');
+        }
 
         const FSM = {
             get state() { return state; },
@@ -5331,7 +5475,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             for (let j = 0; j < vs.length; j++) {
                 const v = vs[j];
                 if (v.closest && v.closest('.hv-video-preview')) continue;          // 我们自己的容器
-                if (v.getBoundingClientRect().width > SMALL_VIDEO_MAX_W) continue;  // 站点主播放器不碰
+                if ((v.clientWidth || v.getBoundingClientRect().width) > SMALL_VIDEO_MAX_W) continue;  // 站点主播放器不碰（按内容宽度，别被 1px 边框误伤）
                 if (!v.paused && !v.muted && v.volume > 0) continue;                // 用户正在有声观看：不打扰
                 if (!videoSrc(v)) continue;
                 const d = Number(v.duration);
@@ -5365,7 +5509,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (v) {
                 const r = v.getBoundingClientRect();
                 if (r.width < 120 || r.height < 80) return null;
-                if (r.width > SMALL_VIDEO_MAX_W) return null;                       // 站点主播放器：不接管
+                if ((v.clientWidth || r.width) > SMALL_VIDEO_MAX_W) return null;     // 站点主播放器：不接管（按内容宽度）
                 if (!v.paused && !v.muted && v.volume > 0) return null;              // 用户正在有声观看：不打扰
                 const src = videoSrc(v);
                 if (!src) return null;
@@ -6628,6 +6772,7 @@ const bilibiliVolumeModule = (function() {
                 .izn-mode .pd{display:block;font-size:11px;color:var(--iz-tx-muted);line-height:1.5;margin-top:2px}
                 /* ===== 预览尺寸：用方块大小直接表达「大图能有多大」===== */
                 .izn-size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+                .izn-fixed-note{box-sizing:border-box;margin-top:10px;padding:8px 10px;border-radius:9px;background:var(--iz-blue-tint);font-size:12px;line-height:1.65;color:var(--iz-tx-2)}
                 .izn-size{border:1.5px solid var(--iz-bd-2);border-radius:var(--iz-r-sm);background:var(--iz-bg-3);padding:8px 6px 6px;
                   cursor:pointer;font-family:inherit;transition:.18s cubic-bezier(.16,1,.3,1)}
                 .izn-size:hover{border-color:var(--iz-accent-line);transform:translateY(-1.5px)}
@@ -6697,10 +6842,21 @@ const bilibiliVolumeModule = (function() {
                 .iz-intro-item-title{font-size:14px;font-weight:600;color:var(--iz-tx-2);margin-bottom:5px;display:flex;align-items:center;gap:7px}
                 .iz-intro-item-text{font-size:12.5px;line-height:1.75;color:var(--iz-tx-muted)}
                 .iz-intro-footer{padding:14px 28px 20px 28px;border-top:1px solid var(--iz-bd-1);display:flex;justify-content:flex-end;align-items:center;flex-shrink:0;background-color:var(--iz-bg-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+                .iz-intro-more{margin-top:14px;text-align:center;font-size:12px;line-height:1.65;color:var(--iz-tx-muted)}
                 .iz-intro-ok{min-width:118px}
                 @media (max-width:600px){#izIntroPanel{border-radius:var(--iz-r-lg);max-height:95vh}.iz-intro-scroll{padding:0 18px 16px}.iz-intro-footer{padding:12px 18px 16px}.iz-intro-ok{width:100%}}
                 @media (max-width:600px){#izUpdateNotice{top:12px;right:12px;width:calc(100vw - 24px);border-radius:var(--iz-r-lg)}}
                 @media (max-width:600px){#izConfigPanel{border-radius:var(--iz-r-lg);max-height:95vh}.iz-panel-scroll{padding:0 18px 8px 18px}.iz-panel-header{padding:16px 18px 0 18px}.iz-panel-footer{padding:12px 18px 16px 18px;flex-wrap:wrap;gap:10px}.iz-row{flex-direction:column;align-items:stretch;gap:6px}.iz-param-grid{grid-template-columns:1fr}.iz-param-sections{grid-template-columns:1fr}.iz-top-grid{grid-template-columns:1fr}.iz-switch-grid{grid-template-columns:1fr}.iz-panel-title{font-size:17px}.iz-panel-icon{width:34px;height:34px;font-size:17px}}
+                @media (max-width:600px){
+                  /* 小屏顶部：品牌和状态留第一行，域名单独占第二行，避免被挤成竖排 */
+                  .izn-top{flex-wrap:wrap;gap:7px 8px;padding:11px 16px 10px}
+                  .izn-brand{flex:1 1 auto;min-width:0}
+                  .izn-name{overflow:hidden;text-overflow:ellipsis}
+                  .izn-saved{order:3;margin-left:auto;font-size:10.5px;gap:4px}
+                  .iz-close-btn{order:4;width:32px;height:32px;font-size:16px}
+                  .izn-scope{order:5;flex:1 1 100%;max-width:100%;padding:3px 9px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                  .izn-scope b{max-width:none;overflow:hidden;text-overflow:ellipsis}
+                }
                 @media (prefers-reduced-motion:reduce){
                   #izConfigPanel,#izIntroPanel,#izUpdateNotice,#izModalOverlay,#izIntroOverlay,.iz-toggle,.iz-toggle .iz-knob,.iz-collapse-body,.iz-collapse-header .iz-arrow,.iz-switch-card,.iz-btn-sm,.iz-btn-primary-solid{animation:none!important;transition:none!important}
                   .iz-panel-scroll{scroll-behavior:auto}
@@ -6941,6 +7097,60 @@ const bilibiliVolumeModule = (function() {
 
     // ★ Dock 悬浮控制区
 
+    // 悬浮球显隐：菜单切换后立即生效（无需刷新），状态存全局偏好、所有网站共用。
+    function applyDockVisibility() {
+        if (!IS_TOP) return;
+        if (isDockHidden()) {
+            [dockZone, dockTip, settingsTip].forEach(function (el) {
+                if (el && el.parentNode) el.parentNode.removeChild(el);
+            });
+            dockZone = null; toggleButton = null; gearButton = null; dockTip = null; settingsTip = null;
+            return;
+        }
+        if (!dockZone) createDockButton();
+    }
+
+    function setDockHidden(hidden) {
+        globalPrefs.hideDock = !!hidden;
+        saveGlobalPrefs();
+        applyDockVisibility();
+        refreshDockMenuCommand();
+        showToast(hidden
+            ? (isEnUI() ? 'Floating ball hidden — restore it from the script menu' : '悬浮球已隐藏，可从脚本菜单重新显示')
+            : (isEnUI() ? 'Floating ball shown' : '悬浮球已显示'));
+    }
+
+    // 脚本管理器菜单：标签随状态变化，需要先注销旧项再注册；
+    // 不支持注销的旧管理器只注册一次（宁可标签旧，也不堆出一排重复菜单）。
+    let dockMenuCommandId = null;
+    let dockMenuRegistered = false;
+    function refreshDockMenuCommand() {
+        if (typeof GM_registerMenuCommand !== 'function') return;
+        const canUnregister = typeof GM_unregisterMenuCommand === 'function';
+        if (dockMenuRegistered) {
+            if (dockMenuCommandId === null || !canUnregister) return;
+            try { GM_unregisterMenuCommand(dockMenuCommandId); } catch (e) { }
+            dockMenuCommandId = null;
+            dockMenuRegistered = false;
+        }
+        const zh = !isEnUI();
+        const label = isDockHidden()
+            ? (zh ? '显示悬浮球' : 'Show floating ball')
+            : (zh ? '隐藏悬浮球' : 'Hide floating ball');
+        try {
+            dockMenuCommandId = GM_registerMenuCommand(label, function () { setDockHidden(!isDockHidden()); });
+            dockMenuRegistered = true;
+        } catch (e) { }
+    }
+
+    function setupScriptMenu() {
+        if (typeof GM_registerMenuCommand !== 'function') return;
+        refreshDockMenuCommand();
+        try {
+            GM_registerMenuCommand(isEnUI() ? 'Open settings panel' : '打开配置面板', function () { toggleConfigPanel(); });
+        } catch (e) { }
+    }
+
     // ----- 配置面板 -----
     function updateButtonState() {
         if (!toggleButton) return;
@@ -7039,31 +7249,33 @@ const bilibiliVolumeModule = (function() {
                     <div class="iz-panel-header">
                         <div class="iz-panel-header-left">
                             <div class="iz-panel-icon">🔍</div>
-                            <div class="iz-panel-title">欢迎使用<span>· 图片悬停放大</span></div>
+                            <div class="iz-panel-title">欢迎使用悬景<span>· 鼠标停一下就放大</span></div>
                         </div>
                         <button class="iz-close-btn" id="izIntroClose" title="关闭">✕</button>
                     </div>
                     <div class="iz-intro-scroll">
-                        <div class="iz-intro-lead">装好就能用：把鼠标停在网页图片上，稍停一下，大图自动弹出。不用点击，也不用离开当前页面。</div>
+                        <div class="iz-intro-lead">装好就能用：把鼠标停在网页图片上，稍停一下，大图自动弹出；移开鼠标就收起。不用点击，也不会离开当前页面。</div>
 
                         <div class="iz-intro-item">
-                            <div class="iz-intro-item-title">🖱️ 基本用法</div>
-                            <div class="iz-intro-item-text">悬停图片 → 自动放大；移开鼠标即收起。预览时滚轮可缩放，图集页面用 ← → 翻页，按 z 可把整组图打包下载。右下角悬浮球随时开关本站功能。</div>
+                            <div class="iz-intro-item-title">① 先试一下</div>
+                            <div class="iz-intro-item-text">停在图片上 → 弹出大图；移开 → 收起。滚轮放大缩小，按 Esc 关闭。</div>
                         </div>
 
                         <div class="iz-intro-item">
-                            <div class="iz-intro-item-title">⌨️ 常用快捷键（预览显示时按）</div>
-                            <div class="iz-intro-item-text">s 保存高清图 · c 复制图片地址 · r 旋转 · R 水平翻转 · f 全屏 · 0 重置大小 · Esc 关闭。都能在设置的「键位」里改成顺手的键。</div>
+                            <div class="iz-intro-item-title">② 右下角的小圆球</div>
+                            <div class="iz-intro-item-text">放大镜按钮开关本站放大；旁边的小齿轮打开设置面板。</div>
                         </div>
 
                         <div class="iz-intro-item">
-                            <div class="iz-intro-item-title">❓ 图没反应？三步排查</div>
-                            <div class="iz-intro-item-text">① 看右下角悬浮球是否已开启；② 太小的图（图标、按钮）会被自动跳过，属正常；③ 只有个别网站不行？打开设置用「帮我找大图」点一下那张图，按提示加条规则，再刷新页面即可。</div>
+                            <div class="iz-intro-item-title">③ 没反应？先看这两点</div>
+                            <div class="iz-intro-item-text">放大镜按钮是不是关着；图标、按钮这类小图会自动跳过，属正常。只有某个网站不行，再打开「站点适配」，点一下那张图，按提示加条规则。</div>
                         </div>
+
+                        <div class="iz-intro-more">更多用法和快捷键，在面板的「使用说明」里。</div>
 
                     </div>
                     <div class="iz-intro-footer">
-                        <button class="iz-btn-primary-solid iz-intro-ok" id="izIntroOk">知道了，开始使用</button>
+                        <button class="iz-btn-primary-solid iz-intro-ok" id="izIntroOk">开始看图</button>
                     </div>
                 </div>`;
             document.body.appendChild(overlay);
@@ -7118,8 +7330,8 @@ const bilibiliVolumeModule = (function() {
                     <div class="izn-hbody">
                         <div class="izn-htab on" data-tab="usage">
                             <div class="izn-hgroup"><h4>基本玩法</h4><ul>
-                                <li>鼠标<b>悬停任意图片</b>，停留片刻即放大预览；<b>滚轮</b>缩放（或上下平移），<b>拖拽</b>查看细节。</li>
-                                <li>页面右下角的<b>控制球</b>随时开/关本站放大，也能打开设置面板。</li>
+                                <li>鼠标悬停任意图片，停留片刻即放大预览；滚轮缩放，关掉滚轮缩放后上下平移、按住 Shift 左右平移。</li>
+                                <li>页面右下角的<b>控制球</b>随时开/关本站放大，也能打开设置面板；隐藏后可从脚本菜单恢复。</li>
                                 <li>键盘也能开关：按一下快捷键（默认 <kbd>g</kbd>）即可启用 / 停用本站放大，等价于点控制球。</li>
                                 <li>面板里的设置<b>只对当前网站生效</b>——每个网站一套，互不干扰。</li>
                             </ul></div>
@@ -7143,15 +7355,20 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：<b>按一下键才触发</b> · <b>悬浮预览总开关快捷键</b> · <b>同一设置多处可改</b> · <b>「一次一放」收紧</b>；另含英文提示修复。</p>
-                            <div class="izn-hgroup"><h4>新功能</h4><ul>
-                                <li><b>按一下键才触发</b>：开启后悬停不再自动放大 —— 按一下触发键（默认 h）给一次「可放大」许可，移到图片上才弹出；许可用完要再按一下。适合图片密集、容易误触发的页面，也可当作「手动确认」模式。</li>
-                                <li><b>悬浮预览总开关快捷键</b>：默认 g，按一下启用 / 停用本站的悬停放大（等价于点面板总开关或右下角控制球）；可改绑，输入框内不触发。</li>
-                                <li><b>同一设置多处可改</b>：总开关快捷键就放在「启用图片放大」卡片里；「触发与交互」区也有一份「触发方式」；两项快捷键同时并进「键位」区（共 15 项）—— 在哪一处改都一样。</li>
+                            <p class="izn-hnew">本次更新：脚本菜单入口、固定倍数修复、超屏提示与信息栏、6 项走查修正。</p>
+                            <div class="izn-hgroup"><h4>新功能与修复</h4><ul>
+                                <li>🧰 脚本菜单入口：菜单里可以隐藏 / 显示悬浮球，或直接打开配置面板；隐藏状态所有网站共用，刷新后保持。</li>
+                                <li>🐛 固定倍数修复：图片加载完不再按屏幕重新校正，固定倍数只认你设的倍率，超出屏幕也不缩；小图仍按「小图预览宽度 / 高度」出图。</li>
+                                <li>💡 超屏提示：会说明「为什么这么大、怎么看全」；信息栏钉在屏幕底部，尺寸 / 来源 / 图说始终可见。</li>
+                                <li>💡 固定模式下「大图能有多大」档位置灰，并注明只对智能自适应生效，避免调了没反应。</li>
+                                <li>🖱️ 关掉滚轮缩放后，按住 Shift 滚动可左右移动超宽预览。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>修复与优化</h4><ul>
-                                <li><b>「一次一放」收紧</b>：一次按键只放行一次显示 —— 预览弹出后移到别的图不再自动弹，图集翻页也要重新按一下（会给出提示）。</li>
-                                <li><b>英文提示修复</b>：英文界面下少数提示仍显示中文，已修。</li>
+                            <div class="izn-hgroup"><h4>走查修正</h4><ul>
+                                <li>📱 手机面板顶部：390 宽下域名不再竖排，品牌、保存状态和关闭按钮留在第一行。</li>
+                                <li>🎈 首装弹窗：第一次装只弹介绍，不再紧跟更新说明；介绍文案也精简成「先试、右下角小圆球、没反应看两点」。</li>
+                                <li>🎬 视频：640 宽 + 1px 边框不再被误判成大播放器，能正常预览。</li>
+                                <li>🇬🇧 英文界面：云端规则包状态显示 Not loaded，参数提示气泡也跟随中英切换。</li>
+                                <li>🖼️ 坏图：404 等加载失败的图最多等 4 秒自动收起，不再留空白预览壳。</li>
                             </ul></div>
                         </div>
                     </div>
@@ -7199,9 +7416,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">⌨️ 新增：<b>「按一下键才触发」</b> —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。</div>
-                    <div class="iz-update-item">🎚️ 新增：<b>悬浮预览总开关快捷键</b> —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。</div>
-                    <div class="iz-update-item">🐛 修复：<b>「一次一放」收紧</b> —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。</div>
+                    <div class="iz-update-item">🎯 <b>固定倍数不再被压回来</b> —— 设 2× / 3× 就按这个倍数出图，超出屏幕也不缩；提示会告诉你怎么用滚轮看全。</div>
+                    <div class="iz-update-item">🎈 <b>右下角可以收起来了</b> —— 脚本菜单里能隐藏 / 显示悬浮球，也能直接打开设置面板。</div>
+                    <div class="iz-update-item">🧹 <b>几个小毛病一起修了</b> —— 手机面板顶部不挤了；第一次装只弹一个介绍；640 宽视频能预览；英文界面的「未加载」修了。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -7244,7 +7461,7 @@ const bilibiliVolumeModule = (function() {
     ];
 
     const FIXED_PARAM_DEFS = [
-        { key: 'scale', label: '放大倍数', unit: '×', min: 1, max: 5, step: 0.1, tip: '相对原图的放大倍数。' },
+        { key: 'scale', label: '放大倍数', unit: '×', min: 1, max: 5, step: 0.1, tip: '按图片在当前页面显示的大小计算倍率。' },
         { key: 'minScale', label: '最小不小于', unit: '×', min: 1, max: 3, step: 0.1, tip: '再小也不会小于这个倍数。' },
         { key: 'smallImgThreshold', label: '多大的图算小图', unit: 'px', min: 100, max: 500, step: 10, tip: '显示尺寸小于这个值的，按小图处理。' },
         { key: 'smallImgWidth', label: '小图预览宽度', unit: 'px', min: 300, max: 1000, step: 10, tip: '小图放大后的宽度基准。' },
@@ -7711,7 +7928,7 @@ const bilibiliVolumeModule = (function() {
                                             <span class="mv-frame" style="--g:62"></span>
                                         </div>
                                         <span class="pn">固定倍数</span>
-                                        <span class="pd">始终按你设的倍率，每次大小都一样</span>
+                                        <span class="pd">始终按你设的倍率，超出屏幕也不缩</span>
                                         <span class="izn-mode-tagline">每张图都一样</span>
                                     </button>
                                 </div>
@@ -7720,6 +7937,7 @@ const bilibiliVolumeModule = (function() {
                             <div class="izn-sect">
                                 <div class="izn-sect-h"><b>大图能有多大</b><span class="izn-hint">方块大小就是大图大小</span></div>
                                 <div class="izn-size-grid" id="iznSizeSteps">${sizeStepHtml}</div>
+                                <div id="iznSizeNote" hidden style="margin-top:9px;padding:8px 10px;border-radius:9px;background:var(--iz-blue-tint);font-size:12px;line-height:1.65;color:var(--iz-tx-2)">固定倍数按你设的倍率出图，可能超出屏幕；这些档位只在「智能自适应」下生效。</div>
                                 <details class="iz-adv">
                                     <summary>高级：分别设置宽高</summary>
                                     <div class="izn-grid2" style="margin-top:10px">${renderParams(DISPLAY_SIZE_DEFS)}</div>
@@ -7808,7 +8026,7 @@ const bilibiliVolumeModule = (function() {
                                 <div class="iz-switch-grid">
                                     <div class="iz-switch-card" id="izWheelZoomWrap" role="switch" tabindex="0" aria-checked="${config.wheelZoom ? 'true' : 'false'}">
                                         <div class="iz-toggle ${config.wheelZoom ? 'active' : ''}" id="izWheelZoomToggle"><div class="iz-knob"></div></div>
-                                        <div class="iz-switch-text"><div class="iz-switch-title">滚轮放大缩小</div><div class="iz-switch-sub">关掉后，滚轮恢复为上下平移。</div></div>
+                                        <div class="iz-switch-text"><div class="iz-switch-title">滚轮放大缩小</div><div class="iz-switch-sub">关掉后，滚轮恢复为上下平移；按住 Shift 滚轮可左右平移。</div></div>
                                     </div>
                                     <div class="iz-switch-card" id="izVideoHoverWrap" role="switch" tabindex="0" aria-checked="${config.videoHoverPreview ? 'true' : 'false'}">
                                         <div class="iz-toggle ${config.videoHoverPreview ? 'active' : ''}" id="izVideoHoverToggle"><div class="iz-knob"></div></div>
@@ -7839,6 +8057,7 @@ const bilibiliVolumeModule = (function() {
                             </div>
                             <div class="izn-locked" id="iznFixedCard">
                                 <div class="iz-param-grid" style="grid-template-columns:1fr">${renderParams(FIXED_PARAM_DEFS)}</div>
+                                <div class="izn-fixed-note">倍率按图片在当前页面的显示大小算；同一张图在缩略图页和大图页，放大结果会不一样。</div>
                             </div>
                         </section>
 
@@ -8182,8 +8401,18 @@ const bilibiliVolumeModule = (function() {
             const lock = $('iznFixedLock'), card = $('iznFixedCard');
             if (lock) lock.hidden = isFixed;
             if (card) card.classList.toggle('izn-locked', !isFixed);
+            // ★ 固定倍数下「大图能有多大」的档位与最大宽高都不参与计算：
+            //   置灰 + 写明原因，避免用户调了没反应以为又是 bug。
+            const steps = $('iznSizeSteps'), sizeNote = $('iznSizeNote');
+            if (steps) {
+                steps.classList.toggle('izn-locked', isFixed);
+                steps.querySelectorAll('button').forEach(b => { b.disabled = isFixed; });
+            }
+            if (sizeNote) sizeNote.hidden = !isFixed;
             overlay.querySelectorAll('.iz-slider-row').forEach(row => {
-                const off = FIXED_PARAM_DEFS.some(p => p.key === row.dataset.param) && !isFixed;
+                const fixedOff = FIXED_PARAM_DEFS.some(p => p.key === row.dataset.param) && !isFixed;
+                const sizeOff = isFixed && (row.dataset.param === 'maxWidth' || row.dataset.param === 'maxHeight');
+                const off = fixedOff || sizeOff;
                 row.querySelectorAll('input').forEach(i => { i.disabled = off; });
                 row.classList.toggle('disabled-group', off);
             });
@@ -8246,7 +8475,7 @@ const bilibiliVolumeModule = (function() {
                 const rs = $('iznRuleSummary');
                 if (rs) rs.textContent = (config.userUrlRules || []).filter(r => r.enabled !== false).length + ' 条';
                 const ps = $('iznPackSummary');
-                if (ps) { const m = (typeof rulePackState !== 'undefined' && rulePackState.meta) || {}; ps.textContent = m.version ? ('v' + m.version) : '未加载'; }
+                if (ps) { const m = (typeof rulePackState !== 'undefined' && rulePackState.meta) || {}; ps.textContent = m.version ? ('v' + m.version) : (isEnUI() ? 'Not loaded' : '未加载'); }
                 const ht = $('iznHistTag');
                 if (ht) { try { const h = storageGet('hvHistoryV1', []); ht.textContent = Array.isArray(h) ? h.length : 0; } catch (e) { } }
             } catch (e) { }
@@ -8847,7 +9076,7 @@ const bilibiliVolumeModule = (function() {
             if (sizeStepsBox) {
                 sizeStepsBox.addEventListener('click', (e) => {
                     const btn = (e.target && e.target.closest) ? e.target.closest('.izn-size') : null;
-                    if (!btn) return;
+                    if (!btn || config.zoomMode === 'fixed') return;
                     const s = SIZE_STEPS[parseInt(btn.dataset.val, 10)];
                     if (!s) return;
                     config.maxWidth = s.w;
@@ -9515,10 +9744,18 @@ const bilibiliVolumeModule = (function() {
         // ★ UI 入口（dock 控制球/介绍面板/更新弹窗）只在顶层 frame 创建：
         // iframe 里再浮一个控制球既无必要，还会与顶层 UI 重叠、拦截鼠标事件。
         if (IS_TOP) {
-            createDockButton();
+            setupScriptMenu();
+            if (!isDockHidden()) createDockButton();
             if (isEnabled) {
+                const firstRun = !storageGet(INTRO_SEEN_KEY, false);
                 setTimeout(showIntroPanel, 180);
-                setTimeout(showUpdateNotice, 260);
+                if (firstRun) {
+                    // 第一次装：介绍已经把所有基础用法讲完，不再紧跟着弹更新说明；
+                    // 直接记为已读，避免下次打开页面又补弹一次。
+                    try { storageSet(UPDATE_SEEN_KEY, true); } catch (e) { }
+                } else {
+                    setTimeout(showUpdateNotice, 260);
+                }
             }
         }
         // ★ frame 被卸载（SPA 路由/iframe 移除）时释放仲裁心跳，别让别的 frame 等 TTL
