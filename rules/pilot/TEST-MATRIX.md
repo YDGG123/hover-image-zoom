@@ -1,0 +1,39 @@
+# 20 站试点矩阵
+
+状态说明：
+
+- `样板`：已有第一方 v2 文件，在 `rules/pilot/`，尚未进入线上 `rules/index.json`。
+- `待重写`：当前规则仍是 PhotoShow 4.92.2 legacy，不能直接发布。
+- `待重测`：已有旧版真实回归结果，但 v2 规则还没重新跑。
+- `暂缓`：登录墙、接口复杂或规则收益不明确，先不做。
+
+| # | 站点 | 测试地址 | 当前状态 | 目标规则来源 |
+|---:|---|---|---|---|
+| 1 | Bing 图片 | https://cn.bing.com/images/search?q=cat | 样板 `pass` | 第一方 `source` |
+| 2 | 百度图片 | https://image.baidu.com/search/index?tn=baiduimage&word=猫 | 样板 `pass` | 第一方 `source` |
+| 3 | 知乎 | https://www.zhihu.com/question/19550225 | 样板 `pass` | 第一方 `hd` |
+| 4 | 豆瓣 | https://www.douban.com/ | 样板 `pass` | 第一方 `hd`（仅 view/pview） |
+| 5 | 淘宝 | https://s.taobao.com/search?q=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
+| 6 | 1688 | https://s.1688.com/selloffer/offer_search.htm?keywords=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
+| 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 待重写；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
+| 8 | B 站 | https://www.bilibili.com/ | 待重写；旧版真实回归通过 | 独立 `hdslb.com` 后缀规则 |
+| 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 待重写；旧版真实回归通过 | 独立 `360buyimg.com` 尺寸段 |
+| 10 | 微博 | https://m.weibo.cn/ | 待重写；旧版移动端未出预览 | Hover Zoom+ MIT（`sinaimg`） |
+| 11 | 小红书 | https://www.xiaohongshu.com/explore | 待重写；旧版真实回归通过 | 独立 `xhscdn.com` `!` 后缀 |
+| 12 | 搜狐 | https://www.sohu.com/ | 待重写；旧版真实回归通过 | 独立 `itc.cn` 图片 query |
+| 13 | 站酷 | https://www.zcool.com.cn/ | 待重写；旧版未实测 | 独立页面取样 |
+| 14 | ArtStation | https://www.artstation.com/ | 待重写 | Hover Zoom+ MIT（`original/`） |
+| 15 | Behance | https://www.behance.net/ | 待重写 | Hover Zoom+ MIT（`source/`） |
+| 16 | Flickr | https://www.flickr.com/ | 待重写；规则复杂 | 页面 DOM / 暂缓接口 |
+| 17 | Imgur | https://imgur.com/ | 待重写 | Hover Zoom+ MIT（去 query） |
+| 18 | Reddit | https://www.reddit.com/ | 待重写 | Hover Zoom+ MIT（preview → i） |
+| 19 | YouTube 封面 | https://www.youtube.com/ | 待重写 | 独立 `i.ytimg.com` 封面规则 |
+| 20 | Pinterest | https://www.pinterest.com/ | 待重写 | Hover Zoom+ MIT（`originals/`） |
+
+## 决策
+
+1. 不把 14 个待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
+2. 每个站点先在真实页面取样，规则标 `verified: pass` 后才进入 `--public` 校验。
+3. Hover Zoom+ 规则按 MIT 使用，`SOURCES.json` 记录 `sourceRef: hoverzoom`、commit、源文件；不复制函数型逻辑。
+4. 优先做 7–12（GitHub、B站、京东、微博、小红书、搜狐），再做图片站 14–20。
+5. 20 站里没有 `jd.com` 独立域名文件，旧包用品牌键 `jd`；v2 是否保留品牌键，等京东规则重写时再定。

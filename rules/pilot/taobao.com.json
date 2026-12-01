@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "domain": "taobao.com",
+  "label": "淘宝",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-09-15",
+    "evidence": [
+      "https://s.taobao.com/search?q=杯子"
+    ]
+  },
+  "note": "第一方样板：只迁移实测的阿里系 CDN 缩略图后缀规则；旧 PhotoShow 派生规则未纳入。",
+  "hd": [
+    {
+      "id": "hv-taobao-alicdn-suffix",
+      "name": "阿里系 CDN 缩略图后缀（实测）",
+      "loop": true,
+      "match": "alicdn\\.com",
+      "steps": [
+        [
+          "(_!![\\w\\-.,]+?\\.(?:jpg|jpeg|png|webp))_[\\w.\\-]+$",
+          "i",
+          "$1"
+        ],
+        [
+          "\\.(jpg|jpeg|png|webp)_[\\w.]+$",
+          "i",
+          ".$1"
+        ],
+        [
+          "_\\.(webp|jpg|jpeg|png)$",
+          "i",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

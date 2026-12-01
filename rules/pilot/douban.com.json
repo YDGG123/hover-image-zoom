@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "douban.com",
+  "label": "豆瓣",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.douban.com/"
+    ]
+  },
+  "note": "第一方样板：只迁移实测的 /view 与 /pview 尺寸段规则；头像规则来自 PhotoShow，未纳入本文件。",
+  "hd": [
+    {
+      "id": "hv-douban-view-raw",
+      "name": "/view 尺寸段 → raw（实测）",
+      "loop": false,
+      "match": "doubanio\\.com",
+      "steps": [
+        [
+          "(/view/[a-z_]+/)(?:s_ratio_poster|s_ratio|large|small|median|big|up|s|m|l)(/)",
+          "",
+          "$1raw$2"
+        ]
+      ]
+    },
+    {
+      "id": "hv-douban-pview-raw",
+      "name": "/pview 尺寸段 → raw（实测）",
+      "loop": false,
+      "match": "doubanio\\.com",
+      "steps": [
+        [
+          "(/pview/[a-z_]+/)(?:s_ratio_poster|s_ratio|large|small|median|big|up|s|m|l)(/)",
+          "",
+          "$1raw$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

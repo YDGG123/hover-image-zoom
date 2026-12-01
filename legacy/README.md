@@ -1,0 +1,30 @@
+# Legacy 规则隔离区
+
+## 现状
+
+`legacy/photoshow-4.92.2/` 记录当前 5.9.4 使用的 325 个规则文件，状态为 `legacy-unverified`。
+
+- 323/325 个文件标注 `adaptedFrom: PhotoShow 4.92.2`
+- 299/325 个文件标注“未逐站实测”
+- PhotoShow 的 `LICENSE`：MIT 截止 2024-07-11，2024-07-12 起 `all rights reserved`
+- 最后 MIT 版本：`4.36.0`（提交 `5ae8167`）
+
+## 为什么不直接删
+
+`rules/` 仍被已发布的 5.9.4 使用；直接删除会造成线上规则包 404 或规则数量骤降。当前策略是：
+
+1. 现有 325 条冻结，不再新增、不再重签；
+2. 用 `MANIFEST.json` 记录每个文件的 SHA-256，防止“改几个字符再发布”；
+3. 新的 v2 规则在 `rules/pilot/` 通过真实页面验证后，才替换对应站点；
+4. 下一次公共规则包发布前，必须确认没有未改写的 legacy 文件进入 `rules/index.json`。
+
+## MANIFEST
+
+`photoshow-4.92.2/MANIFEST.json` 只包含域名、文件路径、哈希和条数，不包含规则正文。
+
+```bash
+node tools/legacy-check.mjs            # 报告当前有多少 legacy / 已重写 / 缺失
+node tools/legacy-check.mjs --strict   # 公共发布闸门：仍有 legacy 就退出 1
+```
+
+当前 5.9.4 跑 `--strict` 会失败，这是预期行为：它还没被 v2 替换。

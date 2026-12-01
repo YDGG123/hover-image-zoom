@@ -1,0 +1,2618 @@
+{
+  "name": "PhotoShow 4.92.2 legacy rules",
+  "status": "legacy-unverified",
+  "source": "PhotoShow 4.92.2 sites/*.js",
+  "license": "NOASSERTION",
+  "licenseNote": "PhotoShow LICENSE: MIT through 2024-07-11; all rights reserved from 2024-07-12. Last MIT version 4.36.0 (commit 5ae8167).",
+  "recordedAt": "2026-12-01",
+  "indexVersion": 2026120102,
+  "domainCount": 325,
+  "ruleCounts": {
+    "hd": 673,
+    "clean": 0,
+    "source": 3
+  },
+  "mismatch": [],
+  "domains": {
+    "115.com": {
+      "file": "rules/115.com.json",
+      "sha256": "8151e0e71b9ae70c2ec1b30a86f24f8bc1b9faebfc0f829056ef04873db4033d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/115.com.js"
+    },
+    "123rf.com": {
+      "file": "rules/123rf.com.json",
+      "sha256": "fe126555d7a75ad5440a3f59bdbf88d8a520e1dec610181457a97a7a26d43c37",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/123rf.com.js"
+    },
+    "1688.com": {
+      "file": "rules/1688.com.json",
+      "sha256": "427b79d2e4354c1dcb5e566a689aa650fe106c47f9e753db92aee1832358ba49",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/1688.com.js"
+    },
+    "1zj.com": {
+      "file": "rules/1zj.com.json",
+      "sha256": "1a6ca56bc39763519280ad49eba58b5f94bc7a547fded406f8d5afb42bed3dc8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/1zj.com.js"
+    },
+    "2dfan.com": {
+      "file": "rules/2dfan.com.json",
+      "sha256": "5be71bcd5050c7926260ff1e36d90770dac9f12220168072a331fa038b171d3b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/2dfan.com.js"
+    },
+    "2dfmax.top": {
+      "file": "rules/2dfmax.top.json",
+      "sha256": "3e627c46f1311b63aadee88af4547b0b0aae9e3d90774c2936cf1fef00c9e35c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/2dfmax.top.js"
+    },
+    "3d66.com": {
+      "file": "rules/3d66.com.json",
+      "sha256": "29e30651f7c16146b90f85ec091e3e36764cb0851ec065583865b316afdc976b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/3d66.com.js"
+    },
+    "4chan.org": {
+      "file": "rules/4chan.org.json",
+      "sha256": "fd346c89f00f1775514619868336928850572678349b9730b46ea40efcd97a13",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/4chan.org.js"
+    },
+    "51miz.com": {
+      "file": "rules/51miz.com.json",
+      "sha256": "06b21a587fb5edc1c3d72ab7f64a302afff5cac876b9ed69b093545e04860435",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/51miz.com.js"
+    },
+    "51yuansu.com": {
+      "file": "rules/51yuansu.com.json",
+      "sha256": "744841e248e0803ef741926cca94d4e2dd13ee07fb7816de35530a8588a87025",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/51yuansu.com.js"
+    },
+    "58pic.com": {
+      "file": "rules/58pic.com.json",
+      "sha256": "490eb6ce143933049031cab1874cce553cd3e9dacc32388eab06576fb1b3bb68",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/58pic.com.js"
+    },
+    "699pic.com": {
+      "file": "rules/699pic.com.json",
+      "sha256": "f09048556f4e490092f701d6a6f6e29a45e63005391977dd005a7c1313c1de0f",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/699pic.com.js"
+    },
+    "9gag.com": {
+      "file": "rules/9gag.com.json",
+      "sha256": "9d128b573e5477b749b908f79bbaad686ea733b1d7d4376e5648668db448bb5b",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/9gag.com.js"
+    },
+    "acfun.cn": {
+      "file": "rules/acfun.cn.json",
+      "sha256": "17175206f458fcb9fb853af4cfcde7aa3cffba1d2617a7300f2ddf96e95784ef",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/acfun.cn.js"
+    },
+    "acpjournals.org": {
+      "file": "rules/acpjournals.org.json",
+      "sha256": "dc67bfac5d04ddf48be22ff76324f4e23c6b57cd0293220ba7616220295c3045",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/acpjournals.org.js"
+    },
+    "addons.mozilla.org": {
+      "file": "rules/addons.mozilla.org.json",
+      "sha256": "5b400483aea7a61b429e253fd8ec952717c67156761c67756ad17897ef8e1bea",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/addons.mozilla.org.js"
+    },
+    "agoda.com": {
+      "file": "rules/agoda.com.json",
+      "sha256": "6c097886dfe806ecd6ec5fcdf7fac58cce6744669812d908e730207711c8f73e",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/agoda.com.js"
+    },
+    "aixifan.com": {
+      "file": "rules/aixifan.com.json",
+      "sha256": "83da1a8c3a23986583c00772716889c8f3af9123df1c40cab0c70f265986ee34",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/aixifan.com.js"
+    },
+    "akiba-web.com": {
+      "file": "rules/akiba-web.com.json",
+      "sha256": "932c031453c2933abfe3ab78987fdd412996ff597c73680c4b11dd1496bcc4c2",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/akiba-web.com.js"
+    },
+    "alibaba-inc.com": {
+      "file": "rules/alibaba-inc.com.json",
+      "sha256": "f92d5b3ba43acb88d2bcb478e36856f7dff947e6bf040d9b880c937e32d39cf9",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/alibaba-inc.com.js"
+    },
+    "alibaba.com": {
+      "file": "rules/alibaba.com.json",
+      "sha256": "724afe3b7e8c7e01464ad1f881330fca145632ce1436519a369f68bdaa2af5c5",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/alibaba.com.js"
+    },
+    "alicdn.com": {
+      "file": "rules/alicdn.com.json",
+      "sha256": "57309c534fa462257ad6524a96bf2768c530c19f2c26aa8e270c7219fd3476e9",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/alicdn.com.js"
+    },
+    "aliexpress": {
+      "file": "rules/aliexpress.json",
+      "sha256": "24b2e2f23afd88ba5603fffd815c9640b53e1c2b74a94b1641877cf3aaaf92dd",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/aliexpress.js"
+    },
+    "alimama.com": {
+      "file": "rules/alimama.com.json",
+      "sha256": "17a174fb45c51b0cdcbcd85ddde65dc0838342f303df79066a131384eb8cbc9e",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/alimama.com.js"
+    },
+    "aliwx.com.cn": {
+      "file": "rules/aliwx.com.cn.json",
+      "sha256": "eb1f674d0e47609c69b5f49c598a549d5db1883c4a1e2054865a608de8bd1daa",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/aliwx.com.cn.js"
+    },
+    "allelitewrestling.com": {
+      "file": "rules/allelitewrestling.com.json",
+      "sha256": "4e9e1032de2d1516de15aa2bfd282cbb8ae480eb48bc60b1b178b3b292c82913",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/allelitewrestling.com.js"
+    },
+    "allhistory.com": {
+      "file": "rules/allhistory.com.json",
+      "sha256": "5c54a0b1f1a86b9e852c892e6aca870cb139d366c2f278923cc3929fb67e1c1e",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/allhistory.com.js"
+    },
+    "andino.shop": {
+      "file": "rules/andino.shop.json",
+      "sha256": "00bd6edc3af620a566cb36de2e48fa3b3d98d96ce41a269be731b19901178c5a",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/andino.shop.js"
+    },
+    "apple.com": {
+      "file": "rules/apple.com.json",
+      "sha256": "19728f4713a36e3147c0908710daa772f795fb059233e1804bcce4e3dd7a431c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/apple.com.js"
+    },
+    "arca.live": {
+      "file": "rules/arca.live.json",
+      "sha256": "64f74f7f1ccadd7789dbc91fc5b862bdc4e8ec9c9324b79ee83520a444796776",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/arca.live.js"
+    },
+    "artstation.com": {
+      "file": "rules/artstation.com.json",
+      "sha256": "58ac9f1f26075fdff94a44f56560190acfb4a767011ff234418b5fa1d588a3aa",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/artstation.com.js"
+    },
+    "aucfan.com": {
+      "file": "rules/aucfan.com.json",
+      "sha256": "648666d19f5b80b033ca559e0aff2d9213c933ab3362995afa2180ff39ed0bb3",
+      "hd": 9,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/aucfan.com.js"
+    },
+    "auctions.yahoo.co.jp": {
+      "file": "rules/auctions.yahoo.co.jp.json",
+      "sha256": "769c38310553ae118b3922636bc949af18a6854527ce647cd4199b00d37de032",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/auctions.yahoo.co.jp.js"
+    },
+    "aweidao1.com": {
+      "file": "rules/aweidao1.com.json",
+      "sha256": "ee2c99069969772f7c9e62a7b905f0462258a9c6c9a4fcf900f7075a3345b323",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/aweidao1.com.js"
+    },
+    "baidu.com": {
+      "file": "rules/baidu.com.json",
+      "sha256": "494e7e47429bb65d6de46074965bef0423190e07913d30163df0b6e90d4a33ea",
+      "hd": 4,
+      "clean": 0,
+      "source": 1,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/baidu.com.js"
+    },
+    "bandcamp.com": {
+      "file": "rules/bandcamp.com.json",
+      "sha256": "1021a2f7cafb7b2e4fe36188adbddf05c6a9e38f6d1fe9d6e3ced2b1c9863015",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bandcamp.com.js"
+    },
+    "bangumi.tv": {
+      "file": "rules/bangumi.tv.json",
+      "sha256": "78ad830e50af01fdf394c596b9adda93a93feabece3017d8f239fda560f94024",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bangumi.tv.js"
+    },
+    "batdongsan.com.vn": {
+      "file": "rules/batdongsan.com.vn.json",
+      "sha256": "b99b78e07c682acfb788c7869af03421d525bbb5a6dceac3b765489653234f8f",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/batdongsan.com.vn.js"
+    },
+    "behance.net": {
+      "file": "rules/behance.net.json",
+      "sha256": "aa71282842e3039af8ef3a87245b493e9e5c2c96481d3beeaeb659ed9e52f4e6",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/behance.net.js"
+    },
+    "bestbuy.ca": {
+      "file": "rules/bestbuy.ca.json",
+      "sha256": "f11cfd9a97ba21fd35b5366b7c9e720ed63f503a07dc8041fb78405fd39dc564",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bestbuy.ca.js"
+    },
+    "bestbuy.com": {
+      "file": "rules/bestbuy.com.json",
+      "sha256": "d784f936a2680b4fff0fdff3661be71579c3a2596fcbd6d5ff9d00e16b952412",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bestbuy.com.js"
+    },
+    "bgm.tv": {
+      "file": "rules/bgm.tv.json",
+      "sha256": "77e65edb9a0c978614df47eb98cb12bd69aaabb388fd033534e97268af49e7f1",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bgm.tv.js"
+    },
+    "bilibili.com": {
+      "file": "rules/bilibili.com.json",
+      "sha256": "d8d56d2de9bf8fcdb2a2c08091e371a72aec74517daace886ae3e936bd21f5ea",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bilibili.com.js"
+    },
+    "biligame.com": {
+      "file": "rules/biligame.com.json",
+      "sha256": "5229ad2cd845619a2fbe66f0e840a1cee19cf8f1d6edc9ec3ca381ab02846e16",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/biligame.com.js"
+    },
+    "bing.com": {
+      "file": "rules/bing.com.json",
+      "sha256": "bc9411e22322b2f58cc8fd09934e965d0ea076ae4af530dc9b7c070478ca31f2",
+      "hd": 0,
+      "clean": 0,
+      "source": 2,
+      "adaptedFrom": null
+    },
+    "book.qq.com": {
+      "file": "rules/book.qq.com.json",
+      "sha256": "c53280336c964f160b01e77a599b65ee549e2f1b22846d55ed677a2e9a6020e1",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/book.qq.com.js"
+    },
+    "booking.com": {
+      "file": "rules/booking.com.json",
+      "sha256": "22ef0de3b665a5c54d01a9f6bd67357f5776a790e74d8e4f7e78f03d64c9b77d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/booking.com.js"
+    },
+    "booth.pm": {
+      "file": "rules/booth.pm.json",
+      "sha256": "21d6529254328ff9604526776d7b159446845fe0b818898a9b6fca11b80a4eac",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/booth.pm.js"
+    },
+    "bsky.app": {
+      "file": "rules/bsky.app.json",
+      "sha256": "a27bc2d6576d34b7fb0f4de2a2514b06e84730147d3431bb59b6ea2920d05475",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bsky.app.js"
+    },
+    "bunnings": {
+      "file": "rules/bunnings.json",
+      "sha256": "a750f62e6138fc8036cda7e48eb76daa69876c9df4fb8fe03abd4b028b2c1dc7",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/bunnings.js"
+    },
+    "byrutgame.org": {
+      "file": "rules/byrutgame.org.json",
+      "sha256": "f4deee9ff5604caf75331b9528a4d234bfaa8195bf1ccfff97a322ba0a38d568",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/byrutgame.org.js"
+    },
+    "cameo.com": {
+      "file": "rules/cameo.com.json",
+      "sha256": "dc6d864b51830996f0672414131d2f4ee2d6eb6229b25d75e074be541bb2277e",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/cameo.com.js"
+    },
+    "camvideos.me": {
+      "file": "rules/camvideos.me.json",
+      "sha256": "edc175e05f7cf2deabac106abfda17e575def70ce76c281ac6a77e938123b338",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/camvideos.me.js"
+    },
+    "carousell": {
+      "file": "rules/carousell.json",
+      "sha256": "dcdb4a3ad22570dacdc95d974690a964301ca57a316b2422db29b40979ff3540",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/carousell.js"
+    },
+    "catch.co.nz": {
+      "file": "rules/catch.co.nz.json",
+      "sha256": "a87abee621dfb7b57870318693f1bd9f7405ad35f3222cdefa3cdd48f59573c8",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/catch.co.nz.js"
+    },
+    "catch.com.au": {
+      "file": "rules/catch.com.au.json",
+      "sha256": "110818819c53c67f69d8ec02dfca4b01805acc0163a09c5ce9354627d526dfc2",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/catch.com.au.js"
+    },
+    "cellphones.com.vn": {
+      "file": "rules/cellphones.com.vn.json",
+      "sha256": "c83d117138938de27c11b1bf9c7432b08d86a8a6d16e683785a4a1d7c3fe2768",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/cellphones.com.vn.js"
+    },
+    "chemistwarehouse": {
+      "file": "rules/chemistwarehouse.json",
+      "sha256": "08fb69fa6d5e6d131dc04bac7be84259bffdc647f622eb12301a2eb4588a4235",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/chemistwarehouse.js"
+    },
+    "chii.in": {
+      "file": "rules/chii.in.json",
+      "sha256": "5949fb8abe65bcb557066fa200260dac31ddc8bc3e0e36dedb1ba4455e4260ce",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/chii.in.js"
+    },
+    "chuangshi.qq.com": {
+      "file": "rules/chuangshi.qq.com.json",
+      "sha256": "b4a9214d744b56bae4dd2274a03e768afdefacc62fd5d76cdb992df1cf9a0aa2",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/chuangshi.qq.com.js"
+    },
+    "civitai.com": {
+      "file": "rules/civitai.com.json",
+      "sha256": "3e8216bef2b8142487fc7e3e78c6ba529c8f0d5508cfda1f340285b6915655b4",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/civitai.com.js"
+    },
+    "cnu.cc": {
+      "file": "rules/cnu.cc.json",
+      "sha256": "558ccdbe9213eda7fa62b79b34c35f08a43f0360f6b2ec1f475a07798068289f",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/cnu.cc.js"
+    },
+    "coomer.su": {
+      "file": "rules/coomer.su.json",
+      "sha256": "d7084010bdbe896cffed0f16de2b900e7099aa0076a7fe8679d1d6bcd733bd3f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/coomer.su.js"
+    },
+    "coupang.com": {
+      "file": "rules/coupang.com.json",
+      "sha256": "e3c4ccb7331add7bb0a30c16b3393a4e6fbb7d4e9f4e4286e03be3be6fa47e53",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/coupang.com.js"
+    },
+    "craigslist.org": {
+      "file": "rules/craigslist.org.json",
+      "sha256": "6471772a306ea0d5da9e0dc391d43c970500ff2c7f3da3ca8f7b302eb8d9c490",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/craigslist.org.js"
+    },
+    "crunchyroll.com": {
+      "file": "rules/crunchyroll.com.json",
+      "sha256": "79e12d70654985f4c1052250db6b57968927d6782d45f8feeea6518777da8388",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/crunchyroll.com.js"
+    },
+    "ctrip.com": {
+      "file": "rules/ctrip.com.json",
+      "sha256": "5973eef3d170075cea0fbe52953df6048058f70cc00246c0c5945b446989e7ca",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ctrip.com.js"
+    },
+    "curseforge.com": {
+      "file": "rules/curseforge.com.json",
+      "sha256": "2cb6438594d285b5170e962d18af6a6612d6028cfb33b95b91aecc276537d728",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/curseforge.com.js"
+    },
+    "customink.com": {
+      "file": "rules/customink.com.json",
+      "sha256": "50978d5e97f0902211e046f9095169c336e487b84dbdaddbcedf0656921221e5",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/customink.com.js"
+    },
+    "dangdang.com": {
+      "file": "rules/dangdang.com.json",
+      "sha256": "7b45a88bdc5010e4830bc0ab220b8ce005cbb2dc5a3593597ae1e3ab29c39652",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dangdang.com.js"
+    },
+    "ddproperty.com": {
+      "file": "rules/ddproperty.com.json",
+      "sha256": "5052e151e5d82ce4a7c0b2e52eb44e68b0c67a6af2b0b6940b1e3b59fa3717ca",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ddproperty.com.js"
+    },
+    "desuarchive.org": {
+      "file": "rules/desuarchive.org.json",
+      "sha256": "b307ca315c81955730ce55df3d0375d25919dcea3a211505680214a00b12c502",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/desuarchive.org.js"
+    },
+    "deviantart.com": {
+      "file": "rules/deviantart.com.json",
+      "sha256": "dfd5ae11cb8ea608240b78e889eaaf0d252f05ec247c4555f1708eb81685f419",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/deviantart.com.js"
+    },
+    "dgtle.com": {
+      "file": "rules/dgtle.com.json",
+      "sha256": "1583800b3052cdc1efc4178862c2fe56394e2cb9bb0fbfd3bf694543a0c64cfe",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dgtle.com.js"
+    },
+    "dhgate.com": {
+      "file": "rules/dhgate.com.json",
+      "sha256": "26decb721a6251c4030eb6c215c489a4950533f6a0fdc54afd880580d55852a2",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dhgate.com.js"
+    },
+    "dianping.com": {
+      "file": "rules/dianping.com.json",
+      "sha256": "522f2fad11be600b9cd624ddcab058beab4fe75ceba528ab75c5cbdb53d3f3f6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dianping.com.js"
+    },
+    "discord.com": {
+      "file": "rules/discord.com.json",
+      "sha256": "f3169d0ed227983231de10cdba3e4b37a670817bbf78379134d6580964eedd5f",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/discord.com.js"
+    },
+    "dizilah.com": {
+      "file": "rules/dizilah.com.json",
+      "sha256": "5ad046df35f928ca8be94c37d26973f51b507ff24508143389ad8372d17629f1",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dizilah.com.js"
+    },
+    "dlsite.com": {
+      "file": "rules/dlsite.com.json",
+      "sha256": "1c3fe4db74f62ba7f8aad99b414787722b5303e0e1c5feedb0bb16556a12cc40",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dlsite.com.js"
+    },
+    "douban.com": {
+      "file": "rules/douban.com.json",
+      "sha256": "aa569caf9bcda89dae5f8afb6421b263eb8c4e231a8b69e7ebf2dc4cdbc3c14e",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/douban.com.js"
+    },
+    "douyin.com": {
+      "file": "rules/douyin.com.json",
+      "sha256": "ba15e92599415fa72166e7ec1f3a982ac7d9fe19c96b2776b0b920e1dc887a04",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/douyin.com.js"
+    },
+    "douyu.com": {
+      "file": "rules/douyu.com.json",
+      "sha256": "c8eb1ce3a64784c0e987b271ae2149d88fafb9c8acafc73597c6ea748f081375",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/douyu.com.js"
+    },
+    "dreamina.capcut.com": {
+      "file": "rules/dreamina.capcut.com.json",
+      "sha256": "e4e20a342172762e90f36fa2f51cab718230264e3095493e185e8b9b8701081c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dreamina.capcut.com.js"
+    },
+    "dribbble.com": {
+      "file": "rules/dribbble.com.json",
+      "sha256": "5bbda9f634d3ff101ceae2c85a3ba8ce66a28f6300e4c45382228de015c35ee7",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dribbble.com.js"
+    },
+    "dt18.com": {
+      "file": "rules/dt18.com.json",
+      "sha256": "3df668868d36b184d105371e22c7b7fdbe5cba1eef0b2cdd0fa4ac8de0b765c5",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dt18.com.js"
+    },
+    "duitang.com": {
+      "file": "rules/duitang.com.json",
+      "sha256": "265501d0f9caf07c1db032d37609ec72f016ec067f56718cee24916344664d8c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/duitang.com.js"
+    },
+    "dzen.ru": {
+      "file": "rules/dzen.ru.json",
+      "sha256": "7b2f7a46a4b8b211bd0fc059e70398d4cd7a400f56effbad5a9a6475e0a4ae5e",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/dzen.ru.js"
+    },
+    "e-talenta.eu": {
+      "file": "rules/e-talenta.eu.json",
+      "sha256": "57a79a4481207496881db6bf691abc0d216034176e183d526c4a9ccb80ad2f51",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/e-talenta.eu.js"
+    },
+    "ebay": {
+      "file": "rules/ebay.json",
+      "sha256": "443da0f62da365a22cc57d96a1d8d618a04e8d15d4cc154462d9c278d00f8160",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ebay.js"
+    },
+    "edition.cnn.com": {
+      "file": "rules/edition.cnn.com.json",
+      "sha256": "451862d432429164198bda5db08dfaf2fc1134ea68f13658cd0b3d9d4fec8b78",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/edition.cnn.com.js"
+    },
+    "emax.co.nz": {
+      "file": "rules/emax.co.nz.json",
+      "sha256": "4720e4391f009f90d8ee3d04b075d6c7b0de8fa2ae15c2c870ebcd1e14e27bc6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/emax.co.nz.js"
+    },
+    "entamenext.com": {
+      "file": "rules/entamenext.com.json",
+      "sha256": "1cac626b4ef0e8f913c5261fb6fc4813b00f6e06cb7dc1de909cfbbb1a5fd345",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/entamenext.com.js"
+    },
+    "epicgames.com": {
+      "file": "rules/epicgames.com.json",
+      "sha256": "c0ed0e9367af7fc4f96f51dd31f2636354dd01ead71deb181c3fa5b45438db75",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/epicgames.com.js"
+    },
+    "eporner.com": {
+      "file": "rules/eporner.com.json",
+      "sha256": "4a137ae2dd0168cfa7a02366a87c44fc99336644d3ec983a098a1da3b19e3bfe",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/eporner.com.js"
+    },
+    "erome.com": {
+      "file": "rules/erome.com.json",
+      "sha256": "29c1558fb1f1d415b9223c26509962fe0bd78f43cefa76a360878165c1fe10ab",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/erome.com.js"
+    },
+    "etao.com": {
+      "file": "rules/etao.com.json",
+      "sha256": "3f2762344950279a695a8b5094aaa37f84797d99d46e8934dd4b1fd238bb2306",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/etao.com.js"
+    },
+    "etsy.com": {
+      "file": "rules/etsy.com.json",
+      "sha256": "2be7cfe60745ad0299d729cc312d5fad45f21ffaf6fc67cf54b2772006821ba1",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/etsy.com.js"
+    },
+    "f95zone.to": {
+      "file": "rules/f95zone.to.json",
+      "sha256": "f14f7cee1fe372dda6f67dcb45e5a4eff6c038b326470710fe9f49becb415162",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/f95zone.to.js"
+    },
+    "fanart.tv": {
+      "file": "rules/fanart.tv.json",
+      "sha256": "7c91dcbcac12b19fb8d5b750036f0b32df2ee28422f60e29270fb79854175a6e",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fanart.tv.js"
+    },
+    "fandango.com": {
+      "file": "rules/fandango.com.json",
+      "sha256": "70245a60a28a11be3715209c69ef254cc98cd6fc7486cb9f4c9befe3f86b3800",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fandango.com.js"
+    },
+    "fapreactor.com": {
+      "file": "rules/fapreactor.com.json",
+      "sha256": "cd0f0fed6c560dcf50ba7033df2a4dfb68d89c996f4e7f14e68ad857492e424f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fapreactor.com.js"
+    },
+    "fastimages.org": {
+      "file": "rules/fastimages.org.json",
+      "sha256": "2390337799eaf5254aeca0f5f3cf2c4cdacff486676e98aaa455b41368c2eb4b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fastimages.org.js"
+    },
+    "fengniao.com": {
+      "file": "rules/fengniao.com.json",
+      "sha256": "026a57c81eefd98857560cf02a47000cc5ad38c2e7de66457fcdcfaf24dea3fd",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fengniao.com.js"
+    },
+    "flickr.com": {
+      "file": "rules/flickr.com.json",
+      "sha256": "5f8278899a582bfc7c2c548f56d55b7013aa9edcb84d74408e186889bc3d9e3a",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/flickr.com.js"
+    },
+    "flickr.net": {
+      "file": "rules/flickr.net.json",
+      "sha256": "18bc8eaa507f6a07477f9365b854c65d360428bd7e75b744fe40d14cb276e3a4",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/flickr.net.js"
+    },
+    "fliggy.com": {
+      "file": "rules/fliggy.com.json",
+      "sha256": "bbb4fc3276999f752b109b8b052495a49e61007f4fd42c82ac1c3d44b4e8cad4",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fliggy.com.js"
+    },
+    "flipkart.com": {
+      "file": "rules/flipkart.com.json",
+      "sha256": "f81d44289bdbfd9b7ce03ea071b36034ea4e613d1e4c17122c72772314b84810",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/flipkart.com.js"
+    },
+    "flixster.com": {
+      "file": "rules/flixster.com.json",
+      "sha256": "2792a50c99805c3d6f36319a1143948f1161f1b0e9f7d19c77247ddea1fbbab5",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/flixster.com.js"
+    },
+    "fortnite.com": {
+      "file": "rules/fortnite.com.json",
+      "sha256": "0578bbbf82bea8436376c9b09fba842c51fc2bd4f6233074f42228a357a1f259",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fortnite.com.js"
+    },
+    "fox.com": {
+      "file": "rules/fox.com.json",
+      "sha256": "bc033d7778db0460c105fa53104fdbcf33499a23c49d0da0528e975a71d7902a",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/fox.com.js"
+    },
+    "gamebanana.com": {
+      "file": "rules/gamebanana.com.json",
+      "sha256": "cecd73940d85236207f899133f5ec272cc4c3b87de1a5da64a3ff34f0cbb2466",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gamebanana.com.js"
+    },
+    "gamer.com.tw": {
+      "file": "rules/gamer.com.tw.json",
+      "sha256": "95ac069f5130faf1e763100c5ddecac49115278f6b2db99a763077a2694e8914",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gamer.com.tw.js"
+    },
+    "gamer520.com": {
+      "file": "rules/gamer520.com.json",
+      "sha256": "abb4b6c79dcbd951956e74da623c4a098c1b2ab72a232c996eac3f736139deaf",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gamer520.com.js"
+    },
+    "gamersky.com": {
+      "file": "rules/gamersky.com.json",
+      "sha256": "a2537a9543e23d2bfda715935a2b7a43bf38f83ddaf4367e39de77c2ea978f33",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gamersky.com.js"
+    },
+    "gamewith.jp": {
+      "file": "rules/gamewith.jp.json",
+      "sha256": "47914451b438d1d40ffad374c24820f32d58e7bdbed66938e938e5cad58ca780",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gamewith.jp.js"
+    },
+    "genius.com": {
+      "file": "rules/genius.com.json",
+      "sha256": "7010826b22cfbce3d8c5db6665af9382da8d4fb5dde63b54a0b8edc8920f154c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/genius.com.js"
+    },
+    "gewara.com": {
+      "file": "rules/gewara.com.json",
+      "sha256": "b063163f5f5050d37515fc7b0b61aa5a5abfcd76f4e2ef5085a4ed9e7bf817b5",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gewara.com.js"
+    },
+    "github.com": {
+      "file": "rules/github.com.json",
+      "sha256": "84df5bbd16a074a8802fcea8fbe66566200a98fd9d858c5fc37b206db9fb68b6",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/github.com.js"
+    },
+    "githubusercontent.com": {
+      "file": "rules/githubusercontent.com.json",
+      "sha256": "ab18718a366bb9025bb0d19c73c82279d5a198bf24a79f093fb07893098be524",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/githubusercontent.com.js"
+    },
+    "gog.com": {
+      "file": "rules/gog.com.json",
+      "sha256": "ed3a624b44c64bb8cc2a41945a84bd507a7651a0262b0c4f084247303a437a13",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/gog.com.js"
+    },
+    "goofish.com": {
+      "file": "rules/goofish.com.json",
+      "sha256": "dba1731550869e6764d0f24e2913409d9eb668d16af5d91f2c362b42c28fb753",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/goofish.com.js"
+    },
+    "google": {
+      "file": "rules/google.json",
+      "sha256": "b5e0b086dc3e86905f7b873928390d1bab8c75f01e6741914a20503daf319bd8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/google.js"
+    },
+    "hanime1.me": {
+      "file": "rules/hanime1.me.json",
+      "sha256": "f0f80f58ec359f4f2d794312ca04bca6443a906aa41ec54cc7d1bde9b49be634",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/hanime1.me.js"
+    },
+    "hellorf.com": {
+      "file": "rules/hellorf.com.json",
+      "sha256": "70d0b822491a1e304a5982d13a41ac32aa2719bea3743409cbebe016f18f4de0",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/hellorf.com.js"
+    },
+    "hiraki.co.jp": {
+      "file": "rules/hiraki.co.jp.json",
+      "sha256": "51c6324ebc7a15243187d18f76078cda92ab24e57059562a0134e387a3c4679d",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/hiraki.co.jp.js"
+    },
+    "huitu.com": {
+      "file": "rules/huitu.com.json",
+      "sha256": "578e27b2421e892c28a98d77fbd0791c8c1b6b2ad32c5f3871a12f90806960e2",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/huitu.com.js"
+    },
+    "ibaotu.com": {
+      "file": "rules/ibaotu.com.json",
+      "sha256": "8da063aeaac9cbbb9164d5b9b5f4014bc75a9e38b2dc6a7c7557903c3a858a8c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ibaotu.com.js"
+    },
+    "iherb.com": {
+      "file": "rules/iherb.com.json",
+      "sha256": "4d6082189bf0bf029c114a815cdaf7f07c75f980230286317a5dbad95c3a8621",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/iherb.com.js"
+    },
+    "imdb.com": {
+      "file": "rules/imdb.com.json",
+      "sha256": "083ad96c9765efcb0cb555fc3f1ab01d8c3f86a05f89cca5e4cb291abc0f4b84",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/imdb.com.js"
+    },
+    "imgur.com": {
+      "file": "rules/imgur.com.json",
+      "sha256": "2e00a4d1dc47d5c38cc5ff92480163dbd55e4613a25e8fcf27e810ddc595a03b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/imgur.com.js"
+    },
+    "instacart.com": {
+      "file": "rules/instacart.com.json",
+      "sha256": "3da835b8dc65604d1b369f02bbdedd3142a9004b5871af4820c43060d0bbb254",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/instacart.com.js"
+    },
+    "interpals.net": {
+      "file": "rules/interpals.net.json",
+      "sha256": "47f6cfc5a51cbe12359b33fcfc58eeed9b35b86f5397d51733636db369abf1be",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/interpals.net.js"
+    },
+    "iproperty.com.my": {
+      "file": "rules/iproperty.com.my.json",
+      "sha256": "ac72ec1f3d9fc50b4ed18e4d6dd12694fcf3089a35de6b0f051fd432f97d40a0",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/iproperty.com.my.js"
+    },
+    "iqiyi.com": {
+      "file": "rules/iqiyi.com.json",
+      "sha256": "4d9c37b6fc1ff863761d1835cb1bcdae4bc019902afe22ee8446c6edde3c5321",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/iqiyi.com.js"
+    },
+    "istockphoto.com": {
+      "file": "rules/istockphoto.com.json",
+      "sha256": "6c608c1b680f12630ab9e71eb2764f5f6c87305c358fc3552e9aa5934d995e2c",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/istockphoto.com.js"
+    },
+    "iview.abc.net.au": {
+      "file": "rules/iview.abc.net.au.json",
+      "sha256": "b4f9e88c47422ce116b5263477d3e510c86704a25b0674cd2dadcab458b7c709",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/iview.abc.net.au.js"
+    },
+    "iwara.tv": {
+      "file": "rules/iwara.tv.json",
+      "sha256": "5b0a5b60013ff5495e070be722386465986a08a0f8b5e7e008b601b359ea5b26",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/iwara.tv.js"
+    },
+    "ixigua.com": {
+      "file": "rules/ixigua.com.json",
+      "sha256": "6871495cbc8a11c0d004cf9a733463cb921009b02dab4e1e62cecd28a33c35a6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ixigua.com.js"
+    },
+    "jandan.net": {
+      "file": "rules/jandan.net.json",
+      "sha256": "76c342281e5dfcca185e649c9c6cfb6b0e1a9de9b5652b43d1bd4daaa8a37173",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/jandan.net.js"
+    },
+    "javbus.com": {
+      "file": "rules/javbus.com.json",
+      "sha256": "62d890ef54121418c70d9156db3604068beca8693f4e3f46b1f5a1005e509734",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/javbus.com.js"
+    },
+    "javdb.com": {
+      "file": "rules/javdb.com.json",
+      "sha256": "14738927c367fafa1296de8653111453f88ccd7e7e47292c40d7879e6f7c7b39",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/javdb.com.js"
+    },
+    "javdb456.com": {
+      "file": "rules/javdb456.com.json",
+      "sha256": "417c57c63ffe17064cf8471828ba142adf47e658471506b5a7ace58592faec2d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/javdb456.com.js"
+    },
+    "javsee": {
+      "file": "rules/javsee.json",
+      "sha256": "e8a2a3bdce0747d82c0621f107905983e33fd2185a4d03de30c1e7a645f1547d",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/javsee.js"
+    },
+    "jd": {
+      "file": "rules/jd.json",
+      "sha256": "ad6f2b23034bfe9e7c68cd00b5a480661891f0a7dae48e0f12f0277cf82d3575",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/jd.js"
+    },
+    "jimeng.jianying.com": {
+      "file": "rules/jimeng.jianying.com.json",
+      "sha256": "edca27eba90ae8a2af3083308fd9995a12501b24934f3a47de1e6b699eff9754",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/jimeng.jianying.com.js"
+    },
+    "joyreactor": {
+      "file": "rules/joyreactor.json",
+      "sha256": "8e85cb01be294b727997ad2e115ba7e1fed3aa975c715381c00d34b7864e717f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/joyreactor.js"
+    },
+    "justwatch.com": {
+      "file": "rules/justwatch.com.json",
+      "sha256": "5f66bb7a4a2b24b75c15aa42b69ac273ef10b7a5131f1538c1033a245287228b",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/justwatch.com.js"
+    },
+    "kanald.com.tr": {
+      "file": "rules/kanald.com.tr.json",
+      "sha256": "db348dd1d26b0e2199edaff52e861b162977b7899a6849c65c5f5b0c01f269c8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kanald.com.tr.js"
+    },
+    "kemono.su": {
+      "file": "rules/kemono.su.json",
+      "sha256": "793406562a95e9a6d8875ddcbc1e5bde45f78804241ebd843e19be0b4331e123",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kemono.su.js"
+    },
+    "kick.com": {
+      "file": "rules/kick.com.json",
+      "sha256": "d012f793e726e6065e5f3e2d3170e26caa0f580a8cf53f026d615cc0211b63dd",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kick.com.js"
+    },
+    "kinopoisk.ru": {
+      "file": "rules/kinopoisk.ru.json",
+      "sha256": "46e5473ce149f2c0a7884a03c52e56ddc5a0eb56382e2a08615d47c70ec9d3a5",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kinopoisk.ru.js"
+    },
+    "klingai.com": {
+      "file": "rules/klingai.com.json",
+      "sha256": "1f25eb2943b746e85db28778fb3062491c8262e3b1c77884cbfca47f4832d4c2",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/klingai.com.js"
+    },
+    "kmart.co.nz": {
+      "file": "rules/kmart.co.nz.json",
+      "sha256": "856ffa1c44ad44cc87774a6b652bd228c5b69f3fd5bddd7f3a80fe09589b0099",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kmart.co.nz.js"
+    },
+    "kmart.com.au": {
+      "file": "rules/kmart.com.au.json",
+      "sha256": "82a512cf023583111ff2f1bc156138eb3230daa9cb3fe2129ab00737c62eb8e8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kmart.com.au.js"
+    },
+    "krea.ai": {
+      "file": "rules/krea.ai.json",
+      "sha256": "3d14d1ae622f522d77cefd2fba862b78c63f199fb808e742569463afe00404b0",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/krea.ai.js"
+    },
+    "kuaishou.com": {
+      "file": "rules/kuaishou.com.json",
+      "sha256": "85373ee1a8c544b9cef294f2426019fd74295b1444df65d612ff8c19ef808cd6",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/kuaishou.com.js"
+    },
+    "leshetu.net": {
+      "file": "rules/leshetu.net.json",
+      "sha256": "6a7b0d5ed7ca9978edf4617d3dacfdf1b847982c0c5f5945ae3d009da0c31017",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/leshetu.net.js"
+    },
+    "liangxinyao.com": {
+      "file": "rules/liangxinyao.com.json",
+      "sha256": "5db9f2192b177f200e3d73d26fbf23bcc6abe08347c1fd0373432c24aed5a198",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/liangxinyao.com.js"
+    },
+    "magnific.com": {
+      "file": "rules/magnific.com.json",
+      "sha256": "2080015115d32d13e010e297bd3228a55fc90877d584ec5bd6c651dee51f55cc",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/magnific.com.js"
+    },
+    "maoyan.com": {
+      "file": "rules/maoyan.com.json",
+      "sha256": "ed6277f211f8d961df0b6775db03e31557c8686389455445cbca8abe23a50358",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/maoyan.com.js"
+    },
+    "mashable.com": {
+      "file": "rules/mashable.com.json",
+      "sha256": "b264e94f09918438ecf834663d89319ea945b94e8c9a59b5087abb576af02c00",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mashable.com.js"
+    },
+    "mastodon.social": {
+      "file": "rules/mastodon.social.json",
+      "sha256": "f96a65178d6abb6212904979473b101b6e633681d094907c26645884e6576d59",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mastodon.social.js"
+    },
+    "mbok.jp": {
+      "file": "rules/mbok.jp.json",
+      "sha256": "e3dbcea22ead6096c810e284469cb3e43a0ab808d6b75a08945cba3833957d2b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mbok.jp.js"
+    },
+    "mediawiki.org": {
+      "file": "rules/mediawiki.org.json",
+      "sha256": "a49b10e3fa6a998d77f919565bb0120a01ccf5455a9c95eb51a6d3d0a17cfe1c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mediawiki.org.js"
+    },
+    "meetup.com": {
+      "file": "rules/meetup.com.json",
+      "sha256": "0222276fd4f60e8d3f2c9b76ab972920ead1a9b5baa0da770fa0bb64eabdd065",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/meetup.com.js"
+    },
+    "meigongyun.com": {
+      "file": "rules/meigongyun.com.json",
+      "sha256": "09b908b7e5f94a559d32d7a0d53212e0c43c57975af54d0861b5066b1743a6cb",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/meigongyun.com.js"
+    },
+    "meituan.com": {
+      "file": "rules/meituan.com.json",
+      "sha256": "b0bfb3d9c58464b7d5041db6b74733f96d55b5b2b2c596ba4757061918aac394",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/meituan.com.js"
+    },
+    "meiye.art": {
+      "file": "rules/meiye.art.json",
+      "sha256": "85f84f0d61599754a150cae1989bb1bb602033f00397690875a7e3a8aab270a2",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/meiye.art.js"
+    },
+    "mercari.com": {
+      "file": "rules/mercari.com.json",
+      "sha256": "4f434ade25ec49f1e29304a2475b3501bb172429604c8def692dee1c3300435b",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mercari.com.js"
+    },
+    "mi-store": {
+      "file": "rules/mi-store.json",
+      "sha256": "cbdb779312777c696002e6438267829c0102815cef165845a917f1a1bea91d19",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mi-store.js"
+    },
+    "mi.com": {
+      "file": "rules/mi.com.json",
+      "sha256": "9bf92c622994759be998eb68608bd6b1d3f9bc24a14538a7555f3b4cef2f4395",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mi.com.js"
+    },
+    "midjourney.com": {
+      "file": "rules/midjourney.com.json",
+      "sha256": "09d5a8132bb14717c9320cafbc64e823f11ef58c46dc5e6b04a5f6de5bccf0c1",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/midjourney.com.js"
+    },
+    "missav.com": {
+      "file": "rules/missav.com.json",
+      "sha256": "d09f06f70bfc0ac17b2fccb320b62ea985bcdbe42e36e4a94c1bce846395b7e8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/missav.com.js"
+    },
+    "mixbook.com": {
+      "file": "rules/mixbook.com.json",
+      "sha256": "a41d2a00c93995254d28c57a49d14b2c997cc5697db2426cae6ac91369ec6767",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mixbook.com.js"
+    },
+    "moegirl.org.cn": {
+      "file": "rules/moegirl.org.cn.json",
+      "sha256": "a8436dc74b7fbad933650e271c7d5c6c185ffe5cafc284fa12bc904902ea89ea",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/moegirl.org.cn.js"
+    },
+    "momoshop.com.tw": {
+      "file": "rules/momoshop.com.tw.json",
+      "sha256": "099bf9cdcdb997a6e36c5affee188a9502712f38626bdb667f52cea9fde51b4a",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/momoshop.com.tw.js"
+    },
+    "motherless.com": {
+      "file": "rules/motherless.com.json",
+      "sha256": "0f559c50449427201c12e311132ab2d11bc4ff3efd7e634ab1eecab359f38f06",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/motherless.com.js"
+    },
+    "mp.weixin.qq.com": {
+      "file": "rules/mp.weixin.qq.com.json",
+      "sha256": "70eb53bf868e6953c5336db6600cd790f583f0cf7fe730954e547e9c2888e567",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mp.weixin.qq.com.js"
+    },
+    "mydrivers.com": {
+      "file": "rules/mydrivers.com.json",
+      "sha256": "61105933a8ecbe5a9aed45fb4596ead4ca2cbe6c5cbe005043ed1411a64ae9a5",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mydrivers.com.js"
+    },
+    "myfonts.com": {
+      "file": "rules/myfonts.com.json",
+      "sha256": "a41f575eadf2223891cb8ca149a5ef29a2fd5d29a645274518e835608723447e",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/myfonts.com.js"
+    },
+    "mynet.com": {
+      "file": "rules/mynet.com.json",
+      "sha256": "11f27c7fdb62db3ac9d3bb7e00af57d5f00e11eb428ab775c20c559034594e4a",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/mynet.com.js"
+    },
+    "myprotein": {
+      "file": "rules/myprotein.json",
+      "sha256": "54b4d03e290b01fa18c5e26262a3be2c071e56a6f2b11a30678491dd24405a10",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/myprotein.js"
+    },
+    "netsea.jp": {
+      "file": "rules/netsea.jp.json",
+      "sha256": "487ae28b5a4319689fc10f8e9598c9a3aa6ef5bae3b8e0338d48757270a6275f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/netsea.jp.js"
+    },
+    "newegg": {
+      "file": "rules/newegg.json",
+      "sha256": "597a84c7a6f7d4a10de1a9dd8b2a5261bc5c175181a29d09da43713c4dcbd632",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/newegg.js"
+    },
+    "newworld.co.nz": {
+      "file": "rules/newworld.co.nz.json",
+      "sha256": "700cbc59e704419cb6e198a65892a03ca990d64349698bf958e23c94f675a74b",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/newworld.co.nz.js"
+    },
+    "nexusmods.com": {
+      "file": "rules/nexusmods.com.json",
+      "sha256": "8aae0bc9575d427ee55872a1be422f77f7763ffa52db5aeda5077fc28ed11a50",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nexusmods.com.js"
+    },
+    "nhentai.net": {
+      "file": "rules/nhentai.net.json",
+      "sha256": "0f33ad919165457b4b671d2699c98745fee1b585a5230c0532257b91b4273af8",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nhentai.net.js"
+    },
+    "nike": {
+      "file": "rules/nike.json",
+      "sha256": "5d54f167f24f9f041cf0abdeb07ecb7b3353f71daee54e1ee18bf4ad4eb4c2ad",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nike.js"
+    },
+    "nimo.tv": {
+      "file": "rules/nimo.tv.json",
+      "sha256": "a966a6c2ab41bbced87cc756026371bf178b73d3fa5000f0abec08fb842e91b9",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nimo.tv.js"
+    },
+    "nipic.com": {
+      "file": "rules/nipic.com.json",
+      "sha256": "001bdb9a8d41a5060bf3e6505b97ef25bbba21961ee79d71ccba05f6aacebafb",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nipic.com.js"
+    },
+    "njpwworld.com": {
+      "file": "rules/njpwworld.com.json",
+      "sha256": "f781ea23d51e0f571b9386d7ea01e76b51cbd8cd9fbe52d063cc8f1459f43514",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/njpwworld.com.js"
+    },
+    "nmbxd1.com": {
+      "file": "rules/nmbxd1.com.json",
+      "sha256": "4b0d7be85467013084c89d29f2d7447daac05d3d1b46ed9a17e2c109d3d54f9d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nmbxd1.com.js"
+    },
+    "noelleeming.co.nz": {
+      "file": "rules/noelleeming.co.nz.json",
+      "sha256": "22b06b0274b5f49ac458bb163f37530a301f92ac52e8ae7fa95cfee1d117bc9a",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/noelleeming.co.nz.js"
+    },
+    "nohat.cc": {
+      "file": "rules/nohat.cc.json",
+      "sha256": "6c8d53b387b399eff0853d326135b4382e99e23dc26fbc1d1a7b173487e8ce67",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nohat.cc.js"
+    },
+    "nowtv.com.tr": {
+      "file": "rules/nowtv.com.tr.json",
+      "sha256": "a8540f75713dc71f7a9bd811dd02e9f7a44f55c6ad4e4a79a0fb21dc70476f30",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nowtv.com.tr.js"
+    },
+    "nytimes.com": {
+      "file": "rules/nytimes.com.json",
+      "sha256": "afa87b7c035fab975785edd880267a3f835a43f859f76f95fe43679b5493376d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nytimes.com.js"
+    },
+    "nzsale.co.nz": {
+      "file": "rules/nzsale.co.nz.json",
+      "sha256": "c2914ee2f7d4e153fd66ab85f14f957f4c25865edb7a2a98ccec0efa42e3f206",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/nzsale.co.nz.js"
+    },
+    "onlyfans.com": {
+      "file": "rules/onlyfans.com.json",
+      "sha256": "18c85f2d7ad2d4e151a6c9aed1ba14306e965dd8076c37df8808def7a91beb40",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/onlyfans.com.js"
+    },
+    "op.gg": {
+      "file": "rules/op.gg.json",
+      "sha256": "b6bab29ab99b9c3b7df691158aacabcdf3b5805021114fc2ab69c9aae34db3a6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/op.gg.js"
+    },
+    "ozon.ru": {
+      "file": "rules/ozon.ru.json",
+      "sha256": "5a31bc859fdcf64e9fd6a4fd892b1a396ed83cf730c77b60978d6790d3c244e0",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ozon.ru.js"
+    },
+    "paknsave.co.nz": {
+      "file": "rules/paknsave.co.nz.json",
+      "sha256": "ee5feefd57526037d91e450488e5fe659bc67f83369b18c882a5e3d8ffeb87b5",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/paknsave.co.nz.js"
+    },
+    "pbtech": {
+      "file": "rules/pbtech.json",
+      "sha256": "b91b42590386bbdddca0713396b98e698f789eda8fdf485792216d4521b5631f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pbtech.js"
+    },
+    "perplexity.ai": {
+      "file": "rules/perplexity.ai.json",
+      "sha256": "5b645bbe3a1212307543ee5070a23d529d5e38f4a921d5c91647593bb2155337",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/perplexity.ai.js"
+    },
+    "pexels.com": {
+      "file": "rules/pexels.com.json",
+      "sha256": "29eb31cc9c48cbbf535b17b5a60b788ea5b3e8370b1dc7bb97b9df5efd868633",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pexels.com.js"
+    },
+    "pinterest": {
+      "file": "rules/pinterest.json",
+      "sha256": "a4e9c637faea30cc2c6f0727e5884338a2e7803437242ce1f3de03a34fce2232",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pinterest.js"
+    },
+    "pixiv.net": {
+      "file": "rules/pixiv.net.json",
+      "sha256": "59a0aa19c06991eeba76c843900301e9978f45744aa3d7ce5b9c349417949f09",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pixiv.net.js"
+    },
+    "pixivision.net": {
+      "file": "rules/pixivision.net.json",
+      "sha256": "2b5adb1f3eca11fee759b14f1287d9f2bad05a2a629358a7360b638c10c3c9dc",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pixivision.net.js"
+    },
+    "plurk.com": {
+      "file": "rules/plurk.com.json",
+      "sha256": "139969128c27f85624ce88396e9a17bdf946ce844125f0e2c69936683a6db3dd",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/plurk.com.js"
+    },
+    "poco.cn": {
+      "file": "rules/poco.cn.json",
+      "sha256": "4bd349c8dc3d60a7b9c77b3b3f9a12c3c0f03654e9b18a7b1335305d6e4923ca",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/poco.cn.js"
+    },
+    "pornhub.com": {
+      "file": "rules/pornhub.com.json",
+      "sha256": "d104c258b9f469183f0b043af45daa195d777739a7e872dcef5bff88b2af791b",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pornhub.com.js"
+    },
+    "pornpics.com": {
+      "file": "rules/pornpics.com.json",
+      "sha256": "0b689eaa1c4583f2e0fc89a0e50c410aa552453e08cda5b5409e10d65047e673",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pornpics.com.js"
+    },
+    "primevideo.com": {
+      "file": "rules/primevideo.com.json",
+      "sha256": "3c187190c402b3619a8e830d197245d6622d7a46815d7fa2f929d32286f85993",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/primevideo.com.js"
+    },
+    "propertyguru.com": {
+      "file": "rules/propertyguru.com.json",
+      "sha256": "789920bcf350c2cd3dfe46b4fe1990cdcf811f70292160fb8fa7017d2c879e34",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/propertyguru.com.js"
+    },
+    "pubg.com": {
+      "file": "rules/pubg.com.json",
+      "sha256": "c45785dc18eff68d7f6d7ab8a4696c5de9bbf31fea75dddb9a434b43090fd336",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pubg.com.js"
+    },
+    "pximg.net": {
+      "file": "rules/pximg.net.json",
+      "sha256": "c09fe7b53278bb779c5fb918413dfa6355a95a2ca61672aa8ceb755e7c8f19af",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/pximg.net.js"
+    },
+    "qdmm.com": {
+      "file": "rules/qdmm.com.json",
+      "sha256": "32b9dd2e6235e86d92e48290c725ad06060512114eaaa7ac2f71c54a7ac112cd",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/qdmm.com.js"
+    },
+    "qidian.com": {
+      "file": "rules/qidian.com.json",
+      "sha256": "ee0d45e6ad52e861ddffd29fbe083910da33333d0aef0bda10428f197313cc15",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/qidian.com.js"
+    },
+    "qzone.qq.com": {
+      "file": "rules/qzone.qq.com.json",
+      "sha256": "951dc4d66d39b282c57225cf0426d63bd40941ad4734e2e6119dac88fa0fb74c",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/qzone.qq.com.js"
+    },
+    "razorsql.com": {
+      "file": "rules/razorsql.com.json",
+      "sha256": "badd2c91cf74c9a1a5e44c6e9c91fa674bed9d7c3b18fc121cae6774c040823d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/razorsql.com.js"
+    },
+    "reddit.com": {
+      "file": "rules/reddit.com.json",
+      "sha256": "cf7c711108154dd180491b51942af9d36608fa30ed7b78c63bfa28768f00439f",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/reddit.com.js"
+    },
+    "redgifs.com": {
+      "file": "rules/redgifs.com.json",
+      "sha256": "f1063384b9e5ed4afb87179384a4959b486ed9ba2bf4badae9dc31e4458f04b8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/redgifs.com.js"
+    },
+    "roblox.com": {
+      "file": "rules/roblox.com.json",
+      "sha256": "578e6dfbb1d447209b4720df30b207e940e44f4b9d70143c4411095cc87f5c53",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/roblox.com.js"
+    },
+    "rottentomatoes.com": {
+      "file": "rules/rottentomatoes.com.json",
+      "sha256": "e2e770ff197cbd9883b656df2bd565b4ba323a7f2be79831710a8839d2032108",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/rottentomatoes.com.js"
+    },
+    "ruten.com.tw": {
+      "file": "rules/ruten.com.tw.json",
+      "sha256": "5ad28d3a797d8e3cc5afc00472c383273cdf47ee40ca1e96cbb1e20d7d01536d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/ruten.com.tw.js"
+    },
+    "sciencedirect.com": {
+      "file": "rules/sciencedirect.com.json",
+      "sha256": "ce19b081629fa7f94e006d4572a37e65bb1f46e84d81efcde171748cd254f8e4",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sciencedirect.com.js"
+    },
+    "seejav": {
+      "file": "rules/seejav.json",
+      "sha256": "8e00e563a0d7c0429b876f856b60ac214974e1cf35fecb6d7132bf53931b286c",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/seejav.js"
+    },
+    "sekaimon.com": {
+      "file": "rules/sekaimon.com.json",
+      "sha256": "eadd4284c72d7e4b4b6a0ac2d6de5dc3389429cfabfc43ef72fe42ce25c3e087",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sekaimon.com.js"
+    },
+    "sellpy.se": {
+      "file": "rules/sellpy.se.json",
+      "sha256": "4ff564276574fd93e10f48a98bc75ac8f28083b4d8ca1c149ece08996bef3254",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sellpy.se.js"
+    },
+    "sfmao.net": {
+      "file": "rules/sfmao.net.json",
+      "sha256": "2ab6b218278bc2c6fbe0fd6e67cf6fc12258d45d82d039688c8c9257c63aff4c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sfmao.net.js"
+    },
+    "shopee": {
+      "file": "rules/shopee.json",
+      "sha256": "218bb828dea0a969b1fd39a3ebf0d161c13d2d71c1e6ad5a09065714baa99faf",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/shopee.js"
+    },
+    "shopping.yahoo.co.jp": {
+      "file": "rules/shopping.yahoo.co.jp.json",
+      "sha256": "55385984f4bb3354703aad8ef2145d2b7a551aa5a0efb9722b8c5560437f8bf5",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/shopping.yahoo.co.jp.js"
+    },
+    "shutterstock.com": {
+      "file": "rules/shutterstock.com.json",
+      "sha256": "9657227424c10f83ca1d04402b886ca19025fe4c13ecb4c9b9c53f2380407059",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/shutterstock.com.js"
+    },
+    "sifangmao.me": {
+      "file": "rules/sifangmao.me.json",
+      "sha256": "b247e987966a6109c661fd76c02459bc7b45adb9ecdb3a882adda796173b2bff",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sifangmao.me.js"
+    },
+    "simpcity.su": {
+      "file": "rules/simpcity.su.json",
+      "sha256": "abeae46e8001cf42378a722680be3ba189500fde8d1fd08269b2ece4f129db69",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/simpcity.su.js"
+    },
+    "sinaimg.cn": {
+      "file": "rules/sinaimg.cn.json",
+      "sha256": "647bc855b36e6b1d32e92673a9b3e7dd0197f7f78ffd120d1dafad38f0733ff5",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sinaimg.cn.js"
+    },
+    "smzdm.com": {
+      "file": "rules/smzdm.com.json",
+      "sha256": "3977cef5fdf3b3458464ccfdd8bd69ff5ca75893c18de5c53ed1f720090dc446",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/smzdm.com.js"
+    },
+    "snapchat.com": {
+      "file": "rules/snapchat.com.json",
+      "sha256": "4d4605ea5ff0a62ecabaed288955d044d98eb7863f1ae4ccc90ec8471f39d6fd",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/snapchat.com.js"
+    },
+    "sohu.com": {
+      "file": "rules/sohu.com.json",
+      "sha256": "4a21bd4c698189644570fbf2752a8e4db27dacd07eaeb4e7f124e3be7f8bf632",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sohu.com.js"
+    },
+    "sotwe.com": {
+      "file": "rules/sotwe.com.json",
+      "sha256": "ce687e70ea14ad379583db593e14d6fd09e7dfa290fc2aa9906efe8f46dac526",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sotwe.com.js"
+    },
+    "soundcloud.com": {
+      "file": "rules/soundcloud.com.json",
+      "sha256": "31c56e284e8b35c8f705a8a93934b21d0007d4911da43fcab726cfa2c28bd06a",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/soundcloud.com.js"
+    },
+    "soutushenqi.com": {
+      "file": "rules/soutushenqi.com.json",
+      "sha256": "b632cd176c5215a57e9d4dde84b041a53adfcb08beac83e4610fc8891af23433",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/soutushenqi.com.js"
+    },
+    "spankbang.com": {
+      "file": "rules/spankbang.com.json",
+      "sha256": "0bf35181b9c9bb3aee79184511ab844e5830785ec803e070249127f5548a7153",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/spankbang.com.js"
+    },
+    "sportsdirect.com": {
+      "file": "rules/sportsdirect.com.json",
+      "sha256": "2e7b9d4fca7254130ec3dbe2606a1628a36f267908ffc32fe0d00dcb40eb7c0d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/sportsdirect.com.js"
+    },
+    "steamcommunity.com": {
+      "file": "rules/steamcommunity.com.json",
+      "sha256": "8bbac3124024c99dab18125e992d6d7184e07d17904318337c34f67a85c52db9",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/steamcommunity.com.js"
+    },
+    "steampowered.com": {
+      "file": "rules/steampowered.com.json",
+      "sha256": "a910bac6ac5f02ee60e15564ccc1c824f609d5398685b8b54c64c6979c358bef",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/steampowered.com.js"
+    },
+    "steemit.com": {
+      "file": "rules/steemit.com.json",
+      "sha256": "20a6ba16851120839e4cd188158f4a7f38af44e5c3b9ef7608bc24a3ca9414d1",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/steemit.com.js"
+    },
+    "stock.adobe.com": {
+      "file": "rules/stock.adobe.com.json",
+      "sha256": "9bd3c4a9132fc7eb60425be98b1f28391d15549775291041c078b0518b0ac908",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/stock.adobe.com.js"
+    },
+    "stripchat.com": {
+      "file": "rules/stripchat.com.json",
+      "sha256": "deca13b1ecf543f064a63e8bc7315f3a3a40a17823f366506c610ccb33f33957",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/stripchat.com.js"
+    },
+    "suning.com": {
+      "file": "rules/suning.com.json",
+      "sha256": "d737133cdd9ffc5f3d58cae8bf5c7c31c4ee91cdaef5606a17f72368e26ad73b",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/suning.com.js"
+    },
+    "t2tea.com": {
+      "file": "rules/t2tea.com.json",
+      "sha256": "d2da7621414408557930290b8d88297c556ae5cb12730c301220cc1b1b29cbec",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/t2tea.com.js"
+    },
+    "taobao.com": {
+      "file": "rules/taobao.com.json",
+      "sha256": "d5cc49e240b9d8927fb339a32ff964cd93112ed76a7f4babf614cca6c87a2106",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/taobao.com.js"
+    },
+    "target.com": {
+      "file": "rules/target.com.json",
+      "sha256": "02be54966167a2f8964ad0e76ea769cdce4fdc44fc312c5bd0d5ee6abf4bc040",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/target.com.js"
+    },
+    "thatpervert.com": {
+      "file": "rules/thatpervert.com.json",
+      "sha256": "3d287a4a259358872995b7ded7befdffa8adce3ae74d953d2f13cb36976bcf53",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/thatpervert.com.js"
+    },
+    "thewarehouse.co.nz": {
+      "file": "rules/thewarehouse.co.nz.json",
+      "sha256": "bb092a7b040e6ac93fe0e556175060060cb96d82114cde69df20c02a6d0ae6fe",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/thewarehouse.co.nz.js"
+    },
+    "thinkofliving.com": {
+      "file": "rules/thinkofliving.com.json",
+      "sha256": "f7e4dea76b9c0efd4f3d442c25505323491804ef572079916628d16e2ee6bfcd",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/thinkofliving.com.js"
+    },
+    "tiktok.com": {
+      "file": "rules/tiktok.com.json",
+      "sha256": "918df13678ede4c6a60c7a41a95f9b7088f84d7c81ce56c96871078ecff859b8",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tiktok.com.js"
+    },
+    "tmall": {
+      "file": "rules/tmall.json",
+      "sha256": "b1d49a530c7b933729ac0b607cc66e4eb935aabfc268e479e7783bcbba7bb69f",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tmall.js"
+    },
+    "tnaflix.com": {
+      "file": "rules/tnaflix.com.json",
+      "sha256": "477a6563c85c9ab215c3139f29517e2af5f9c396a482948753018c8de1efc7ff",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tnaflix.com.js"
+    },
+    "trademe.co.nz": {
+      "file": "rules/trademe.co.nz.json",
+      "sha256": "e019e9d11b055577d9257fb3f9ddbcbfe515d28b4963cf8df63b0ac1df64b69d",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/trademe.co.nz.js"
+    },
+    "trip.com": {
+      "file": "rules/trip.com.json",
+      "sha256": "adcd5a44d3aa7ba95cb8446a81b81e3bcacbd61fd2a1e9699b9f5aaa7d8ffd8d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/trip.com.js"
+    },
+    "truthsocial.com": {
+      "file": "rules/truthsocial.com.json",
+      "sha256": "364f6f19951b84f0e2191d2fd0c3484b97087a1fc6901f3a54603763690ec2cb",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/truthsocial.com.js"
+    },
+    "tuchong.com": {
+      "file": "rules/tuchong.com.json",
+      "sha256": "50044aafdb989c354f6b6b3d66d8e66477fc76c225987044edb3ae7d28db36c1",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tuchong.com.js"
+    },
+    "tumblr.com": {
+      "file": "rules/tumblr.com.json",
+      "sha256": "4538835866b52bc40de24d2c80e9d02d1f29f3f8ab75af063414a8b41402c548",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tumblr.com.js"
+    },
+    "tuniu.com": {
+      "file": "rules/tuniu.com.json",
+      "sha256": "7dac5516c93b99b0384a10b76e89e43542fcd109ef1cb0f74ccc7c7a4b1bb7b4",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tuniu.com.js"
+    },
+    "tver.jp": {
+      "file": "rules/tver.jp.json",
+      "sha256": "e110c61cbfabff88727edf9ad9fc16edcf14dc95b9ac1cc9a7007552cd778f5f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/tver.jp.js"
+    },
+    "twitch.tv": {
+      "file": "rules/twitch.tv.json",
+      "sha256": "85053625a395861d0509a81c16e537c741132c5db47c6b2acfe643a5ebe5d3a9",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/twitch.tv.js"
+    },
+    "twitter.com": {
+      "file": "rules/twitter.com.json",
+      "sha256": "328938f055b3109bde5f475ca33e388e506a3bdb1de3aede2567c68de5ba252d",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/twitter.com.js"
+    },
+    "unsplash.com": {
+      "file": "rules/unsplash.com.json",
+      "sha256": "4671be98f5f1b74c9057c33ebe98864bd0f8984a2910d266a2c0b37a6514064b",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/unsplash.com.js"
+    },
+    "v.qq.com": {
+      "file": "rules/v.qq.com.json",
+      "sha256": "7c0ee73c748c62e6b3df07f4a8a89acc86b47cf602823681cd47e3f0c52ae70f",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/v.qq.com.js"
+    },
+    "vcg.com": {
+      "file": "rules/vcg.com.json",
+      "sha256": "1f37e145d58c7fa75dca384dc2728c68bf43c27d91120a8edc3984a836fc06fe",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vcg.com.js"
+    },
+    "vecteezy.com": {
+      "file": "rules/vecteezy.com.json",
+      "sha256": "e9d0193900903a6566b6b04f8e31e30591b006fbab8bfcfe591f6d766fa6251c",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vecteezy.com.js"
+    },
+    "vero.co": {
+      "file": "rules/vero.co.json",
+      "sha256": "17037ba779b053abe52ba9f4b40c97ead4768f6535531738c5f401de43f89bf6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vero.co.js"
+    },
+    "video.friday.tw": {
+      "file": "rules/video.friday.tw.json",
+      "sha256": "5531dc1369bf5958bd7e0672bfdf7c17d2323e7f53204b920c241867fe31b59f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/video.friday.tw.js"
+    },
+    "video.qq.com": {
+      "file": "rules/video.qq.com.json",
+      "sha256": "b771dbd3537d83f27da8ed43c31117a8623dc1338fb79918bcdeb9f0d85fc2d4",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/video.qq.com.js"
+    },
+    "vidhub1.cc": {
+      "file": "rules/vidhub1.cc.json",
+      "sha256": "08de01227e401adb8f8dc1b7d47a348a87ca2916bdc085b871a5d17325ff57e5",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vidhub1.cc.js"
+    },
+    "vjshi.com": {
+      "file": "rules/vjshi.com.json",
+      "sha256": "3fd69ba7c6967816d60438d2faa5cdae0c82158ee3f1995a513702e7d6ccabe7",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vjshi.com.js"
+    },
+    "vroid.com": {
+      "file": "rules/vroid.com.json",
+      "sha256": "ea3170f6e7b891a28af3a12715ced514a724779fc16cfc1c4fa032b972ea6c05",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vroid.com.js"
+    },
+    "vudu.com": {
+      "file": "rules/vudu.com.json",
+      "sha256": "0083c284d8ef3ada99001812c0ab853d621799e500b686666887cbe22d7cfed8",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/vudu.com.js"
+    },
+    "wallhaven.cc": {
+      "file": "rules/wallhaven.cc.json",
+      "sha256": "0ea73d39971ad43c415f11ef79f41b0afbe51251172e133de123de2084422c17",
+      "hd": 4,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wallhaven.cc.js"
+    },
+    "warehousestationery.co.nz": {
+      "file": "rules/warehousestationery.co.nz.json",
+      "sha256": "bc6453db37d6420976f55886bd52191c52c08f0caeb0d611012c96695706a0fe",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/warehousestationery.co.nz.js"
+    },
+    "wattpad.com": {
+      "file": "rules/wattpad.com.json",
+      "sha256": "9af406f157426bf8b804ceb175ce9cb0b46232139b5464d997ef18331b204564",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wattpad.com.js"
+    },
+    "webcamdownloads.org": {
+      "file": "rules/webcamdownloads.org.json",
+      "sha256": "c1b28e07628055c0e3f858714b4ff36fc0adbfbd7101c5a7a9962b3dec7d677e",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/webcamdownloads.org.js"
+    },
+    "weibo.cn": {
+      "file": "rules/weibo.cn.json",
+      "sha256": "cb51e0c9aef1c3ab0e3454851b8155224232db570440d159fed60588b0fe6a05",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/weibo.cn.js"
+    },
+    "weibo.com": {
+      "file": "rules/weibo.com.json",
+      "sha256": "e04997333ca098c1272b0dec37e9edc678dd5c1cb4a3aadef114eea228483dc4",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/weibo.com.js"
+    },
+    "wikibooks.org": {
+      "file": "rules/wikibooks.org.json",
+      "sha256": "50f779ac3a022ea1b9a40cc552bc5b1e6ad9173d54350b27d27a6de11f75cdb8",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikibooks.org.js"
+    },
+    "wikidata.org": {
+      "file": "rules/wikidata.org.json",
+      "sha256": "18509c307a301e720f41363a09247e0d26d1da72ea04add34039481b26e41593",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikidata.org.js"
+    },
+    "wikifunctions.org": {
+      "file": "rules/wikifunctions.org.json",
+      "sha256": "1c04b83eea9a401db8c12268189282762a60edf7dced130c08d8cfc4c2e1ead5",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikifunctions.org.js"
+    },
+    "wikimedia.org": {
+      "file": "rules/wikimedia.org.json",
+      "sha256": "37c4b2cca0264b2b03b8ddc192acaba196f62e60e9d73ae8d0d60f57dc093dc3",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikimedia.org.js"
+    },
+    "wikinews.org": {
+      "file": "rules/wikinews.org.json",
+      "sha256": "40f4c0c0c3f8018f8b2da60261e39c9fce2030fc1cc1de9cab3fbb76a8d7f78c",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikinews.org.js"
+    },
+    "wikipedia.org": {
+      "file": "rules/wikipedia.org.json",
+      "sha256": "936426b90e67ec370694f6bee2c82f3435b9af2c4f6313ec0424349e065bbf11",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikipedia.org.js"
+    },
+    "wikiquote.org": {
+      "file": "rules/wikiquote.org.json",
+      "sha256": "4424c2dc4fc42a3c1c808d4c0fcca75e68b1fbe214acc9c35a17fb1ad5f8093d",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikiquote.org.js"
+    },
+    "wikisource.org": {
+      "file": "rules/wikisource.org.json",
+      "sha256": "11fd6e324b212d8998d5440d2962b3f28f819079511fc0f98810821f98be4b30",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikisource.org.js"
+    },
+    "wikiversity.org": {
+      "file": "rules/wikiversity.org.json",
+      "sha256": "5d989d664d8a84289ab22789b734deb9804a04c5de5e8da9c938c7380beaf4b6",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikiversity.org.js"
+    },
+    "wikivoyage.org": {
+      "file": "rules/wikivoyage.org.json",
+      "sha256": "b33db5629191b9d7101789206a7bab63bbf58ad89fdd52e5ea03c4799fdcddbb",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wikivoyage.org.js"
+    },
+    "wiktionary.org": {
+      "file": "rules/wiktionary.org.json",
+      "sha256": "4091b976e0bae34e098b0337d82ada0920682c7561d89cb57f72c7df13980930",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wiktionary.org.js"
+    },
+    "wn01": {
+      "file": "rules/wn01.json",
+      "sha256": "145e5588fd8eeb80f05dd15575991ae4e7f0104d92837fb7734131226327bec0",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wn01.js"
+    },
+    "wn02": {
+      "file": "rules/wn02.json",
+      "sha256": "ba3f6447e85a75aea675c2d38416b1e1c31e68aec20d2049f88b0b01e28fbc75",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wn02.js"
+    },
+    "wn03": {
+      "file": "rules/wn03.json",
+      "sha256": "71a2c946572e1ed9bf17dc726e41fe1c5ab3f8ce160b98a7d40fb5785f9738ad",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wn03.js"
+    },
+    "wn04": {
+      "file": "rules/wn04.json",
+      "sha256": "159068d163df605bb87a307721a58e184a4c95740b668cf41040a5501ac86759",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wn04.js"
+    },
+    "wn05": {
+      "file": "rules/wn05.json",
+      "sha256": "385e0024a7228127c5f7ba6734556751f85bf300168117a9ffdac1ebb5ddd768",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wn05.js"
+    },
+    "wnacg.com": {
+      "file": "rules/wnacg.com.json",
+      "sha256": "0feb7fdaeb0b36e1de7174c3bdd854e8fe3bfc98d96874c0795594d3a67e7f72",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wnacg.com.js"
+    },
+    "woolworths": {
+      "file": "rules/woolworths.json",
+      "sha256": "1946fbe6ee5a5003bf41f3d61c25d7c65aa1881e90747543b6447af793317940",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/woolworths.js"
+    },
+    "wsy.com": {
+      "file": "rules/wsy.com.json",
+      "sha256": "e3b64113454c6bb47b046130c0907e41396721c84363dbb2579d0b1eb8de344b",
+      "hd": 6,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/wsy.com.js"
+    },
+    "www.data18.com": {
+      "file": "rules/www.data18.com.json",
+      "sha256": "5d0fb39243b81cd463fd8394eb6fd2a78573d35ac6f9ccc6d0f053a6c7039c2a",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/www.data18.com.js"
+    },
+    "x.com": {
+      "file": "rules/x.com.json",
+      "sha256": "7eb58c70f7eb4d1ed813d33a2ea3d510eab241513ed6f2d376731f19bd53f2cf",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/x.com.js"
+    },
+    "xdaforums.com": {
+      "file": "rules/xdaforums.com.json",
+      "sha256": "c1580860fe913c743cb7a8b648cf073d00ca564556ec3433ae64d875de4ee0e7",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xdaforums.com.js"
+    },
+    "xhamsterlive.com": {
+      "file": "rules/xhamsterlive.com.json",
+      "sha256": "91f5c0375f31091decbb7ad342137a49a28b851da00a2644f0db6d4f1f4ffb6e",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xhamsterlive.com.js"
+    },
+    "xiaohongshu.com": {
+      "file": "rules/xiaohongshu.com.json",
+      "sha256": "30371baf91dcb4939da72b229faf8bec3be53944d4787ee7989a5a6f5b3d4644",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xiaohongshu.com.js"
+    },
+    "xiaomi.com": {
+      "file": "rules/xiaomi.com.json",
+      "sha256": "8685ddc4a305f30e8741ab9d12a648100a1121c744af4a5f041f1ce34ec10a6c",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xiaomi.com.js"
+    },
+    "xiaomiyoupin.com": {
+      "file": "rules/xiaomiyoupin.com.json",
+      "sha256": "d5c2548db4c5a31b07ab89b27d580b2bae85ad726d803c40332059d930de3330",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xiaomiyoupin.com.js"
+    },
+    "xnxx.com": {
+      "file": "rules/xnxx.com.json",
+      "sha256": "1dc82a4b920c9070d21634767570ae44bf85e75a7991a5b1a8f11040db924c39",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xnxx.com.js"
+    },
+    "xvideos.com": {
+      "file": "rules/xvideos.com.json",
+      "sha256": "c5b22683f05dc4057a0d1726d539e5e7ee5968549daa9513adcd4c0d039a7a19",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xvideos.com.js"
+    },
+    "xvideos.red": {
+      "file": "rules/xvideos.red.json",
+      "sha256": "b44fc580f4dbbb05401acbb5d1ed0064f75722e331ce209a42b3fa0ea2690b7c",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/xvideos.red.js"
+    },
+    "y.qq.com": {
+      "file": "rules/y.qq.com.json",
+      "sha256": "0c276140e89488264f8aa411f59effaf01a54bb4a4d964cf6680b365850e364f",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/y.qq.com.js"
+    },
+    "yelp": {
+      "file": "rules/yelp.json",
+      "sha256": "e3537823e3870ba98f679548f5f4ea0c79b060145b71c41e88a69f07d31ec771",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/yelp.js"
+    },
+    "yiigle.com": {
+      "file": "rules/yiigle.com.json",
+      "sha256": "bcfd6fb15556a7088b7b815fefe173f298f2a0e03a6cb6bdaef7e64716c4214a",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/yiigle.com.js"
+    },
+    "youtube.com": {
+      "file": "rules/youtube.com.json",
+      "sha256": "1c5ccf05293fe731b227808cf409d195b27070c6513085329a07eb4abcaa60fd",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/youtube.com.js"
+    },
+    "yuewen.com": {
+      "file": "rules/yuewen.com.json",
+      "sha256": "88b2bbdc358f8c251f6f9134a0e2e1df5e8e524aa9f32779a477f9c0b0c08425",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/yuewen.com.js"
+    },
+    "zcool.com.cn": {
+      "file": "rules/zcool.com.cn.json",
+      "sha256": "3fd73b1504dcb870c6e9108241451003402a5f46ddd138779147f6f52702da62",
+      "hd": 3,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/zcool.com.cn.js"
+    },
+    "zhihu.com": {
+      "file": "rules/zhihu.com.json",
+      "sha256": "700776df983cf80acd21c2188a082f6f40d840195718fc112237b93647970618",
+      "hd": 2,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": null
+    },
+    "zhipin.com": {
+      "file": "rules/zhipin.com.json",
+      "sha256": "fa73569a88aec6c0b26a4410f7c35e106d459a81ea6bea3271f982c6951d8318",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/zhipin.com.js"
+    },
+    "zhisheji.com": {
+      "file": "rules/zhisheji.com.json",
+      "sha256": "cce24129c93a2a875fa9ac75c4cbb9c3534cc513b794a95d79dfb13b3564c28f",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/zhisheji.com.js"
+    },
+    "zillow.com": {
+      "file": "rules/zillow.com.json",
+      "sha256": "ec2d7354e7e821dafa850aaede457fc9ad0883ea6f97d5ac1f2161f0d9d0ee60",
+      "hd": 1,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/zillow.com.js"
+    },
+    "znzmo.com": {
+      "file": "rules/znzmo.com.json",
+      "sha256": "6e207c931ad5922867be7e841918dab4f4082d684f1024b57ba69489b75075ad",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/znzmo.com.js"
+    },
+    "znztv.com": {
+      "file": "rules/znztv.com.json",
+      "sha256": "51f91445487a70808436af8e1f3c882ec65b95a39ef7818077af6d2618aa97e9",
+      "hd": 5,
+      "clean": 0,
+      "source": 0,
+      "adaptedFrom": "PhotoShow 4.92.2 sites/znztv.com.js"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 本目录不是当前线上规则包的一部分，不会被 `rules/index.json` 引用。
 
-用途：在迁移 325 条 legacy 规则前，先用三个第一方站点验证：
+用途：在迁移 325 条 legacy 规则前，先用已验证的第一方站点验证：
 
 - `schemaVersion: 2`
 - `provenance` 来源字段
@@ -16,8 +16,13 @@
 | `bing.com.json` | `source` 两条 | 必应图片 `m` JSON 与 `href` 的 `mediaurl` 兜底 |
 | `baidu.com.json` | `source` 一条 | 只迁移已手写的 `data-objurl` 规则；旧 `hd` 规则不放进样板 |
 | `zhihu.com.json` | `hd` 两条 | 知乎 `zhimg.com` 尺寸目录与尺寸后缀 |
+| `douban.com.json` | `hd` 两条 | 只迁移实测的 `/view` / `/pview` 尺寸段 |
+| `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
+| `1688.com.json` | `hd` 一条 | 与淘宝同源的阿里系 CDN 后缀 |
 
 GitHub 暂不作为第一方样板：现有 `rules/github.com.json` 的两条 `hd` 均标注来自 PhotoShow 4.92.2，不能改个前缀就当自有规则；等逐条重写后再纳入。
+
+20 站的优先级和状态见 `TEST-MATRIX.md`。
 
 ## 校验
 
