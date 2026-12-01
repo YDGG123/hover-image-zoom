@@ -10,7 +10,7 @@
     "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
     "verified": "untested"
   },
-  "note": "候选规则：按 Hover Zoom+ MIT 的 GitHub 插件改写为声明式规则，尚未逐站实测。",
+  "note": "候选规则：blob 与 data-canonical-src 两条尚未完成页面级验证；头像去 query 已验证，已移入 rules/pilot/github.com.json。",
   "hd": [
     {
       "id": "hz-github-blob-raw",
@@ -22,19 +22,6 @@
           "//github\\.com/([^/]+/[^/]+)/blob/([^?]+?\\.(?:jpe?g|png|gif|webp))",
           "i",
           "//raw.githubusercontent.com/$1/$2"
-        ]
-      ]
-    },
-    {
-      "id": "hz-github-avatar-query",
-      "name": "头像去掉 query",
-      "loop": false,
-      "match": "githubusercontent\\.com",
-      "steps": [
-        [
-          "^(https?://avatars\\d*\\.githubusercontent\\.com/[^?]+).*",
-          "i",
-          "$1"
         ]
       ]
     }

@@ -10,7 +10,7 @@
 
 | 文件 | 来源 | 状态 |
 |---|---|---|
-| `github.com.json` | Hover Zoom+ MIT | 头像去 query 已验证更大（60→460），blob/source 尚未复测 |
+| `github.com.json` | Hover Zoom+ MIT | 头像去 query 已验证更大（60→460），已移入 pilot；blob/source 两条尚未复测 |
 | `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前“Prove your humanity”阻断 |
 | `pinterest.com.json` | Hover Zoom+ MIT | 页面可打开；736×736 缩略图对应 `originals/*.png` 1100×1100，仅改目录保留 `.jpg` 会 403，需补扩展名处理 |
 
@@ -23,6 +23,7 @@
 - `youtube.com.json`：已验证，已移入 `rules/pilot/`。
 - `imgur.com.json`：已验证，已移入 `rules/pilot/`。
 - `behance.net.json`：已通过 CDN 直测，已移入 `rules/pilot/`。
+- `github.com.json`：头像去 query 已移入 `rules/pilot/`；blob/source 仍留候选。
 
 校验：
 

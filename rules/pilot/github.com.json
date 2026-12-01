@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "github.com",
+  "label": "GitHub",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/github.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://github.com/YDGG123/hover-image-zoom",
+      "https://avatars.githubusercontent.com/u/191000067?s=60&v=4"
+    ]
+  },
+  "note": "Hover Zoom+ MIT 的头像去 query 规则；GitHub 页面头像 60×60 → 去掉 ?s=60&v=4 后 460×460。blob 与 data-canonical-src 两条仍留在候选，未计入本文件。",
+  "hd": [
+    {
+      "id": "hz-github-avatar-query",
+      "name": "头像去掉 query",
+      "loop": false,
+      "match": "githubusercontent\\.com",
+      "steps": [
+        [
+          "^(https?://avatars\\d*\\.githubusercontent\\.com/[^?]+).*",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
