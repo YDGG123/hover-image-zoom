@@ -18,7 +18,7 @@
       "https://i.pximg.net/user-profile/img/2025/06/04/18/28/14/27448880_b3c8d0f25f689c09355c6a3f235403cb.jpg"
     ]
   },
-  "note": "第一方规则：pixiv 首页直接取样，i.pximg.net/user-profile/ 头像的 _50 尺寸后缀 → 原图。4 张 50×50 头像改写后均 200：400×400、640×640、400×400、610×609。只覆盖用户头像；pixiv 作品页 /en/artworks/... 当前返回 403，作品原图规则未验证，不能据此宣称作品页可用。",
+  "note": "第一方窄规则：pixiv 首页直接取样，只处理 i.pximg.net/user-profile/ 下的 _50 头像后缀 → 原图；不复用 legacy 的任意 _数字 匹配。4 张 50×50 头像改写后均 200：400×400、640×640、400×400、610×609。只覆盖用户头像；pixiv 作品页 /en/artworks/... 当前返回 403，作品原图规则未验证，不能据此宣称作品页可用。",
   "hd": [
     {
       "id": "hv-pixiv-avatar-original",
@@ -27,7 +27,7 @@
       "match": "i\\.pximg\\.net",
       "steps": [
         [
-          "^(?:https?:)?//i\\.pximg\\.net/(user-profile/.+)_\\d+(\\.(?:jpe?g|png|webp|gif|bmp|avif))(?:\\?.*)?$",
+          "^(?:https?:)?//i\\.pximg\\.net/(user-profile/.+)_50(\\.(?:jpe?g|png|webp|gif|bmp|avif))(?:\\?.*)?$",
           "i",
           "https://i.pximg.net/$1$2"
         ]

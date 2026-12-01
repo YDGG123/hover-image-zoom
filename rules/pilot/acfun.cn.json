@@ -18,7 +18,7 @@
       "https://imgs.aixifan.com/newUpload/69790459_344b8453e8da454095a2ac964b1e8c1a.jpg"
     ]
   },
-  "note": "第一方规则：AcFun 首页直接取样，imgs.aixifan.com 的 ?imageView2/... 缩略参数 → 去掉 query 的原图。3 张 100×100 缩略图改写后均 200：500×500、1024×1024、446×445。只覆盖 imgs.aixifan.com；首页其他 ali-imgs.acfun.cn / yximgs.com 的静态图标不在此规则内。",
+  "note": "第一方窄规则：AcFun 首页直接取样，只处理 imgs.aixifan.com 的 ?imageView2/... 缩略参数 → 去掉 query 的原图；不碰其他 query。3 张 100×100 缩略图改写后均 200：500×500、1024×1024、446×445。只覆盖 imgs.aixifan.com；首页其他 ali-imgs.acfun.cn / yximgs.com 的静态图标不在此规则内。",
   "hd": [
     {
       "id": "hv-acfun-imageview-original",
