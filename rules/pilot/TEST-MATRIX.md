@@ -52,6 +52,9 @@
 | bgm.tv | https://bgm.tv/ | `pass`；首页 4 张 400×570 → 1366×1948 / 480×678 / 1086×1536 / 2908×4096 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
 | chii.in | https://chii.in/ | `pass`；与 bgm.tv 同 CDN，4 张同上 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
 | pixiv.net | https://www.pixiv.net/ | 头像 `pass`；4 张 50×50 → 400×400 / 640×640 / 400×400 / 610×609；作品页 403 | 第一方（头像 `_50` → 原图） |
+| 51miz | https://www.51miz.com/ | `pass`；3 张 280×140 → 6000×3000 / 7087×3543 / 1153×575 | 第一方（`imgs-qn.51miz.com` 去 `imageMogr2` query） |
+| Apple | https://www.apple.com/ | `pass`；3 张 1250×668 → 3000×1600 | 第一方（`is1-ssl.mzstatic.com` 首页横幅放大） |
+| 携程 | https://www.ctrip.com/ | `pass`；3 张 160×160 → 4000×2667 / 1920×1280 / 2500×1667 | 第一方（`dimg04.c-ctrip.com` 去 `_C_160_160`） |
 
 ## 2026-12-01 20 站批测
 
@@ -81,6 +84,35 @@
 | `cnu.cc` | — | no-match | 请求返回 `000`，未取得页面 |
 
 批次结论：4 个站点具备可复现的原图收益，已写入 `rules/pilot`；其余 16 个没有把未验证规则塞进 pilot。`acfun.cn` 的规则已按 3 张人工复核样本登记，后续如 CDN 抓取异常复现，优先检查 Referer/防盗链而不是放宽判定。
+
+## 2026-12-01 20 站批测（第二批）
+
+同样按首页取样、legacy `hd` 规则实际改写、下载前后图片；判定门槛为至少 3 张样本、至少 2 张改写后面积变大。本批从 `legacy/TRIAGE.md` 的剩余队列中选 20 个域，结果如下。
+
+| 站点 | 首页图片数 | 结果 | 说明 |
+|---|---:|---|---|
+| `51miz.com` | 502 | **pass** | `imgs-qn.51miz.com` 去 `?imageMogr2/...`；3 张 280×140 → 6000×3000、7087×3543、1153×575 |
+| `apple.com` | 87 | **pass** | `is1-ssl.mzstatic.com` 的 `1250x668sr` → `3000x1600sr`；3 张 1250×668 → 3000×1600 |
+| `ctrip.com` | 52 | **pass** | `dimg04.c-ctrip.com` 去 `_C_160_160`；3 张 160×160 → 4000×2667、1920×1280、2500×1667 |
+| `123rf.com` | 41 | inconclusive | `next-images.123rf.com` 代理带 `url=` 时返回 400，原图 200；没有可比的前后基准 |
+| `58pic.com` | 109 | inconclusive | 原预览图 401，追加 `!w1024_nowater` 后 200、1024×2216；不能证明改写前可用 |
+| `deviantart.com` | 96 | fail | 旧头像规则 `a.deviantart.net/avatars-big` 0/4；页面已直接用 `avatars-big`，规则无法再放大 |
+| `target.com` | 5 | no-match | 首页只有 `assets.targetimg1.com` 的 favicon 类静态图，没有商品图 |
+| `duitang.com` | 8 | no-match | 去掉 `x-image-process` 后仍为 132×132 / 60×60，没有收益 |
+| `500px.com` | 0 | no-match | 首页 3.4KB，图片由 JS 渲染 |
+| `9gag.com` | 1 | no-match | 首页只有 1 张 OG 图 |
+| `bestbuy.com` | 0 | no-match | 请求返回 `000` |
+| `bestbuy.ca` | 0 | no-match | 首页 403 |
+| `etsy.com` | 0 | no-match | 首页 403 |
+| `booking.com` | 0 | no-match | 首页 202，无图片内容 |
+| `dianping.com` | 0 | no-match | 首页 2.9KB，图片由 JS 渲染 |
+| `epicgames.com` | 0 | no-match | 首页 403 |
+| `fanart.tv` | 0 | no-match | 首页 403 |
+| `qzone.qq.com` | 6 | no-match | 只有 qzonestyle / qzs 静态图，没有内容图 |
+| `etao.com` | 0 | no-match | 首页 1KB，已无有效内容 |
+| `aliexpress` | 0 | no-match | 首页 2KB，图片由 JS 渲染；规则文件还是品牌键，暂不处理 |
+
+批次结论：3 个站点通过并写入 `rules/pilot`；其余 17 个没有可复现收益，已加入 `legacy-triage` 的 tested-no-benefit 集合，避免下一批重复抽测。`58pic` 的 1024×2216 只能说明“改写后可用”，不能说明“改写前有提升”，因此不写成 `pass`。
 
 ## 决策
 

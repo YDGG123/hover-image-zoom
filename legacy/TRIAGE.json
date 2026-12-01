@@ -6,11 +6,11 @@
     "hdRules": 673,
     "sourceRules": 3,
     "cleanRules": 0,
-    "pilotTotal": 33,
-    "pilotOverlap": 30,
-    "pilotDomains": 30,
+    "pilotTotal": 36,
+    "pilotOverlap": 33,
+    "pilotDomains": 33,
     "candidateDomains": 0,
-    "structuralDomains": 260,
+    "structuralDomains": 257,
     "structuralRules": 550,
     "noopRules": 16,
     "inconclusiveRules": 28,
@@ -20,7 +20,7 @@
     "brandKeys": 25,
     "domOnlyDomains": 1,
     "noRuleDomains": 0,
-    "testedNoBenefitDomains": 23
+    "testedNoBenefitDomains": 39
   },
   "priority": [
     {
@@ -32,22 +32,6 @@
       "replacementRisk": 0
     },
     {
-      "domain": "etao.com",
-      "label": "etao.com",
-      "hd": 6,
-      "structural": 6,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "qzone.qq.com",
-      "label": "qzone.qq.com",
-      "hd": 4,
-      "structural": 3,
-      "noop": 0,
-      "replacementRisk": 1
-    },
-    {
       "domain": "perplexity.ai",
       "label": "perplexity.ai",
       "hd": 3,
@@ -56,44 +40,12 @@
       "replacementRisk": 0
     },
     {
-      "domain": "bestbuy.ca",
-      "label": "bestbuy.ca",
-      "hd": 4,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 2
-    },
-    {
-      "domain": "bestbuy.com",
-      "label": "bestbuy.com",
-      "hd": 4,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 2
-    },
-    {
-      "domain": "etsy.com",
-      "label": "etsy.com",
-      "hd": 3,
-      "structural": 2,
-      "noop": 0,
-      "replacementRisk": 1
-    },
-    {
       "domain": "sciencedirect.com",
       "label": "sciencedirect.com",
       "hd": 3,
       "structural": 2,
       "noop": 0,
       "replacementRisk": 1
-    },
-    {
-      "domain": "target.com",
-      "label": "target.com",
-      "hd": 3,
-      "structural": 2,
-      "noop": 1,
-      "replacementRisk": 0
     },
     {
       "domain": "twitter.com",
@@ -112,120 +64,8 @@
       "replacementRisk": 1
     },
     {
-      "domain": "123rf.com",
-      "label": "123rf.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "4chan.org",
-      "label": "4chan.org",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "51miz.com",
-      "label": "51miz.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "58pic.com",
-      "label": "58pic.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "apple.com",
-      "label": "apple.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "booking.com",
-      "label": "booking.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "civitai.com",
-      "label": "civitai.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "ctrip.com",
-      "label": "ctrip.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "curseforge.com",
       "label": "curseforge.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "deviantart.com",
-      "label": "deviantart.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "dianping.com",
-      "label": "dianping.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "dlsite.com",
-      "label": "dlsite.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "duitang.com",
-      "label": "duitang.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "epicgames.com",
-      "label": "epicgames.com",
-      "hd": 1,
-      "structural": 1,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "fanart.tv",
-      "label": "fanart.tv",
       "hd": 1,
       "structural": 1,
       "noop": 0,
@@ -480,7 +320,7 @@
     {
       "domain": "51miz.com",
       "label": "51miz.com",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 1,
       "source": 0,
@@ -1270,7 +1110,7 @@
     {
       "domain": "apple.com",
       "label": "apple.com",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 1,
       "source": 0,
@@ -2707,7 +2547,7 @@
     {
       "domain": "ctrip.com",
       "label": "ctrip.com",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 1,
       "source": 0,

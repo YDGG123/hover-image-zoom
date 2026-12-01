@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "apple.com",
+  "label": "Apple",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.apple.com/",
+      "https://is1-ssl.mzstatic.com/image/thumb/gD2nkS48TPHC5Q2pgbWFaA/1250x668sr.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/gD2nkS48TPHC5Q2pgbWFaA/3000x1600sr.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/U9-SYh_2jKtYnfk0-zciDA/1250x668sr.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/U9-SYh_2jKtYnfk0-zciDA/3000x1600sr.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/dgzoX-w3RJNBmMjLzFCfpw/1250x668sr.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/dgzoX-w3RJNBmMjLzFCfpw/3000x1600sr.jpg"
+    ]
+  },
+  "note": "第一方规则：Apple 首页直接取样，is1-ssl.mzstatic.com/image/thumb/.../1250x668sr 的首页横幅 → 3000x1600sr。3 张 1250×668 改写后均 200 且为 3000×1600。只匹配 1250x668 这一种首页横幅尺寸；不处理 688x368 等小图，也不推广到 mzstatic 的其他路径。",
+  "hd": [
+    {
+      "id": "hv-apple-home-banner-3000",
+      "name": "Apple 首页横幅 1250×668 → 3000×1600",
+      "loop": false,
+      "match": "is1-ssl\\.mzstatic\\.com",
+      "steps": [
+        [
+          "^(?:https?:)?//is1-ssl\\.mzstatic\\.com/image/thumb/(.+?)/1250x668sr(\\.(?:jpe?g|png))$",
+          "i",
+          "https://is1-ssl.mzstatic.com/image/thumb/$1/3000x1600sr$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

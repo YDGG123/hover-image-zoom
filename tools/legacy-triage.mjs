@@ -175,10 +175,13 @@ const REPORT_ALLOW = new Set([
 // benefit. Keep them out of the next-test queue so a batch does not get re-run by
 // accident; they can be reconsidered only after the site or CDN changes.
 const TESTED_NO_BENEFIT = new Set([
-  '699pic.com', 'alibaba-inc.com', 'alibaba.com', 'alimama.com', 'cnu.cc', 'dgtle.com',
-  'fandango.com', 'fengniao.com', 'fliggy.com', 'goofish.com', 'jandan.net', 'mi.com',
-  'ozon.ru', 'plurk.com', 'rottentomatoes.com', 'smzdm.com', 'tumblr.com', 'tuniu.com',
-  'twitch.tv', 'xiaomi.com', 'y.qq.com', 'znzmo.com', 'znztv.com',
+  '123rf.com', '500px.com', '58pic.com', '699pic.com', '9gag.com', 'alibaba-inc.com',
+  'alibaba.com', 'alimama.com', 'aliexpress', 'bestbuy.ca', 'bestbuy.com', 'booking.com',
+  'cnu.cc', 'deviantart.com', 'dgtle.com', 'dianping.com', 'duitang.com', 'epicgames.com', 'etao.com',
+  'etsy.com', 'fandango.com', 'fanart.tv', 'fengniao.com', 'fliggy.com', 'goofish.com',
+  'jandan.net', 'mi.com', 'ozon.ru', 'plurk.com', 'qzone.qq.com', 'rottentomatoes.com',
+  'smzdm.com', 'target.com', 'tumblr.com', 'tuniu.com', 'twitch.tv', 'xiaomi.com',
+  'y.qq.com', 'znzmo.com', 'znztv.com',
 ]);
 
 const pilotTotal = pilot.size;
@@ -302,7 +305,7 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
   };
   domains.push(row);
 
-  const DEFERRED = new Set(['jd', 'artstation.com', 'sohu.com', 'flickr.com']);
+  const DEFERRED = new Set(['jd', 'artstation.com', 'sohu.com', 'flickr.com', '4chan.org', 'civitai.com', 'dlsite.com']);
   if (REPORT_ALLOW.has(domain) && !pilot.has(domain) && !DEFERRED.has(domain) && !TESTED_NO_BENEFIT.has(domain) && domain.includes('.') && domStructural > 0) {
     priority.push(row);
   }
@@ -364,7 +367,7 @@ md.push('以下域名已经用真实页面/CDN 取样，但没有达到“至少
 md.push('');
 md.push([...TESTED_NO_BENEFIT].filter((d) => manifest.domains[d]).sort().map((d) => `\`${d}\``).join('、') + '。');
 md.push('');
-md.push('这包含 2026-12-01 20 站批测中的 16 个未通过站，以及此前确认的 Jandan、SMZDM、Twitch、Ozon、Tuniu、Rotten Tomatoes、Fandango 方向。');
+md.push('这包含 2026-12-01 两批 20 站批测中的 33 个未通过站，以及此前确认的 Jandan、SMZDM、Twitch、Ozon、Tuniu、Rotten Tomatoes、Fandango 方向。');
 md.push('');
 md.push('## 不能直接用的类别');
 md.push('');
