@@ -41,12 +41,13 @@
 | `booth.pm.json` | `hd` 一条 | `booth.pximg.net/c/<参数>/` → 原图路径；300×300 → 736×1024、1024×1024、736×1024 |
 | `pixivision.net.json` | `hd` 一条 | `i.pximg.net/c/<裁切参数>/img-original` → 原图；1200×630 → 2881×4074、2809×3745、1500×2122 |
 | `bangumi.tv.json` | `hd` 一条 | `lain.bgm.tv/r/100x100/` → 原图；100×100 → 1400×1390、1200×1200、699×1000 |
+| `v.qq.com.json` | `hd` 一条 | `tv.puui.qpic.cn` 小封面 `_pic_<≤3位宽>x<≤3位高>/0?imageMogr2...` → `/0` 原图；175×245 → 770×1080、770×1080、906×1271；1920×800 大图不匹配 |
 
 GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 仍在候选。
 
 Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
 
-20 站主清单和 11 个扩展站点（共 31 站）的状态见 `TEST-MATRIX.md`。
+20 站主清单和 12 个扩展站点（共 32 站）的状态见 `TEST-MATRIX.md`。
 
 候选规则放在 `rules/candidates/`，`verified` 仍为 `untested`，不会进入公共包；只有完成真实页面验证后才移到本目录。
 

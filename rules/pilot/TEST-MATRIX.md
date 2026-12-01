@@ -47,6 +47,7 @@
 | BOOTH | https://booth.pm/ja | `pass`；首页 3 张 300×300 → 736×1024 / 1024×1024 / 736×1024 | 第一方（`booth.pximg.net` 去 `/c/` 参数） |
 | Pixivision | https://www.pixivision.net/zh/ | `pass`；首页 3 张 1200×630 → 2881×4074 / 2809×3745 / 1500×2122；CDN 需 Referer | 第一方（`i.pximg.net` 去 `/c/` 裁切参数） |
 | Bangumi | https://bangumi.tv/ | `pass`；首页 3 张 100×100 → 1400×1390 / 1200×1200 / 699×1000 | 第一方（`lain.bgm.tv` 去 `/r/` 尺寸前缀） |
+| 腾讯视频 | https://v.qq.com/ | `pass`；首页 3 张小封面 175×245 → 770×1080 / 770×1080 / 906×1271 | 第一方（`tv.puui.qpic.cn` 小封面去 `_pic_` 尺寸段） |
 
 ## 决策
 
