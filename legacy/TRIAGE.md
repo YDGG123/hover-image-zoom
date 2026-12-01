@@ -9,6 +9,12 @@
 - **16 条**规则匹配样本但改不出不同 URL，属于死规则或仅作占位；**28 条**规则连样本都构造不出，暂不下结论。
 - **79 条**规则存在 `$1` 后紧跟数字的替换风险（例如 `$1700b` 可能被当成 `$17`），其中 **79 条**引用了不存在的分组；这类规则应优先改成 `${1}700b` 再测。
 
+## 已通过真实验证的站点
+
+`1688.com`、`baidu.com`、`behance.net`、`bilibili.com`、`bing.com`、`bsky.app`、`douban.com`、`dribbble.com`、`flickr.com`、`giphy.com`、`github.com`、`imgur.com`、`pexels.com`、`pinterest.com`、`pixabay.com`、`reddit.com`、`taobao.com`、`unsplash.com`、`wallhaven.cc`、`weibo.com`、`wikimedia.org`、`xiaohongshu.com`、`youtube.com`、`zcool.com.cn`、`zhihu.com`。
+
+GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhaven 的 5 张样本中 4 张原图返回 200，另 1 张为源站 404，规则命中本身正常。其余站点都至少有一条 `hd` 或 `source` 规则完成页面/CDN 验证。
+
 ## 分层统计
 
 | 指标 | 数量 |
