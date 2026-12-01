@@ -6,11 +6,11 @@
     "hdRules": 673,
     "sourceRules": 3,
     "cleanRules": 0,
-    "pilotTotal": 25,
-    "pilotOverlap": 22,
-    "pilotDomains": 22,
+    "pilotTotal": 28,
+    "pilotOverlap": 25,
+    "pilotDomains": 25,
     "candidateDomains": 0,
-    "structuralDomains": 268,
+    "structuralDomains": 265,
     "structuralRules": 550,
     "noopRules": 16,
     "inconclusiveRules": 28,
@@ -79,24 +79,8 @@
       "replacementRisk": 0
     },
     {
-      "domain": "booth.pm",
-      "label": "booth.pm",
-      "hd": 6,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
       "domain": "pixiv.net",
       "label": "pixiv.net",
-      "hd": 6,
-      "structural": 5,
-      "noop": 0,
-      "replacementRisk": 0
-    },
-    {
-      "domain": "pixivision.net",
-      "label": "pixivision.net",
       "hd": 6,
       "structural": 5,
       "noop": 0,
@@ -133,14 +117,6 @@
       "structural": 4,
       "noop": 0,
       "replacementRisk": 2
-    },
-    {
-      "domain": "bangumi.tv",
-      "label": "bangumi.tv",
-      "hd": 4,
-      "structural": 4,
-      "noop": 0,
-      "replacementRisk": 0
     },
     {
       "domain": "bgm.tv",
@@ -1842,7 +1818,7 @@
     {
       "domain": "bangumi.tv",
       "label": "bangumi.tv",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 4,
       "source": 0,
@@ -2325,7 +2301,7 @@
     {
       "domain": "booth.pm",
       "label": "booth.pm",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 6,
       "source": 0,
@@ -7755,7 +7731,7 @@
     {
       "domain": "pixivision.net",
       "label": "pixivision.net",
-      "status": "structural-pass",
+      "status": "verified-pilot",
       "brandKey": false,
       "hd": 6,
       "source": 0,

@@ -4,14 +4,14 @@
 
 ## 先说结论
 
-- 仓库里仍是 **325 个 legacy 域 / 676 条 legacy 规则**；真正经过真实页面/CDN 验证的 pilot 站点有 **25 个**，其中 **22 个**与 legacy 同名，其余是新增站点。
-- **550 条**规则（268 个域）通过结构自测，是“可以先拿真实页面抽测”的候选，不是“已经可用”。
+- 仓库里仍是 **325 个 legacy 域 / 676 条 legacy 规则**；真正经过真实页面/CDN 验证的 pilot 站点有 **28 个**，其中 **25 个**与 legacy 同名，其余是新增站点。
+- **550 条**规则（265 个域）通过结构自测，是“可以先拿真实页面抽测”的候选，不是“已经可用”。
 - **16 条**规则匹配样本但改不出不同 URL，属于死规则或仅作占位；**28 条**规则连样本都构造不出，暂不下结论。
 - **79 条**规则存在 `$1` 后紧跟数字的替换风险（例如 `$1700b` 可能被当成 `$17`），其中 **79 条**引用了不存在的分组；这类规则应优先改成 `${1}700b` 再测。
 
 ## 已通过真实验证的站点
 
-`1688.com`、`baidu.com`、`behance.net`、`bilibili.com`、`bing.com`、`bsky.app`、`douban.com`、`dribbble.com`、`flickr.com`、`giphy.com`、`github.com`、`imgur.com`、`pexels.com`、`pinterest.com`、`pixabay.com`、`reddit.com`、`taobao.com`、`unsplash.com`、`wallhaven.cc`、`weibo.com`、`wikimedia.org`、`xiaohongshu.com`、`youtube.com`、`zcool.com.cn`、`zhihu.com`。
+`1688.com`、`baidu.com`、`bangumi.tv`、`behance.net`、`bilibili.com`、`bing.com`、`booth.pm`、`bsky.app`、`douban.com`、`dribbble.com`、`flickr.com`、`giphy.com`、`github.com`、`imgur.com`、`pexels.com`、`pinterest.com`、`pixabay.com`、`pixivision.net`、`reddit.com`、`taobao.com`、`unsplash.com`、`wallhaven.cc`、`weibo.com`、`wikimedia.org`、`xiaohongshu.com`、`youtube.com`、`zcool.com.cn`、`zhihu.com`。
 
 GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhaven 的 5 张样本中 4 张原图返回 200，另 1 张为源站 404，规则命中本身正常。其余站点都至少有一条 `hd` 或 `source` 规则完成页面/CDN 验证。
 
@@ -22,8 +22,8 @@ GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhav
 | legacy 域 | 325 |
 | legacy 规则 | 676 |
 | 其中 hd / source / clean | 673 / 3 / 0 |
-| 已有 v2 pilot 验证 | 25 站（22 个与 legacy 同名） |
-| 结构自测通过 | 550 条 / 268 域 |
+| 已有 v2 pilot 验证 | 28 站（25 个与 legacy 同名） |
+| 结构自测通过 | 550 条 / 265 域 |
 | 匹配但无变化（死规则） | 16 条 |
 | 样本构造不出（未下结论） | 28 条 |
 | 正则/结构非法 | 0 条 |
@@ -42,14 +42,11 @@ GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhav
 | `etao.com` | 6 | 6 | 0 | 0 |
 | `fliggy.com` | 6 | 6 | 0 | 0 |
 | `goofish.com` | 6 | 6 | 0 | 0 |
-| `booth.pm` | 6 | 5 | 0 | 0 |
 | `pixiv.net` | 6 | 5 | 0 | 0 |
-| `pixivision.net` | 6 | 5 | 0 | 0 |
 | `jandan.net` | 5 | 5 | 0 | 0 |
 | `znzmo.com` | 5 | 5 | 0 | 0 |
 | `znztv.com` | 5 | 5 | 0 | 0 |
 | `twitch.tv` | 6 | 4 | 0 | 2 |
-| `bangumi.tv` | 4 | 4 | 0 | 0 |
 | `bgm.tv` | 4 | 4 | 0 | 0 |
 | `chii.in` | 4 | 4 | 0 | 0 |
 | `smzdm.com` | 4 | 4 | 0 | 0 |
@@ -70,6 +67,9 @@ GitHub 目前只有头像规则通过，blob/source 两条仍在候选；Wallhav
 | `699pic.com` | 2 | 2 | 0 | 0 |
 | `acfun.cn` | 2 | 2 | 0 | 0 |
 | `tumblr.com` | 2 | 2 | 0 | 0 |
+| `twitter.com` | 2 | 2 | 0 | 0 |
+| `plurk.com` | 5 | 1 | 0 | 0 |
+| `y.qq.com` | 5 | 1 | 0 | 4 |
 
 这些只是下一批抽测队列。每个域至少要在真实页面取 3 张图，验证改写后 200、内容类型为图片、尺寸更大；通过后才进 `rules/pilot/`。
 

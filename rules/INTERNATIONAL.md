@@ -2,9 +2,9 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前 20 站主清单 + 8 个扩展站点的状态：
+当前 20 站主清单 + 11 个扩展站点的状态：
 
-- 已验证：25 站（主清单 17 + 扩展 8；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven）。
+- 已验证：28 站（主清单 17 + 扩展 11；含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi）。
 - 候选规则：GitHub 仍有 blob/source 两条留在 candidates；站点层面无待验证候选。
 - 暂缓：3 站（京东、搜狐、ArtStation）。
 
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 25 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
+- 当前 28 个已验证站点足够支撑第一版 v2 试点，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -68,5 +68,8 @@
 | Dribbble | 已验证 `pass`（CDN 直测） | 1200×900 → 1600×1200；站点页 202 空响应 |
 | Wikimedia Commons | 已验证 `pass` | Commons API 取样；960×640 → 3000×2000；去 `/thumb/` 与尺寸前缀 |
 | Wallhaven | 已验证 `pass` | 首页缩略图 300×200 → 原图 3840×1634 / 3840×2160 / 2074×1166 / 4928×3280；5 张中 1 张源站 404 |
+| BOOTH | 已验证 `pass` | 首页 300×300 → 736×1024 / 1024×1024 / 736×1024；去 `booth.pximg.net/c/<参数>/` |
+| Pixivision | 已验证 `pass` | 首页 1200×630 → 2881×4074 / 2809×3745 / 1500×2122；去 `i.pximg.net/c/<裁切参数>/`，需 Referer |
+| Bangumi | 已验证 `pass` | 首页 100×100 → 1400×1390 / 1200×1200 / 699×1000；去 `lain.bgm.tv/r/<尺寸>/` |
 
 矩阵总表见 `pilot/TEST-MATRIX.md`。
