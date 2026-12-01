@@ -43,7 +43,7 @@
 | YouTube 封面 | 已验证 `pass` | 视频页 480×360 → maxresdefault 1280×720 |
 | Imgur | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证去 query |
 | Reddit | 候选，代理可打开页面壳 | 需要浏览器 DOM 取样，验证 preview → i.redd.it |
-| Pinterest | 候选，代理请求不稳定 | 换浏览器或重试后验证 originals |
+| Pinterest | 候选，页面可打开 | 736×736 缩略图对应 `originals/*.png` 1100×1100；仅改目录保留 `.jpg` 会 403，需补扩展名处理 |
 | Behance | 候选，代理返回 403 | 用浏览器带正常会话取样，验证 source / Adobe size |
 | ArtStation | 暂缓 | 当前路径写法未匹配真实 URL，需重新取样 |
 | Flickr | 暂缓 | TLS 连接失败，规则复杂 |

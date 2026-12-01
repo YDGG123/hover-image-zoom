@@ -14,7 +14,7 @@
 | `imgur.com.json` | Hover Zoom+ MIT | 待 Imgur 真实页复测；当前网络 TLS 失败 |
 | `behance.net.json` | Hover Zoom+ MIT | 待 Behance 真实页复测；当前网络代理 502 |
 | `reddit.com.json` | Hover Zoom+ MIT | 待 Reddit 真实页复测；当前网络 TLS EOF |
-| `pinterest.com.json` | Hover Zoom+ MIT | 待 Pinterest 真实页复测；当前代理请求不稳定 |
+| `pinterest.com.json` | Hover Zoom+ MIT | 页面可打开；736×736 缩略图对应 `originals/*.png` 1100×1100，仅改目录保留 `.jpg` 会 403，需补扩展名处理 |
 
 已撤回：
 
