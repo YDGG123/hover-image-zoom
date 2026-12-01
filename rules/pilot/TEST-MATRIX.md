@@ -55,6 +55,7 @@
 | 51miz | https://www.51miz.com/ | `pass`；3 张 280×140 → 6000×3000 / 7087×3543 / 1153×575 | 第一方（`imgs-qn.51miz.com` 去 `imageMogr2` query） |
 | Apple | https://www.apple.com/ | `pass`；3 张 1250×668 → 3000×1600 | 第一方（`is1-ssl.mzstatic.com` 首页横幅放大） |
 | 携程 | https://www.ctrip.com/ | `pass`；3 张 160×160 → 4000×2667 / 1920×1280 / 2500×1667 | 第一方（`dimg04.c-ctrip.com` 去 `_C_160_160`） |
+| The Movie Database | https://www.themoviedb.org/ | `pass`；3 张 128×128 → 358×626 / 1192×837 / 2560×1440；另 1 张 1920×600 → 2560×1440 | Hover Zoom+ MIT（`/p/<尺寸段>/` → `/p/original/`） |
 
 ## 2026-12-01 20 站批测
 
@@ -113,6 +114,35 @@
 | `aliexpress` | 0 | no-match | 首页 2KB，图片由 JS 渲染；规则文件还是品牌键，暂不处理 |
 
 批次结论：3 个站点通过并写入 `rules/pilot`；其余 17 个没有可复现收益，已加入 `legacy-triage` 的 tested-no-benefit 集合，避免下一批重复抽测。`58pic` 的 1024×2216 只能说明“改写后可用”，不能说明“改写前有提升”，因此不写成 `pass`。
+
+## 2026-12-01 HoverZoom 第 1 批（20 插件）
+
+从 Hover Zoom+ 332 个站点插件中取 20 个未覆盖域名做首页取样。字节、状态码是本次结果，不代表站点永久可用；只有达到 3 张样本、至少 2 张面积变大的规则才进入 pilot。
+
+| 站点 | 首页图片数 | 结果 | 说明 |
+|---|---:|---|---|
+| `themoviedb.org` | 50 | **pass** | `media.themoviedb.org/t/p/<尺寸段>/` → `/p/original/`；3 张 128×128 → 358×626、1192×837、2560×1440 |
+| `tuchong.com` | 54 | no-match | 首页只有 `s1.tuchong.com/event-banners/`，没有 `/l_`、`/sm/`、`/ft640/` 等内容图路径 |
+| `nasa.gov` | 436 | no-match | 页面图片已是 `assets.science.nasa.gov/...` 原图，未出现 `~thumb`/`~small`/`~medium` |
+| `myanimelist.net` | 171 | no-match | 首页直接用 `cdn.myanimelist.net/images/anime/...` 原图，没有 `/r/<宽>x<高>/` 缩略路径 |
+| `huaban.com` | 0 | no-match | 首页 987 字节，图片由 JS 渲染 |
+| `temu.com` | 0 | no-match | 首页 2.9KB 壳页，无内容图 |
+| `gamekult.com` | 1 | no-match | 只有站点 logo，没有 `_1.jpg` 内容图 |
+| `metmuseum.org` | 0 | blocked | 首页 429，未取得有效页面 |
+| `loc.gov` | 3 | no-match | 只有 favicon 和 1 张 Webcast 背景图，未命中 `_150px.jpg` 规则 |
+| `asos.com` | 0 | blocked | HTTP/2 INTERNAL_ERROR，未取得页面 |
+| `rakuten.co.jp` | 0 | blocked | 首页 43 字节，无有效内容 |
+| `smugmug.com` | 0 | blocked | 首页 403 |
+| `pixnet.net` | 0 | blocked | TLS 连接失败 |
+| `istockphoto.com` | 0 | blocked | TLS 连接失败 |
+| `newegg.com` | 0 | blocked | 首页 403 |
+| `threadless.com` | 0 | blocked | 首页 403 |
+| `zenfolio.com` | 0 | blocked | 首页 403 |
+| `fotocommunity.de` | 0 | blocked | 首页 403 |
+| `modelmayhem.com` | 0 | blocked | TLS 连接失败 |
+| `boardgamegeek.com` | 0 | blocked | 首页 403 |
+
+批次结论：1 个站点通过并写入 `rules/pilot`；其余 19 个没有可复现收益或被反爬阻断。`themoviedb.org` 的 3 张样本和 1 张横幅均通过代理下载，前后图尺寸已记录在规则 `evidence`。
 
 ## 决策
 

@@ -49,12 +49,13 @@
 | `51miz.com.json` | `hd` 一条 | `imgs-qn.51miz.com` 的 `?imageMogr2/.../crop/...` → 去 query 原图；280×140 → 6000×3000、7087×3543、1153×575 |
 | `apple.com.json` | `hd` 一条 | `is1-ssl.mzstatic.com` 的 `1250x668sr` 首页横幅 → `3000x1600sr`；3 张 1250×668 → 3000×1600 |
 | `ctrip.com.json` | `hd` 一条 | `dimg04.c-ctrip.com` 的 `_C_160_160` 后缀 → 原图；160×160 → 4000×2667、1920×1280、2500×1667 |
+| `themoviedb.org.json` | `hd` 一条 | `media.themoviedb.org/t/p/<尺寸段>/` → `/p/original/`；3 张 128×128 → 358×626、1192×837、2560×1440 |
 
 GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 的头像规则已单独进入 pilot，blob/source 两条已收口为不通过，不再作为待验证候选。
 
 Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina Reader 取页面文本、CDN 直测尺寸；Reddit 用 PullPush 归档的 Reddit submission JSON 里的 `preview.resolutions` 取样，再对比 `i.redd.it`。两条规则都在 `provenance.note` 里写明验证路径，不冒称页面 DOM 直读。
 
-主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 36 个文件 / 41 条规则（含 3 条 `source`）。
+主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 37 个文件 / 42 条规则（含 3 条 `source`）。
 
 候选规则放在 `rules/candidates/`，`verified` 不是 `pass` 的不会进入公共包；GitHub 两条已收口为 `fail`，当前没有待验证的第三方开源候选。
 

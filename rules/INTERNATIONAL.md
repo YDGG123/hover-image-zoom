@@ -2,9 +2,9 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前规则库已验证 36 站；本文件关注国际/跨区站点，已登记 31 个（原 30 个 + `apple.com`）：
+当前规则库已验证 37 站；本文件关注国际/跨区站点，已登记 32 个（原 30 个 + `apple.com`）：
 
-- 已验证：31 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
+- 已验证：32 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅、The Movie Database）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
 - 候选规则：GitHub blob/source 两条已收口为 `fail`（source 无放大收益、blob 503 阻断）；站点层面无待验证候选。
 - 暂缓：3 站（京东、搜狐、ArtStation）。
 
@@ -13,7 +13,7 @@
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 31 个国际/跨区已验证站点足够支撑第一版 v2 试点；国内站另计，剩余候选不阻塞发布。
+- 当前 32 个国际/跨区已验证站点足够支撑第一版 v2 试点；国内站另计，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 
@@ -51,6 +51,7 @@
 | Imgur | 已验证 `pass` | 435×534 → 1062×1306、435×580 → 1536×2048 |
 | Behance | 已验证 `pass`（CDN 直测） | 1400×934 → 2048×1367、200×112 → 3840×2160；站点页 403 |
 | GitHub | 头像 `pass` | 60×60 → 460×460；blob/source 已测不通过，未入 pilot |
+| The Movie Database | 已验证 `pass` | `media.themoviedb.org/t/p/<尺寸段>/` → `/p/original/`；3 张 128×128 → 358×626 / 1192×837 / 2560×1440 |
 | Pinterest | 已验证 `pass` | 736×736 → 1100×1100；550×550 保持 550×550；避免 originals 扩展名 403 |
 | Reddit | 已验证 `pass`（Reddit submission JSON 取样） | preview 640/960/1080 → i.redd.it 950/1064/1408/4096；页面仍被 Cloudflare 403 |
 | ArtStation | 暂缓 | Jina 项目 JSON + CDN 实测：large/4k 均 1920×1080，original 403；无提升 |
