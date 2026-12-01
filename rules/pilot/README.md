@@ -24,7 +24,7 @@
 | `taobao.com.json` | `hd` 一条 | 阿里系 CDN 缩略图后缀 |
 | `1688.com.json` | `hd` 一条 | 与淘宝同源的阿里系 CDN 后缀 |
 
-GitHub 暂不作为第一方样板：现有 `rules/github.com.json` 的两条 `hd` 均标注来自 PhotoShow 4.92.2，不能改个前缀就当自有规则；等逐条重写后再纳入。
+GitHub 的旧 `rules/github.com.json` 仍是 PhotoShow 4.92.2 派生，不能改前缀当自有规则；Hover Zoom+ 版本暂放 `rules/candidates/github.com.json`，目前只验证了头像去 query。
 
 20 站的优先级和状态见 `TEST-MATRIX.md`。
 
