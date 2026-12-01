@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "domain": "baidu.com",
+  "label": "百度",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://image.baidu.com/search/index?tn=baiduimage&word=猫"
+    ]
+  },
+  "note": "百度图片 source 样板：当前只迁移已手写的 data-objurl 读取规则；原 PhotoShow 派生的 hd 规则不在本样板内，后续逐条重写。",
+  "hd": [],
+  "clean": [],
+  "source": [
+    {
+      "id": "hv-baidu-image-objurl",
+      "name": "百度图片原图",
+      "selector": "img",
+      "scope": "self",
+      "attr": "data-objurl",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ]
+}

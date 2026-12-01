@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "bing.com",
+  "label": "必应",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://cn.bing.com/images/search?q=cat"
+    ]
+  },
+  "note": "必应图片搜索：优先从结果卡 a.iusc 的 m JSON 读取 murl；没有 m 时从 href 的 mediaurl 参数兜底。",
+  "hd": [],
+  "clean": [],
+  "source": [
+    {
+      "id": "hv-bing-image-murl",
+      "name": "必应图片原图",
+      "selector": "a.iusc",
+      "scope": "closest",
+      "attr": "m",
+      "extract": {
+        "type": "json",
+        "path": "murl"
+      },
+      "maxLength": 16384
+    },
+    {
+      "id": "hv-bing-image-mediaurl",
+      "name": "必应图片原图（href 兜底）",
+      "selector": "a[href*=\"mediaurl=\"]",
+      "scope": "closest",
+      "attr": "href",
+      "extract": {
+        "type": "urlParam",
+        "name": "mediaurl",
+        "decode": 2
+      },
+      "maxLength": 16384
+    }
+  ]
+}

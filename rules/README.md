@@ -4,6 +4,8 @@
 
 **站点数：325　规则条数：673（全部在 `hd`；`source` 3 条另计）　`clean` 规则：0（原因见下）**
 
+> ⚠️ 2026-12-01：这 325 条整体标记为 `legacy-unverified`，不再新增 PhotoShow 4.92.2 派生规则；来源与许可证见下方「来源与许可」。
+
 > 上表数字与 `index.json` 的 `stats` 同源，可用 `探针/hv-rulepack-guard.sh` 一键复算校验（签名/哈希/stats 三者一致才算绿）。
 > ⚠️ 本文件里的手写清单**容易过期**，一切以 `index.json` 为准（原先此处手写了 24 站的表，早已与 327 域的现实脱节，故删除）。
 > 2026-09-24 变更：**Turner 三站退役**（`tbs.com` / `tntdrama.com` / `trutv.com`，三域 301 到 Squarespace，旧规则无标的）⇒ 327→324 域；
@@ -134,17 +136,37 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 （本地可用 `探针/hv-rulepack-gate.mjs` 离线复算每个域的 SHA-256 与条数）。
 本文件**不再手写站点表** —— 手写表会随包增长而失真（此前那版写着 24 站，实际早已 320+ 域）。
 
-## 来源与改编说明（重要）
+## 来源与许可（2026-12-01 复核）
 
-- **第一梯队（实测手写）**：`douban.com` / `zhihu.com` / `taobao.com` / `1688.com` 的尺寸规则，
-  用真实浏览器取样后写，还原结果已逐条核对。
-- **第二梯队（改编自竞品）**：其余站点，改编自竞品 **PhotoShow 4.92.2** 的 `sites/*.js`。
-  按「可借鉴、不照搬」处理：**只取字符串型 `processor`，函数型一律未采用**（不做代码搬运）；
-  PhotoShow 的 `@IMG@` 占位符已展开为标准扩展名集合 `(?:jpe?g|png|webp|gif|bmp|avif)`。
+> ⚠️ 当前 `rules/` 下的 325 条是 **legacy-unverified**：323/325 个文件的 `adaptedFrom` 标注为 **PhotoShow 4.92.2**，299/325 个文件标注“未逐站实测”。PhotoShow 的 `LICENSE` 写明 MIT 适用至 **2024-07-11**，**2024-07-12 起为 all rights reserved**；最后 MIT 版本是 `4.36.0`（提交 `5ae8167`）。因此：
+>
+> - 不再从当前 PhotoShow 解包新增规则；
+> - 现有 325 条只作本地回归语料，不进入新的公共签名包；
+> - 需要复用时，回到 `4.36.0` 的 MIT 文件，或使用 Hover Zoom+（MIT）/ Image Max URL（Apache-2.0），并逐站验证。
+
+- **第一梯队（实测手写）**：`zhihu.com` 的尺寸规则，以及 `douban.com` / `taobao.com` / `1688.com` 中标注“实测”的规则，按真实地址编写并核对；这些文件里仍可能混有 PhotoShow 派生规则（例如 `douban.com` 的头像规则），不能把整份文件当第一方。
+- **legacy（PhotoShow 4.92.2 派生）**：其余未重写规则。保留仅用于对照测试，不再扩充。
 - 未逐条核对的规则请以 `VALIDATION.md` 的分站结论为准。
+
+## Rule Schema v2（试点）
+
+新规则使用 `schemaVersion: 2` 和 `provenance` 来源信息；执行结构仍是 `hd` / `clean` / `source`，运行时不需要新解析器。
+
+- `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
+- `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
+- `rules/pilot/`：三个第一方样板（Bing/百度/知乎），当前**不在** `index.json` 中，不会上线。
+- `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。
+
+```bash
+node tools/rule-v2-check.mjs
+node tools/rule-v2-check.mjs --public
+```
+
+规则 ID 约定：第一方使用 `hv-` 前缀；PhotoShow 遗留规则保持 `ps-`，不要只改前缀冒充第一方。
 
 ## 贡献新规则
 
 1. 在目标网站用脚本面板「图片地址规则」区调好正则（**即时测试框**可直接看效果）；
 2. 点「📤 导出为可提交的规则包片段」，得到 `<domain>.json` 的 JSON；
-3. 提交 PR 或 Issue 即可。
+3. 补 `schemaVersion: 2`、`provenance.sourceRef` 和 `verified` 字段，通过 `node tools/rule-v2-check.mjs --public`；
+4. 提交 PR 或 Issue。

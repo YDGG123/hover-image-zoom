@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ydgg123.github.io/hover-image-zoom/rules/schema/rule-v2.schema.json",
+  "title": "HoverVista Rule File v2",
+  "description": "规则文件格式 v2：保留 hd/clean/source 执行结构，新增 provenance 来源与验证信息。",
+  "type": "object",
+  "required": ["schemaVersion", "domain", "provenance", "hd", "clean"],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "label": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "hd": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/urlRule"
+      }
+    },
+    "clean": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/urlRule"
+      }
+    },
+    "source": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/sourceRule"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": ["origin", "sourceRef", "license", "verified"],
+      "properties": {
+        "origin": {
+          "enum": ["first-party", "upstream", "legacy", "permission"]
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "verified": {
+          "enum": ["pass", "fail", "untested"]
+        },
+        "verifiedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048
+          }
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "commit": {
+          "type": "string",
+          "maxLength": 80
+        }
+      },
+      "additionalProperties": true
+    },
+    "urlRule": {
+      "type": "object",
+      "required": ["id", "steps"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "match": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 60,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              { "type": "string" },
+              { "type": "string" },
+              { "type": "string" }
+            ],
+            "items": false
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "sourceRule": {
+      "type": "object",
+      "required": ["id", "selector", "scope", "attr", "extract"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "scope": {
+          "enum": ["self", "closest"]
+        },
+        "attr": {
+          "type": "string",
+          "pattern": "^[A-Za-z_:][-A-Za-z0-9_:.]{0,63}$"
+        },
+        "extract": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "const": "raw" }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["type", "path"],
+              "properties": {
+                "type": { "const": "json" },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["type", "name"],
+              "properties": {
+                "type": { "const": "urlParam" },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "decode": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-01",
+  "sources": {
+    "hovervista": {
+      "origin": "first-party",
+      "license": "GPL-3.0-or-later",
+      "allowedInPublicPack": true,
+      "note": "HoverVista 独立编写并验证的规则。"
+    },
+    "photoshow-4.36.0": {
+      "origin": "upstream",
+      "license": "MIT",
+      "url": "https://github.com/Mr-VincentW/PhotoShow",
+      "commit": "5ae8167",
+      "allowedInPublicPack": true,
+      "note": "仅限最后一个 MIT 提交 5ae8167 及其之前的文件；当前 archive 分支的后续文件不自动适用。"
+    },
+    "photoshow-4.92.2": {
+      "origin": "legacy",
+      "license": "NOASSERTION",
+      "url": "https://github.com/Mr-VincentW/PhotoShow",
+      "allowedInPublicPack": false,
+      "note": "PhotoShow 自 2024-07-12 起为 all rights reserved；该版本仅作本地回归语料，不进入公共规则包。"
+    },
+    "hoverzoom": {
+      "origin": "upstream",
+      "license": "MIT",
+      "url": "https://github.com/extesy/hoverzoom",
+      "allowedInPublicPack": true,
+      "note": "Hover Zoom+ 站点插件；保留 MIT 许可证与版权声明。"
+    },
+    "maxurl": {
+      "origin": "upstream",
+      "license": "Apache-2.0",
+      "url": "https://github.com/qsniyg/maxurl",
+      "allowedInPublicPack": true,
+      "note": "Image Max URL；保留 Apache-2.0 NOTICE 与版权声明。"
+    }
+  }
+}

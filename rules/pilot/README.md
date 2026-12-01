@@ -1,0 +1,33 @@
+# Rule Schema v2 样板
+
+本目录不是当前线上规则包的一部分，不会被 `rules/index.json` 引用。
+
+用途：在迁移 325 条 legacy 规则前，先用三个第一方站点验证：
+
+- `schemaVersion: 2`
+- `provenance` 来源字段
+- `rules/SOURCES.json` 许可证清单
+- `tools/rule-v2-check.mjs` 校验器
+
+当前样板：
+
+| 文件 | 覆盖内容 | 说明 |
+|---|---|---|
+| `bing.com.json` | `source` 两条 | 必应图片 `m` JSON 与 `href` 的 `mediaurl` 兜底 |
+| `baidu.com.json` | `source` 一条 | 只迁移已手写的 `data-objurl` 规则；旧 `hd` 规则不放进样板 |
+| `zhihu.com.json` | `hd` 两条 | 知乎 `zhimg.com` 尺寸目录与尺寸后缀 |
+
+GitHub 暂不作为第一方样板：现有 `rules/github.com.json` 的两条 `hd` 均标注来自 PhotoShow 4.92.2，不能改个前缀就当自有规则；等逐条重写后再纳入。
+
+## 校验
+
+```bash
+node tools/rule-v2-check.mjs
+node tools/rule-v2-check.mjs --public
+```
+
+`--public` 会额外要求 `verified: pass`，并拒绝 `origin: legacy` 或 `allowedInPublicPack: false` 的来源。
+
+## 后续
+
+样板通过后，再按 20 站清单逐站迁移；迁移完成的规则才进入 `rules/<domain>.json` 并更新 `rules/index.json` 与签名。不要直接把这几个样板文件当成线上规则提交。
