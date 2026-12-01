@@ -6,12 +6,13 @@
     "origin": "first-party",
     "sourceRef": "hovervista",
     "license": "GPL-3.0-or-later",
-    "verified": "untested",
+    "verified": "pass",
     "evidence": [
       "https://www.bilibili.com/"
-    ]
+    ],
+    "verifiedAt": "2026-12-01"
   },
-  "note": "候选规则：独立观察 hdslb.com 的 @尺寸 后缀，去掉 @ 段；尚未用 v2 规则重跑真实页面。",
+  "note": "第一方规则：真实 B 站首页取样 13 张图均命中；抽检 672×378 缩略图还原为 2558×1439，另有一张横幅原本已是原尺寸。去掉 hdslb.com 的 @尺寸 段，保留 query。",
   "hd": [
     {
       "id": "hv-bilibili-hdslb-suffix",

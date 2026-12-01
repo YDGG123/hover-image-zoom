@@ -16,11 +16,11 @@
 | 5 | 淘宝 | https://s.taobao.com/search?q=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
 | 6 | 1688 | https://s.1688.com/selloffer/offer_search.htm?keywords=杯子 | 样板 `pass`（仅 CDN 后缀） | 第一方 `hd` |
 | 7 | GitHub | https://github.com/YDGG123/hover-image-zoom | 候选已写，待实测；旧版真实回归通过 | Hover Zoom+ MIT / 独立 DOM |
-| 8 | B 站 | https://www.bilibili.com/ | 候选已写，待实测；旧版真实回归通过 | 独立 `hdslb.com` 后缀规则 |
+| 8 | B 站 | https://www.bilibili.com/ | 样板 `pass`；真实首页 13 张命中，抽检 672×378 → 2558×1439 | 第一方 `hdslb.com` 后缀规则 |
 | 9 | 京东 | https://search.jd.com/Search?keyword=杯子&enc=utf-8 | 待重写；旧版真实回归通过 | 独立 `360buyimg.com` 尺寸段 |
-| 10 | 微博 | https://m.weibo.cn/ | 候选已写，待实测；旧版移动端未出预览 | Hover Zoom+ MIT（`sinaimg`） |
-| 11 | 小红书 | https://www.xiaohongshu.com/explore | 候选已写，待实测；旧版真实回归通过 | 独立 `xhscdn.com` `!` 后缀 |
-| 12 | 搜狐 | https://www.sohu.com/ | 候选已写，待实测；旧版真实回归通过 | 独立 `itc.cn` 图片 query |
+| 10 | 微博 | https://m.weibo.cn/ | 候选已写，待实测；移动端会跳登录 | Hover Zoom+ MIT（`sinaimg`） |
+| 11 | 小红书 | https://www.xiaohongshu.com/explore | 候选已写，待实测；未登录会跳登录 | 独立 `xhscdn.com` `!` 后缀 |
+| 12 | 搜狐 | https://www.sohu.com/ | 待重写；实测原图比缩略图更小，候选已撤回 | 重新取样 `itc.cn` |
 | 13 | 站酷 | https://www.zcool.com.cn/ | 待重写；旧版未实测 | 独立页面取样 |
 | 14 | ArtStation | https://www.artstation.com/ | 待重写 | Hover Zoom+ MIT（`original/`） |
 | 15 | Behance | https://www.behance.net/ | 待重写 | Hover Zoom+ MIT（`source/`） |
