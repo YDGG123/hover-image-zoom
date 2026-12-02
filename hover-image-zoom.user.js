@@ -180,10 +180,39 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         // —— 品牌与框架 ——
         '悬景': '',                       // 品牌区「悬景 + HoverVista」在英文下只保留 HoverVista
         '改动已自动保存': 'Saved automatically',
+        '今天也在帮你盯图～': 'Watching the page with you~',
+        '悬景设置': 'HoverVista settings',
+        '大图大小我来把关': 'I keep an eye on the preview size',
+        '想让它什么时候冒出来？': 'When should it pop up?',
+        '固定模式的尺子在这': 'The fixed-scale ruler lives here',
+        '键盘我都记着': 'I remember every shortcut',
+        '先看我的规则再兜底': 'My rules first, built-ins last',
+        '这个站我熟': 'I know this site',
+        '我都记在小本本上': 'All noted in my little book',
+        '预览画质': 'Preview quality',
+        '自动裁掉图片四周的纯黑边': 'Auto-crop solid black borders',
+        '只认「整行整列都是纯黑」的边；暗色照片、夜景不会被裁。': 'Only trims edges that are solid black row-by-row and column-by-column; dark photos and night shots are kept.',
+        '导入本地规则包': 'Import a local rule pack',
+        '只读本地 JSON；不联网、不订阅、不自动更新；请遵守站点条款': 'Reads a local JSON only — no network, no subscription, no auto-update. Follow the site’s terms.',
+        '如：.$1　（$1 $2 代表匹配到的内容）': 'e.g. .$1 ( $1 / $2 are captured groups )',
+        '图片始终保持原始比例。': 'Aspect ratio is always preserved.',
+        '与最大宽度一起限制大图的尺寸。': 'Works with max width to cap the preview size.',
+        '越小越灵敏，越大越不容易误触发。': 'Smaller = snappier, larger = fewer accidental triggers.',
+        '图标、表情、按钮一般小于 100px。': 'Icons, emoji and buttons are usually under 100px.',
+        '内容超出屏幕时，滚轮每次移动的距离。': 'How far the wheel pans when the image is larger than the screen.',
+        '再小也不会小于这个倍数。': 'Never scales below this multiplier.',
+        '显示尺寸小于这个值的，按小图处理。': 'Images displayed smaller than this are treated as small images.',
+        '小图放大后的宽度基准。': 'Width basis for enlarged small images.',
+        '小图放大后的高度基准。': 'Height basis for enlarged small images.',
         '关闭 (ESC)': 'Close (ESC)',
         '关闭（Esc）': 'Close (Esc)',
         '关闭': 'Close',
         '完成': 'Done',
+        '已保存 ✓': 'Saved ✓',
+        '再点一次确认': 'Click again to confirm',
+        '撤销': 'Undo',
+        '历史记录已清空': 'History cleared',
+        '已恢复历史记录': 'History restored',
         '取消': 'Cancel',
         '备注': 'Note',
         '选填': 'Optional',
@@ -196,7 +225,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '显示与样式': 'Display',
         '行为': 'Behavior',
         '触发与交互': 'Triggering',
-        '固定模式参数': 'Fixed-mode params',
+        '固定模式参数': 'Fixed scale',
         '键位': 'Keys',
         '规则与数据': 'Rules & data',
         '图片规则': 'Image rules',
@@ -217,7 +246,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '我的规则': 'My rules',
         '云端规则包': 'Cloud rule pack',
         '云端规则包与本站命中情况见「图片规则」': 'See “Image rules” for the cloud pack and this site’s matches',
-        '🔒 签名校验状态与更新入口在「图片规则」': '🔒 Signature status and the update entry live under “Image rules”',
+        '签名校验状态与更新入口在「图片规则」': 'Signature status and the update entry live under “Image rules”',
         '管理': 'Manage',
         '更新': 'Update',
         '界面语言': 'Interface language',
@@ -381,18 +410,18 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '替换成': 'Replace with',
         '保存规则': 'Save rule',
         '＋ 为当前网站添加规则': '＋ Add a rule for this site',
-        '🔍 分析这个地址': '🔍 Analyze this URL',
-        '🔍 帮我找大图': '🔍 Find a larger image',
-        '🖱 点图选图': '🖱 Pick from page',
-        '🖱️ 拾取选择器': '🖱️ Pick selector',
+        '分析这个地址': 'Analyze this URL',
+        '帮我找大图': 'Find a larger image',
+        '点图选图': 'Pick from page',
+        '拾取选择器': 'Pick selector',
         '卡片选择器': 'Card selector',
         '图片容器选择器（背景图元素的 CSS 选择器）': 'Image container selector (CSS selector of the background element)',
         '域名（逗号分隔，留空为当前网站）': 'Domains (comma-separated; empty = current site)',
         '图片看不清？点「点图选图」后，直接在网页上点那张图就行。': 'Image blurry? Click “Pick from page”, then click the image on the page.',
-        '💡 不会写选择器？点「🖱️ 拾取选择器」后直接在页面上点一下图片即可自动填写。': '💡 No selector? Click “🖱️ Pick selector”, then click the image on the page.',
-        '📤 导出为可提交的规则包片段': '📤 Export as a submittable snippet',
-        '🐛 提交给官方（自动填好内容）': '🐛 Submit to the project (form pre-filled)',
-        '🎯 高级：站点规则自定义': '🎯 Advanced: custom site rules',
+        '不会写选择器？点「拾取选择器」后直接在页面上点一下图片即可自动填写。': 'No selector? Click “Pick selector”, then click the image on the page.',
+        '导出为可提交的规则包片段': 'Export as a submittable snippet',
+        '提交给官方（自动填好内容）': 'Submit to the project (form pre-filled)',
+        '高级：站点规则自定义': 'Advanced: custom site rules',
         '规则明细': 'Rule details',
         '规则包只提供「正则 → 替换」的数据，不执行任何代码。': 'The rule pack only supplies regex → replacement data; no code is executed.',
         '下载后固定在本地；只有没取到本站规则、或超过一周未校验时才后台重探。': 'Pinned locally once downloaded; only rechecked when this site has no rules yet or they are over a week old.',
@@ -409,7 +438,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '为当前网站添加悬停放大规则，解决遮罩层挡住鼠标、背景图无法放大等问题。保存后刷新页面生效。': 'Add a hover-zoom rule for this site — fixes overlays blocking the cursor and non-zoomable background images. Refresh the page to apply.',
         '加一条容器规则': 'Add a container rule',
         '自动识别这类站点，避免重复触发。': 'Detects these sites automatically to avoid repeated triggers.',
-        '🐞 这个网站没放大？报告问题': 'Site not zooming? Report it',
+        '这个网站没放大？报告问题': 'Site not zooming? Report it',
         '打开预填诊断信息的 GitHub Issue': 'Open a GitHub issue prefilled with diagnostics',
         '复制这条规则的 JSON': 'Copy this rule as JSON',
         '规则已复制，可粘贴到 Issue 或规则库': 'Rule copied — paste it into an issue or the rule library',
@@ -437,20 +466,20 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '点开查看': 'Click to expand',
         '列表': 'List',
         '画廊': 'Gallery',
-        '🗑 清空历史': '🗑 Clear history',
+        '清空历史': 'Clear history',
         '打开': 'Open',
         '复制': 'Copy',
         '删除这条': 'Delete this entry',
         '还没有。悬停放大过的图片会自动记在这里（只保存在本机，最多 60 条）。': 'Nothing yet. Images you preview will be recorded here automatically (locally only, up to 60).',
         '仅本地保存': 'Stored locally only',
         // —— 底部 ——
-        '📘 使用说明': '📘 Guide',
-        '📋 更新说明': '📋 Changelog',
-        '🐞 反馈问题': '🐞 Report a problem',
-        '🩺 复制诊断信息': '🩺 Copy diagnostics',
-        '💾 导出': '💾 Export',
-        '📥 导入': '📥 Import',
-        '↺ 恢复本站默认': '↺ Reset this site',
+        '使用说明': 'Guide',
+        '更新说明': 'Changelog',
+        '反馈问题': 'Report a problem',
+        '复制诊断信息': 'Copy diagnostics',
+        '导出': 'Export',
+        '导入': 'Import',
+        '恢复本站默认': 'Reset this site',
         '把全部站点配置与自定义规则导出为 JSON 文件': 'Export all site settings and custom rules as JSON',
         '从之前导出的 JSON 文件恢复配置': 'Restore settings from a previously exported JSON file',
         '只重置当前网站的设置，其它网站不受影响': 'Only resets this site; other sites are unaffected',
@@ -6900,11 +6929,11 @@ const bilibiliVolumeModule = (function() {
                   }
                 }
                 #izModalOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:24px;background:var(--iz-overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-                #izModalOverlay.anim-in{animation:izOverlayFade .35s ease}
+                #izModalOverlay.anim-in{animation:izOverlayFade .24s ease}
                 #izModalOverlay.anim-out{animation:izOverlayFadeOut .3s ease forwards}
                 @keyframes izOverlayFade{from{opacity:0}to{opacity:1}}
                 @keyframes izOverlayFadeOut{from{opacity:1}to{opacity:0}}
-                #izConfigPanel{width:100%;max-width:780px;max-height:92vh;background:var(--iz-bg-1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--iz-r-xl);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;animation:izPanelSlide .40s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;color:var(--iz-tx-1)}
+                #izConfigPanel{width:100%;max-width:780px;height:min(92vh,800px);max-height:92vh;background:var(--iz-bg-1);border-radius:var(--iz-r-xl);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;animation:izPanelSlide .40s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;color:var(--iz-tx-1)}
                 @keyframes izPanelSlide{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
                 .iz-panel-scroll{flex:1;overflow-y:auto;padding:0 28px 12px 28px;scroll-behavior:smooth}.iz-top-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}.iz-top-grid>.iz-section{margin-top:12px;min-width:0;display:flex;flex-direction:column}.iz-switch-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-items:stretch}.iz-switch-card{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:12px;row-gap:3px;min-height:72px;padding:9px 10px;background:var(--iz-bg-4);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-md);cursor:pointer;user-select:none;transition:background .2s,border-color .2s,transform .2s}.iz-switch-card:hover{background:var(--iz-hover-bg);border-color:var(--iz-accent-soft);transform:translateY(-1px)}.iz-switch-card:focus-visible{outline:2px solid var(--iz-accent);outline-offset:2px}.iz-switch-card .iz-toggle{grid-column:1;grid-row:1;margin:1px 0 0 0;transform:scale(.64);transform-origin:top left;flex-shrink:0}.iz-switch-text{display:contents}.iz-switch-title{grid-column:2;grid-row:1;font-size:13px;font-weight:600;color:var(--iz-tx-2);line-height:1.35}.iz-switch-sub{grid-column:1 / -1;grid-row:2;font-size:12px;font-weight:400;color:var(--iz-tx-muted);line-height:1.5;margin-top:2px}.iz-bili-note{display:none}
                 .iz-panel-scroll::-webkit-scrollbar{width:4px}
@@ -6983,7 +7012,7 @@ const bilibiliVolumeModule = (function() {
                 /* 帮助 / 更新说明 弹窗 */
                 #izHelpModal{position:fixed;inset:0;z-index:100001;display:none;align-items:center;justify-content:center;padding:24px;background:var(--iz-overlay);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
                 #izHelpModal.open{display:flex}
-                .izn-hmodal{width:min(620px,100%);max-height:86vh;background:var(--iz-bg-1);backdrop-filter:blur(20px);border-radius:var(--iz-r-lg);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;display:flex;flex-direction:column;overflow:hidden;color:var(--iz-tx-1)}
+                .izn-hmodal{width:min(620px,100%);max-height:86vh;background:var(--iz-bg-1);border-radius:var(--iz-r-lg);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;display:flex;flex-direction:column;overflow:hidden;color:var(--iz-tx-1)}
                 .izn-hhead{padding:16px 20px 0;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--iz-bd-1)}
                 .izn-hmark{width:28px;height:28px;border-radius:9px;background:var(--iz-grad);color:#fff;display:grid;place-items:center;font-size:13px;flex-shrink:0}
                 .izn-htabs{display:flex;gap:4px;margin-left:6px}
@@ -7236,13 +7265,13 @@ const bilibiliVolumeModule = (function() {
                 }
                 /* ===== 视图切换：淡入 + 上移 8px，给出方向感与连续性 ===== */
                 .izn-view.on{display:block;animation:izViewIn .3s cubic-bezier(.16,1,.3,1)}
-                @keyframes izViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+                @keyframes izViewIn{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:none}}
                 /* ===== 尊重系统「减少动态效果」偏好 ===== */
                 @media (prefers-reduced-motion: reduce){
                   .izn-view.on,.iz-param-item.mod::before,.iz-param-num.pop,.iz-collapse-body{animation:none!important}
                   .iz-slider::-webkit-slider-thumb,.iz-seg button,.iz-toggle,.iz-toggle .iz-knob{transition:none!important}
                 }
-                .iz-panel-footer{padding:14px 28px 20px 28px;border-top:1px solid var(--iz-bd-1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background-color:var(--iz-bg-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+                .iz-panel-footer{padding:14px 28px 20px 28px;border-top:1px solid var(--iz-bd-1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background-color:var(--iz-bg-2)}
                 .iz-btn-ghost{background:none;border:none;padding:8px 14px;font-size:13px;font-weight:500;color:var(--iz-tx-muted);cursor:pointer;border-radius:var(--iz-r-sm);transition:all .2s}
                 .iz-btn-ghost:hover{background:var(--iz-bg-5);color:var(--iz-tx-1)}
                 .iz-btn-ghost:focus-visible{outline:2px solid var(--iz-accent);outline-offset:2px}
@@ -7259,7 +7288,7 @@ const bilibiliVolumeModule = (function() {
                 .iz-rule-input:focus{border-color:var(--iz-accent);box-shadow:0 0 0 3px var(--iz-accent-soft)}
                 #izIntroOverlay{position:fixed;inset:0;z-index:100010;display:none;align-items:center;justify-content:center;padding:24px;background:var(--iz-overlay);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:auto}
                 #izIntroPanel{pointer-events:auto}
-                #izUpdateNotice{position:fixed;top:22px;right:22px;width:min(360px,calc(100vw - 44px));z-index:100011;display:none;background:var(--iz-bg-1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-lg);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;pointer-events:auto;color:var(--iz-tx-1)}
+                #izUpdateNotice{position:fixed;top:22px;right:22px;width:min(360px,calc(100vw - 44px));z-index:100011;display:none;background:var(--iz-bg-1);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-lg);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;pointer-events:auto;color:var(--iz-tx-1)}
                 #izUpdateNotice.anim-in{animation:izUpdateSlide .35s cubic-bezier(.16,1,.3,1)}
                 #izUpdateNotice.anim-out{animation:izUpdateFadeOut .25s ease forwards}
                 #izUpdateNotice .iz-update-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px 18px}
@@ -7275,13 +7304,13 @@ const bilibiliVolumeModule = (function() {
                 @keyframes izUpdateFadeOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
                 #izIntroOverlay.anim-in{animation:izOverlayFade .35s ease}
                 #izIntroOverlay.anim-out{animation:izOverlayFadeOut .3s ease forwards}
-                #izIntroPanel{width:100%;max-width:560px;max-height:90vh;background:var(--iz-bg-1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--iz-r-xl);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;animation:izPanelSlide .40s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;color:var(--iz-tx-1)}
+                #izIntroPanel{width:100%;max-width:560px;max-height:90vh;background:var(--iz-bg-1);border-radius:var(--iz-r-xl);box-shadow:var(--iz-shadow),0 0 0 1px var(--iz-inset-ring) inset;overflow:hidden;animation:izPanelSlide .40s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;box-sizing:border-box;color:var(--iz-tx-1)}
                 .iz-intro-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 28px 20px 28px}
                 .iz-intro-lead{margin-top:18px;padding:14px 16px;background:var(--iz-lead-bg);border:1px solid var(--iz-lead-bd);border-radius:var(--iz-r-lg);font-size:13px;line-height:1.75;color:var(--iz-tx-muted)}
                 .iz-intro-item{margin-top:12px;padding:14px 16px;background:var(--iz-bg-4);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-md)}
                 .iz-intro-item-title{font-size:14px;font-weight:600;color:var(--iz-tx-2);margin-bottom:5px;display:flex;align-items:center;gap:7px}
                 .iz-intro-item-text{font-size:12.5px;line-height:1.75;color:var(--iz-tx-muted)}
-                .iz-intro-footer{padding:14px 28px 20px 28px;border-top:1px solid var(--iz-bd-1);display:flex;justify-content:flex-end;align-items:center;flex-shrink:0;background-color:var(--iz-bg-2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+                .iz-intro-footer{padding:14px 28px 20px 28px;border-top:1px solid var(--iz-bd-1);display:flex;justify-content:flex-end;align-items:center;flex-shrink:0;background-color:var(--iz-bg-2)}
                 .iz-intro-more{margin-top:14px;text-align:center;font-size:12px;line-height:1.65;color:var(--iz-tx-muted)}
                 .iz-intro-ok{min-width:118px}
                 @media (max-width:600px){#izIntroPanel{border-radius:var(--iz-r-lg);max-height:95vh}.iz-intro-scroll{padding:0 18px 16px}.iz-intro-footer{padding:12px 18px 16px}.iz-intro-ok{width:100%}}
@@ -7357,6 +7386,325 @@ const bilibiliVolumeModule = (function() {
                 .izn-status .flex,.izn-lock .flex,.izn-status .note,.izn-hfoot .ver,
                 .izn-size .sz-name,.izn-sect-h .izn-hint,.izn-view.on,.iz-arrow.open
                 {background-color:transparent!important;background-image:none!important}
+
+                /* ── 蓝莓弥散皮肤（V3）────────────────────────────────────────
+                   四角四团雾做底、内容全部落在卡上；左栏 158px 数字圆泡导航。
+                   颜色集中在这组 --v3-* 上，换色只改这里。 */
+                #izConfigPanel{
+                  --v3-bg:#F1F6FE;--v3-g1:#B5CBF7;--v3-g2:#CFDDFB;--v3-g3:#B0C4EE;--v3-g4:#E2EBFE;
+                  --v3-veil:linear-gradient(120deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+                  --v3-card:rgba(255,255,255,.82);--v3-card-bd:rgba(255,255,255,.90);
+                  --v3-nav:rgba(255,255,255,.30);--v3-nav-bd:rgba(255,255,255,.55);
+                  --v3-pill:rgba(255,255,255,.72);--v3-pill-on:rgba(255,255,255,.94);
+                  --v3-line:rgba(54,76,124,.16);--v3-foot:rgba(255,255,255,.52);
+                  --v3-surface:rgba(255,255,255,.92);--v3-surface-2:rgba(255,255,255,.62);
+                  --v3-track:rgba(54,76,124,.18);
+                  --v3-top:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.10));
+                  border-radius:32px;
+                  background:
+                    radial-gradient(880px 620px at -6% -12%,var(--v3-g1) 0%,rgba(255,255,255,0) 58%),
+                    radial-gradient(760px 540px at 106% -4%,var(--v3-g2) 0%,rgba(255,255,255,0) 56%),
+                    radial-gradient(940px 700px at 108% 112%,var(--v3-g3) 0%,rgba(255,255,255,0) 60%),
+                    radial-gradient(760px 560px at -8% 110%,var(--v3-g4) 0%,rgba(255,255,255,0) 60%),
+                    radial-gradient(560px 420px at 46% 52%,var(--v3-g2) 0%,rgba(255,255,255,0) 72%),
+                    var(--v3-veil),var(--v3-bg);
+                  box-shadow:0 44px 100px -40px rgba(40,60,110,.45),0 0 0 1px rgba(255,255,255,.55) inset;
+                }
+                #izConfigPanel .izn-top{padding:14px 20px;background:var(--v3-top);border-bottom:1px solid var(--v3-nav-bd)}
+                #izConfigPanel .izn-mark{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.72);color:var(--iz-accent-solid);
+                  box-shadow:0 2px 8px rgba(70,95,150,.12);font-size:0}
+                #izConfigPanel .izn-mark svg{width:27px;height:27px;display:block}
+                #izConfigPanel .izn-scope{background:var(--v3-surface-2);border-color:transparent;color:var(--iz-tx-muted)}
+                #izConfigPanel .izn-scope b{color:var(--iz-tx-1)}
+                #izConfigPanel .iz-close-btn{background:var(--v3-surface-2);border-color:transparent;border-radius:10px;width:30px;height:30px;color:var(--iz-tx-muted)}
+                #izConfigPanel .iz-close-btn:hover{background:var(--v3-surface);color:var(--iz-tx-1)}
+                /* 左栏：数字圆泡 */
+                #izConfigPanel .izn-nav{width:158px;padding:14px 10px;gap:3px;background:var(--v3-nav);
+                  border-right:1px solid var(--v3-nav-bd);counter-reset:v3nav}
+                #izConfigPanel .izn-nav-group{padding:12px 9px 5px;font-size:8px;letter-spacing:.16em;font-weight:800;
+                  color:var(--iz-tx-muted);opacity:.55;text-transform:uppercase}
+                #izConfigPanel .izn-nav-item{display:flex;align-items:center;gap:8px;padding:6px 9px;min-height:0;
+                  border:0;border-radius:999px;background:none;color:var(--iz-tx-muted);font-size:11.5px;font-weight:700;
+                  transition:background .2s,color .2s,box-shadow .2s}
+                #izConfigPanel .izn-nav-item>span:first-child{display:none}
+                #izConfigPanel .izn-nav-item::before{counter-increment:v3nav;content:counter(v3nav,decimal-leading-zero);
+                  width:24px;height:24px;border-radius:50%;background:var(--v3-pill);display:flex;align-items:center;justify-content:center;
+                  font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--iz-tx-muted);flex:0 0 auto}
+                #izConfigPanel .izn-nav-item:hover{background:rgba(255,255,255,.52);color:var(--iz-tx-1)}
+                #izConfigPanel .izn-nav-item:focus-visible{outline:2px solid var(--iz-accent);outline-offset:2px}
+                #izConfigPanel .izn-nav-item.on{background:var(--v3-pill-on)!important;color:var(--iz-tx-1)!important;
+                  border-color:transparent!important;box-shadow:0 8px 18px -12px rgba(62,88,150,.55)}
+                #izConfigPanel .izn-nav-item.on::before{background:var(--iz-accent-solid);color:#fff}
+                #izConfigPanel .izn-nav-item .izn-tag{margin-left:auto;background:var(--v3-pill);color:var(--iz-tx-muted);
+                  border-radius:999px;font-size:9px;font-weight:800;padding:1px 7px}
+                #izConfigPanel .izn-nav-item.on .izn-tag{background:rgba(255,255,255,.72)!important;color:var(--iz-accent-solid)!important}
+                /* 正文 */
+                #izConfigPanel .izn-content{padding:18px 20px 24px}
+                #izConfigPanel .izn-vhead{margin:0 0 14px;position:relative;padding-right:252px;min-height:100px}
+                #izConfigPanel .izn-vtitle{font-size:24px;font-weight:800;color:var(--iz-tx-1);letter-spacing:.01em;margin:0 0 6px}
+                #izConfigPanel .izn-vsub{font-size:12px;line-height:1.75;color:var(--iz-tx-muted);max-width:56ch}
+                #izConfigPanel .izn-sect{background:var(--v3-card);border:1px solid var(--v3-card-bd);border-radius:22px;
+                  padding:14px 16px 8px;margin-bottom:12px;
+                  box-shadow:0 18px 40px -32px rgba(62,88,150,.50),0 1px 0 #fff inset}
+                #izConfigPanel .izn-sect-h{border-bottom:0;padding:0 0 10px;margin:0;gap:8px}
+                #izConfigPanel .izn-sect-h b{color:var(--iz-tx-1);font-size:13px;font-weight:800}
+                #izConfigPanel .izn-sect-h b::before{display:none}
+                #izConfigPanel .izn-sect-h .izn-hint{font-size:10px;color:var(--iz-tx-muted);opacity:.8}
+                /* 设置行：卡内虚线分隔 */
+                #izConfigPanel .iz-switch-card{grid-template-columns:48px minmax(0,1fr);column-gap:10px;padding:11px 0;min-height:0;
+                  background:none;border:0;border-bottom:1px dashed var(--v3-line);border-radius:0}
+                #izConfigPanel .iz-switch-card:hover{background:none;transform:none}
+                #izConfigPanel .iz-switch-card:last-child{border-bottom:0}
+                #izConfigPanel .iz-switch-card .iz-toggle{transform:none;margin-top:2px}
+                #izConfigPanel .iz-switch-title{font-size:13px;font-weight:700;color:var(--iz-tx-1)}
+                #izConfigPanel .iz-switch-sub{font-size:11.5px;line-height:1.65;color:var(--iz-tx-muted)}
+                #izConfigPanel .iz-grid-one{grid-template-columns:1fr}
+                #izConfigPanel .iz-switch-grid:not(.iz-grid-one){gap:10px}
+                #izConfigPanel .iz-switch-grid:not(.iz-grid-one) .iz-switch-card{background:rgba(255,255,255,.55);
+                  border:1px solid var(--v3-card-bd);border-radius:14px;padding:10px 11px;min-height:72px}
+                #izConfigPanel .iz-switch-grid:not(.iz-grid-one) .iz-switch-card:hover{background:rgba(255,255,255,.78);transform:translateY(-1px)}
+                #izConfigPanel .iz-toggle:not(.active){background:rgba(54,76,124,.24);
+                  box-shadow:inset 0 1px 3px rgba(40,60,110,.18),0 0 0 1px var(--v3-line)}
+                #izConfigPanel .iz-toggle.active{background:var(--iz-accent-solid)}
+                #izConfigPanel .iz-toggle .iz-knob{box-shadow:0 2px 5px rgba(40,60,110,.25)}
+                #izConfigPanel .iz-btn-sm{border-radius:999px;background:var(--v3-surface);color:var(--iz-tx-1);
+                  border:1px solid var(--v3-line);box-shadow:0 2px 8px rgba(70,95,150,.10)}
+                #izConfigPanel .iz-btn-sm.warning{background:var(--v3-surface);color:var(--iz-warn-tx);border-color:var(--v3-card-bd)}
+                #izConfigPanel .iz-key-cap{background:var(--v3-surface);color:var(--iz-tx-1);border-color:transparent;
+                  box-shadow:0 2px 6px rgba(70,95,150,.12);border-radius:10px}
+                #izConfigPanel .iz-exclusion-box{background:none;border:0;border-top:1px dashed var(--v3-line);border-radius:0;
+                  padding:10px 0 2px!important;margin-top:2px}
+                #izConfigPanel .iz-exclusion-box .iz-exclusion-note{font-size:10.5px;line-height:1.6;color:var(--iz-tx-muted)}
+                /* 页头小角色 */
+                #izConfigPanel .izn-buddy{position:absolute;right:0;top:-6px;display:flex;align-items:flex-start;gap:6px;pointer-events:none}
+                #izConfigPanel .izn-buddy-face{width:96px;height:96px;color:var(--iz-accent-solid);opacity:.95;flex:0 0 auto}
+                #izConfigPanel .izn-buddy-tip{position:relative;margin-top:22px;width:auto;max-width:190px;white-space:nowrap;background:var(--v3-card);border-radius:16px;
+                  padding:6px 11px;font-size:10.5px;line-height:1.6;color:var(--iz-tx-muted);
+                  box-shadow:0 10px 24px -18px rgba(62,88,150,.55)}
+                #izConfigPanel .izn-buddy-tip::after{content:'';position:absolute;right:-4px;top:16px;width:9px;height:9px;border-radius:2px;
+                  background:var(--v3-card);transform:rotate(45deg)}
+                @keyframes v3bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+                #izConfigPanel .izn-buddy-face{animation:v3bob 5.6s ease-in-out infinite}
+                @keyframes v3blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+                @media (prefers-reduced-motion: reduce){#izConfigPanel .izn-buddy-face{animation:none!important}}
+                #izConfigPanel .izn-buddy .eye{transform-origin:center;animation:v3blink 5.2s infinite}
+                /* 底栏 */
+                #izConfigPanel .iz-panel-footer{padding:11px 20px;background:var(--v3-foot);border-top:1px solid var(--v3-nav-bd)}
+                #izConfigPanel .iz-panel-footer button{height:32px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;color:var(--iz-tx-muted)}
+                #izConfigPanel .iz-panel-footer button:hover{background:rgba(255,255,255,.72);color:var(--iz-tx-1)}
+                #izConfigPanel .iz-panel-footer #izSaveBtn{background:var(--iz-accent-solid)!important;color:#fff!important;height:36px;
+                  padding:0 22px;border-radius:999px;font-weight:800;letter-spacing:.04em;
+                  box-shadow:0 8px 18px -8px var(--iz-accent-solid)!important}
+
+                /* ── 内页组件统一：把旧的 --iz-* 表面色就地映射成玻璃卡，避免白卡里套白卡 ── */
+                #izConfigPanel{
+                  --iz-bg-3:rgba(226,236,254,.45);--iz-bg-4:rgba(255,255,255,.45);--iz-bg-5:rgba(255,255,255,.62);
+                  --iz-bd-1:var(--v3-line);--iz-bd-2:rgba(255,255,255,.92);
+                  --iz-blue-tint:rgba(226,236,254,.55);--iz-blue-tint-2:rgba(238,244,255,.70);
+                  --iz-hover-bg:rgba(255,255,255,.72);--iz-accent-line:rgba(79,123,255,.30);
+                }
+                #izConfigPanel .izn-mode{border-width:1px;border-color:var(--v3-card-bd);border-radius:18px;background:rgba(255,255,255,.55)}
+                #izConfigPanel .izn-mode:hover{border-color:var(--iz-accent-line);box-shadow:0 10px 24px -18px rgba(62,88,150,.5)}
+                #izConfigPanel .izn-mode.on{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(226,236,254,.85))!important;
+                  border-color:var(--iz-accent)!important;box-shadow:0 12px 26px -20px rgba(62,88,150,.55),0 0 0 3px rgba(79,123,255,.12)!important}
+                #izConfigPanel .izn-mode-vis{background:rgba(255,255,255,.62);border-color:var(--v3-card-bd)}
+                #izConfigPanel .izn-size{border-width:1px;border-color:var(--v3-card-bd);border-radius:14px;background:rgba(255,255,255,.55)}
+                #izConfigPanel .izn-size:hover{border-color:var(--iz-accent-line);box-shadow:0 8px 18px -16px rgba(62,88,150,.5)}
+                #izConfigPanel .izn-size.on{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(226,236,254,.85))!important;
+                  border-color:var(--iz-accent)!important;box-shadow:0 10px 20px -16px rgba(62,88,150,.55),0 0 0 3px rgba(79,123,255,.10)!important}
+                #izConfigPanel .izn-size .sz-view{background:rgba(255,255,255,.55);border-color:var(--v3-line)}
+                #izConfigPanel .izn-place{border-width:1px;border-color:var(--v3-card-bd);border-radius:16px;background:rgba(255,255,255,.55)}
+                #izConfigPanel .izn-place.on{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(226,236,254,.85))!important;border-color:var(--iz-accent)!important;
+                  box-shadow:0 10px 22px -18px rgba(62,88,150,.55),0 0 0 3px rgba(79,123,255,.10)!important}
+                #izConfigPanel .izn-status{border-radius:14px;background:rgba(255,255,255,.50)}
+                #izConfigPanel .izn-diag button{border-radius:14px;background:rgba(255,255,255,.50)}
+                #izConfigPanel .iz-key-row{border-radius:14px;background:rgba(255,255,255,.50);border-color:var(--v3-card-bd)}
+                #izConfigPanel .iz-key-cap{border:1px solid var(--v3-card-bd)}
+                #izConfigPanel .iz-seg{background:rgba(226,236,254,.55);border:1px solid rgba(255,255,255,.85);border-radius:999px;padding:3px}
+                #izConfigPanel .iz-seg button{border-radius:999px}
+                #izConfigPanel .iz-seg button.on{background:#fff!important;color:var(--iz-accent-solid)!important;box-shadow:0 2px 8px -2px rgba(62,88,150,.35)}
+                #izConfigPanel .iz-rule-input{border:1px solid var(--v3-line);background:rgba(255,255,255,.66);border-radius:12px;height:38px}
+                #izConfigPanel .iz-rule-input:focus{background:#fff;border-color:var(--iz-accent);box-shadow:0 0 0 3px var(--iz-accent-soft)}
+                #izConfigPanel .iz-slider{background:linear-gradient(90deg,var(--iz-accent) 0%,var(--iz-accent) var(--fill,50%),var(--v3-track) var(--fill,50%),var(--v3-track) 100%)}
+                #izConfigPanel .iz-slider-row .iz-param-num{background:var(--v3-surface);border:1px solid var(--v3-line);border-radius:10px}
+                #izConfigPanel .iz-tip-icon{background:rgba(255,255,255,.72);border:1px solid var(--v3-line);color:var(--iz-tx-muted)}
+                #izConfigPanel .iz-collapse-header{border-top:0;border-radius:12px}
+                #izConfigPanel .iz-collapse-header:hover{background:rgba(255,255,255,.42)}
+                #izConfigPanel .iz-collapse-body.open{padding-top:8px}
+                #izConfigPanel .iz-count{background:rgba(255,255,255,.62)}
+                #izConfigPanel .izn-fixed-note{background:rgba(226,236,254,.55);border-radius:12px;color:var(--iz-tx-2)}
+                #izConfigPanel .izn-sect .iz-section{background:none;border:0;border-radius:0;padding:0;margin:0}
+                #izConfigPanel .izn-sect .iz-section-title{font-size:13px;font-weight:700;color:var(--iz-tx-1)}
+                #izConfigPanel .iz-btn-primary-solid{background:var(--iz-accent-solid);border-radius:999px;
+                  box-shadow:0 10px 22px -12px var(--iz-accent-solid)}
+                #izConfigPanel .iz-btn-primary-solid:hover{box-shadow:0 14px 26px -12px var(--iz-accent-solid)}
+                #izConfigPanel .izn-status .note b,#izConfigPanel .iz-urlrule-item{border-color:var(--v3-line)}
+                @media (prefers-color-scheme: dark){
+                  #izConfigPanel{--v3-bg:#161528;--v3-g1:#3B3577;--v3-g2:#2B2A58;--v3-g3:#1D3A57;--v3-g4:#332A4E;
+                    --v3-veil:linear-gradient(120deg,rgba(255,255,255,.03),rgba(255,255,255,0));
+                    --v3-card:rgba(255,255,255,.06);--v3-card-bd:rgba(255,255,255,.10);
+                    --v3-nav:rgba(255,255,255,.035);--v3-nav-bd:rgba(255,255,255,.08);
+                    --v3-pill:rgba(255,255,255,.09);--v3-pill-on:rgba(255,255,255,.14);
+                    --v3-line:rgba(255,255,255,.10);--v3-foot:rgba(255,255,255,.04);
+                    --v3-surface:rgba(255,255,255,.10);--v3-surface-2:rgba(255,255,255,.07);
+                    --v3-track:rgba(255,255,255,.18);
+                    --v3-top:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));
+                    box-shadow:0 44px 100px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08) inset}
+                  #izConfigPanel .izn-mark{background:rgba(255,255,255,.10)}
+                  #izConfigPanel .izn-sect{box-shadow:0 18px 40px -32px #000,0 1px 0 rgba(255,255,255,.06) inset}
+                  #izConfigPanel .iz-switch-grid:not(.iz-grid-one) .iz-switch-card{background:rgba(255,255,255,.05)}
+                  #izConfigPanel .izn-nav-item:hover{background:rgba(255,255,255,.07)}
+                  #izConfigPanel .izn-nav-item.on .izn-tag{background:rgba(255,255,255,.12)!important;color:var(--iz-tx-1)!important}
+                  #izConfigPanel .iz-panel-footer button:hover{background:rgba(255,255,255,.08)}
+                  #izConfigPanel .izn-buddy-tip{box-shadow:none}
+                  #izConfigPanel{--iz-bg-3:rgba(255,255,255,.05);--iz-bg-4:rgba(255,255,255,.04);--iz-bg-5:rgba(255,255,255,.07);
+                    --iz-bd-1:rgba(255,255,255,.12);--iz-bd-2:rgba(255,255,255,.14);
+                    --iz-blue-tint:rgba(90,130,255,.14);--iz-blue-tint-2:rgba(90,130,255,.09);--iz-hover-bg:rgba(255,255,255,.08)}
+                  #izConfigPanel .izn-mode,#izConfigPanel .izn-size,#izConfigPanel .izn-place,
+                  #izConfigPanel .izn-status,#izConfigPanel .izn-diag button,#izConfigPanel .iz-key-row,
+                  #izConfigPanel .izn-mode-vis,#izConfigPanel .izn-fixed-note{background:rgba(255,255,255,.05)}
+                  #izConfigPanel .izn-size .sz-view{background:rgba(255,255,255,.06)}
+                  #izConfigPanel .izn-mode.on,#izConfigPanel .izn-size.on,#izConfigPanel .izn-place.on{background:rgba(90,130,255,.16)!important}
+                  #izConfigPanel .iz-seg{background:rgba(255,255,255,.05)}
+                  #izConfigPanel .iz-seg button.on{background:rgba(255,255,255,.14)!important;color:var(--iz-tx-1)!important}
+                  #izConfigPanel .iz-rule-input{background:rgba(255,255,255,.06)}
+                  #izConfigPanel .iz-rule-input:focus{background:rgba(255,255,255,.10)}
+                  #izConfigPanel .iz-count{background:rgba(255,255,255,.08)}
+                  #izConfigPanel .iz-tip-icon{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+                  #izConfigPanel .iz-collapse-header:hover{background:rgba(255,255,255,.05)}
+                  #izConfigPanel .iz-close-btn:hover{background:rgba(255,255,255,.12)}
+                  #izConfigPanel .iz-btn-sm.warning{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#FFC46B}
+                }
+                @media (max-width:760px){
+                  #izConfigPanel{border-radius:24px}
+                  #izConfigPanel .izn-nav{width:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 2px;
+                    padding:8px 6px;overflow:visible;align-items:stretch;
+                    border-right:0;border-bottom:1px solid var(--v3-nav-bd)}
+                  #izConfigPanel .izn-nav-group{display:none}
+                  #izConfigPanel .izn-nav-item{flex-direction:column;gap:3px;width:auto;white-space:normal;text-align:center;
+                    padding:7px 2px;min-height:54px;font-size:9.5px;line-height:1.25}
+                  #izConfigPanel .izn-nav-item::before{width:24px;height:24px;font-size:9px}
+                  #izConfigPanel .izn-nav-item .izn-tag{display:none}
+                  #izConfigPanel .izn-vhead{padding-right:70px;min-height:0}
+                  #izConfigPanel .izn-vtitle{font-size:22px}
+                  #izConfigPanel .izn-buddy{display:flex;top:0}
+                  #izConfigPanel .izn-buddy-face{width:58px;height:58px}
+                  #izConfigPanel .izn-buddy-tip{display:none}
+                  #izConfigPanel .izn-content{padding:14px}
+                }
+                @media (max-width:760px),(pointer:coarse){
+                  #izConfigPanel .iz-panel-footer button{height:44px;min-height:44px}
+                  #izConfigPanel .izn-nav-item{min-height:44px}
+                  #izConfigPanel .iz-close-btn{width:44px;height:44px}
+                  #izConfigPanel .iz-btn-sm{min-height:40px;height:auto;padding:8px 16px}
+                  #izConfigPanel .iz-key-cap{min-height:40px}
+                  #izConfigPanel .iz-toggle::after{content:'';position:absolute;inset:-8px;border-radius:999px}
+                }
+
+                /* ── 交互与动效 v2：方向、手感、节奏 ─────────────────────
+                   原则：只动 transform/opacity；进入 ease-out、退出更快；
+                   所有新增动效在 prefers-reduced-motion 下整体关闭。 */
+                #izConfigPanel{position:relative;animation-duration:.32s}
+                @keyframes izPanelOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(10px) scale(.985)}}
+                #izModalOverlay.anim-out{animation:izOverlayFadeOut .2s ease forwards}
+                #izModalOverlay.anim-out #izConfigPanel{animation:izPanelOut .2s cubic-bezier(.4,0,1,1) forwards}
+
+                /* 导航：白色胶囊在项目之间滑动，而不是整块闪断 */
+                #izConfigPanel .izn-nav{position:relative}
+                #izConfigPanel .izn-glide{position:absolute;left:0;top:0;z-index:0;border-radius:999px;
+                  background:var(--v3-pill-on);box-shadow:0 8px 18px -12px rgba(62,88,150,.55);
+                  opacity:0;pointer-events:none;will-change:transform;
+                  transition:transform .26s cubic-bezier(.16,1,.3,1),width .26s cubic-bezier(.16,1,.3,1),
+                    height .26s cubic-bezier(.16,1,.3,1),opacity .18s ease}
+                #izConfigPanel .izn-glide.no-anim{transition:none}
+                #izConfigPanel .izn-nav.has-glide .izn-nav-item{position:relative;z-index:1}
+                @media (min-width:761px){
+                  #izConfigPanel .izn-nav.has-glide .izn-nav-item.on{background:transparent!important;box-shadow:none!important}
+                }
+                #izConfigPanel .izn-nav-item::before{transition:background .18s ease,color .18s ease}
+
+                /* 切页：按目标页在左/右给 10px 方向位移；同页不重播 */
+                #izConfigPanel .izn-view.on{animation:izViewIn .22s cubic-bezier(.16,1,.3,1)}
+                #izConfigPanel .izn-view.on.dir-next{animation:izViewNext .22s cubic-bezier(.16,1,.3,1)}
+                #izConfigPanel .izn-view.on.dir-prev{animation:izViewPrev .22s cubic-bezier(.16,1,.3,1)}
+                @keyframes izViewNext{from{opacity:.6;transform:translateX(10px)}to{opacity:1;transform:none}}
+                @keyframes izViewPrev{from{opacity:.6;transform:translateX(-10px)}to{opacity:1;transform:none}}
+
+                /* 卡片入场：最多 4 张错开 20–24ms，避免整页同时出现 */
+                @keyframes izCardIn{from{opacity:.7;transform:translateY(6px)}to{opacity:1;transform:none}}
+                #izConfigPanel .izn-view.on>.izn-sect{animation:izCardIn .26s cubic-bezier(.16,1,.3,1) both}
+                #izConfigPanel .izn-view.on>.izn-sect:nth-child(2){animation-delay:.02s}
+                #izConfigPanel .izn-view.on>.izn-sect:nth-child(3){animation-delay:.045s}
+                #izConfigPanel .izn-view.on>.izn-sect:nth-child(4){animation-delay:.07s}
+                #izConfigPanel .izn-view.on>.izn-sect:nth-child(n+5){animation-delay:.09s}
+
+                /* 选项卡：hover 不再整体位移；按下有压感，选中时轻弹一次 */
+                #izConfigPanel .izn-mode,#izConfigPanel .izn-size,#izConfigPanel .izn-place{
+                  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .16s ease}
+                #izConfigPanel .izn-mode:hover,#izConfigPanel .izn-size:hover,#izConfigPanel .izn-place:hover{transform:none}
+                #izConfigPanel .izn-mode:active,#izConfigPanel .izn-size:active,#izConfigPanel .izn-place:active{transform:scale(.985)}
+                @keyframes izPick{0%{transform:scale(1)}45%{transform:scale(1.012)}100%{transform:scale(1)}}
+                #izConfigPanel .izn-mode.on,#izConfigPanel .izn-size.on,#izConfigPanel .izn-place.on{
+                  animation:izPick .28s cubic-bezier(.34,1.56,.64,1)}
+
+                /* 开关：轨道先变色，knob 再回弹；按下时横向挤压 */
+                #izConfigPanel .iz-toggle{transition:background-color .16s ease,box-shadow .2s ease}
+                #izConfigPanel .iz-toggle .iz-knob{transition:left .26s cubic-bezier(.34,1.56,.64,1),transform .14s ease}
+                #izConfigPanel .iz-toggle:active .iz-knob{transform:scaleX(1.1)}
+                @keyframes izToggleEcho{0%{box-shadow:0 0 0 0 rgba(79,123,255,.30)}100%{box-shadow:0 0 0 9px rgba(79,123,255,0)}}
+                #izConfigPanel .iz-toggle.iz-causal{animation:izToggleEcho .46s ease-out}
+
+                /* 折叠：时长与曲线统一，实际高度由 JS 量出来后过渡 */
+                #izConfigPanel .iz-collapse-body{transition:max-height .28s cubic-bezier(.16,1,.3,1),opacity .2s ease,padding-top .28s cubic-bezier(.16,1,.3,1)}
+                #izConfigPanel .iz-collapse-header .iz-arrow{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+
+                /* 小脸：两个周期错开，避免机械同步；鼠标进页头时眯眼 */
+                #izConfigPanel .izn-buddy-face{animation:v3bob 6.4s ease-in-out infinite}
+                #izConfigPanel .izn-buddy .eye{animation:v3blink 7.9s infinite;transform-box:fill-box;transform-origin:center}
+                #izConfigPanel .izn-vhead:hover .izn-buddy .eye{animation:none!important;transform:scaleY(.26);transition:transform .16s ease}
+
+                /* 保存：按钮先给完成态，再关面板 */
+                #izConfigPanel #izSaveBtn{transition:background .18s ease,transform .14s ease,box-shadow .18s ease}
+                #izConfigPanel #izSaveBtn.is-saved{background:var(--iz-ok)!important;box-shadow:0 8px 18px -8px var(--iz-ok)!important;
+                  transform:scale(.98);pointer-events:none}
+
+                /* 恢复本站默认：原地二次确认，替代原生 confirm */
+                #izConfigPanel #izResetBtn.iz-armed{background:rgba(220,38,38,.10)!important;color:#b91c1c!important;
+                  box-shadow:0 0 0 2px rgba(220,38,38,.16)!important}
+                @media (prefers-color-scheme:dark){
+                  #izConfigPanel #izResetBtn.iz-armed{background:rgba(248,113,113,.14)!important;color:#fca5a5!important;
+                    box-shadow:0 0 0 2px rgba(248,113,113,.20)!important}
+                }
+
+                /* 清空历史的撤销条：贴着底栏上方，5 秒后自己走 */
+                #izConfigPanel .iz-undo-toast{position:absolute;left:50%;bottom:68px;z-index:6;display:flex;align-items:center;gap:12px;
+                  padding:8px 9px 8px 16px;border-radius:999px;background:rgba(24,32,52,.94);color:#fff;
+                  font-size:12px;font-weight:650;line-height:1.4;box-shadow:0 16px 34px -16px rgba(15,23,42,.65);
+                  opacity:0;visibility:hidden;transform:translate(-50%,10px) scale(.96);pointer-events:none;
+                  transition:opacity .18s ease,transform .22s cubic-bezier(.16,1,.3,1),visibility 0s .22s}
+                #izConfigPanel .iz-undo-toast.on{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);pointer-events:auto;
+                  transition:opacity .18s ease,transform .22s cubic-bezier(.16,1,.3,1),visibility 0s 0s}
+                #izConfigPanel .iz-undo-toast .iz-undo-act{border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+                  font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 13px;cursor:pointer;transition:background .15s ease}
+                #izConfigPanel .iz-undo-toast .iz-undo-act:hover{background:rgba(255,255,255,.26)}
+                @media (max-width:760px){
+                  #izConfigPanel .iz-undo-toast{bottom:112px;max-width:calc(100% - 24px)}
+                }
+
+                /* 统一提示：进入更快、错误轻抖一下 */
+                .hv-toast{transition:opacity .18s cubic-bezier(.16,1,.3,1),transform .22s cubic-bezier(.16,1,.3,1)}
+                @keyframes hvToastShake{0%,100%{margin-left:0}20%{margin-left:-4px}40%{margin-left:4px}60%{margin-left:-3px}80%{margin-left:3px}}
+                .hv-toast.err.on{animation:hvToastShake .3s .04s ease}
+
+                @media (prefers-reduced-motion: reduce){
+                  #izConfigPanel .izn-glide,#izConfigPanel .izn-view.on,#izConfigPanel .izn-view.on>.izn-sect,
+                  #izConfigPanel .izn-mode.on,#izConfigPanel .izn-size.on,#izConfigPanel .izn-place.on,
+                  #izConfigPanel .iz-toggle.iz-causal,.hv-toast.err.on{animation:none!important}
+                  #izConfigPanel .izn-glide,#izConfigPanel .iz-toggle,#izConfigPanel .iz-toggle .iz-knob,
+                  #izConfigPanel .iz-collapse-body,.iz-undo-toast{transition:none!important}
+                  #izConfigPanel .izn-buddy-face,#izConfigPanel .izn-buddy .eye{animation:none!important}
+                  #izConfigPanel .izn-mode,#izConfigPanel .izn-size,#izConfigPanel .izn-place{transition:none!important}
+                }
             `;
             document.head.appendChild(s);
             dockStyleElement = s;
@@ -7948,21 +8296,21 @@ const bilibiliVolumeModule = (function() {
         };
 
         section.innerHTML = `
-            <div class="iz-section-title">🎯 高级：站点规则自定义 <span class="iz-badge">仅本地保存</span></div>
+            <div class="iz-section-title">高级：站点规则自定义 <span class="iz-badge">仅本地保存</span></div>
             <div class="iz-exclusion-note" style="margin-bottom:10px;">为当前网站添加悬停放大规则，解决遮罩层挡住鼠标、背景图无法放大等问题。保存后刷新页面生效。</div>
             <div id="izRuleList">${renderList()}</div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
                 <button id="izRuleAddBtn" class="iz-btn-sm primary">＋ 为当前网站添加规则</button>
-                <button id="izSitefitReportBtn" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-muted);border:none;" title="打开预填诊断信息的 GitHub Issue">🐞 这个网站没放大？报告问题</button>
+                <button id="izSitefitReportBtn" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-muted);border:none;" title="打开预填诊断信息的 GitHub Issue">这个网站没放大？报告问题</button>
             </div>
             <div id="izRuleForm" style="display:none;margin-top:12px;padding:14px;background-color:var(--iz-bg-3);border-radius:var(--iz-r-md);border:1.5px solid var(--iz-bd-2);">
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>规则名称</label><input id="izRuleName" type="text" placeholder="选填" class="iz-rule-input"></div>
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>域名（逗号分隔，留空为当前网站）</label><input id="izRuleDomains" type="text" placeholder="${currentDomain}" class="iz-rule-input"></div>
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>图片容器选择器（背景图元素的 CSS 选择器）</label><input id="izRuleItem" type="text" placeholder="如：.image-container-top 或 .dt-carousel-img" class="iz-rule-input"></div>
                 <div class="iz-param-item" style="margin-bottom:10px;"><label>卡片选择器</label><input id="izRuleCard" type="text" placeholder="如：.qtd-theme-card" class="iz-rule-input"></div>
-                <div style="font-size:12px;color:var(--iz-tx-muted);margin-bottom:10px;">💡 不会写选择器？点「🖱️ 拾取选择器」后直接在页面上点一下图片即可自动填写。</div>
+                <div style="font-size:12px;color:var(--iz-tx-muted);margin-bottom:10px;">不会写选择器？点「拾取选择器」后直接在页面上点一下图片即可自动填写。</div>
                 <div style="display:flex;gap:10px;justify-content:flex-end;">
-                    <button id="izRulePickBtn" class="iz-btn-sm" style="background-color:var(--iz-accent-soft);color:var(--iz-accent);border:none;">🖱️ 拾取选择器</button>
+                    <button id="izRulePickBtn" class="iz-btn-sm" style="background-color:var(--iz-accent-soft);color:var(--iz-accent);border:none;">拾取选择器</button>
                     <button id="izRuleCancel" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-muted);border:none;">取消</button>
                     <button id="izRuleSave" class="iz-btn-sm primary">保存规则</button>
                 </div>
@@ -8197,6 +8545,12 @@ const bilibiliVolumeModule = (function() {
     function createConfigPanel() {
         const overlay = document.createElement('div');
         overlay.id = 'izModalOverlay';
+        // 无障碍：整层当模态对话框；焦点进入面板、关闭后回到原来的控件
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', '悬景设置');
+        overlay.tabIndex = -1;
+        overlay.style.outline = 'none';
 
         // ★ 数值参数一律「滑块 + 数字框」：
         //   滑块负责探索（区间可见、可拖着看效果），数字框负责精确输入（保持既有能力不丢）。
@@ -8256,7 +8610,7 @@ const bilibiliVolumeModule = (function() {
             <div id="izConfigPanel">
                 <div class="izn-top">
                     <div class="izn-brand">
-                        <div class="izn-mark">🔍</div>
+                        <div class="izn-mark" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="16" y="18" width="88" height="84" rx="28" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="5"/><path d="M28 34v-6h6M92 34v-6h-6M28 86v6h6M92 86v6h-6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="eye" cx="46" cy="60" r="6" fill="currentColor"/><circle class="eye" cx="74" cy="60" r="6" fill="currentColor"/><path d="M53 74q7 6 14 0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="33" cy="71" r="5.2" fill="#F0A9A0" fill-opacity=".55"/><circle cx="87" cy="71" r="5.2" fill="#F0A9A0" fill-opacity=".55"/></svg></div>
                         <div class="izn-name">悬景<em>HoverVista</em></div>
                     </div>
                     <div class="izn-scope" title="面板中除标注「所有网站」的项外，全部只作用于当前网站"><span class="izn-sd"></span>当前网站&nbsp;<b>${currentDomain}</b></div>
@@ -8285,10 +8639,14 @@ const bilibiliVolumeModule = (function() {
                             <div class="izn-vhead">
                                 <div class="izn-vtitle">总览与诊断</div>
                                 <p class="izn-vsub">先看这里：本站是否生效、规则命中情况，以及最常见的几个问题该去哪里调。</p>
+                                <div class="izn-buddy" aria-hidden="true">
+                                    <div class="izn-buddy-tip">今天也在帮你盯图～</div>
+                                    <svg class="izn-buddy-face" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="16" y="18" width="88" height="84" rx="28" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="5"/><path d="M28 34v-6h6M92 34v-6h-6M28 86v6h6M92 86v6h-6" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle class="eye" cx="46" cy="60" r="6" fill="currentColor"/><circle class="eye" cx="74" cy="60" r="6" fill="currentColor"/><path d="M53 74q7 6 14 0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="33" cy="71" r="5.2" fill="#F0A9A0" fill-opacity=".55"/><circle cx="87" cy="71" r="5.2" fill="#F0A9A0" fill-opacity=".55"/></svg>
+                                </div>
                             </div>
                             <div class="izn-sect">
                                 <div class="izn-sect-h"><b>当前网站状态</b><span class="izn-hint">只作用于 ${currentDomain}</span></div>
-                                <div class="iz-switch-grid" style="grid-template-columns:1fr">
+                                <div class="iz-switch-grid iz-grid-one">
                                     <div class="iz-switch-card" id="iznMasterWrap" role="switch" tabindex="0" aria-checked="true">
                                         <div class="iz-toggle" id="iznMasterToggle"><div class="iz-knob"></div></div>
                                         <div class="iz-switch-text"><div class="iz-switch-title">启用图片放大</div><div class="iz-switch-sub">关闭后本网站的悬停放大与视频预览全部停用（其它网站不受影响）。等效于点击页面上的控制球。</div></div>
@@ -8323,7 +8681,7 @@ const bilibiliVolumeModule = (function() {
                                 <div class="izn-sect-h"><b>规则与数据概况</b></div>
                                 <div class="izn-grid2">
                                     <div class="izn-status"><span class="izn-sd"></span><div class="flex">我的规则 <b id="iznRuleSummary">0 条</b><div class="note">云端规则包与本站命中情况见「图片规则」</div></div><button class="iz-btn-sm" data-izn-go="rules">管理</button></div>
-                                    <div class="izn-status"><span class="izn-sd"></span><div class="flex">云端规则包 <b id="iznPackSummary">读取中</b><div class="note">🔒 签名校验状态与更新入口在「图片规则」</div></div><button class="iz-btn-sm" data-izn-go="rules">更新</button></div>
+                                    <div class="izn-status"><span class="izn-sd"></span><div class="flex">云端规则包 <b id="iznPackSummary">读取中</b><div class="note">签名校验状态与更新入口在「图片规则」</div></div><button class="iz-btn-sm" data-izn-go="rules">更新</button></div>
                                 </div>
                             </div>
                             <div class="izn-sect">
@@ -8426,7 +8784,7 @@ const bilibiliVolumeModule = (function() {
 
                             <div class="izn-sect">
                                 <div class="izn-sect-h"><b>外观</b></div>
-                                <div class="iz-switch-grid" style="grid-template-columns:1fr">
+                                <div class="iz-switch-grid iz-grid-one">
                                     <div class="iz-switch-card" id="izImageInfoWrap" role="switch" tabindex="0" aria-checked="${config.showImageInfo ? 'true' : 'false'}">
                                         <div class="iz-toggle ${config.showImageInfo ? 'active' : ''}" id="izImageInfoToggle"><div class="iz-knob"></div></div>
                                         <div class="iz-switch-text"><div class="iz-switch-title">显示图片信息栏</div><div class="iz-switch-sub">在大图下方显示尺寸、格式、来源和图说。</div></div>
@@ -8563,11 +8921,11 @@ const bilibiliVolumeModule = (function() {
                                         <div class="iz-exclusion-note" id="izUrlRuleNote"></div>
                                     </div>
                                     <div class="iz-exclusion-box" style="padding:10px 12px;margin-bottom:12px;">
-                                        <div style="font-size:13px;font-weight:600;color:var(--iz-tx-2);margin-bottom:4px;">🔍 帮我找大图</div>
+                                        <div style="font-size:13px;font-weight:600;color:var(--iz-tx-2);margin-bottom:4px;">帮我找大图</div>
                                         <div style="font-size:12px;color:var(--iz-tx-muted);line-height:1.6;margin-bottom:8px;">图片看不清？点「点图选图」后，直接在网页上点那张图就行。</div>
                                         <div style="display:flex;gap:8px;margin-bottom:8px;">
-                                            <button id="izUrlPickBtn" class="iz-btn-sm primary" style="flex:1;">🖱 点图选图</button>
-                                            <button id="izUrlAutoBtn" class="iz-btn-sm" style="flex:1;background-color:var(--iz-bg-5);color:var(--iz-tx-2);">🔍 分析这个地址</button>
+                                            <button id="izUrlPickBtn" class="iz-btn-sm primary" style="flex:1;">点图选图</button>
+                                            <button id="izUrlAutoBtn" class="iz-btn-sm" style="flex:1;background-color:var(--iz-bg-5);color:var(--iz-tx-2);">分析这个地址</button>
                                         </div>
                                         <input id="izUrlAutoIn" type="text" class="iz-rule-input" placeholder="（可选）粘贴图片地址…">
                                         <div id="izUrlAutoOut" style="margin-top:10px;"></div>
@@ -8583,7 +8941,7 @@ const bilibiliVolumeModule = (function() {
                                     </div>
                                     <div id="izUrlRuleList"></div>
                                     <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                                        <button id="izUrlRuleImportBtn" class="iz-btn-sm">📥 导入本地规则包</button>
+                                        <button id="izUrlRuleImportBtn" class="iz-btn-sm">导入本地规则包</button>
                                         <span style="font-size:11px;color:var(--iz-tx-muted);line-height:1.5;">只读本地 JSON；不联网、不订阅、不自动更新；请遵守站点条款</span>
                                     </div>
                                     <input type="file" id="izUrlRuleImportInput" accept="application/json,.json" style="display:none">
@@ -8607,8 +8965,8 @@ const bilibiliVolumeModule = (function() {
                                                 <button id="izUrlRuleSave" class="iz-btn-sm primary">保存规则</button>
                                             </div>
                                             <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-                                                <button id="izUrlRuleShare" class="iz-btn-sm">📤 导出为可提交的规则包片段</button>
-                                                <button id="izUrlRuleFeedback" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-2);">🐛 提交给官方（自动填好内容）</button>
+                                                <button id="izUrlRuleShare" class="iz-btn-sm">导出为可提交的规则包片段</button>
+                                                <button id="izUrlRuleFeedback" class="iz-btn-sm" style="background-color:var(--iz-bg-5);color:var(--iz-tx-2);">提交给官方（自动填好内容）</button>
                                             </div>
                                         </div>
                                     </details>
@@ -8679,7 +9037,7 @@ const bilibiliVolumeModule = (function() {
                                             <button type="button" data-val="list" class="on">列表</button>
                                             <button type="button" data-val="gallery">画廊</button>
                                         </div>
-                                        <button class="iz-btn-sm" id="izHistoryClearBtn">🗑 清空历史</button>
+                                        <button class="iz-btn-sm" id="izHistoryClearBtn">清空历史</button>
                                     </div>
                                     <div id="izHistoryList"></div>
                                 </div>
@@ -8708,6 +9066,36 @@ const bilibiliVolumeModule = (function() {
         }
         overlay.innerHTML = buildPanelHTML();
 
+        // 底栏按钮统一成纯文字胶囊：去掉彩色 emoji，避免和整体界面抢色（文案与 i18n 同步去前缀）
+        overlay.querySelectorAll('.iz-panel-footer button').forEach(function (b) {
+            const t = (b.textContent || '').replace(/^[^\u4e00-\u9fa5A-Za-z]+/, '').trim();
+            if (t) b.textContent = t;
+        });
+
+        // 每个分页页头都有一只小脸：从总览克隆，按页换一句话（右侧不再单独留表情栏）
+        (function () {
+            const tips = {
+                overview: '今天也在帮你盯图～', display: '大图大小我来把关', trigger: '想让它什么时候冒出来？',
+                fixed: '固定模式的尺子在这', keys: '键盘我都记着', rules: '先看我的规则再兜底',
+                sitefit: '这个站我熟', history: '我都记在小本本上'
+            };
+            const base = overlay.querySelector('.izn-view[data-view="overview"] .izn-buddy');
+            if (!base) return;
+            overlay.querySelectorAll('.izn-view').forEach(function (view) {
+                const key = view.getAttribute('data-view');
+                if (!tips[key]) return;
+                let buddy = view.querySelector('.izn-buddy');
+                if (!buddy) {
+                    const head = view.querySelector('.izn-vhead');
+                    if (!head) return;
+                    buddy = base.cloneNode(true);
+                    head.appendChild(buddy);
+                }
+                const tip = buddy.querySelector('.izn-buddy-tip');
+                if (tip) tip.textContent = tips[key];
+            });
+        })();
+
         document.body.appendChild(overlay);
         applyI18nDeep(overlay);      // 英文界面：首屏文案就地翻译
         i18nWatch(overlay);          // 之后动态渲染的节点（切分区、刷新列表、提示）持续补齐
@@ -8723,13 +9111,63 @@ const bilibiliVolumeModule = (function() {
 
         // ==== 供模板与各分区复用的函数 / 元素引用（原顶层声明，跨分节共享） ====
         const wireCollapseA11y = (header, body) => {
-            const syncExp = () => header.setAttribute('aria-expanded', body.classList.contains('open') ? 'true' : 'false');
+            let openState = body.classList.contains('open');
+            // 初始就展开的区块不需要动画，直接放开高度，避免 max-height:1200px 把后续动态内容裁掉
+            if (openState) body.style.maxHeight = 'none';
+            const syncExp = () => {
+                header.setAttribute('aria-expanded', body.classList.contains('open') ? 'true' : 'false');
+                const open = body.classList.contains('open');
+                if (open === openState) return;
+                openState = open;
+                clearTimeout(body.__izCollapseT);
+                if (open) {
+                    body.style.maxHeight = '0px';
+                    void body.offsetHeight;
+                    body.style.maxHeight = body.scrollHeight + 'px';
+                    // 动画结束后放开为 none：历史列表变长、规则重绘都不会被旧高度裁掉
+                    body.__izCollapseT = setTimeout(function () {
+                        if (body.classList.contains('open')) body.style.maxHeight = 'none';
+                    }, 300);
+                } else {
+                    const h = body.scrollHeight;
+                    body.style.maxHeight = h + 'px';
+                    void body.offsetHeight;
+                    requestAnimationFrame(function () {
+                        if (!body.classList.contains('open')) body.style.maxHeight = '0px';
+                    });
+                }
+            };
             new MutationObserver(syncExp).observe(body, { attributes: true, attributeFilter: ['class'] });
             syncExp();
             header.addEventListener('keydown', (e) => {
                 if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); header.click(); }
             });
         };
+
+        // 导航选中胶囊：桌面端用一块白色 pill 在 8 项之间滑动；手机 4×2 网格不启用。
+        const iznNavEl = overlay.querySelector('#iznNav');
+        if (iznNavEl) {
+            const glide = document.createElement('span');
+            glide.className = 'izn-glide';
+            glide.setAttribute('aria-hidden', 'true');
+            iznNavEl.insertBefore(glide, iznNavEl.firstChild);
+            iznNavEl.classList.add('has-glide');
+            let glideReady = false;
+            overlay.__izSyncGlide = function (instant) {
+                const on = iznNavEl.querySelector('.izn-nav-item.on');
+                if (!on || window.innerWidth <= 760) { glide.style.opacity = '0'; return; }
+                const noAnim = !!instant || !glideReady;
+                if (noAnim) glide.classList.add('no-anim');
+                glide.style.width = on.offsetWidth + 'px';
+                glide.style.height = on.offsetHeight + 'px';
+                glide.style.transform = 'translate3d(' + on.offsetLeft + 'px,' + on.offsetTop + 'px,0)';
+                glide.style.opacity = '1';
+                void glide.offsetWidth;   // 立刻提交样式，过渡从这一刻开始，而不是等下一次重排
+                glideReady = true;
+                if (noAnim) requestAnimationFrame(function () { glide.classList.remove('no-anim'); });
+            };
+            window.addEventListener('resize', function () { overlay.__izSyncGlide(true); }, { signal: panelAbort.signal });
+        }
 
         function renderUrlRules() {
             const list = $('izUrlRuleList');
@@ -9115,10 +9553,17 @@ const bilibiliVolumeModule = (function() {
                 });
                 const histClear = $('izHistoryClearBtn');
                 if (histClear) histClear.addEventListener('click', () => {
+                    const before = getHistory();
+                    if (!before.length) { showSaveToast(isEnUI() ? 'No history yet' : '还没有历史记录'); return; }
                     clearHistory();
                     renderHistory();
                     iznSync();   // ★ 角标（导航栏历史条数）也要跟着归零，否则列表空了角标还挂着旧数
-                    showSaveToast('历史记录已清空');
+                    showUndoToast('历史记录已清空', function () {
+                        try { storageSet(HISTORY_KEY, before); } catch (e) { }
+                        renderHistory();
+                        iznSync();
+                        showSaveToast('已恢复历史记录');
+                    });
                 });
                 const histView = $('izHistoryView');
                 if (histView) histView.addEventListener('click', (e) => {
@@ -9604,15 +10049,56 @@ const bilibiliVolumeModule = (function() {
 
             // ===== izn 导航 / 总览同步 / 总开关 =====
             const iznContent = $('iznContent');
-            function iznGo(view) {
+            const VIEW_ORDER = ['overview', 'display', 'trigger', 'fixed', 'keys', 'rules', 'sitefit', 'history'];
+            const viewScroll = Object.create(null);   // 每页记住自己的滚动位置
+            let iznSwitchSeq = 0;                     // 连续切页时只让最后一次落地
+            function iznGo(view, instant) {
+                const target = overlay.querySelector('.izn-view[data-view="' + view + '"]');
+                if (!target) return;
+                const current = overlay.querySelector('.izn-view.on');
+                const currentView = current ? current.dataset.view : '';
+                if (currentView === view) {
+                    if (overlay.__izSyncGlide) overlay.__izSyncGlide();
+                    return;
+                }
+                if (iznContent && currentView) viewScroll[currentView] = iznContent.scrollTop;
+                const from = VIEW_ORDER.indexOf(currentView);
+                const to = VIEW_ORDER.indexOf(view);
+                const dir = (from >= 0 && to >= 0) ? (to > from ? 'dir-next' : 'dir-prev') : '';
+                // 先移动导航胶囊并强制一次布局，让 260ms 过渡在切页重排之前就开始计时
                 overlay.querySelectorAll('.izn-nav-item').forEach(x => x.classList.toggle('on', x.dataset.view === view));
-                overlay.querySelectorAll('.izn-view').forEach(v => v.classList.toggle('on', v.dataset.view === view));
-                if (iznContent) iznContent.scrollTop = 0;
+                if (instant) {
+                    if (overlay.__izSyncGlide) overlay.__izSyncGlide(true);
+                    overlay.querySelectorAll('.izn-view').forEach(v => v.classList.remove('on', 'dir-next', 'dir-prev'));
+                    target.classList.add('on');
+                    if (iznContent) iznContent.scrollTop = 0;
+                    return;
+                }
+                if (overlay.__izSyncGlide) overlay.__izSyncGlide();
+                // 先让胶囊拿到第一帧，再换页。否则新页面的重排会把过渡的起跑
+                // 拖到布局结束之后，看起来就像「内容先到、胶囊后追」。
+                const seq = ++iznSwitchSeq;
+                setTimeout(function () {
+                    if (seq !== iznSwitchSeq) return;
+                    overlay.querySelectorAll('.izn-view').forEach(v => v.classList.remove('on', 'dir-next', 'dir-prev'));
+                    target.classList.add('on');
+                    if (dir) target.classList.add(dir);
+                    if (iznContent) {
+                        const y = viewScroll[view] || 0;
+                        iznContent.scrollTop = y;
+                    }
+                }, 80);
             }
             overlay.querySelectorAll('.izn-nav-item').forEach(x => x.addEventListener('click', () => iznGo(x.dataset.view)));
             overlay.querySelectorAll('[data-izn-go]').forEach(b => b.addEventListener('click', () => iznGo(b.dataset.iznGo)));
             overlay.__iznGo = iznGo; overlay.__iznSync = iznSync;
             overlay.__izSyncAll = syncPanelFromState;
+            // 关闭面板时清掉页内滚动记忆：下次打开从顶部开始，而不是停在上次的半截
+            overlay.__izResetViewScroll = function () {
+                Object.keys(viewScroll).forEach(function (k) { delete viewScroll[k]; });
+                if (iznContent) iznContent.scrollTop = 0;
+            };
+            overlay.__izCancelSwitch = function () { iznSwitchSeq++; };
 
             // 总开关：isEnabled（image_zoom_enabled_<域名>），等效控制球。
             // 用 overlay 捕获阶段委托（点击目标无论被内部结构如何包裹都能命中）。
@@ -9627,7 +10113,14 @@ const bilibiliVolumeModule = (function() {
                 storageSet('image_zoom_enabled_' + currentDomain, isEnabled);
                 wrap.setAttribute('aria-checked', String(isEnabled));
                 const tg = $('iznMasterToggle');
-                if (tg) tg.classList.toggle('active', isEnabled);
+                if (tg) {
+                    tg.classList.toggle('active', isEnabled);
+                    // 只回显真正改变的那一个状态：开关本体扩散一圈，不伪造「下面全部变灰」
+                    tg.classList.remove('iz-causal');
+                    void tg.offsetWidth;
+                    tg.classList.add('iz-causal');
+                    setTimeout(function () { tg.classList.remove('iz-causal'); }, 520);
+                }
                 try { updateButtonState(); } catch (err) { }   // 同步 dock 球的颜色/状态点
                 showSaveToast(isEnabled ? '已启用本网站图片放大' : '已停用本网站图片放大');
                 if (!isEnabled) { try { zoomFSM.dispatch('RESET'); } catch (err) { } }
@@ -10026,10 +10519,51 @@ const bilibiliVolumeModule = (function() {
             return lines.join('\n');
         }
 
-        function wireRestoreAndFeedback() {
+        // 轻量撤销条：清空历史这种「一点就没」的操作，给 5 秒反悔窗口，不弹原生确认
+        function showUndoToast(message, onUndo) {
+            let el = overlay.querySelector('.iz-undo-toast');
+            if (!el) {
+                el = document.createElement('div');
+                el.className = 'iz-undo-toast';
+                el.setAttribute('role', 'status');
+                el.innerHTML = '<span class="iz-undo-msg"></span><button type="button" class="iz-undo-act"></button>';
+                (overlay.querySelector('#izConfigPanel') || overlay).appendChild(el);
+            }
+            const msg = el.querySelector('.iz-undo-msg');
+            const act = el.querySelector('.iz-undo-act');
+            if (msg) msg.textContent = trText(String(message));
+            if (act) act.textContent = isEnUI() ? 'Undo' : '撤销';
+            clearTimeout(el._t);
+            el.classList.remove('on');
+            void el.offsetWidth;
+            el.classList.add('on');
+            el._t = setTimeout(function () { el.classList.remove('on'); }, 5000);
+            if (act) act.onclick = function (e) {
+                e.stopPropagation();
+                clearTimeout(el._t);
+                el.classList.remove('on');
+                if (typeof onUndo === 'function') onUndo();
+            };
+        }
 
-            $('izResetBtn').addEventListener('click', () => {
-                if (!confirm('确定恢复当前网站的默认设置吗？\n其它网站不受影响；全局键位也会保留。')) return;
+        function wireRestoreAndFeedback() {
+            const resetBtn = $('izResetBtn');
+            let resetArmed = false, resetTimer = null;
+            function disarmReset() {
+                if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+                resetArmed = false;
+                resetBtn.classList.remove('iz-armed');
+                resetBtn.textContent = isEnUI() ? 'Reset this site' : '恢复本站默认';
+            }
+            resetBtn.addEventListener('click', () => {
+                if (!resetArmed) {
+                    resetArmed = true;
+                    resetBtn.classList.add('iz-armed');
+                    resetBtn.textContent = isEnUI() ? 'Click again to confirm' : '再点一次确认';
+                    resetTimer = setTimeout(disarmReset, 3000);
+                    return;
+                }
+                disarmReset();
                 // ★ 键位表是全局配置（跨网站共享），不随「恢复本站默认」一起重置 ——
                 //   否则用户在某站误点一次重置，所有网站的自定义键位都会丢。
                 const keepKeymap = normalizeKeymap(config.keymap);
@@ -10071,12 +10605,26 @@ const bilibiliVolumeModule = (function() {
                 e.target.value = '';  // 清空以便连续导入同一个文件
             });
 
+            // 轻量撤销条见 createConfigPanel 作用域的 showUndoToast
+
+            function restoreFocus() {
+                const back = overlay.__izReturnFocus;
+                overlay.__izReturnFocus = null;
+                if (back && back.focus && document.contains(back)) {
+                    try { back.focus({ preventScroll: true }); } catch (e) { }
+                }
+            }
+            overlay.__izRestoreFocus = restoreFocus;
             function closePanel() {
+                restoreFocus();
+                overlay.classList.remove('anim-in');
                 overlay.classList.add('anim-out');
                 setTimeout(() => {
+                    if (!overlay.classList.contains('anim-out')) return;   // 关闭动画期间又被重新打开
                     overlay.style.display = 'none';
                     overlay.classList.remove('anim-out');
-                }, 300);
+                    if (overlay.__izHideTransient) overlay.__izHideTransient();
+                }, 220);
             }
 
             $('izCloseBtn').addEventListener('click', closePanel);
@@ -10195,9 +10743,22 @@ const bilibiliVolumeModule = (function() {
                 });
             });
 
-            $('izSaveBtn').addEventListener('click', () => {
-                showSaveToast('设置已保存');
-                setTimeout(closePanel, 350);
+            $('izSaveBtn').addEventListener('click', function () {
+                const btn = $('izSaveBtn');
+                if (btn.dataset.busy) return;
+                btn.dataset.busy = '1';
+                const oldText = btn.textContent;
+                btn.textContent = isEnUI() ? 'Saved ✓' : '已保存 ✓';
+                btn.classList.add('is-saved');
+                // 先让按钮落到完成态，再把面板收起来；关闭动画 220ms，总计约 600ms
+                setTimeout(function () {
+                    closePanel();
+                    setTimeout(function () {
+                        btn.textContent = oldText;
+                        btn.classList.remove('is-saved');
+                        delete btn.dataset.busy;
+                    }, 260);
+                }, 380);
             });
 
             overlay.addEventListener('click', (e) => {
@@ -10206,6 +10767,41 @@ const bilibiliVolumeModule = (function() {
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && overlay.style.display === 'flex') closePanel();
+            }, { signal: panelAbort.signal });
+
+            // Tab 只在面板内循环，不跑回网页
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Tab' || overlay.style.display !== 'flex') return;
+                const nodes = overlay.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+                const list = Array.prototype.filter.call(nodes, function (el) {
+                    return !el.disabled && el.offsetParent !== null;
+                });
+                if (!list.length) return;
+                const first = list[0], last = list[list.length - 1];
+                const active = document.activeElement;
+                if (e.shiftKey) {
+                    if (active === first || active === overlay || !overlay.contains(active)) { e.preventDefault(); last.focus(); }
+                } else if (active === last || !overlay.contains(active)) {
+                    e.preventDefault(); first.focus();
+                }
+            }, { signal: panelAbort.signal });
+
+            // 键盘切页：←/→ 在八个分页间循环；输入框、滑杆、下拉里不抢键
+            document.addEventListener('keydown', (e) => {
+                if (overlay.style.display !== 'flex') return;
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                if (e.altKey || e.ctrlKey || e.metaKey) return;
+                const t = e.target;
+                if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+                const items = Array.prototype.slice.call(overlay.querySelectorAll('.izn-nav-item'));
+                if (!items.length) return;
+                const cur = items.findIndex(function (x) { return x.classList.contains('on'); });
+                const step = e.key === 'ArrowRight' ? 1 : -1;
+                const next = items[(cur < 0 ? 0 : cur + step + items.length) % items.length];
+                if (next && next.dataset.view) {
+                    e.preventDefault();
+                    overlay.__iznGo(next.dataset.view);
+                }
             }, { signal: panelAbort.signal });
         }
 
@@ -10226,6 +10822,16 @@ const bilibiliVolumeModule = (function() {
 
         refreshPanelHomepageSection();
         updateDetailState();
+
+        // 关闭/隐藏时统一收尾：撤销条不跨次留存、方向类不带到下次、页内滚动归零
+        overlay.__izHideTransient = function () {
+            const undo = overlay.querySelector('.iz-undo-toast');
+            if (undo) undo.classList.remove('on');
+            overlay.querySelectorAll('.izn-view').forEach(function (v) {
+                v.classList.remove('dir-next', 'dir-prev');
+            });
+            if (overlay.__izResetViewScroll) overlay.__izResetViewScroll();
+        };
         return overlay;
     }
 
@@ -10233,18 +10839,27 @@ const bilibiliVolumeModule = (function() {
         let overlay = document.getElementById('izModalOverlay');
         if (!overlay) overlay = createConfigPanel();
         if (overlay.style.display === 'flex') {
+            overlay.classList.remove('anim-in', 'anim-out');
             overlay.style.display = 'none';
+            if (overlay.__izHideTransient) overlay.__izHideTransient();
+            if (overlay.__izRestoreFocus) overlay.__izRestoreFocus();
             return;
         }
+        overlay.__izReturnFocus = document.activeElement;
         // 每次打开面板都把「总览」与「全部控件」校正为真实状态（统一入口见 syncPanelFromState）。
-        if (overlay.__iznGo) overlay.__iznGo('overview');
+        if (overlay.__izCancelSwitch) overlay.__izCancelSwitch();
+        if (overlay.__iznGo) overlay.__iznGo('overview', true);
         const syncAll = () => { if (overlay.__izSyncAll) overlay.__izSyncAll(); else if (overlay.__iznSync) overlay.__iznSync(); };
         syncAll();
         setTimeout(syncAll, 80);
         refreshPanelHomepageSection();
+        overlay.classList.remove('anim-out');
         overlay.classList.add('anim-in');
         overlay.style.display = 'flex';
-        setTimeout(() => overlay.classList.remove('anim-in'), 400);
+        if (overlay.__izSyncGlide) overlay.__izSyncGlide(true);
+        requestAnimationFrame(function () { if (overlay.__izSyncGlide) overlay.__izSyncGlide(true); });
+        setTimeout(() => { try { overlay.focus({ preventScroll: true }); } catch (e) { } }, 30);
+        setTimeout(() => overlay.classList.remove('anim-in'), 340);
     }
 
 
