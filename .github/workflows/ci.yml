@@ -29,3 +29,6 @@ jobs:
 
       - name: 版本与统计一致性检查
         run: node tools/version-check.mjs
+
+      - name: Greasy Fork 描述与 README 同步检查
+        run: node tools/build-mirror-docs.mjs --check

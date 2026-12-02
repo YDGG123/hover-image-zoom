@@ -1,0 +1,42 @@
+name: Sync mirror docs
+
+# README 是唯一源头：每次 main 上的 README 变动后，重新生成 Greasy Fork 的附加信息同步版。
+# Greasy Fork 那边把「附加信息同步」指向：
+#   https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/docs/readme-gf.md
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - tools/build-mirror-docs.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: 生成 Greasy Fork 描述
+        run: node tools/build-mirror-docs.mjs
+
+      - name: 有变化才提交
+        run: |
+          if git diff --quiet -- docs/readme-gf.md; then
+            echo "docs/readme-gf.md 已是最新，无需提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/readme-gf.md
+          git commit -m "docs(gf): 从 README 自动生成 Greasy Fork 描述"
+          git push

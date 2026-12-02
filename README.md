@@ -1,8 +1,6 @@
 # 悬景 · HoverVista
 **鼠标悬停图片自动放大预览 · 网页图片预览 · Image Hover Zoom**
 
-> **悬景 · HoverVista** 是产品品牌；“鼠标悬停图片自动放大预览”是功能描述。
-
 无需点击，鼠标移动到网页图片上即可自动显示更大的图片预览；移开鼠标后立即消失。
 
 适用于文章图片、论坛图片、缩略图、图片站等网页场景，并支持动态图片、高清图升级、部分背景图片、Lightbox / Fancybox、滚轮控制以及网站独立配置。
@@ -122,7 +120,7 @@ image.example.com → 3 倍
 ## 🔗 官方项目
 - **在线介绍页**：https://ydgg123.github.io/hover-image-zoom/
 - **GitHub**：https://github.com/YDGG123/hover-image-zoom
-- **Greasy Fork**：https://greasyfork.org/zh-CN/scripts/553648-鼠标悬停图片自动放大预览
+- **Greasy Fork**：https://greasyfork.org/zh-CN/scripts/553648
 - **ScriptCat**：https://scriptcat.org/zh-CN/script-show-page/7717
 
 ## 🔄 更新日志
