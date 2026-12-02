@@ -155,7 +155,7 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 
 - `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
 - `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
-- `rules/pilot/`：212 个已验证的 v2 文件 / 217 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图），当前**不在** `index.json` 中，不会上线。
+- `rules/pilot/`：215 个已验证的 v2 文件 / 220 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图，随后再补美团、当当、bilibili 游戏 WIKI 3 站），当前**不在** `index.json` 中，不会上线。
 - `rules/hoverzoom/`：Hover Zoom+ 332 个插件的逐条核查目录、130 个候选站点的验证记录和结果表。
 - `rules/candidates/`：已写 v2 结构但未完成真实页面验证的候选规则；不能进入公共包。
 - `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。

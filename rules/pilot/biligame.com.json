@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "biligame.com",
+  "label": "bilibili 游戏 WIKI",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://wiki.biligame.com/ys/%E9%A6%96%E9%A1%B5",
+      "https://patchwiki.biligame.com/images/ys/thumb/a/a8/6m7ge42fh5qa452oevtkhqqvw2l0h3s.png/84px-%E8%8E%89%E5%A5%88%E5%A8%85.png",
+      "https://patchwiki.biligame.com/images/ys/a/a8/6m7ge42fh5qa452oevtkhqqvw2l0h3s.png",
+      "https://patchwiki.biligame.com/images/ys/thumb/a/af/kd9136qwa69e1jql6gw2pc5eoh7wy7a.png/84px-%E5%8F%B6%E6%B4%9B%E4%BA%9A.png",
+      "https://patchwiki.biligame.com/images/ys/a/af/kd9136qwa69e1jql6gw2pc5eoh7wy7a.png",
+      "https://patchwiki.biligame.com/images/ys/thumb/7/70/43l7aj99jgbz1p8cy2902woem0xyvnn.png/84px-%E7%88%B1%E8%AF%BA.png",
+      "https://patchwiki.biligame.com/images/ys/7/70/43l7aj99jgbz1p8cy2902woem0xyvnn.png"
+    ]
+  },
+  "note": "第一方窄规则：wiki.biligame.com 首页取样，patchwiki.biligame.com 的 /images/.../thumb/<hash>.<ext>/<宽>px-<名> 缩略图 → 去掉 /thumb/ 与 /<宽>px 段；3 张 84×84 → 106×106，均 200。原图本身只有 106×106，收益有限，只覆盖角色图标类缩略图；页面上的 1920×600 横幅不匹配也不改动。",
+  "hd": [
+    {
+      "id": "hv-biligame-wiki-thumb",
+      "name": "WIKI 缩略图 → 原图",
+      "loop": false,
+      "match": "patchwiki\\.biligame\\.com",
+      "steps": [
+        [
+          "^(https?://patchwiki\\.biligame\\.com/images/.+?/)thumb/([^?]+?\\.(?:jpe?g|png|webp|gif|bmp|avif))(?:/.*)?(?:\\?.*)?$",
+          "i",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

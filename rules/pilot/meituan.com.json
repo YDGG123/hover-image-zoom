@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "meituan.com",
+  "label": "美团",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.meituan.com/",
+      "https://img.meituan.net/smartvenus/498d8364798ac9faa5daedcec4035ee11140475.png@format=jpeg%7C1334w_60Q%7Cpr=1",
+      "https://img.meituan.net/smartvenus/498d8364798ac9faa5daedcec4035ee11140475.png",
+      "https://img.meituan.net/smartvenus/a6f1a467f7572a4466f11bf784556d60803355.png@format=jpeg%7C620w_60Q%7Cpr=1",
+      "https://img.meituan.net/smartvenus/a6f1a467f7572a4466f11bf784556d60803355.png",
+      "https://img.meituan.net/smartvenus/40bbb38c1856ae586fac9f46ebb2af9e4961565.jpg@620w_60Q%7Cpr=1.webp",
+      "https://img.meituan.net/smartvenus/40bbb38c1856ae586fac9f46ebb2af9e4961565.jpg"
+    ]
+  },
+  "note": "第一方规则：首页直接取样，img.meituan.net 的 @ 处理段 → 原图；3 张样本改写后均 200：1334×534 → 1624×650、620×466 → 758×570、620×466 → 3409×2563。只处理 img.meituan.net，不动 p0.meituan.net 的静态图。",
+  "hd": [
+    {
+      "id": "hv-meituan-strip-at-process",
+      "name": "去掉 @ 图片处理段",
+      "loop": false,
+      "match": "img\\.meituan\\.net",
+      "steps": [
+        [
+          "^(https?://img\\.meituan\\.net/.+?\\.(?:jpe?g|png|webp|gif))@.*$",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

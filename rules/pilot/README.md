@@ -245,7 +245,17 @@ Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina 
 
 逐站对照、排除原因和合法性边界见 `rules/photoshow-cn-coverage.md`。`699pic.com`、`tuchong.com`、`hellorf.com` 仍未入库；`58pic.com` 只保留 source 读取，不使用 `w1024_nowater` 之类的去水印改写。
 
-主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 212 个文件 / 217 条规则（含 4 条 `source`）。
+## 2026-12-02 追加国内 3 站
+
+在同一天 PhotoShow 扩站之后，再从公开页面独立取样补 3 个国内站；没有沿用 legacy/PhotoShow 的规则实现：
+
+| 文件 | 规则 | 实测 |
+|---|---|---|
+| `meituan.com.json` | `hd` 1 条 | 美团 `img.meituan.net` 的 `@` 处理段 → 原图；3/3：1334×534 → 1624×650、620×466 → 758×570、620×466 → 3409×2563 |
+| `dangdang.com.json` | `hd` 1 条 | 当当 `ddimg.cn` 的 `_h_/_b_/_s_/_m_/_p_` 尺寸段 → `_o_`；3/3：300×300 → 800×800、300×300 → 800×800、300×300 → 600×848 |
+| `biligame.com.json` | `hd` 1 条 | bilibili 游戏 WIKI 的 `/images/.../thumb/<hash>.<ext>/<宽>px-<名>` → 原图；3/3：84×84 → 106×106（原图本身仅 106×106，收益有限） |
+
+主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 215 个文件 / 220 条规则（含 4 条 `source`）。
 
 候选规则放在 `rules/candidates/`，`verified` 不是 `pass` 的不会进入公共包；GitHub 两条已收口为 `fail`，当前没有待验证的第三方开源候选。
 

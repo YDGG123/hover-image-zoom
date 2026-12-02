@@ -336,6 +336,14 @@
 
 PhotoShow 仅用于发现站点；未复制其规则实现。除千图只读站点授权字段外，其余付费图库候选排除，对照见 `rules/photoshow-cn-coverage.md`。
 
+## 2026-12-02 追加国内 3 站
+
+| 站点 | 页面 | 结果 | 规则 |
+|---|---|---|---|
+| 美团 | https://www.meituan.com/ | **pass**；3/3：1334×534 → 1624×650、620×466 → 758×570、620×466 → 3409×2563 | 第一方（`img.meituan.net` 去 `@` 处理段） |
+| 当当 | https://search.dangdang.com/?key=%E6%9D%AF%E5%AD%90 | **pass**；3/3：300×300 → 800×800、300×300 → 800×800、300×300 → 600×848 | 第一方（`ddimg.cn` 的 `_h_/_b_/_s_/_m_/_p_` → `_o_`） |
+| bilibili 游戏 WIKI | https://wiki.biligame.com/ys/%E9%A6%96%E9%A1%B5 | **pass**；3/3：84×84 → 106×106；原图本身仅 106×106，收益有限 | 第一方（`patchwiki.biligame.com` 去 `/thumb/` 与 `/<宽>px` 段） |
+
 ## 决策
 
 1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
