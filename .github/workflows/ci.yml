@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 脚本语法检查
+        run: node --check hover-image-zoom.user.js
+
+      - name: 规则包 v2 校验（公共包）
+        run: node tools/rule-v2-check.mjs --public
+
+      - name: 版本与统计一致性检查
+        run: node tools/version-check.mjs
