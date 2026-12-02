@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "wykop.pl",
+  "label": "wykop.pl",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/wykop.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://wykop.pl/",
+      "https://wykop.pl/cdn/c3397993/669752a608b2025e6fe2e7dac9e7348340a1ced7481a74e50eff8aa88629cd35,w400.jpg",
+      "https://wykop.pl/cdn/c3397993/669752a608b2025e6fe2e7dac9e7348340a1ced7481a74e50eff8aa88629cd35.jpg",
+      "https://wykop.pl/cdn/c3397993/3264c336b7801b5aaae8051e7d845616efc879eec3153f269a0821fd9323d7b1,w400.webp",
+      "https://wykop.pl/cdn/c3397993/3264c336b7801b5aaae8051e7d845616efc879eec3153f269a0821fd9323d7b1.webp",
+      "https://wykop.pl/cdn/c3397993/105d88222c89ef2970c3997766d68fed3cb2bd81df1fe8447da45fde8f7347ba,w400.jpg",
+      "https://wykop.pl/cdn/c3397993/105d88222c89ef2970c3997766d68fed3cb2bd81df1fe8447da45fde8f7347ba.jpg",
+      "https://wykop.pl/cdn/c3397993/130acc065c3ce5807a48237bde74f5212375e8e475dfee01a817da79d1470cb9,w220h142.jpg",
+      "https://wykop.pl/cdn/c3397993/130acc065c3ce5807a48237bde74f5212375e8e475dfee01a817da79d1470cb9.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/wykop.js）。proxy 验证：https://wykop.pl/ 取样，8 张中 7 张面积变大；示例 400×300 → 480×360；1200×675 → 1200×675；400×210 → 2400×1260。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-wykop-pl-0",
+      "name": "wykop.pl 原图",
+      "loop": false,
+      "steps": [
+        [
+          ",.*\\.",
+          "",
+          "."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

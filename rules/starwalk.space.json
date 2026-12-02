@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "starwalk.space",
+  "label": "Star Walk（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L137989",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://starwalk.space/gallery/images/best-celestial-events-2026-october/it/1140x641.jpg",
+      "https://starwalk.space/gallery/images/best-celestial-events-2026-october/it/original",
+      "https://starwalk.space/gallery/images/meteor-showers-quiz-intro-2/200x112.jpg",
+      "https://starwalk.space/gallery/images/meteor-showers-quiz-intro-2/original"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组返回非图片，未能取样。 只迁移 src/userscript.ts 第 137989 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-starwalk-space-137989",
+      "name": "starwalk.space 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/gallery\\/+images\\/+[^/]+\\/+(?:it\\/+)?)[0-9]+x[0-9]+(?:\\.[a-z]+)(?:[?#].*)?$",
+          "",
+          "$1original"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

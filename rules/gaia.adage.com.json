@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "gaia.adage.com",
+  "label": "gaia.adage.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L47445",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://gaia.adage.com/images/bin/image/x-large/GettyImages90319988832.jpg?1515686676",
+      "http://gaia.adage.com/images/bin/image/GettyImages90319988832.jpg?1515686676",
+      "http://gaia.adage.com/images/bin/image/medium/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099",
+      "http://gaia.adage.com/images/bin/image/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；642×428 → 1200×800；322×215 → 1200×800。只迁移 src/userscript.ts 第 47445 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-gaia-adage-com-47445",
+      "name": "gaia.adage.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/images\\/bin\\/image\\/[^/]*\\/",
+          "",
+          "/images/bin/image/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

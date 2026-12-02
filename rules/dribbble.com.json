@@ -1,18 +1,32 @@
 {
+  "schemaVersion": 2,
   "domain": "dribbble.com",
-  "label": "dribbble.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/dribbble.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Dribbble",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/dribbble.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://cdn.dribbble.com/users/112047/screenshots/11090258/pat_drib_4x.jpg?compress=1&resize=1200x900",
+      "https://cdn.dribbble.com/users/112047/screenshots/11090258/pat_drib.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT：去掉 _teaser/_1x.._4x 与 query。站点页当前 202 空响应，CDN 直测 1200×900 → 1600×1200。",
   "hd": [
     {
-      "id": "ps-dribbble.com-1",
-      "name": "原图还原",
+      "id": "hz-dribbble-original",
+      "name": "Dribbble 去预览后缀与 query",
       "loop": false,
+      "match": "cdn\\.dribbble\\.com",
       "steps": [
         [
-          "(cdn\\.dribbble\\.com/users/\\d+/avatars/)(?:mini|small|normal)(/(?:.+(?:jpe?g|png|webp|gif|bmp|avif)|data))",
-          "",
-          "$1original$2"
+          "^(https?://cdn\\.dribbble\\.com/.+?)(?:_teaser|_[1-4]x)?(\\.(?:jpe?g|png|gif))(?:\\?.*)?$",
+          "i",
+          "$1$2"
         ]
       ]
     }

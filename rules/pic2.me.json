@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "pic2.me",
+  "label": "pic2me",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/pic2me.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://pic2.me/",
+      "https://storge.pic2.me/w/280x175/825/5829ca0e3757d.webp",
+      "https://storge.pic2.me/upload/825/5829ca0e3757d.jpg",
+      "https://storge.pic2.me/w/280x175/649/58f49c9a17fd8.webp",
+      "https://storge.pic2.me/upload/649/58f49c9a17fd8.jpg",
+      "https://storge.pic2.me/w/280x175/975/5af2b22ed1a66.webp",
+      "https://storge.pic2.me/upload/975/5af2b22ed1a66.jpg",
+      "https://storge.pic2.me/w/280x175/421/5ec1632b10230.webp",
+      "https://storge.pic2.me/upload/421/5ec1632b10230.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/pic2me.js）。proxy 验证：https://pic2.me/ 取样，8 张中 8 张面积变大；示例 280×175 → 1920×1200；280×175 → 2560×1440；280×175 → 2560×1600。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-pic2-me-0",
+      "name": "pic2me 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/.\\/\\d+x\\d+\\/(.*)\\.(.*)",
+          "",
+          "/upload/$1.jpg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "hellomagazine.com",
+  "label": "hellomagazine.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L130399",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://images.hellomagazine.com/horizon/original_aspect_ratio/78ddbd20dcd0-gettyimages-2020802794.jpg",
+      "https://images.hellomagazine.com/horizon/original/78ddbd20dcd0-gettyimages-2020802794.jpg",
+      "https://58v76y8z87lo.hellomagazine.com/horizon/square/a939d46579f0-meghan-markle-headshot.jpg?tx=c_limit,w_960",
+      "https://58v76y8z87lo.hellomagazine.com/horizon/original/a939d46579f0-meghan-markle-headshot.jpg",
+      "https://images.hellomagazine.com/horizon/43/78d2974bd52f-gettyimages-2085348606.jpg",
+      "https://images.hellomagazine.com/horizon/original/78d2974bd52f-gettyimages-2085348606.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 130399 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-hellomagazine-com-130399",
+      "name": "hellomagazine.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]+\\/+(?:[a-z]+\\/+)?horizon\\/+)(?:portrait|square|43|landscape|original(?:_aspect_ratio)?)\\/+([^/?#]+)(?:[?#].*)?$",
+          "",
+          "$1original/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "wfmu.org",
+  "label": "wfmu.org（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L136699",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://wfmu.org/Gfx/user_images/vlcsnap-2023-10-29-02h17m06s263_7743699742272442_pd.png",
+      "https://wfmu.org/Gfx/user_images/vlcsnap-2023-10-29-02h17m06s263_7743699742272442.png",
+      "https://www.wfmu.org/Gfx/homepage_slider_images/Monty-Hall-Movie-Putin_7803281517441159_hs.jpg",
+      "https://www.wfmu.org/Gfx/homepage_slider_images/Monty-Hall-Movie-Putin_7803281517441159.jpg",
+      "https://wfmu.org/Gfx/playlist_images/CN/record-playing-500_7770564719842255_pp.gif",
+      "https://wfmu.org/Gfx/playlist_images/CN/record-playing-500_7770564719842255.gif"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 136699 行的纯 URL 重写；按源注释样本实测 3 组，2 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-wfmu-org-136699",
+      "name": "wfmu.org 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/Gfx\\/+.*\\/+[^/]+)_(?:p[pd]|hs)(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

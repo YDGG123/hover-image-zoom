@@ -1,21 +1,38 @@
 {
- "domain": "51miz.com",
- "label": "51miz.com",
- "adaptedFrom": "PhotoShow 4.92.2 sites/51miz.com.js",
- "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
- "hd": [
-  {
-   "id": "ps-51miz.com-1",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+(?:jpe?g|png|webp|gif|bmp|avif))!.*",
-     "",
-     "$1"
+  "schemaVersion": 2,
+  "domain": "51miz.com",
+  "label": "51miz 觅知网",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.51miz.com/",
+      "https://imgs-qn.51miz.com/preview/muban/01/21/88/53/51miz_M1218853_YNILQ6R6.jpeg?imageMogr2/thumbnail/280x/crop/280x152/sharpen/30",
+      "https://imgs-qn.51miz.com/preview/muban/01/21/88/53/51miz_M1218853_YNILQ6R6.jpeg",
+      "https://imgs-qn.51miz.com/preview/muban/01/21/72/94/51miz_M1217294_PKHKINTK.jpeg?imageMogr2/thumbnail/280x/crop/280x152/sharpen/30",
+      "https://imgs-qn.51miz.com/preview/muban/01/21/72/94/51miz_M1217294_PKHKINTK.jpeg",
+      "https://imgs-qn.51miz.com/user_upload/images/20261102/image_FVmtfilmTLBJH9z0.png?imageMogr2/thumbnail/280x/crop/280x152/sharpen/30",
+      "https://imgs-qn.51miz.com/user_upload/images/20261102/image_FVmtfilmTLBJH9z0.png"
     ]
-   ]
-  }
- ],
- "clean": []
+  },
+  "note": "第一方规则：51miz 首页直接取样，imgs-qn.51miz.com 的 ?imageMogr2/thumbnail/.../crop/.../sharpen/... 裁切参数 → 去掉 query 的原图。3 张 280×140 缩略图改写后均 200：6000×3000、7087×3543、1153×575。只处理 imgs-qn.51miz.com，不碰 static-qn 的 UI 图。",
+  "hd": [
+    {
+      "id": "hv-51miz-image-mogr2-original",
+      "name": "51miz 裁切图 → 原图",
+      "loop": false,
+      "match": "imgs-qn\\.51miz\\.com",
+      "steps": [
+        [
+          "^(?:https?:)?//imgs-qn\\.51miz\\.com/([^?]+)\\?imageMogr2/[^#]*$",
+          "i",
+          "https://imgs-qn.51miz.com/$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
 }

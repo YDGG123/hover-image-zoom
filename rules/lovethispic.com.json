@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "lovethispic.com",
+  "label": "lovethispic.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L84106",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cache.lovethispic.com/uploaded_images/thumbs/286682-Lily-Collins.jpg",
+      "https://cache.lovethispic.com/uploaded_images/286682-Lily-Collins.jpg",
+      "https://www.lovethispic.com/uploaded_images/thumbs/139183-The-Beautiful-Angelina-Jolie.jpg",
+      "https://www.lovethispic.com/uploaded_images/139183-The-Beautiful-Angelina-Jolie.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；195×163 → 480×563；195×163 → 640×639。只迁移 src/userscript.ts 第 84106 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-lovethispic-com-84106",
+      "name": "lovethispic.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/uploaded_images\\/+thumbs\\/+",
+          "",
+          "/uploaded_images/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

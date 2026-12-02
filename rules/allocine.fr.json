@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "allocine.fr",
+  "label": "Allocine",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/allocine.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://allocine.fr/",
+      "https://fr.web.img6.acsta.net/c_350_135/img/a8/6f/a86f10133b64184ed467c59070ee2138.jpg",
+      "https://fr.web.img6.acsta.net/img/a8/6f/a86f10133b64184ed467c59070ee2138.jpg",
+      "https://fr.web.img6.acsta.net/c_350_135/img/aa/1c/aa1cdd6f472dc0ee97fee63af1571db1.jpg",
+      "https://fr.web.img6.acsta.net/img/aa/1c/aa1cdd6f472dc0ee97fee63af1571db1.jpg",
+      "https://fr.web.img4.acsta.net/c_350_135/img/13/7d/137dae851f408e9a3d0f9c0c7e97afe7.jpg",
+      "https://fr.web.img4.acsta.net/img/13/7d/137dae851f408e9a3d0f9c0c7e97afe7.jpg",
+      "https://fr.web.img3.acsta.net/c_350_135/img/89/da/89daeb997d6b1cb8df8d8be175ef7bde.jpg",
+      "https://fr.web.img3.acsta.net/img/89/da/89daeb997d6b1cb8df8d8be175ef7bde.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/allocine.js）。vm 验证：https://allocine.fr/ 取样，8 张中 8 张面积变大；示例 350×135 → 1024×400；350×135 → 1024×400；350×135 → 1024×400。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-allocine-fr-0",
+      "name": "Allocine 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/[cr]_\\d+_\\d+\\/",
+          "",
+          "/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

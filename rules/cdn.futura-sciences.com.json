@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn.futura-sciences.com",
+  "label": "cdn.futura-sciences.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L102025",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://cdn.futura-sciences.com/buildsv6/images/wide1920/5/7/3/573d54fd56_118006_john-young-apollo-nasa.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/largeoriginal/5/7/3/573d54fd56_118006_john-young-apollo-nasa.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/smallsquare/0/b/9/0b9e66c73b_50008316_bing-20090601-130815-02.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/largeoriginal/0/b/9/0b9e66c73b_50008316_bing-20090601-130815-02.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/wide640/1/4/7/1475202ffa_50148960_alma-voie-lactee-eso-y-beletsky.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/largeoriginal/1/4/7/1475202ffa_50148960_alma-voie-lactee-eso-y-beletsky.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/midioriginal/5/f/0/5f00ad7076_50152720_mousson-sugitas-fotolia.jpg",
+      "https://cdn.futura-sciences.com/buildsv6/images/largeoriginal/5/f/0/5f00ad7076_50152720_mousson-sugitas-fotolia.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 102025 行的纯 URL 重写；按源注释样本实测 4 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-futura-sciences-com-102025",
+      "name": "cdn.futura-sciences.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/buildsv6\\/+images\\/+(?:(?:small|medium|midi)original|wide(?:640|1920|1440)|smallsquare|smallrectangle)\\/+",
+          "",
+          "/buildsv6/images/largeoriginal/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

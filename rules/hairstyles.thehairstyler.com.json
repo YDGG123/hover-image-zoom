@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "hairstyles.thehairstyler.com",
+  "label": "hairstyles.thehairstyler.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L57703",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/icon/short-straight-hairstyle.jpg",
+      "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/original/short-straight-hairstyle.jpg",
+      "https://hairstyles.thehairstyler.com/hairstyles/images/20324/tiny/short-straight-hairstyle-with-bangs.jpg",
+      "https://hairstyles.thehairstyler.com/hairstyles/images/20324/original/short-straight-hairstyle-with-bangs.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；200×240 → 863×1036；100×120 → 200×240。只迁移 src/userscript.ts 第 57703 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-hairstyles-thehairstyler-com-57703",
+      "name": "hairstyles.thehairstyler.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/[0-9]*\\/)[^/]*\\/([^/]*)$",
+          "",
+          "$1original/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

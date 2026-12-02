@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn-yotpo-images-production.yotpo.com",
+  "label": "cdn-yotpo-images-production.yotpo.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L96441",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cdn-yotpo-images-production.yotpo.com/Review/124351182/94024713/medium_square.jpg?1567878815",
+      "https://cdn-yotpo-images-production.yotpo.com/Review/124351182/94024713/original.jpg?1567878815",
+      "http://cdn-yotpo-images-production.yotpo.com/Account/278495/87773147/medium_square.jpg?1563232768",
+      "http://cdn-yotpo-images-production.yotpo.com/Account/278495/87773147/original.jpg?1563232768"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；350×350 → 891×997；350×350 → 4032×3024。只迁移 src/userscript.ts 第 96441 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-yotpo-images-production-yotpo-com-96441",
+      "name": "cdn-yotpo-images-production.yotpo.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/(?:Product|Review|Account)\\/+[0-9]+\\/+[0-9]+\\/+)[a-z_]+(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1original$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

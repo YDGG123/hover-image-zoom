@@ -1,54 +1,35 @@
 {
+  "schemaVersion": 2,
   "domain": "chii.in",
-  "label": "chii.in",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/chii.in.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Bangumi 番组计划（chii.in）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://chii.in/",
+      "https://lain.bgm.tv/r/400/pic/cover/l/17/c7/554779_oPitO.jpg",
+      "https://lain.bgm.tv/pic/cover/l/17/c7/554779_oPitO.jpg",
+      "https://lain.bgm.tv/r/400/pic/cover/l/d3/99/622288_nmbC3.jpg",
+      "https://lain.bgm.tv/pic/cover/l/d3/99/622288_nmbC3.jpg",
+      "https://lain.bgm.tv/r/400/pic/cover/l/c6/8d/624085_5dXDL.jpg",
+      "https://lain.bgm.tv/pic/cover/l/c6/8d/624085_5dXDL.jpg"
+    ]
+  },
+  "note": "第一方窄规则：chii.in 首页直接取样，只对 lain.bgm.tv/r/<宽>[x<高>]/pic/cover/... 去 /r/ 尺寸前缀 → 原图路径；不使用 legacy 的 .+? 通配。4 张 400×570 / 400×565 / 400×566 / 400×563 封面改写后均 200：1366×1948、480×678、1086×1536、2908×4096。chii.in 与 bgm.tv 是同一站点的镜像域名，规则相同但域名分别登记、分别验证。",
   "hd": [
     {
-      "id": "ps-chii.in-1",
-      "name": "原图还原",
+      "id": "hv-chii-cover-original",
+      "name": "chii.in 封面缩略图 → 原图",
       "loop": false,
+      "match": "lain\\.bgm\\.tv",
       "steps": [
         [
-          "(//lain\\.bgm\\.tv/).+?/(pic/cover/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-chii.in-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/user/)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1c$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-chii.in-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/user/)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1l$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-chii.in-4",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/(?:\\w+/)+)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1l$2"
+          "^(?:https?:)?//lain\\.bgm\\.tv/r/\\d+(?:x\\d+)?/(pic/cover/.+)$",
+          "i",
+          "https://lain.bgm.tv/$1"
         ]
       ]
     }

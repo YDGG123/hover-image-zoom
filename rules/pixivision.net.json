@@ -1,81 +1,36 @@
 {
- "domain": "pixivision.net",
- "label": "pixivision.net",
- "adaptedFrom": "PhotoShow 4.92.2 sites/pixivision.net.js",
- "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合",
- "hd": [
-  {
-   "id": "ps-pixivision.net-1",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pximg\\.net/user-profile/.+)_\\d+((?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2"
+  "schemaVersion": 2,
+  "domain": "pixivision.net",
+  "label": "Pixivision",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.pixivision.net/zh/",
+      "https://i.pximg.net/c/1200x630_q80_a2_g1_u1_icr0:0.03:1:0.4/img-original/img/2025/10/15/10/40/19/136296426_p0.jpg",
+      "https://i.pximg.net/img-original/img/2025/10/15/10/40/19/136296426_p0.jpg",
+      "https://i.pximg.net/c/1200x630_q80_a2_g1_u1_icr0:0.034:1:0.427/img-original/img/2025/12/31/17/04/47/139312469_p0.jpg",
+      "https://i.pximg.net/img-original/img/2025/12/31/17/04/47/139312469_p0.jpg"
     ]
-   ]
   },
-  {
-   "id": "ps-pixivision.net-2",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pximg\\.net/.+/.+_thumb/.+)_\\w+((?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2"
-    ]
-   ]
-  },
-  {
-   "id": "ps-pixivision.net-3",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pximg\\.net)(?=/).+(/uploads/.+/)(?:.+_)?(\\d+(?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2$3"
-    ]
-   ]
-  },
-  {
-   "id": "ps-pixivision.net-4",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pixiv\\.net/images/post/\\d+)/w/\\d+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2"
-    ]
-   ]
-  },
-  {
-   "id": "ps-pixivision.net-5",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pximg\\.net/)\\w+/\\d+x\\d+[^/]*/(.+(?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2"
-    ]
-   ]
-  },
-  {
-   "id": "ps-pixivision.net-6",
-   "name": "原图还原",
-   "loop": false,
-   "steps": [
-    [
-     "(//.+\\.pximg\\.net)/c!?/[^/]+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-     "",
-     "$1$2"
-    ]
-   ]
-  }
- ],
- "clean": []
+  "note": "第一方规则：Pixivision 首页直接取样，i.pximg.net 的 /c/<裁切参数>/ 前缀 → img-original / img-master 原图。3 张 1200×630 缩略图改写后均为 200：2881×4074、2809×3745、1500×2122；CDN 请求需带 pixivision 页 Referer。",
+  "hd": [
+    {
+      "id": "hv-pixivision-original",
+      "name": "Pixivision 裁切图 → 原图",
+      "loop": false,
+      "match": "i\\.pximg\\.net",
+      "steps": [
+        [
+          "^https?://i\\.pximg\\.net/c/[^/]+/(img-(?:original|master)/.+)$",
+          "i",
+          "https://i.pximg.net/$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
 }

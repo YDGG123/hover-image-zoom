@@ -1,18 +1,31 @@
 {
+  "schemaVersion": 2,
   "domain": "imgur.com",
-  "label": "imgur.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/imgur.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Imgur",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/imgur_a.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://imgur.com/"
+    ]
+  },
+  "note": "基于 Hover Zoom+ MIT 的 Imgur 规则改写：页面缩略图为 i.imgur.com/<id>_d.webp?maxwidth=520 等，仅去 query 会得到 145px；新规则同时去掉 _d 和 query。实测 435×534 → 1062×1306、435×409 → 1080×1017、435×580 → 1536×2048、435×310 → 1717×1227。",
   "hd": [
     {
-      "id": "ps-imgur.com-1",
-      "name": "原图还原（去尺寸后缀）",
+      "id": "hv-imgur-strip-thumb",
+      "name": "去掉 _d 缩略标记与 query",
       "loop": false,
+      "match": "i\\.imgur\\.com",
       "steps": [
         [
-          "(//i\\.imgur\\.com/\\w+?)(?:_[a-z])?\\.((?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "$1.$2"
+          "^(https?://i\\.imgur\\.com/[^?]+?)(?:_d)?(\\.(?:webp|jpg|jpeg|png|gif))?(?:\\?.*)?$",
+          "i",
+          "$1$2"
         ]
       ]
     }

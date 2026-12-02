@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "domain": "myanimelist.net",
+  "label": "myanimelist",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/myanimelist.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://myanimelist.net/",
+      "https://cdn.myanimelist.net/images/clubs/11/354157_thumb.jpg",
+      "https://cdn.myanimelist.net/images/clubs/11/354157.jpg",
+      "https://cdn.myanimelist.net/s/common/store/cover/6129/8a6a30d4d3fd68771ad396639bc82cda959205b096a4ed17ee6f31de226bb3d2/m.jpg",
+      "https://cdn.myanimelist.net/s/common/store/cover/6129/8a6a30d4d3fd68771ad396639bc82cda959205b096a4ed17ee6f31de226bb3d2/original.jpg",
+      "https://cdn.myanimelist.net/images/anime/2/73862.webp",
+      "https://cdn.myanimelist.net/images/anime/2/73862l.webp",
+      "https://cdn.myanimelist.net/r/50x70/images/anime/1223/96541.webp?s=263cff1b768e29f3cc841792b2dded2e",
+      "https://cdn.myanimelist.net/images/anime/1223/96541l.webp?s=263cff1b768e29f3cc841792b2dded2e"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/myanimelist.js）。sample 验证：https://myanimelist.net/ 取样，5 张中 5 张面积变大；示例 100×72 → 900×648；105×157 → 1733×2600；225×318 → 318×450。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-myanimelist-net-1",
+      "name": "myanimelist 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/r\\/\\d+x\\d+\\/",
+          "",
+          "/"
+        ],
+        [
+          "\\/(\\d+)t?\\.",
+          "",
+          "/$1l."
+        ],
+        [
+          "\\/([lms])\\.",
+          "",
+          "/original."
+        ],
+        [
+          "/thumbs/",
+          "",
+          "/"
+        ],
+        [
+          "_thumb\\.",
+          "",
+          "."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

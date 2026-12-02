@@ -1,78 +1,33 @@
 {
+  "schemaVersion": 2,
   "domain": "booth.pm",
-  "label": "booth.pm",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/booth.pm.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "BOOTH",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://booth.pm/ja",
+      "https://booth.pximg.net/c/300x300_a2_g5/04166140-2b39-4a9d-a2dc-ac455e369147/i/9156233/78be1a96-423f-4773-bcb8-d6d8502f9fd1_base_resized.jpg",
+      "https://booth.pximg.net/04166140-2b39-4a9d-a2dc-ac455e369147/i/9156233/78be1a96-423f-4773-bcb8-d6d8502f9fd1_base_resized.jpg",
+      "https://booth.pximg.net/c/300x300_a2_g5/0d2a16e6-a44a-4735-b24f-1c9b07ee282e/i/9098946/f5ca0b21-f5c9-4953-af93-793cb87b9b7b_base_resized.jpg",
+      "https://booth.pximg.net/0d2a16e6-a44a-4735-b24f-1c9b07ee282e/i/9098946/f5ca0b21-f5c9-4953-af93-793cb87b9b7b_base_resized.jpg"
+    ]
+  },
+  "note": "第一方规则：BOOTH 页面直接取样，booth.pximg.net 的 /c/<尺寸参数>/ 前缀 → 原图路径。3 张 300×300 缩略图改写后均为 200：736×1024、1024×1024、736×1024。",
   "hd": [
     {
-      "id": "ps-booth.pm-1",
-      "name": "原图还原",
+      "id": "hv-booth-cdn-resize",
+      "name": "BOOTH CDN 缩略图 → 原图",
       "loop": false,
+      "match": "booth\\.pximg\\.net",
       "steps": [
         [
-          "(//.+\\.pximg\\.net/user-profile/.+)_\\d+((?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-booth.pm-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net/.+/.+_thumb/.+)_\\w+((?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-booth.pm-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net)(?=/).+(/uploads/.+/)(?:.+_)?(\\d+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2$3"
-        ]
-      ]
-    },
-    {
-      "id": "ps-booth.pm-4",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pixiv\\.net/images/post/\\d+)/w/\\d+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-booth.pm-5",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net/)\\w+/\\d+x\\d+[^/]*/(.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-booth.pm-6",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net)/c!?/[^/]+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
+          "^https?://booth\\.pximg\\.net/c!?/[^/]+/(.+)$",
+          "i",
+          "https://booth.pximg.net/$1"
         ]
       ]
     }

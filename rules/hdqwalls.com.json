@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "hdqwalls.com",
+  "label": "hdqwalls.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L55040",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://www.hdqwalls.com/wallpapers/bthumb/victoria-justice-4-do.jpg",
+      "http://www.hdqwalls.com/wallpapers/victoria-justice-4-do.jpg",
+      "http://hdqwalls.com/wallpapers/thumb/victoria-justice.jpg",
+      "http://hdqwalls.com/wallpapers/victoria-justice.jpg",
+      "http://hdqwalls.com/wallpapers/thumb/emma-watson-16-pic.jpg",
+      "http://hdqwalls.com/wallpapers/emma-watson-16-pic.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组可测，3 组面积变大；602×339 → 4725×3150；300×200 → 3840×2160；300×200 → 3500×2329。只迁移 src/userscript.ts 第 55040 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-hdqwalls-com-55040",
+      "name": "hdqwalls.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/wallpapers\\/[a-z]?thumb\\/",
+          "",
+          "/wallpapers/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

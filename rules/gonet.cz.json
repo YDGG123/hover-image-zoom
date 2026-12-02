@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "gonet.cz",
+  "label": "gonet.cz（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L88183",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://gonet.cz/~tri65dnigalerie/porad/250/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
+      "http://gonet.cz/~tri65dnigalerie/porad/full/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
+      "http://gonet.cz/~tri65dnigalerie/osoba/250/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg",
+      "http://gonet.cz/~tri65dnigalerie/osoba/full/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；250×167 → 1497×1000；250×245 → 563×552。只迁移 src/userscript.ts 第 88183 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-gonet-cz-88183",
+      "name": "gonet.cz 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/[0-9]+(\\/+[0-9a-f]\\/+[0-9a-f]{10,}\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "/full$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

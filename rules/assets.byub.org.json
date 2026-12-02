@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "assets.byub.org",
+  "label": "BYU Broadcasting（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L131948",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://assets.byub.org/images/b275fd15-3781-4cb6-8fbd-4d6e4395eb4c/1080x607.webp",
+      "https://assets.byub.org/images/b275fd15-3781-4cb6-8fbd-4d6e4395eb4c/base",
+      "https://assets.byub.org/images/26a17e74-78bc-4103-ac5f-d12d2249d70c/400x225.webp",
+      "https://assets.byub.org/images/26a17e74-78bc-4103-ac5f-d12d2249d70c/base"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 404 未能取样。 只迁移 src/userscript.ts 第 131948 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-assets-byub-org-131948",
+      "name": "assets.byub.org 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/images\\/+[-0-9a-f]{10,}\\/+)[0-9]+x[0-9]+\\.[a-z]+(?:[?#].*)?$",
+          "",
+          "$1base"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

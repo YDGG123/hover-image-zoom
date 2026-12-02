@@ -1,30 +1,29 @@
 {
+  "schemaVersion": 2,
   "domain": "youtube.com",
-  "label": "youtube.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/youtube.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "YouTube",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    ]
+  },
+  "note": "第一方验证：视频页含 hqdefault/maxresdefault 缩略图；hqdefault 480×360 替换为 maxresdefault 1280×720，改写后 URL 返回 200 image/jpeg。",
   "hd": [
     {
-      "id": "ps-youtube.com-1",
-      "name": "原图还原",
+      "id": "hv-youtube-maxres",
+      "name": "缩略图 → maxresdefault",
       "loop": false,
+      "match": "ytimg\\.com",
       "steps": [
         [
-          "//(?:i\\d*\\.ytimg|img\\.youtube)\\.com(/vi.*?/.+/)movieposter.*((?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "//i.ytimg.com$1movieposter_maxres.$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-youtube.com-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "//(?:i\\d*\\.ytimg|img\\.youtube)\\.com(/vi.*?/.+/)movieposter.*((?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "//i.ytimg.com$1maxresdefault.$2"
+          "^(https?://i\\.ytimg\\.com/vi/[^/]+/)(?:hqdefault|mqdefault|sddefault|default)\\.jpg",
+          "i",
+          "$1maxresdefault.jpg"
         ]
       ]
     }

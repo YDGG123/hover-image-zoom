@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "www.atpress.ne.jp",
+  "label": "www.atpress.ne.jp（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L59729",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.atpress.ne.jp/releases/112459/js_img_112459_3.jpg",
+      "https://www.atpress.ne.jp/releases/112459/img_112459_3.jpg",
+      "https://www.atpress.ne.jp/releases/112459/js_img_112459_2.jpg",
+      "https://www.atpress.ne.jp/releases/112459/img_112459_2.jpg",
+      "https://www.atpress.ne.jp/releases/264569/LL_img_264569_2.jpg",
+      "https://www.atpress.ne.jp/releases/264569/img_264569_2.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组可测，3 组面积变大；160×240 → 1200×1800；160×240 → 1200×1800；589×840 → 1200×1712。只迁移 src/userscript.ts 第 59729 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-www-atpress-ne-jp-59729",
+      "name": "www.atpress.ne.jp 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/[0-9]+\\/)[a-zA-Z]{2}_(img_[0-9]+[^/]*\\.[^/.]*)$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

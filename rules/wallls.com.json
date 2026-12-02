@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "wallls.com",
+  "label": "wallls.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L59061",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://w4.wallls.com/uploads/high-thumbnail/201702/01/121462.jpg",
+      "http://w4.wallls.com/uploads/original/201702/01/wallls.com_121462.jpg",
+      "http://w4.wallls.com/uploads/thumbnail/201711/21/157267.jpg",
+      "http://w4.wallls.com/uploads/original/201711/21/wallls.com_157267.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；700×392 → 8000×4500；290×182 → 1920×1080。只迁移 src/userscript.ts 第 59061 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-wallls-com-59061",
+      "name": "wallls.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/uploads\\/[^/]*\\/([0-9]*\\/[0-9]*\\/)([0-9]*\\.[^/.]*)$",
+          "",
+          "/uploads/original/$1wallls.com_$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

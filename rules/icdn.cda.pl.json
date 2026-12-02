@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "icdn.cda.pl",
+  "label": "icdn.cda.pl（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L90208",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://icdn.cda.pl/vid/premium/26834983/180x252/0fed3abeb2db8c587136c972dbe4c377.webp",
+      "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg",
+      "https://icdn.cda.pl/vid/premium/26834983/299x446/0fed3abeb2db8c587136c972dbe4c377.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；180×252 → 585×818；299×418 → 585×818。只迁移 src/userscript.ts 第 90208 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-icdn-cda-pl-90208",
+      "name": "icdn.cda.pl 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/vid\\/+[a-z]+\\/+[0-9]+\\/+)[0-9]+x[0-9]+\\/+([0-9a-f]{10,})\\.(?:webp|jpg)(?:[?#].*)?$",
+          "",
+          "$1$2.jpg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

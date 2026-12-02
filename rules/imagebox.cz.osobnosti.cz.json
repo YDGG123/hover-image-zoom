@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "imagebox.cz.osobnosti.cz",
+  "label": "imagebox.cz.osobnosti.cz（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L74028",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://imagebox.cz.osobnosti.cz/foto/cara-delevingne/M746357-5736b.jpg",
+      "https://imagebox.cz.osobnosti.cz/foto/cara-delevingne/O746357-5736b.jpg",
+      "https://imagebox.cz.osobnosti.cz/foto/rachel-mcadams/T52459-becc.jpg",
+      "https://imagebox.cz.osobnosti.cz/foto/rachel-mcadams/O52459-becc.jpg",
+      "https://imagebox.cz.osobnosti.cz/tapety/elisha-cuthbert/O83829-1440x900.jpg",
+      "https://imagebox.cz.osobnosti.cz/tapety/elisha-cuthbert/O83829.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 74028 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-imagebox-cz-osobnosti-cz-74028",
+      "name": "imagebox.cz.osobnosti.cz 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/[A-Z]([0-9]+)(?:-[0-9]+x[0-9]+)?(-[0-9a-z]+)?(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "/O$1$2$3"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

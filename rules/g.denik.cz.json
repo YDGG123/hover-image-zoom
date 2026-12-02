@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "g.denik.cz",
+  "label": "Deník（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L77103",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://g.denik.cz/56/15/eline-powell-twitter-nude1_sip-140up.jpg",
+      "https://g.denik.cz/56/15/eline-powell-twitter-nude1.jpg",
+      "https://g.denik.cz/1/39/petra-spalkova-snury-1_denik-630-16x9@2x.jpg",
+      "https://g.denik.cz/1/39/petra-spalkova-snury-1.jpg",
+      "https://g.denik.cz/1/7f/4-3-a_denik-75-1x1.jpg",
+      "https://g.denik.cz/1/7f/4-3-a.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。此域此前被宽泛敏感词过滤器按样本 URL 子串误伤，本次恢复并重新验证；只迁移 src/userscript.ts 第 77103 行的纯 URL 重写，按源注释样本实测 3 组，均面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-g-denik-cz-77103",
+      "name": "g.denik.cz 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_(?:sip-[0-9]+up|denik-[0-9]+)(?:-[0-9]+x[0-9]+(?:@[0-9]+x)?)?(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

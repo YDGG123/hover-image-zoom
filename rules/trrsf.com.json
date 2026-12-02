@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "trrsf.com",
+  "label": "trrsf.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L63779",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://p2.trrsf.com/image/fget/cf/552/370/217/0/620/300/images.terra.com/2018/06/07/lkjas.png",
+      "http://images.terra.com/2018/06/07/lkjas.png",
+      "https://p2.trrsf.com/image/fget/cf/fit-in/280/187/images.terra.com/2012/11/13/modelovscocarindigenadesfile1.jpg",
+      "http://images.terra.com/2012/11/13/modelovscocarindigenadesfile1.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；620×300 → 965×370；124×187 → 395×594。只迁移 src/userscript.ts 第 63779 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-trrsf-com-63779",
+      "name": "trrsf.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "^[a-z]+:\\/\\/[^/]*\\/image\\/fget\\/[^/]*\\/(?:(?:[0-9]+\\/){4})?(?:fit-in\\/+)?[0-9]+\\/[0-9]+\\/",
+          "",
+          "http://"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

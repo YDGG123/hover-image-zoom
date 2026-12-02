@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "lff.lv",
+  "label": "lff.lv（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L133857",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://lff.lv/files/images_comet/82/2/_resized/8224d8613094e05f08f332dbe8a8a7f64e5a62f2_140_0.jpg",
+      "https://lff.lv/files/images_comet/82/2/8224d8613094e05f08f332dbe8a8a7f64e5a62f2.jpg",
+      "https://lff.lv/files/images/_resized/0000033226_800_640_cut.jpg",
+      "https://lff.lv/files/images/0000033226.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；140×210 → 341×512；800×640 → 1125×547。只迁移 src/userscript.ts 第 133857 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-lff-lv-133857",
+      "name": "lff.lv 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/files\\/+images(?:_comet\\/+[0-9a-f]+\\/+[0-9a-f]+)?\\/+)_resized\\/+([^/.?#]+)_[0-9]+_[0-9]+(?:_cut)?\\.",
+          "",
+          "$1$2."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

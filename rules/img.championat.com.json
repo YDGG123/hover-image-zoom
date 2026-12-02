@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.championat.com",
+  "label": "img.championat.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L126802",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.championat.com/s/735x490/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
+      "https://img.championat.com/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
+      "https://img.championat.com/c/1200x900/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg",
+      "https://img.championat.com/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；653×490 → 660×495；1200×900 → 1350×900。只迁移 src/userscript.ts 第 126802 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-championat-com-126802",
+      "name": "img.championat.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/[sc]\\/+[0-9]+x[0-9]+\\/+",
+          "",
+          "/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

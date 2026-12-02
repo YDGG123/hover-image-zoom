@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "52pojie.cn",
+  "label": "吾爱破解",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.52pojie.cn/thread-2117334-1-1.html",
+      "https://attach.52pojie.cn/forum/202610/20/163120lpzbbggcppz1ccww.png",
+      "https://www.52pojie.cn/thread-972681-1-1.html",
+      "https://attach.52pojie.cn/forum/201906/10/175413dbxblhxhm8x9mxxm.jpg"
+    ]
+  },
+  "note": "第一方规则：吾爱破解帖子页直接取样。附件图在页面上是 1×1 的 none.gif，但 img 的 file/zoomfile 属性就是完整附件直链，因此用 source 读取 img[file]，不猜 URL；2/2：760×630 PNG、3000×1607 JPEG，均 200。头像分支按 500px 质量门槛撤下：_avatar_middle 仅 120×120，放大到小图预览会明显发虚。",
+  "source": [
+    {
+      "id": "hv-52pojie-attachment-file",
+      "name": "帖子附件原图",
+      "selector": "img",
+      "scope": "self",
+      "attr": "file",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ],
+  "hd": [],
+  "clean": []
+}

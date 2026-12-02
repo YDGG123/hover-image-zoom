@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "snowonly.com",
+  "label": "snowonly.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L134217",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560-list-small.jpeg",
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560.jpeg",
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560-detail_small.jpeg",
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560.jpeg",
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560-detail.jpeg",
+      "https://snowonly.com/storage/front_uploads/property_image/136855/6883a0f1ebacb8245056741368552560.jpeg",
+      "https://snowonly.com/storage/uploads/blog/692e65975a1891018663017-home_display.jpg",
+      "https://snowonly.com/storage/uploads/blog/692e65975a1891018663017.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 134217 行的纯 URL 重写；按源注释样本实测 4 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-snowonly-com-134217",
+      "name": "snowonly.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/storage\\/+(?:front_)?uploads\\/+.*\\/+[0-9a-f]{10,})-(?:list-[a-z]+|detail(?:_[a-z]+)?|(?:home|body)_[a-z]+|featured|thumb)\\.",
+          "",
+          "$1."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

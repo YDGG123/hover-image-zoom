@@ -1,78 +1,35 @@
 {
+  "schemaVersion": 2,
   "domain": "pixiv.net",
-  "label": "pixiv.net",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/pixiv.net.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合",
+  "label": "pixiv",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.pixiv.net/",
+      "https://i.pximg.net/user-profile/img/2022/04/01/16/17/24/22479771_97c982594d139a9df10b06ba1e3cb85d_50.jpg",
+      "https://i.pximg.net/user-profile/img/2022/04/01/16/17/24/22479771_97c982594d139a9df10b06ba1e3cb85d.jpg",
+      "https://i.pximg.net/user-profile/img/2025/07/13/14/38/22/27605379_001513b1ac3e644456759ecdfdb01293_50.jpg",
+      "https://i.pximg.net/user-profile/img/2025/07/13/14/38/22/27605379_001513b1ac3e644456759ecdfdb01293.jpg",
+      "https://i.pximg.net/user-profile/img/2025/06/04/18/28/14/27448880_b3c8d0f25f689c09355c6a3f235403cb_50.jpg",
+      "https://i.pximg.net/user-profile/img/2025/06/04/18/28/14/27448880_b3c8d0f25f689c09355c6a3f235403cb.jpg"
+    ]
+  },
+  "note": "第一方窄规则：pixiv 首页直接取样，只处理 i.pximg.net/user-profile/ 下的 _50 头像后缀 → 原图；不复用 legacy 的任意 _数字 匹配。4 张 50×50 头像改写后均 200：400×400、640×640、400×400、610×609。只覆盖用户头像；pixiv 作品页 /en/artworks/... 当前返回 403，作品原图规则未验证，不能据此宣称作品页可用。",
   "hd": [
     {
-      "id": "ps-pixiv.net-1",
-      "name": "原图还原",
+      "id": "hv-pixiv-avatar-original",
+      "name": "pixiv 头像缩略图 → 原图",
       "loop": false,
+      "match": "i\\.pximg\\.net",
       "steps": [
         [
-          "(//.+\\.pximg\\.net/user-profile/.+)_\\d+(\\.(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-pixiv.net-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net/.+/.+_thumb/.+)_\\w+((?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-pixiv.net-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net)(?=/).+(/uploads/.+/)(?:.+_)?(\\d+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2$3"
-        ]
-      ]
-    },
-    {
-      "id": "ps-pixiv.net-4",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pixiv\\.net/images/post/\\d+)/w/\\d+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-pixiv.net-5",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net/)\\w+/\\d+x\\d+[^/]*/(.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-pixiv.net-6",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+\\.pximg\\.net)/c!?/[^/]+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
+          "^(?:https?:)?//i\\.pximg\\.net/(user-profile/.+)_50(\\.(?:jpe?g|png|webp|gif|bmp|avif))(?:\\?.*)?$",
+          "i",
+          "https://i.pximg.net/$1$2"
         ]
       ]
     }

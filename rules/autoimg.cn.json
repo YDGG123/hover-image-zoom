@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "autoimg.cn",
+  "label": "autoimg.cn（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L46989",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://car2.autoimg.cn/cardfs/product/g30/M01/A3/D2/640x480_autohomecar__wKgHHFs7NY6AUXLiAAj8ddqKSUg436.jpg",
+      "https://car2.autoimg.cn/cardfs/product/g30/M01/A3/D2/autohomecar__wKgHHFs7NY6AUXLiAAj8ddqKSUg436.jpg",
+      "https://www2.autoimg.cn/newsdfs/g27/M03/9C/69/185x104_0_autohomecar__ChcCQF47p-uAAudlAAZydiRS6bY154.jpg",
+      "https://www2.autoimg.cn/newsdfs/g27/M03/9C/69/autohomecar__ChcCQF47p-uAAudlAAZydiRS6bY154.jpg",
+      "https://club2.autoimg.cn/album/g29/M05/9F/DB/userphotos/2020/02/08/17/240180_ChsEfl4-fxaANMwCAAFSlCZ0qHg088.jpg",
+      "https://club2.autoimg.cn/album/g29/M05/9F/DB/userphotos/2020/02/08/17/ChsEfl4-fxaANMwCAAFSlCZ0qHg088.jpg",
+      "https://dealer2.autoimg.cn/dealerdfs/g7/M15/BF/FB/620x0_1_q87_autohomedealer__wKjB0FYt01OAUsY8AAHpLQ4DIDY364.jpg",
+      "https://dealer2.autoimg.cn/dealerdfs/g7/M15/BF/FB/autohomedealer__wKjB0FYt01OAUsY8AAHpLQ4DIDY364.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 46989 行的纯 URL 重写；按源注释样本实测 4 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-autoimg-cn-46989",
+      "name": "autoimg.cn 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/(?:[0-9]+x[0-9]+_(?:[0-9]+_)?(?:q[0-9]+_)?|[0-9]+_|autohome[a-z]+__)([^/]+)(?:[?#].*)?$",
+          "",
+          "/$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

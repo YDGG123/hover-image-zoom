@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "jdbbs.com",
+  "label": "家电论坛",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.jdbbs.com/thread-8685004-1-1.html",
+      "https://att.jd-bbs.com/forum/202503/10/103711j4dhj40tt0todyns.jpg",
+      "https://att.jd-bbs.com/forum/202503/10/103711hshc6yxf0j6fpxjn.jpg",
+      "https://att.jd-bbs.com/forum/202503/10/103711ik3t3tklzosltx3k.jpg"
+    ]
+  },
+  "note": "第一方规则：家电论坛帖子页直接取样。页面附件以 1×1 的 none.gif 占位，但 img 的 file/zoomfile 属性是 att.jd-bbs.com 完整附件直链；用 source 读取 img[file]，不猜 URL。3/3 均 200：1080×1455、1080×511、725×1080。",
+  "source": [
+    {
+      "id": "hv-jdbbs-attachment-file",
+      "name": "帖子附件原图",
+      "selector": "img",
+      "scope": "self",
+      "attr": "file",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ],
+  "hd": [],
+  "clean": []
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "images.vrt.be",
+  "label": "images.vrt.be（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L88028",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://images.vrt.be/width960/2017/05/17/b8f23e71-3b2d-11e7-9eb3-02b7b76bf47f.jpg",
+      "https://images.vrt.be/orig/2017/05/17/b8f23e71-3b2d-11e7-9eb3-02b7b76bf47f.jpg",
+      "https://images.vrt.be/w480hx_j80/2020/12/10/0ce770e7-3b0d-11eb-aae0-02b7b76bf47f.jpg",
+      "https://images.vrt.be/orig/2020/12/10/0ce770e7-3b0d-11eb-aae0-02b7b76bf47f.jpg",
+      "https://images.vrt.be/VV_16x9_800/2021/06/30/946b9e3d-d9b9-11eb-b07d-02b7b76bf47f.jpg",
+      "https://images.vrt.be/orig/2021/06/30/946b9e3d-d9b9-11eb-b07d-02b7b76bf47f.jpg",
+      "https://images.vrt.be/vrtnws_share/2021/06/02/fcc1cb48-c39e-11eb-b07d-02b7b76bf47f.jpg",
+      "https://images.vrt.be/orig/2021/06/02/fcc1cb48-c39e-11eb-b07d-02b7b76bf47f.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 88028 行的纯 URL 重写；按源注释样本实测 4 组，4 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-images-vrt-be-88028",
+      "name": "images.vrt.be 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]+\\/+)[^/]+\\/+([0-9]{4}\\/+[0-9]{2}\\/+[0-9]{2}\\/+[-0-9a-f]{10,}\\.[a-z]+)(?:[?#].*)?$",
+          "",
+          "$1orig/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

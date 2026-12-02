@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "domain": "lostfilm.tv",
+  "label": "lostfilm.tv",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/lostfilmtv.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://lostfilm.tv/",
+      "https://lostfilm.tv/Static/Images/1186/Posters/icon.jpg",
+      "https://lostfilm.tv/Static/Images/1186/Posters/poster.jpg",
+      "https://lostfilm.tv/Static/Images/1187/Posters/icon.jpg",
+      "https://lostfilm.tv/Static/Images/1187/Posters/poster.jpg",
+      "https://lostfilm.tv/Static/Images/1163/Posters/icon.jpg",
+      "https://lostfilm.tv/Static/Images/1163/Posters/poster.jpg",
+      "https://lostfilm.tv/Static/Images/1164/Posters/icon.jpg",
+      "https://lostfilm.tv/Static/Images/1164/Posters/poster.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/lostfilmtv.js）。proxy 验证：https://lostfilm.tv/ 取样，8 张中 8 张面积变大；示例 40×40 → 715×330；40×40 → 715×330；40×40 → 715×330。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-lostfilm-tv-1",
+      "name": "lostfilm.tv 原图",
+      "loop": false,
+      "steps": [
+        [
+          "/icon\\.jpg",
+          "",
+          "/poster.jpg"
+        ],
+        [
+          "/image\\.jpg",
+          "",
+          "/poster.jpg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

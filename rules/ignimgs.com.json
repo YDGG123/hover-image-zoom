@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "ignimgs.com",
+  "label": "ignimgs.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L47320",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "http://assets1.ignimgs.com/2018/02/02/ac-origins-the-hidden-ones---button-1517533272073_180h.jpg",
+      "http://assets1.ignimgs.com/2018/02/02/ac-origins-the-hidden-ones---button-1517533272073.jpg",
+      "http://assets1.ignimgs.com/2018/02/06/nightinthewoods-deck-ff6c25-1517944777381_358w.jpg",
+      "http://assets1.ignimgs.com/2018/02/06/nightinthewoods-deck-ff6c25-1517944777381.jpg",
+      "http://assets1.ignimgs.com/2017/05/09/1-1-1494366320371_grande.jpg",
+      "http://assets1.ignimgs.com/2017/05/09/1-1-1494366320371.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 47320 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-ignimgs-com-47320",
+      "name": "ignimgs.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_(?:[0-9]+[hw]|medium|grande)(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "vip-public.people.com.cn",
+  "label": "vip-public.people.com.cn（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L67008",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_s.jpg",
+      "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg",
+      "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_m.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；400×267 → 1024×683；800×534 → 1024×683。只迁移 src/userscript.ts 第 67008 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-vip-public-people-com-cn-67008",
+      "name": "vip-public.people.com.cn 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/photo\\/+[0-9]{4}\\/+.*\\/[0-9a-f]{10,}[0-9a-zA-Z]+)_[sm]\\.",
+          "",
+          "$1_l."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

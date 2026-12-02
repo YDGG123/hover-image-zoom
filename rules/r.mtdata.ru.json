@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "r.mtdata.ru",
+  "label": "r.mtdata.ru（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L72662",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://r.mtdata.ru/c50x50/u2/photoE179/20222887187-0/original.jpg#20222887187",
+      "https://mtdata.ru/u2/photoE179/20222887187-0/original.jpg#20222887187",
+      "https://r.mtdata.ru/r480x-/u23/photo7A49/20855335731-0/original.jpeg#20855335731",
+      "https://mtdata.ru/u23/photo7A49/20855335731-0/original.jpeg#20855335731"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；50×50 → 465×708；480×336 → 600×420。只迁移 src/userscript.ts 第 72662 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-r-mtdata-ru-72662",
+      "name": "r.mtdata.ru 原图",
+      "loop": false,
+      "steps": [
+        [
+          ":\\/\\/[^/]*\\/[a-z][-0-9]+x[-0-9]+\\/",
+          "",
+          "://mtdata.ru/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

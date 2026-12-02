@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "mim.p7s1.io",
+  "label": "mim.p7s1.io（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L128296",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:ezone-teaser940x528",
+      "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:original",
+      "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original?w=1200&rect=643%2C0%2C3859%2C2894",
+      "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；940×529 → 1920×1080；1200×900 → 5000×2812。只迁移 src/userscript.ts 第 128296 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-mim-p7s1-io-128296",
+      "name": "mim.p7s1.io 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/pis\\/+[^/]+\\/+[^/]+\\/+)profile[^/?#]+(?:[?#].*)?$",
+          "",
+          "$1profile:original"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

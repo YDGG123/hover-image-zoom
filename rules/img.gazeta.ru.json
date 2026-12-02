@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.gazeta.ru",
+  "label": "img.gazeta.ru（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L120451",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710-pic4_zoom-1500x1500-39398.jpg",
+      "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710.jpg",
+      "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639-pic905-895x505-37993.jpg",
+      "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；1500×1000 → 2100×1400；895×505 → 1500×844。只迁移 src/userscript.ts 第 120451 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-gazeta-ru-120451",
+      "name": "img.gazeta.ru 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/files[0-9]*\\/+[0-9]+\\/+[0-9]+\\/+[^/]+)-pic[0-9]*(?:_[0-9a-z_]+)?-[0-9]+x[0-9]+-[0-9]+\\.",
+          "",
+          "$1."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

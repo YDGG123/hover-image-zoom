@@ -1,62 +1,23 @@
 {
+  "schemaVersion": 2,
   "domain": "baidu.com",
-  "label": "baidu.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/baidu.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
-  "hd": [
-    {
-      "id": "ps-baidu.com-1",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//(?:.+\\.)?(?:bdstatic|himg\\.(?:baidu|bdimg))\\.com/.+)/portrait/(.+)",
-          "",
-          "$1/portraith/$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-baidu.com-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "store\\.is\\.autonavi\\.com/showpic/.+",
-          "",
-          "$&"
-        ]
-      ]
-    },
-    {
-      "id": "ps-baidu.com-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+?\\.(?:baidu|bdstatic)\\.com/it/.+?&fm=\\d+).*",
-          "",
-          "$1"
-        ]
-      ]
-    },
-    {
-      "id": "ps-baidu.com-4",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(.+(?:jpe?g|png|webp|gif|bmp|avif))@(?:\\w_\\w+,?)+.*",
-          "",
-          "$1"
-        ]
-      ]
-    }
-  ],
+  "label": "百度",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://image.baidu.com/search/index?tn=baiduimage&word=猫"
+    ]
+  },
+  "note": "百度图片 source 样板：当前只迁移已手写的 data-objurl 读取规则；原 PhotoShow 派生的 hd 规则不在本样板内，后续逐条重写。",
+  "hd": [],
   "clean": [],
   "source": [
     {
-      "id": "baidu-image-objurl",
+      "id": "hv-baidu-image-objurl",
       "name": "百度图片原图",
       "selector": "img",
       "scope": "self",

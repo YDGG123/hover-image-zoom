@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "abcnews.com",
+  "label": "ABC News（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L49081",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://s.abcnews.com/images/US/chicago-pd-funeral-02-ap-jrl-180217_16x9t_240.jpg",
+      "https://s.abcnews.com/images/US/chicago-pd-funeral-02-ap-jrl-180217.jpg",
+      "http://a.abcnews.com/images/Entertainment/GTY_sophie_turner_jef_150528_7x10_1600.jpg",
+      "http://a.abcnews.com/images/Entertainment/GTY_sophie_turner_jef_150528.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；第 1 组 403 未能取样。 只迁移 src/userscript.ts 第 49081 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-abcnews-com-49081",
+      "name": "abcnews.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_[0-9]+x[0-9]+[a-z]?_[0-9]+(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

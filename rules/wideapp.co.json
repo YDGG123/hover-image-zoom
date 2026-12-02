@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "wideapp.co",
+  "label": "wideapp.co（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L131168",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://www.wideapp.co/image-thumbnails/5fFdDx36-Mq2hvepn7pj2g==/57d6019c34e28d3c7f7948e01d0c4cd7/49/file-storage/616d8114-db81-4ed3-b5d5-6a648d136ab2/858/480/fit/ce",
+      "https://www.wideapp.co/image-thumbnails/5fFdDx36-Mq2hvepn7pj2g==/57d6019c34e28d3c7f7948e01d0c4cd7/49/file-storage/616d8114-db81-4ed3-b5d5-6a648d136ab2/0/0/fit/ce",
+      "https://www.wideapp.co/image-thumbnails/9EzPEcso2RUvqBF2HGRX1Q==/2e97bdf19cffac34abc7a43199b8f8dc/57/file-storage/private/81e07406-f7f2-43e6-bf41-0dbea3510fd6/858/480/fit/ce",
+      "https://www.wideapp.co/image-thumbnails/9EzPEcso2RUvqBF2HGRX1Q==/2e97bdf19cffac34abc7a43199b8f8dc/57/file-storage/private/81e07406-f7f2-43e6-bf41-0dbea3510fd6/0/0/fit/ce",
+      "https://www.wideapp.co/video-thumbnails/Zg5WhJTid4vurMYkRU3tWQ==/f9d8010049ce2f9caf1f52c91c02b13f/57/file-storage/private/7f8bfd6e-7d39-47c7-ba03-c6e5dcc827ad/858/480/fit/ce",
+      "https://www.wideapp.co/video-thumbnails/Zg5WhJTid4vurMYkRU3tWQ==/f9d8010049ce2f9caf1f52c91c02b13f/57/file-storage/private/7f8bfd6e-7d39-47c7-ba03-c6e5dcc827ad/0/0/fit/ce"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 131168 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-wideapp-co-131168",
+      "name": "wideapp.co 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/(?:image|video)-thumbnails\\/+[^/]+\\/+[0-9a-f]{10,}\\/+[^/]+\\/+file-storage\\/+(?:private\\/+)?[-0-9a-f]{10,})\\/.*",
+          "",
+          "$1/0/0/fit/ce"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

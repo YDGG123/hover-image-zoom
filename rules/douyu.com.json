@@ -1,30 +1,32 @@
 {
+  "schemaVersion": 2,
   "domain": "douyu.com",
-  "label": "douyu.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/douyu.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "斗鱼",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://apic.douyucdn.cn/upload/avanew/face/201803/23/17/faa711e232041d7525a1bd695bf8fa8e_small.jpg",
+      "https://apic.douyucdn.cn/upload/avanew/face/201803/23/17/faa711e232041d7525a1bd695bf8fa8e_big.jpg",
+      "https://apic.douyucdn.cn/upload/avatar_v3/202102/ae8575e2184d47598f69ebdb02f6b913_small.jpg",
+      "https://apic.douyucdn.cn/upload/avatar_v3/202102/ae8575e2184d47598f69ebdb02f6b913_big.jpg"
+    ]
+  },
+  "note": "第一方：2026-12-02 从斗鱼公开直播间页面取样，独立归纳头像尺寸后缀；`_small` 48×48 → `_big` 200×200。未复制 PhotoShow 的 processor/srcRegExp。",
   "hd": [
     {
-      "id": "ps-douyu.com-1",
-      "name": "原图还原",
+      "id": "hv-cn-douyu-avatar-big",
+      "name": "斗鱼头像 small → big",
       "loop": false,
+      "match": "douyucdn\\.cn",
       "steps": [
         [
-          "(//.+?\\.douyucdn\\.cn/.+_)(?:small|middle)((?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "$1big$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-douyu.com-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+?\\.douyucdn\\.cn/.+?_src_\\d+(?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "$1"
+          "_small\\.",
+          "i",
+          "_big."
         ]
       ]
     }

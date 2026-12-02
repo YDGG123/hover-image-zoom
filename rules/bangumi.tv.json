@@ -1,54 +1,35 @@
 {
+  "schemaVersion": 2,
   "domain": "bangumi.tv",
-  "label": "bangumi.tv",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/bangumi.tv.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Bangumi 番组计划",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://bangumi.tv/",
+      "https://lain.bgm.tv/r/100x100/pic/cover/l/16/02/2295_PPsGM.jpg",
+      "https://lain.bgm.tv/pic/cover/l/16/02/2295_PPsGM.jpg",
+      "https://lain.bgm.tv/r/100x100/pic/cover/l/16/9a/696902_QqQz7.jpg",
+      "https://lain.bgm.tv/pic/cover/l/16/9a/696902_QqQz7.jpg",
+      "https://lain.bgm.tv/r/100x100/pic/cover/l/1c/ba/343241_TWFSN.jpg",
+      "https://lain.bgm.tv/pic/cover/l/1c/ba/343241_TWFSN.jpg"
+    ]
+  },
+  "note": "第一方规则：Bangumi 首页直接取样，lain.bgm.tv/r/<宽>x<高>/pic/... 的 /r/ 尺寸前缀 → 原图路径；协议相对与 https 两种写法都支持。3 张 100×100 缩略图改写后均 200：1400×1390、1200×1200、699×1000。",
   "hd": [
     {
-      "id": "ps-bangumi.tv-1",
-      "name": "原图还原",
+      "id": "hv-bangumi-cover-original",
+      "name": "Bangumi 封面缩略图 → 原图",
       "loop": false,
+      "match": "lain\\.bgm\\.tv",
       "steps": [
         [
-          "(//lain\\.bgm\\.tv/).+?/(pic/cover/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-bangumi.tv-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/user/)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1c$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-bangumi.tv-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/user/)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1l$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-bangumi.tv-4",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//lain\\.bgm\\.tv/pic/(?:\\w+/)+)\\w(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$1l$2"
+          "^(?:https?:)?//lain\\.bgm\\.tv/r/\\d+x\\d+/(pic/.+)$",
+          "i",
+          "https://lain.bgm.tv/$1"
         ]
       ]
     }

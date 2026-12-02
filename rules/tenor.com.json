@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "tenor.com",
+  "label": "tenor",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/tenor.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://tenor.com/",
+      "https://media.tenor.com/OVffGrU0MG0AAAAM/welcome-to-december-welcome-december.gif",
+      "https://c.tenor.com/OVffGrU0MG0AAAAd/welcome-to-december-welcome-december.gif",
+      "https://media.tenor.com/AKA4kZvz6RAAAAAM/december.gif",
+      "https://c.tenor.com/AKA4kZvz6RAAAAAd/december.gif",
+      "https://media.tenor.com/Q_O8qVJE6v8AAAAM/good-morning-beautiful-december-day.gif",
+      "https://c.tenor.com/Q_O8qVJE6v8AAAAd/good-morning-beautiful-december-day.gif",
+      "https://media.tenor.com/YhklKfln6xUAAAAM/tgif-friday.gif",
+      "https://c.tenor.com/YhklKfln6xUAAAAd/tgif-friday.gif"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/tenor.js）。proxy 验证：https://tenor.com/ 取样，8 张中 8 张面积变大；示例 165×165 → 374×374；220×165 → 400×300；220×331 → 332×498。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-tenor-com-0",
+      "name": "tenor 原图",
+      "loop": false,
+      "steps": [
+        [
+          "media(.*AAAA)M",
+          "",
+          "c$1d"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

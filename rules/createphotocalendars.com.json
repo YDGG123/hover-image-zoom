@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "createphotocalendars.com",
+  "label": "createphotocalendars.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L86246",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73/thumbs/1611324236.jpg",
+      "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73//1611324236.jpg",
+      "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73/thumbs/1611324236.jpg",
+      "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73//1611324236.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；214×300 → 856×1200；214×300 → 856×1200。只迁移 src/userscript.ts 第 86246 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-createphotocalendars-com-86246",
+      "name": "createphotocalendars.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/studio\\/+generated[a-zA-Z]+\\/+[^/]*\\/+)thumbs\\/+",
+          "i",
+          "$1/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

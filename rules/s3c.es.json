@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "s3c.es",
+  "label": "s3c.es（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L99469",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/880x_VictoriaJustice.jpg",
+      "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/VictoriaJustice.jpg",
+      "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/770x_Pocco7.jpg",
+      "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/Pocco7.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；880×1351 → 2560×3931；770×433 → 4493×2527。只迁移 src/userscript.ts 第 99469 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-s3c-es-99469",
+      "name": "s3c.es 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/imag\\/+_v[0-9]+\\/+[0-9]+x[0-9]+\\/+(?:[0-9a-f]\\/+){3})[0-9]+x_",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

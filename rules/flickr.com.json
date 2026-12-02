@@ -1,42 +1,31 @@
 {
+  "schemaVersion": 2,
   "domain": "flickr.com",
-  "label": "flickr.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/flickr.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Flickr",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://r.jina.ai/https://www.flickr.com/photos/100881707@N07/55679945127/in/explore-2026-11-30/",
+      "https://live.staticflickr.com/65535/55679945127_888dbccbba_s.jpg",
+      "https://live.staticflickr.com/65535/55679945127_888dbccbba_b.jpg"
+    ]
+  },
+  "note": "第一方规则：Flickr 缩略图后缀 _s/_q/_t/_m/_n/_w/_c/_z → _b。站点直连 TLS 失败，页面内容经 Jina Reader 取样，CDN 直测 75×75 → 576×1024。",
   "hd": [
     {
-      "id": "ps-flickr.com-1",
-      "name": "原图还原",
+      "id": "hv-flickr-b",
+      "name": "Flickr 缩略图 → _b 大图",
       "loop": false,
+      "match": "(?:live|farm\\d*)\\.staticflickr\\.com",
       "steps": [
         [
-          "(//.+?\\.(?:static\\.?)?flickr\\.com/\\d+/buddyicons/.+?)(?:_\\w)?((?:jpe?g|png|webp|gif|bmp|avif).*)",
-          "",
-          "$1_r$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-flickr.com-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+?\\.(?:static\\.?)?flickr\\.com/.*coverphoto.*?)(?:_\\w)?((?:jpe?g|png|webp|gif|bmp|avif).*)",
-          "",
-          "$1_h$2"
-        ]
-      ]
-    },
-    {
-      "id": "wh-flickr-size",
-      "name": "通用照片尺寸升级 → _b(1024)（实测）",
-      "loop": false,
-      "steps": [
-        [
-          "(//live\\.staticflickr\\.com/\\d+/\\d+_[0-9a-z]+)(?:_[stqnmwcz])?\\.jpe?g",
-          "",
-          "$1_b.jpg"
+          "_(?:s|q|t|m|n|w|c|z)\\.(jpe?g|png)$",
+          "i",
+          "_b.$1"
         ]
       ]
     }

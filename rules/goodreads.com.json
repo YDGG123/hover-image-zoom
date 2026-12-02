@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "domain": "goodreads.com",
+  "label": "Goodreads",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/goodreads.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "http://goodreads.com/",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1552334367l/44318414._SX98_.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1552334367l/44318414.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1660050779l/60194162._SX98_.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1660050779l/60194162.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1685350945l/65678550._SX98_.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1685350945l/65678550.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631246461l/58210933._SX98_.jpg",
+      "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631246461l/58210933.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/goodreads.js）。proxy 验证：http://goodreads.com/ 取样，8 张中 8 张面积变大；示例 98×148 → 315×475；98×148 → 264×400；98×148 → 265×400。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-goodreads-com-0",
+      "name": "Goodreads 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\._[a-zA-Z][a-zA-Z].*_\\.jpg",
+          "",
+          ".jpg"
+        ],
+        [
+          "\\/(authors|users|groups)\\/([0-9]*)p[0-7]\\/",
+          "",
+          "/$1/$2p8/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

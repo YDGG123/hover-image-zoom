@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "d1jo5b1m9v3ic.cloudfront.net",
+  "label": "d1jo5b1m9v3ic.cloudfront.net（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L88496",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://d1jo5b1m9v3ic.cloudfront.net/item/i716887/s823093fa7c4de9e39821d164c74c864b354c590-small.jpg",
+      "https://d1jo5b1m9v3ic.cloudfront.net/item/i716887/s823093fa7c4de9e39821d164c74c864b354c590-large.jpg",
+      "https://d1jo5b1m9v3ic.cloudfront.net/poster/profile/p6507/d4b5f54dd4a2da05bfc469450ef8655f-small.jpg",
+      "https://d1jo5b1m9v3ic.cloudfront.net/poster/profile/p6507/d4b5f54dd4a2da05bfc469450ef8655f-large.jpg",
+      "https://d1jo5b1m9v3ic.cloudfront.net/poster/profile/p6507/905a31e4aced3c442cac20c1e634e910-small.jpg",
+      "https://d1jo5b1m9v3ic.cloudfront.net/poster/profile/p6507/905a31e4aced3c442cac20c1e634e910-large.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 88496 行的纯 URL 重写；按源注释样本实测 3 组，2 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-d1jo5b1m9v3ic-cloudfront-net-88496",
+      "name": "d1jo5b1m9v3ic.cloudfront.net 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/(?:item|profile)\\/+[a-z][0-9]+\\/+[a-z]?[0-9a-f]+)-[a-z]+(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1-large$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

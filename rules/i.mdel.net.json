@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "i.mdel.net",
+  "label": "i.mdel.net（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L78861",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://i.mdel.net/i/db/2017/1/635631/635631-500w.jpg",
+      "https://i.mdel.net/i/db/2017/1/635631/635631-orig.jpg",
+      "https://i.mdel.net/i/db/2016/10/599643/599643-80tn.jpg",
+      "https://i.mdel.net/i/db/2016/10/599643/599643-orig.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；500×612 → 883×1080；160×160 → 900×1080。只迁移 src/userscript.ts 第 78861 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-i-mdel-net-78861",
+      "name": "i.mdel.net 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/i\\/db\\/[0-9]+\\/[0-9]+\\/[0-9]+\\/[0-9]+)-[0-9]+[a-z]n?(\\.[^/.]*)$",
+          "",
+          "$1-orig$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

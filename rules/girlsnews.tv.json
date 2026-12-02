@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "girlsnews.tv",
+  "label": "girlsnews.tv（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L128117",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.girlsnews.tv/reimage/y2024/m05/w288/img240520_IMG_0019.jpg",
+      "https://www.girlsnews.tv/reimage/y2024/m05/w0/img240520_IMG_0019.jpg",
+      "https://girlsnews.tv/reimage/y2024/m05/w0/h100/1/1/img240515_IMG_0299.jpg",
+      "https://girlsnews.tv/reimage/y2024/m05/w0/img240515_IMG_0299.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；288×433 → 669×1004；100×100 → 669×1004。只迁移 src/userscript.ts 第 128117 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-girlsnews-tv-128117",
+      "name": "girlsnews.tv 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/reimage\\/+y[0-9]+\\/+m[0-9]+\\/+)w[0-9]+\\/+(?:[^?#]*\\/)?",
+          "",
+          "$1w0/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

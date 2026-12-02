@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "i.daily.jp",
+  "label": "i.daily.jp（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L127966",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://i.daily.jp/horse/2016/12/14/Images/09750568.jpg",
+      "https://i.daily.jp/horse/2016/12/14/Images/f_09750568.jpg",
+      "https://i.daily.jp/gossip/2024/11/09/Images/b_18323608.jpg",
+      "https://i.daily.jp/gossip/2024/11/09/Images/f_18323608.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；447×450 → 954×960；89×200 → 427×960。只迁移 src/userscript.ts 第 127966 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-i-daily-jp-127966",
+      "name": "i.daily.jp 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/Images\\/+)(?:b_)?([0-9]+\\.[a-z]+)(?:[?#].*)?$",
+          "",
+          "$1f_$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

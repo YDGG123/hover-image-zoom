@@ -1,18 +1,31 @@
 {
+  "schemaVersion": 2,
   "domain": "wikimedia.org",
-  "label": "wikimedia.org",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/wikimedia.org.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Wikimedia Commons",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://commons.wikimedia.org/w/api.php?action=query&titles=File%3AFelis_catus-cat_on_snow.jpg&prop=imageinfo&iiprop=url%7Csize&iiurlwidth=640&format=json",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Felis_catus-cat_on_snow.jpg/960px-Felis_catus-cat_on_snow.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b6/Felis_catus-cat_on_snow.jpg"
+    ]
+  },
+  "note": "第一方规则：Commons API imageinfo 取样；thumb 960×640 → 原图 3000×2000。去掉 /thumb/ 与 960px- 前缀，thumb./upload. 两个宿主都支持。",
   "hd": [
     {
-      "id": "ps-wikimedia.org-1",
-      "name": "原图还原",
+      "id": "hv-wikimedia-original",
+      "name": "Wikimedia 缩略图 → 原图",
       "loop": false,
+      "match": "(?:thumb|upload)\\.wikimedia\\.org",
       "steps": [
         [
-          "(//upload\\.wikimedia\\.org/.*?)\\bthumb/(.+?(?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "$1$2"
+          "^(https?://)(?:thumb|upload)\\.wikimedia\\.org/wikipedia/([^/]+)/thumb/([^/]+)/([^/]+)/([^/]+)/(?:\\d+px-)?([^/?]+)(?:\\?.*)?$",
+          "i",
+          "$1upload.wikimedia.org/wikipedia/$2/$3/$4/$5"
         ]
       ]
     }

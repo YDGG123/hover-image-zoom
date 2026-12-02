@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "domain": "stocksnap.io",
+  "label": "stocksnap.io",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "hoverzoom",
+    "license": "MIT",
+    "sourceUrl": "https://raw.githubusercontent.com/extesy/hoverzoom/08e71e44472a8f874c944895e390f9c1b1bdcc8e/plugins/stocksnap.js",
+    "commit": "08e71e44472a8f874c944895e390f9c1b1bdcc8e",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "http://stocksnap.io/",
+      "https://cdn.stocksnap.io/img-thumbs/280h/landscape-green_8SHYNROZFF.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/960w/landscape-green_8SHYNROZFF.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/280h/stone-window_RE7PPLJJ23.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/960w/stone-window_RE7PPLJJ23.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/280h/architecture-stone_BZABQRQQRX.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/960w/architecture-stone_BZABQRQQRX.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/280h/bridge-illumination_DRBEDU0DZ1.jpg",
+      "https://cdn.stocksnap.io/img-thumbs/960w/bridge-illumination_DRBEDU0DZ1.jpg"
+    ]
+  },
+  "note": "Hover Zoom+ MIT（plugins/stocksnap.js）。proxy 验证：http://stocksnap.io/ 取样，8 张中 8 张面积变大；示例 373×280 → 960×720；210×280 → 960×1280；201×280 → 960×1337。规则只迁移该插件的纯 URL 重写部分，未搬 DOM/API 逻辑。",
+  "hd": [
+    {
+      "id": "hz-stocksnap-io-0",
+      "name": "stocksnap.io 原图",
+      "loop": false,
+      "steps": [
+        [
+          "/280h/",
+          "",
+          "/960w/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

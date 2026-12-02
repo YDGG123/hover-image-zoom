@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "harry-potter.net.pl",
+  "label": "harry-potter.net.pl（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L73579",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8_t2.jpg",
+      "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8.jpg",
+      "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia_t1.jpg",
+      "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；333×500 → 449×675；100×67 → 649×432。只迁移 src/userscript.ts 第 73579 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-harry-potter-net-pl-73579",
+      "name": "harry-potter.net.pl 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/images\\/photoalbum\\/[^/]*\\/[^/]*)_t[0-9](\\.[^/.]*)$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "soemo.co.uk",
+  "label": "soemo.co.uk（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L104168",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.soemo.co.uk/images/emo_guy26x.jpg",
+      "https://www.soemo.co.uk/images/emo_guy26.jpg",
+      "https://www.soemo.co.uk/images/bless_the_fallx.jpg",
+      "https://www.soemo.co.uk/images/bless_the_fall.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；120×161 → 420×557；256×161 → 382×240。只迁移 src/userscript.ts 第 104168 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-soemo-co-uk-104168",
+      "name": "soemo.co.uk 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]+\\/+images\\/+[^/]+)x(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

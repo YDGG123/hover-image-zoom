@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "file.veryzhun.com",
+  "label": "file.veryzhun.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L111255",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-01",
+    "evidence": [
+      "https://file.veryzhun.com/buckets/adsb-dm/keys/20190913-151152-ni4u68qrkgf3ic1j.jpg!600!480",
+      "https://file.veryzhun.com/buckets/adsb-dm/keys/20190913-151152-ni4u68qrkgf3ic1j.jpg",
+      "https://file.veryzhun.com/buckets/adsb-dm/keys/20181219-213832-85035c1a49d88a527.JPG!400!300",
+      "https://file.veryzhun.com/buckets/adsb-dm/keys/20181219-213832-85035c1a49d88a527.JPG",
+      "https://file.veryzhun.com/buckets/wxapp/keys/20181018-163004-e9c11x9dcs48onts.jpg!400!300",
+      "https://file.veryzhun.com/buckets/wxapp/keys/20181018-163004-e9c11x9dcs48onts.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。只迁移 src/userscript.ts 第 111255 行的纯 URL 重写；按源注释样本实测 3 组，3 组面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-file-veryzhun-com-111255",
+      "name": "file.veryzhun.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/buckets\\/+[^/]+\\/+keys\\/+[0-9]{8}-[0-9]+-[a-zA-Z0-9]+\\.[^/.!?#]+)(?:[!?#].*)?$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

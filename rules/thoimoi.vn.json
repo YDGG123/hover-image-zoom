@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "thoimoi.vn",
+  "label": "thoimoi.vn（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L92164",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/in_article/5109_1.jpg",
+      "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/5109_1.jpg",
+      "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/thumbnail/1603_selenagomezwedayapril252019billboard1548_thumb.jpg",
+      "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/1603_selenagomezwedayapril252019billboard1548_thumb.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；510×356 → 660×460；250×157 → 860×537。只迁移 src/userscript.ts 第 92164 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-thoimoi-vn-92164",
+      "name": "thoimoi.vn 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/stores\\/+news_dataimages\\/+[^/]*\\/+[0-9]{6}\\/+[0-9]+\\/+[0-9]+\\/+)[a-z_]+\\/+",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

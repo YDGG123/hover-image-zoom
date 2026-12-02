@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "youla.io",
+  "label": "youla.io（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L125048",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cache3.youla.io/files/images/780_780/58/58/5858042628c4aa0b56053e46.jpg",
+      "https://cache3.youla.io/files/images/orig/58/58/5858042628c4aa0b56053e46.jpg",
+      "https://cdn0.youla.io/files/images/720_720_out/61/7e/617e7900195b997ec6474b50-1.jpg",
+      "https://cdn0.youla.io/files/images/orig/61/7e/617e7900195b997ec6474b50-1.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；780×780 → 1125×2000；720×720 → 2000×2000。只迁移 src/userscript.ts 第 125048 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-youla-io-125048",
+      "name": "youla.io 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/files\\/+images\\/+)[0-9]+_[0-9]+(?:_[^/]+)?\\/+((?:[0-9a-f]{2}\\/+){2}[0-9a-f]{10,})",
+          "",
+          "$1orig/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "images.kolonmall.com",
+  "label": "Kolon Mall（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L127094",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://images.kolonmall.com/Prod_Img/CR/2024/LM25/RCBTX24153BRD_LM25.jpg",
+      "https://images.kolonmall.com/Prod_Img/CR/2024/LZ25/RCBTX24153BRD_LZ25.jpg",
+      "https://images.kolonmall.com/Prod_Img/CO/2023/LS1/ZIJAW23001GYD_LS1.jpg",
+      "https://images.kolonmall.com/Prod_Img/CO/2023/LZ1/ZIJAW23001GYD_LZ1.jpg",
+      "https://images.kolonmall.com/Prod_Img/LC/2024/LM5/LXEAM24860XXX_LM5.jpg",
+      "https://images.kolonmall.com/Prod_Img/LC/2024/LZ5/LXEAM24860XXX_LZ5.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。此域此前被宽泛敏感词过滤器按样本 URL 子串误伤，本次恢复并重新验证；只迁移 src/userscript.ts 第 127094 行的纯 URL 重写，按源注释样本实测 3 组，均面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-images-kolonmall-com-127094",
+      "name": "images.kolonmall.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/Prod_Img\\/+[^/]+\\/+[0-9]{4}\\/+L)[SML]([0-9]+\\/+[^/]+_L)[SML]([0-9]+\\.)",
+          "",
+          "$1Z$2Z$3"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

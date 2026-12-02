@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "domain": "erji.net",
+  "label": "耳机大家坛",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://bbs.erji.net/forum.php?mod=viewthread&tid=2393166",
+      "https://bbs.erji.net/data/attachment/forum/202607/18/231849svgki8yb821j1qg8.png"
+    ]
+  },
+  "note": "第一方规则：耳机大家坛帖子页直接取样。附件同样以 1×1 的 none.gif 占位，img[file] 给出相对路径 data/attachment/...；引擎按页面 baseURI 解析为 bbs.erji.net 绝对地址。1/1 均 200：1265×337 PNG。",
+  "source": [
+    {
+      "id": "hv-erji-attachment-file",
+      "name": "帖子附件原图",
+      "selector": "img",
+      "scope": "self",
+      "attr": "file",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ],
+  "hd": [],
+  "clean": []
+}

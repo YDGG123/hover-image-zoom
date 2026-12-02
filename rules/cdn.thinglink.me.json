@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn.thinglink.me",
+  "label": "cdn.thinglink.me（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L61998",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cdn.thinglink.me/api/image/777977483742937091/1024/10/scaletowidth",
+      "https://cdn.thinglink.me/api/image/777977483742937091",
+      "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx/320/320/scaledown",
+      "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；1024×724 → 1920×1358；320×178 → 759×422。只迁移 src/userscript.ts 第 61998 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-thinglink-me-61998",
+      "name": "cdn.thinglink.me 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/api\\/image\\/[0-9a-zA-Z]+)\\/.*$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

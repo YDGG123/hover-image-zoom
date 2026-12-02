@@ -1,18 +1,35 @@
 {
+  "schemaVersion": 2,
   "domain": "suning.com",
-  "label": "suning.com",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/suning.com.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "苏宁易购",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.suning.com/",
+      "https://imgservice3.suning.cn/uimg1/b2c/image/Xcy5tO8sM0S_WZB9BBEfgg.jpg_200w_200h_4e",
+      "https://imgservice3.suning.cn/uimg1/b2c/image/Xcy5tO8sM0S_WZB9BBEfgg.jpg",
+      "https://imgservice2.suning.cn/uimg1/b2c/image/ybCzJr3lRQexRlE9nKRB-w.jpg_200w_200h_4e",
+      "https://imgservice2.suning.cn/uimg1/b2c/image/ybCzJr3lRQexRlE9nKRB-w.jpg",
+      "https://imgservice5.suning.cn/uimg1/b2c/image/ZNxKMYBUfzfaUBZZ_1x5Og.jpg_200w_200h_4e",
+      "https://imgservice5.suning.cn/uimg1/b2c/image/ZNxKMYBUfzfaUBZZ_1x5Og.jpg"
+    ]
+  },
+  "note": "第一方规则：苏宁首页直接取样，imgservice*.suning.cn 商品图的 _<宽>w_<高>h_<质量> 处理后缀 → 原图；3 张 200×200 均变为 800×800，改写后均 200。只处理 imgservice 主机的 uimg1 商品图，不动 image*.suning.cn 的 CMS 大图。",
   "hd": [
     {
-      "id": "ps-suning.com-1",
-      "name": "原图还原",
+      "id": "hv-suning-imgservice-size-suffix",
+      "name": "去掉商品图尺寸后缀",
       "loop": false,
+      "match": "imgservice\\d*\\.suning\\.cn",
       "steps": [
         [
-          "(//(?:image|imgservice)\\d*\\.suning\\.cn/.+?)(?:_\\d+x\\d+)?((?:jpe?g|png|webp|gif|bmp|avif)).*",
-          "",
-          "$1$2"
+          "^(https?://imgservice\\d*\\.suning\\.cn/uimg1/.+?\\.(?:jpe?g|png|webp))_\\d+w_\\d+h_[0-9a-z]+$",
+          "i",
+          "$1"
         ]
       ]
     }

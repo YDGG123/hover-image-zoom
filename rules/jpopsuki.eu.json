@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "jpopsuki.eu",
+  "label": "jpopsuki.eu（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L104687",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://jpopsuki.eu/static/images/torrents/220699.th.jpg",
+      "https://jpopsuki.eu/static/images/torrents/220699.jpg",
+      "https://jpopsuki.eu/static/images/artists/1358.th.jpg",
+      "https://jpopsuki.eu/static/images/artists/1358.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；220×220 → 1400×1400；220×330 → 1000×1500。只迁移 src/userscript.ts 第 104687 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-jpopsuki-eu-104687",
+      "name": "jpopsuki.eu 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/static\\/+images\\/+[a-z]+\\/+[0-9]+)\\.th(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
