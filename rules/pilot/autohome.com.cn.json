@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "autohome.com.cn",
+  "label": "汽车之家论坛",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://club.autohome.com.cn/bbs/thread/9a7aa852a3d4486e/116723965-1.html",
+      "https://club2.autoimg.cn/album/g34/M08/62/71/userphotos/2026/11/15/19/820_ChxpWGr5ndKAatjJABb7cMM9KTU343.jpg",
+      "https://club2.autoimg.cn/album/g34/M08/62/71/userphotos/2026/11/15/19/ChxpWGr5ndKAatjJABb7cMM9KTU343.jpg",
+      "https://club2.autoimg.cn/album/g34/M05/5E/46/userphotos/2026/11/15/19/820_ChtpWGr5ndKAa1clADbuLQne1Nc027.jpg",
+      "https://club2.autoimg.cn/album/g34/M05/5E/46/userphotos/2026/11/15/19/ChtpWGr5ndKAa1clADbuLQne1Nc027.jpg",
+      "https://club2.autoimg.cn/album/g34/M00/5E/46/userphotos/2026/11/15/19/820_ChtpWGr5ndCADYWuAAGgSg2bOWs078.jpg",
+      "https://club2.autoimg.cn/album/g34/M00/5E/46/userphotos/2026/11/15/19/ChtpWGr5ndCADYWuAAGgSg2bOWs078.jpg",
+      "https://m1.autoimg.cn/clubdfs/g34/M05/39/AE/224x0_q95_c42_autohomecar__ChxpV2sDrGaALFLfAATZasgUnFg303.jpg",
+      "https://m1.autoimg.cn/clubdfs/g34/M05/39/AE/autohomecar__ChxpV2sDrGaALFLfAATZasgUnFg303.jpg"
+    ]
+  },
+  "note": "第一方规则：汽车之家论坛帖子页直接取样。主图 club2.autoimg.cn/album/.../userphotos/... 去掉 820_ 前缀：3/3 均 200，820×1093 → 3072×4096、820×1093 → 3072×4096、820×1830 → 1276×2848；帖子内 m1.autoimg.cn/clubdfs 的 224x0_q95_c42_ 缩略前缀去掉：2/2，224×168 → 640×480。",
+  "hd": [
+    {
+      "id": "hv-autohome-forum-photo-original",
+      "name": "论坛相册图去 820_ 与缩略前缀",
+      "loop": false,
+      "match": "autoimg\\.cn",
+      "steps": [
+        [
+          "^(https?://club2\\.autoimg\\.cn/album/.+/)(?:\\d{2,4})_([^/?]+\\.(?:jpe?g|png|webp))(?:[?#].*)?$",
+          "i",
+          "$1$2"
+        ],
+        [
+          "^(https?://m\\d\\.autoimg\\.cn/clubdfs/.+/)(?:\\d+x\\d+_q\\d+_c\\d+_)([^/?]+\\.(?:jpe?g|png|webp))(?:[?#].*)?$",
+          "i",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

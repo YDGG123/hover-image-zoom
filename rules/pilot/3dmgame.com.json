@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "domain": "3dmgame.com",
+  "label": "3DMGAME论坛",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://bbs.3dmgame.com/thread-6658173-1-1.html",
+      "https://bbs.3dmgame.com/thread-6385867-1-1.html",
+      "https://user.3dmgame.com/data/avatar/001/05/65/97_avatar_small.jpg",
+      "https://user.3dmgame.com/data/avatar/001/05/65/97_avatar_big.jpg",
+      "https://user.3dmgame.com/data/avatar/008/32/83/16_avatar_small.jpg",
+      "https://user.3dmgame.com/data/avatar/008/32/83/16_avatar_big.jpg",
+      "https://user.3dmgame.com/data/avatar/003/34/63/00_avatar_small.jpg",
+      "https://user.3dmgame.com/data/avatar/003/34/63/00_avatar_big.jpg"
+    ]
+  },
+  "note": "第一方规则：3DMGAME论坛帖子页直接取样。帖子正文里的 att.3dmgame.com 附件本身已是全尺寸（650×350、1038×772、2560×1400 等），没有稳定缩略参数，因此不做附件改写；只加头像窄规则 _avatar_small → _avatar_big。3/3 均 200：48×48 → 90×119、48×48 → 200×200、48×48 → 128×128。",
+  "hd": [
+    {
+      "id": "hv-3dmgame-avatar-big",
+      "name": "头像 small → big",
+      "loop": false,
+      "match": "user\\.3dmgame\\.com/data/avatar/",
+      "steps": [
+        [
+          "_avatar_small(\\.(?:jpe?g|png|gif))$",
+          "i",
+          "_avatar_big$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

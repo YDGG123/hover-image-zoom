@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "ibmnb.com",
+  "label": "专门网论坛",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.ibmnb.com/thread-2013187-1-1.html",
+      "https://www.ibmnb.com/data/avatar/001/72/11/36_avatar_small.jpg",
+      "https://www.ibmnb.com/data/avatar/001/72/11/36_avatar_big.jpg",
+      "https://www.ibmnb.com/data/avatar/001/28/17/16_avatar_small.jpg",
+      "https://www.ibmnb.com/data/avatar/001/28/17/16_avatar_big.jpg",
+      "https://www.ibmnb.com/data/avatar/000/07/70/52_avatar_small.jpg",
+      "https://www.ibmnb.com/data/avatar/000/07/70/52_avatar_big.jpg",
+      "https://www.ibmnb.com/data/avatar/000/00/00/01_avatar_small.jpg",
+      "https://www.ibmnb.com/data/avatar/000/00/00/01_avatar_big.jpg"
+    ]
+  },
+  "note": "第一方规则：专门网论坛帖子页直接取样，Discuz 头像目录 _avatar_small → _avatar_big。3/4 有收益：48×48 → 200×201、48×48 → 200×177、48×48 → 200×198；系统默认头像 000/00/00/01 前后均 48×48，无收益但也不破坏。帖子正文图未找到缩略参数，未做正文图片规则。",
+  "hd": [
+    {
+      "id": "hv-ibmnb-avatar-big",
+      "name": "头像 small → big",
+      "loop": false,
+      "match": "ibmnb\\.com/data/avatar/",
+      "steps": [
+        [
+          "_avatar_small(\\.(?:jpe?g|png|gif))$",
+          "i",
+          "_avatar_big$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
