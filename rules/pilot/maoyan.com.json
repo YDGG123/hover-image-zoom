@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "domain": "maoyan.com",
+  "label": "猫眼电影",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429585cc8bf87160dfa460d19884a7744f8c.jpg?imageView2/1/w/120/h/80",
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429585cc8bf87160dfa460d19884a7744f8c.jpg?imageView2/0",
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429585c7f06e309c3d8a1b8cd0c3806faf83.jpg?imageView2/1/w/140/h/194",
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429585c7f06e309c3d8a1b8cd0c3806faf83.jpg?imageView2/0",
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429589aea4b81e327392a78653c491a0764b.jpg?imageView2/1/w/320/h/440",
+      "https://p0.pipi.cn/mediaplus/friday_image_fe/e429589aea4b81e327392a78653c491a0764b.jpg?imageView2/0"
+    ]
+  },
+  "note": "第一方：2026-12-02 从猫眼电影公开首页取样，独立归纳 `imageView2` 参数；`?imageView2/0` 返回原始尺寸。未复制 PhotoShow 的 processor/srcRegExp。",
+  "hd": [
+    {
+      "id": "hv-cn-maoyan-pipi-original",
+      "name": "猫眼图片 imageView2 原图",
+      "loop": false,
+      "match": "pipi\\.cn",
+      "steps": [
+        [
+          "\\?imageView2/[^#]*",
+          "i",
+          "?imageView2/0"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

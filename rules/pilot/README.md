@@ -231,7 +231,20 @@ Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina 
 
 来源、许可证和全部提取目录见 `rules/maxurl/`。
 
-主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 207 个文件 / 212 条规则（含 3 条 `source`）。
+## PhotoShow 国内站独立扩站（2026-12-02）
+
+把 PhotoShow 4.92.2 的 325 个域只当站点发现清单，不复制其 `srcRegExp`、`processor` 或选择器；下列规则均从公开页面 URL 独立取样、归纳并回放尺寸：
+
+| 文件 | 规则 | 实测 |
+|---|---|---|
+| `maoyan.com.json` | `hd` 1 条 | 猫眼 `?imageView2/1/w/<...>/h/<...>` → `?imageView2/0`；3/3：120×80 → 1806×2632、140×194 → 2700×4000、320×440 → 1280×1779 |
+| `meiye.art.json` | `hd` 1 条 | 美叶去 `?imageView2/2/w/400/format/webp/q/80`；3/3：400×531 → 928×1232、400×714 → 816×1456、400×500 → 960×1200 |
+| `zhipin.com.json` | `hd` 1 条 | BOSS直聘去 `?x-oss-process=image/resize,w_60,limit_0`；2/2：60×60 → 180×180、60×60 → 1024×1024 |
+| `douyu.com.json` | `hd` 1 条 | 斗鱼头像 `_small` → `_big`；2/2：48×48 → 200×200 |
+
+逐站对照、排除原因和合法性边界见 `rules/photoshow-cn-coverage.md`。付费图库（`58pic.com`、`699pic.com`、`tuchong.com`、`hellorf.com`）未入库，避免把预览图放大做成绕过付费/水印的入口。
+
+主清单与扩展站点的逐站状态见 `TEST-MATRIX.md`；当前 `rules/pilot` 为 211 个文件 / 216 条规则（含 3 条 `source`）。
 
 候选规则放在 `rules/candidates/`，`verified` 不是 `pass` 的不会进入公共包；GitHub 两条已收口为 `fail`，当前没有待验证的第三方开源候选。
 

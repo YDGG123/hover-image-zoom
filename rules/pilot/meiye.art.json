@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "domain": "meiye.art",
+  "label": "美叶",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://zpjcdn.meiye.art/pins/1778535768317_966b9a11eed0.png?imageView2/2/w/400/format/webp/q/80",
+      "https://zpjcdn.meiye.art/pins/1778535768317_966b9a11eed0.png",
+      "https://zpjcdn.meiye.art/pins/1778535767887_513ac5c559a6.png?imageView2/2/w/400/format/webp/q/80",
+      "https://zpjcdn.meiye.art/pins/1778535767887_513ac5c559a6.png",
+      "https://zpjcdn.meiye.art/pins/1778535767077_813b2023f9ec.png?imageView2/2/w/400/format/webp/q/80",
+      "https://zpjcdn.meiye.art/pins/1778535767077_813b2023f9ec.png"
+    ]
+  },
+  "note": "第一方：2026-12-02 从美叶公开首页取样，独立归纳 `imageView2` 参数；去掉缩略参数得到原图。未复制 PhotoShow 的 processor/srcRegExp。",
+  "hd": [
+    {
+      "id": "hv-cn-meiye-imageview2-original",
+      "name": "美叶 imageView2 原图",
+      "loop": false,
+      "match": "meiye\\.art",
+      "steps": [
+        [
+          "\\?imageView2/[^#]*",
+          "i",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

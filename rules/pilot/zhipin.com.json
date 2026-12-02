@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "zhipin.com",
+  "label": "BOSS直聘",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.bosszhipin.com/beijin/mcs/chatphoto/20170916/5134d590cc37edfe53dc20e650779814bea002bfa48c2c1d60bcc53f72a9f021.jpg?x-oss-process=image/resize,w_60,limit_0",
+      "https://img.bosszhipin.com/beijin/mcs/chatphoto/20170916/5134d590cc37edfe53dc20e650779814bea002bfa48c2c1d60bcc53f72a9f021.jpg",
+      "https://img.bosszhipin.com/beijin/upload/com/logo/20240809/7b5b554d84f9729cdfe851e132a711700672048d4245f62c884cffa2b541891548786e356134c319.png.webp?x-oss-process=image/resize,w_60,limit_0",
+      "https://img.bosszhipin.com/beijin/upload/com/logo/20240809/7b5b554d84f9729cdfe851e132a711700672048d4245f62c884cffa2b541891548786e356134c319.png.webp"
+    ]
+  },
+  "note": "第一方：2026-12-02 从 BOSS直聘公开首页取样，独立归纳阿里云 OSS 的 `x-oss-process=image/resize` 参数；去参数得到原图。未复制 PhotoShow 的 processor/srcRegExp。",
+  "hd": [
+    {
+      "id": "hv-cn-zhipin-oss-resize-original",
+      "name": "BOSS直聘头像/图片原图",
+      "loop": false,
+      "match": "bosszhipin\\.com",
+      "steps": [
+        [
+          "\\?x-oss-process=image/resize,[^#]*",
+          "i",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
