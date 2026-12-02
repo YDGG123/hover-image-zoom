@@ -3043,8 +3043,28 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return { sw: Math.max(8, Math.round(w * s)), sh: Math.max(8, Math.round(h * s)) };
     }
 
-    function cropBlackBars(imgEl) {
+    // GIF 等动图不能走 canvas 裁剪：裁剪会把每一帧压成一张静态 JPEG，动画直接没了。
+    // 只按 URL 判断（含 query），足够覆盖站点里的 .gif；blob 源由 createInstance 时的原始地址判断。
+    function isGifLikeUrl(url) {
+        if (!url) return false;
+        const raw = String(url);
+        if (/^data:image\/gif(?:[;,]|$)/i.test(raw)) return true;
+        // 微信/图床常见 ?wx_fmt=gif、?format=gif 这类没有 .gif 后缀的地址
+        if (/[?&](?:wx_fmt|format|fm|type)=gif(?:&|#|$)/i.test(raw)) return true;
         try {
+            const u = new URL(raw, location.href);
+            if (/\.gif$/i.test(u.pathname)) return true;
+            return ['wx_fmt', 'format', 'fm', 'type'].some(function (k) {
+                return String(u.searchParams.get(k) || '').toLowerCase() === 'gif';
+            });
+        } catch (e) {
+            return /\.gif(?:[?#]|$)/i.test(raw) || /[?&](?:wx_fmt|format|fm|type)=gif(?:&|#|$)/i.test(raw);
+        }
+    }
+
+    function cropBlackBars(imgEl, inst) {
+        try {
+            if (inst && inst.isGif) return;   // 动图优先保动画，宁可不裁黑边
             if (imgEl.dataset.zoomCropped) return;
             if (config.autoCropBlackBars === false) return;
             const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
@@ -3176,7 +3196,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     // 固定倍数不收缩：裁剪只改比例，不改用户设定的倍率。
                     const scale = Math.max(0.01, visualW / Math.max(1, w));
                     const availW = Math.max(160, window.innerWidth - 60);
-                    const availH = Math.max(160, window.innerHeight - 60 - capbarReserve());
+                    const capRes = (function () {
+                        try {
+                            if (!config.showImageInfo) return 0;
+                            const bar = box && box.querySelector('.hv-capbar');
+                            return ((bar && bar.offsetHeight) ? bar.offsetHeight : 56) + 12;
+                        } catch (e) { return 0; }
+                    })();
+                    const availH = Math.max(160, window.innerHeight - 60 - capRes);
                     let nw = Math.max(1, Math.round(cw * scale));
                     let nh = Math.max(1, Math.round(ch * scale));
                     const kFit = config.zoomMode === 'fixed' ? 1 : Math.min(1, availW / nw, availH / nh);
@@ -4029,10 +4056,18 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
     // ---------------- 反馈：预览激活时留一份小尺寸截图（仅本地，供「反馈问题」附带） ----------------
     let lastPreviewShotData = null;   // dataURL(PNG)；跨域直连图会污染 canvas → 抓不到就留空
-    function capturePreviewShot(inst) {
+    let lastPreviewShotImg = null;    // 最近一次预览的 <img>；只记引用，等反馈时再编码，避免打断入场动画
+    function rememberPreviewShot(inst) {
+        const im = inst && inst.imgEl;
+        lastPreviewShotImg = (im && im.naturalWidth) ? im : null;
+        lastPreviewShotData = null;
+    }
+    // 反馈时才同步编码 PNG。预览已收起也能从 <img> 的已解码帧取图；跨域污染/已释放则静默返回 null。
+    function ensurePreviewShotData() {
+        if (lastPreviewShotData) return lastPreviewShotData;
+        const im = lastPreviewShotImg;
+        if (!im || !im.naturalWidth) return null;
         try {
-            const im = inst && inst.imgEl;
-            if (!im || !im.naturalWidth) return;
             const MAXS = 900;
             const f = Math.min(1, MAXS / Math.max(im.naturalWidth, im.naturalHeight));
             const cv = document.createElement('canvas');
@@ -4040,7 +4075,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             cv.height = Math.max(1, Math.round(im.naturalHeight * f));
             cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
             lastPreviewShotData = cv.toDataURL('image/png');
-        } catch (e) { lastPreviewShotData = null; }   // canvas 被跨域污染等情况：静默放弃截图
+            return lastPreviewShotData;
+        } catch (e) { return null; }   // canvas 被跨域污染等情况：静默放弃截图
     }
 
     function buildDownloadName(inst, url) {
@@ -4268,10 +4304,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     im.style.transform = 'none'; im.style.opacity = '1'; if (clearClip) im.style.clipPath = 'none';
                     ptClearAnim(im);   // ★ 释放 img 上全部动画（不止传入的 a），杜绝旧 fill 帧残留
                 }
-                if (c) c.querySelectorAll('.hv-hull, .hv-capbar').forEach(function (el) {
-                    el.style.transform = 'none'; el.style.opacity = '1';
-                    ptClearAnim(el);
-                });
+                if (c) {
+                    c.style.transition = '';   // 落位后恢复，fade 模式/非动画路径仍用原来的 CSS 淡入
+                    c.querySelectorAll('.hv-hull, .hv-capbar').forEach(function (el) {
+                        el.style.transform = 'none'; el.style.opacity = '1';
+                        ptClearAnim(el);
+                    });
+                }
                 if (a) a.cancel();
             } catch (e) { }
         }
@@ -4334,6 +4373,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 c.style.opacity = '1';
                 im.style.opacity = '1';
                 im.style.transformOrigin = 'center center';
+                // 容器自身的 opacity 过渡会和 WAAPI 叠加，多一层离屏合成；入场期间交给 WAAPI 直接置 1。
+                c.style.transition = 'none';
                 if (mode === 'dock') {
                     const a = im.animate([
                         { transform: ptTf(geom.dx, geom.dy, geom.s), opacity: .25 },
@@ -4774,6 +4815,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     aroundSide: aroundSide,
                     aroundRect: aroundRect,
                     wheelZoom: !!config.wheelZoom,
+                    // 动图不参与黑边裁剪与高清候选替换：canvas/静态候选都会把 GIF 变成一张静止图。
+                    isGif: isGifLikeUrl(rawSrc) || isGifLikeUrl(fallbackSrc),
                     zoomBaseW: config.wheelZoom ? wheelBaseW : rect.width,
                     zoomBaseH: config.wheelZoom ? wheelBaseH : rect.height,
                     imageRatio: naturalRatio
@@ -4881,7 +4924,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     }
                     // 黑边裁剪对「滚轮缩放模式」同样启用（否则换高清图后带黑边会撑大预览超页）；
                     // cropBlackBars 内部已有滚轮保护分支。
-                    cropBlackBars(zoomedImg);
+                    cropBlackBars(zoomedImg, inst);
                     updateImageInfo(inst);
                     // 信息栏构建完成后再校正一次尺寸：用实际信息栏高度重算可用高度并等比校正；仅「初始未缩放」时生效，不干扰滚轮。
                     // 固定倍数不参与校正：它的尺寸只认倍数，超出屏幕是预期行为。
@@ -4976,7 +5019,10 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 const hdExtra = elSources.concat(hd.primary, hd.variants)
                     .filter(function (u, i, a) { return u && a.indexOf(u) === i && hdPrimary.indexOf(u) < 0; })
                     .slice(0, HD_MAX_CANDIDATES);
-                const hdCandidates = hdPrimary.concat(hdExtra);
+                // GIF：只接受同样是 GIF 的候选；静态候选换上来会让动画停住，宁愿不升级。
+                const hdCandidates = inst.isGif
+                    ? hdPrimary.concat(hdExtra).filter(function (u) { return isGifLikeUrl(u); })
+                    : hdPrimary.concat(hdExtra);
                 const ac = currentAbort;
                 const applyHiRes = (finalUrl, blobUrl) => {
                     if (ac && ac.signal.aborted) return;
@@ -5109,8 +5155,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 updateImageInfo(inst);
                 // ★ 历史记录：预览真正显示出来才记（图集翻页每张各记一条）
                 recordHistory(inst);
-                // ★ 反馈截图：留一份小尺寸快照（仅本地，供面板「反馈问题」附带）
-                capturePreviewShot(inst);
+                // ★ 反馈截图：只记住预览图引用，等用户点「反馈问题」时再编码（不阻塞入场动画）
+                rememberPreviewShot(inst);
                 // 图片超出视口时提示当前滚轮操作（自动消失，避免遮挡）
                 // ★ 固定倍数按倍率出图、允许超出屏幕，必须把「为什么这么大 + 怎么看全」说清楚；
                 //   否则用户会以为又没生效或者样式坏了。
@@ -6830,16 +6876,16 @@ const bilibiliVolumeModule = (function() {
                 body.zoom-dock-dragging #zoomDock{cursor:grabbing!important}
                 /* ===== 放大图外壳（hull）与信息栏（capbar）===== */
                 .image-zoom-container .hv-hull{position:absolute;inset:-10px;border-radius:18px;z-index:0;pointer-events:none;
-                  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.50));
+                  /* 外壳不做 backdrop-filter：它跟着 FLIP 逐帧缩放，模糊会强制每帧重算背景，是入场卡顿的主因。
+                     底色略加实，静态观感与原来的雾面几乎一致。 */
+                  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.72));
                   border:1px solid rgba(255,255,255,.85);
-                  box-shadow:0 24px 60px -22px rgba(12,14,20,.55),0 2px 10px rgba(12,14,20,.14);
-                  backdrop-filter:blur(10px) saturate(1.06);-webkit-backdrop-filter:blur(10px) saturate(1.06)}
+                  box-shadow:0 24px 60px -22px rgba(12,14,20,.55),0 2px 10px rgba(12,14,20,.14)}
                 .image-zoom-container .hv-capbar{position:absolute;left:-10px;right:-10px;top:calc(100% + 12px);z-index:3;
                   display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding:7px 12px 8px;border-radius:12px;
-                  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.74));
+                  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.88));
                   border:1px solid rgba(255,255,255,.92);
                   box-shadow:0 14px 34px -18px rgba(12,14,20,.5),0 1px 4px rgba(12,14,20,.10);
-                  backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05);
                   color:#1a1c24;font:500 11.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
                   pointer-events:none;opacity:0;transition:opacity .22s ease;white-space:nowrap;overflow:hidden}
                 .image-zoom-container .hv-capbar .hv-capname{font-weight:650;font-size:12px;color:#14161d;max-width:52%;
@@ -6850,10 +6896,10 @@ const bilibiliVolumeModule = (function() {
                   overflow:hidden;text-overflow:ellipsis;line-height:1.45;opacity:1!important}
                 .image-zoom-container.hv-nocap .hv-capbar{opacity:0!important}
                 @media (prefers-color-scheme: dark){
-                  .image-zoom-container .hv-hull{background:linear-gradient(160deg,rgba(28,30,40,.66),rgba(20,22,30,.50));
+                  .image-zoom-container .hv-hull{background:linear-gradient(160deg,rgba(28,30,40,.84),rgba(20,22,30,.70));
                     border-color:rgba(255,255,255,.12);
                     box-shadow:0 24px 60px -22px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.4)}
-                  .image-zoom-container .hv-capbar{background:linear-gradient(160deg,rgba(30,32,42,.82),rgba(22,24,32,.72));
+                  .image-zoom-container .hv-capbar{background:linear-gradient(160deg,rgba(30,32,42,.94),rgba(22,24,32,.86));
                     border-color:rgba(255,255,255,.10);
                     box-shadow:0 14px 34px -18px rgba(0,0,0,.75),0 1px 4px rgba(0,0,0,.35);color:#eceef4}
                   .image-zoom-container .hv-capbar .hv-capname{color:#f6f7fb}
@@ -10665,13 +10711,14 @@ const bilibiliVolumeModule = (function() {
             function openFeedbackIssue(siteReport) {
                 // 1) 截图落盘（本地，不上传任何服务器；GitHub 提交时用户自行拖入）
                 let shotName = '';
-                if (lastPreviewShotData) {
+                const shotData = ensurePreviewShotData();
+                if (shotData) {
                     shotName = 'hv-feedback-screenshot.png';
                     try {
                         if (typeof GM_download === 'function') {
-                            GM_download({ url: lastPreviewShotData, name: shotName, saveAs: false, onerror: function () { } });
+                            GM_download({ url: shotData, name: shotName, saveAs: false, onerror: function () { } });
                         } else {
-                            downloadViaAnchor(lastPreviewShotData, shotName);
+                            downloadViaAnchor(shotData, shotName);
                         }
                     } catch (err) { shotName = ''; }
                 }
