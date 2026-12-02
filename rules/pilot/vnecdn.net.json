@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "vnecdn.net",
+  "label": "vnecdn.net（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L95369",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://vcdn-ione.vnecdn.net/2018/02/04/topoppp-1681-1517742371_500x300.jpg",
+      "https://vcdn-ione.vnecdn.net/2018/02/04/topoppp-1681-1517742371.jpg",
+      "https://i-ngoisao.vnecdn.net/2012/11/26/10-585669-1376858787_500x0.jpg",
+      "https://i-ngoisao.vnecdn.net/2012/11/26/10-585669-1376858787.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；496×297 → 496×298；500×333 → 600×400。只迁移 src/userscript.ts 第 95369 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-vnecdn-net-95369",
+      "name": "vnecdn.net 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(?:_m)?_[0-9]+x[0-9]+(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

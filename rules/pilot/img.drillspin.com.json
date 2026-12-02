@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.drillspin.com",
+  "label": "img.drillspin.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L61848",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://img.drillspin.com/oi/200/06/DSAX259106.jpg",
+      "http://img.drillspin.com/oi/orig/06/DSAX259106.jpg",
+      "http://img.drillspin.com/ar/144/27/DSAX317727.jpg",
+      "http://img.drillspin.com/ar/orig/27/DSAX317727.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；200×200 → 270×360；144×144 → 200×200。只迁移 src/userscript.ts 第 61848 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-drillspin-com-61848",
+      "name": "img.drillspin.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]*\\/[a-z]+\\/)[0-9]+\\/",
+          "",
+          "$1orig/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn.rebrickable.com",
+  "label": "cdn.rebrickable.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L119211",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cdn.rebrickable.com/media/thumbs/mocs/moc-99324.jpg/180x144c.jpg?1643031038.69082",
+      "https://cdn.rebrickable.com/media/mocs/moc-99324.jpg",
+      "https://cdn.rebrickable.com/media/thumbs/sets/21036-1/12061.jpg/180x180p.jpg?1641910003.9025092",
+      "https://cdn.rebrickable.com/media/sets/21036-1/12061.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；180×144 → 1920×1027；180×180 → 2879×2160。只迁移 src/userscript.ts 第 119211 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-rebrickable-com-119211",
+      "name": "cdn.rebrickable.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/media\\/+thumbs(\\/+.*\\/+[^/]+\\.[^/.]+)\\/+[^/]+\\.[^/.]+(?:[?#].*)?$",
+          "",
+          "/media$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

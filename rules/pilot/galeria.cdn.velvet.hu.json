@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "galeria.cdn.velvet.hu",
+  "label": "galeria.cdn.velvet.hu（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L66975",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490_bpc.jpg",
+      "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490.jpg",
+      "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8_x.jpg",
+      "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；707×976 → 2832×3911；1300×735 → 4173×2358。只迁移 src/userscript.ts 第 66975 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-galeria-cdn-velvet-hu-66975",
+      "name": "galeria.cdn.velvet.hu 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/[0-9]+_[0-9a-f]{10,})_(?:xs?|bpc|[lmt])\\.",
+          "",
+          "$1."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "images.techhive.com",
+  "label": "images.techhive.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L60029",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-large.jpg",
+      "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-orig.jpg",
+      "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-carousel.idge.jpg",
+      "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-orig.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；580×326 → 1920×1080；300×225 → 1920×1080。只迁移 src/userscript.ts 第 60029 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-images-techhive-com-60029",
+      "name": "images.techhive.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "-[a-z]+(?:\\.[^/.]*)?(\\.[^/.]*)$",
+          "",
+          "-orig$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

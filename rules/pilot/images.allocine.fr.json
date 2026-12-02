@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "images.allocine.fr",
+  "label": "images.allocine.fr（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L72565",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://images.allocine.fr/c_160_213/pictures/18/06/08/14/35/0842353.jpg",
+      "http://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg",
+      "https://images.allocine.fr/r_660_0/pictures/18/06/08/14/35/0842353.jpg",
+      "https://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；160×213 → 1175×1600；660×899 → 1175×1600。只迁移 src/userscript.ts 第 72565 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-images-allocine-fr-72565",
+      "name": "images.allocine.fr 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/[rc]_[0-9]+_[0-9]+\\/+pictures\\/+",
+          "",
+          "/pictures/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "pricespy-75b8.kxcdn.com",
+  "label": "pricespy-75b8.kxcdn.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L119098",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://pricespy-75b8.kxcdn.com/product/standard/140/5727009.jpg",
+      "https://pricespy-75b8.kxcdn.com/product/standard/800/5727009.jpg",
+      "https://pricespy-75b8.kxcdn.com/product/front/280/4277132.jpg",
+      "https://pricespy-75b8.kxcdn.com/product/front/800/4277132.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；140×140 → 600×600；280×280 → 500×369。只迁移 src/userscript.ts 第 119098 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-pricespy-75b8-kxcdn-com-119098",
+      "name": "pricespy-75b8.kxcdn.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/product\\/+[^/]+\\/+)(?:140|280)\\/+",
+          "",
+          "$1800/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

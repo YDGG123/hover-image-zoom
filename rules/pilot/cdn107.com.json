@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn107.com",
+  "label": "cdn107.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L57695",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1_sm.jpg",
+      "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1.jpg",
+      "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c_lg.jpg",
+      "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；50×50 → 1425×1425；200×200 → 320×320。只迁移 src/userscript.ts 第 57695 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn107-com-57695",
+      "name": "cdn107.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_[a-z]*(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "i.gzn.jp",
+  "label": "i.gzn.jp（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L59550",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf_m.jpg",
+      "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf.jpg",
+      "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00_m.jpg",
+      "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；560×315 → 1200×675；400×225 → 1280×720。只迁移 src/userscript.ts 第 59550 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-i-gzn-jp-59550",
+      "name": "i.gzn.jp 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_[a-z](\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

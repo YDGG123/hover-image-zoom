@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "xportsnews.com",
+  "label": "xportsnews.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L81949",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg",
+      "http://image.xportsnews.com/contents/images/upload/article/2019/0325/1553467878556277.jpg",
+      "http://www.xportsnews.com/contents/images/upload/article/2018/0410/thm_1523320335801841.jpg",
+      "http://www.xportsnews.com/contents/images/upload/article/2018/0410/1523320335801841.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；160×240 → 550×825；160×106 → 550×367。只迁移 src/userscript.ts 第 81949 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-xportsnews-com-81949",
+      "name": "xportsnews.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/contents\\/+images\\/+upload\\/+.*\\/)thm_",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "expofashionmagazine.com",
+  "label": "expofashionmagazine.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L89308",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.expofashionmagazine.com/uploads/fotos_noticias/w500px_5110-1394556993.jpg",
+      "https://www.expofashionmagazine.com/uploads/fotos_noticias/5110-1394556993.jpg",
+      "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/w500px_13968-114605.jpg",
+      "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/13968-114605.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；500×750 → 1000×1499；500×750 → 683×1024。只迁移 src/userscript.ts 第 89308 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-expofashionmagazine-com-89308",
+      "name": "expofashionmagazine.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/uploads\\/+[^/]*\\/+(?:[0-9]{4}\\/+[0-9]{2}\\/+)?)[wh][0-9]+px_",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

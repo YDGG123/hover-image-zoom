@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "m.blog.hu",
+  "label": "m.blog.hu（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L88688",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/smnxs-_forum_ns4w_org_016.jpg",
+      "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/_forum_ns4w_org_016.jpg",
+      "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703sm.jpg",
+      "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；145×180 → 816×1011；120×159 → 1502×2000。只迁移 src/userscript.ts 第 88688 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-m-blog-hu-88688",
+      "name": "m.blog.hu 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/image\\/+[^/]*\\/+[^/]*\\/+)(?:smnxs-([^/]*)|([0-9]+)sm)(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1$2$3$4"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

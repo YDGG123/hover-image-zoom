@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "domain": "s-cdn.sportbox.ru",
+  "label": "s-cdn.sportbox.ru（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L96789",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://s-cdn.sportbox.ru/images/styles/500x280n/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+      "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+      "https://s-cdn.sportbox.ru/images/styles/960_auto/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；500×280 → 1200×600；960×480 → 1200×600。只迁移 src/userscript.ts 第 96789 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-s-cdn-sportbox-ru-96789",
+      "name": "s-cdn.sportbox.ru 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/images\\/+styles\\/+[^/]+\\/+",
+          "",
+          "/images/styles/upload/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

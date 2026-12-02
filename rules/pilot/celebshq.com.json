@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "celebshq.com",
+  "label": "celebshq.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L104643",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453_smallthumb_.jpg",
+      "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453.jpg",
+      "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832_bigthumb_.jpg",
+      "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；150×150 → 495×640；269×380 → 453×640。只迁移 src/userscript.ts 第 104643 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-celebshq-com-104643",
+      "name": "celebshq.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/pics\\/+[^/]+\\/+[^/]+)_(?:small|big)thumb_(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

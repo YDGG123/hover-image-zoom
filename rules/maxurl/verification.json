@@ -16495,5 +16495,3801 @@
   "improved": 3,
   "results": [],
   "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；.com 与 .com.br 共用规则。 只迁移 src/userscript.ts 第 73556 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
+ },
+ {
+  "domain": "www.atpress.ne.jp",
+  "steps": [
+   [
+    "(\\/[0-9]+\\/)[a-zA-Z]{2}_(img_[0-9]+[^/]*\\.[^/.]*)$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   59729
+  ],
+  "conditions": [
+   "domain === \"www.atpress.ne.jp\""
+  ],
+  "samples": [
+   [
+    "https://www.atpress.ne.jp/releases/112459/js_img_112459_3.jpg",
+    "https://www.atpress.ne.jp/releases/112459/img_112459_3.jpg"
+   ],
+   [
+    "https://www.atpress.ne.jp/releases/112459/js_img_112459_2.jpg",
+    "https://www.atpress.ne.jp/releases/112459/img_112459_2.jpg"
+   ],
+   [
+    "https://www.atpress.ne.jp/releases/264569/LL_img_264569_2.jpg",
+    "https://www.atpress.ne.jp/releases/264569/img_264569_2.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/112459/js_img_112459_3.jpg",
+     "width": 160,
+     "height": 240
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/112459/img_112459_3.jpg",
+     "width": 1200,
+     "height": 1800
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/112459/js_img_112459_2.jpg",
+     "width": 160,
+     "height": 240
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/112459/img_112459_2.jpg",
+     "width": 1200,
+     "height": 1800
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/264569/LL_img_264569_2.jpg",
+     "width": 589,
+     "height": 840
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.atpress.ne.jp/releases/264569/img_264569_2.jpg",
+     "width": 1200,
+     "height": 1712
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；3 组可测，3 组面积变大。"
+ },
+ {
+  "domain": "4sqi.net",
+  "steps": [
+   [
+    "\\/img\\/+general\\/+[0-9]+x[0-9]+\\/",
+    "",
+    "/img/general/original/"
+   ]
+  ],
+  "sourceLines": [
+   51780
+  ],
+  "conditions": [
+   "domain_nosub === \"4sqi.net\""
+  ],
+  "samples": [
+   [
+    "https://igx.4sqi.net/img/general/200x200/14154508__KFDGWAVvjjTcK6pEKNuQER_10kmzcBR7eU3BWbYGG4.jpg",
+    "https://igx.4sqi.net/img/general/original/14154508__KFDGWAVvjjTcK6pEKNuQER_10kmzcBR7eU3BWbYGG4.jpg"
+   ],
+   [
+    "https://fastly.4sqi.net/img/general/200x200/12267819_ZAYNBPR7UX7mVSGBdJfRKEIjAbB3Rwq5WrvTENLVPhA.jpg",
+    "https://fastly.4sqi.net/img/general/original/12267819_ZAYNBPR7UX7mVSGBdJfRKEIjAbB3Rwq5WrvTENLVPhA.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://igx.4sqi.net/img/general/200x200/14154508__KFDGWAVvjjTcK6pEKNuQER_10kmzcBR7eU3BWbYGG4.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://igx.4sqi.net/img/general/original/14154508__KFDGWAVvjjTcK6pEKNuQER_10kmzcBR7eU3BWbYGG4.jpg",
+     "width": 960,
+     "height": 540
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fastly.4sqi.net/img/general/200x200/12267819_ZAYNBPR7UX7mVSGBdJfRKEIjAbB3Rwq5WrvTENLVPhA.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fastly.4sqi.net/img/general/original/12267819_ZAYNBPR7UX7mVSGBdJfRKEIjAbB3Rwq5WrvTENLVPhA.jpg",
+     "width": 540,
+     "height": 960
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "cdn.rebrickable.com",
+  "steps": [
+   [
+    "\\/media\\/+thumbs(\\/+.*\\/+[^/]+\\.[^/.]+)\\/+[^/]+\\.[^/.]+(?:[?#].*)?$",
+    "",
+    "/media$1"
+   ]
+  ],
+  "sourceLines": [
+   119211
+  ],
+  "conditions": [
+   "domain === \"cdn.rebrickable.com\""
+  ],
+  "samples": [
+   [
+    "https://cdn.rebrickable.com/media/thumbs/mocs/moc-99324.jpg/180x144c.jpg?1643031038.69082",
+    "https://cdn.rebrickable.com/media/mocs/moc-99324.jpg"
+   ],
+   [
+    "https://cdn.rebrickable.com/media/thumbs/sets/21036-1/12061.jpg/180x180p.jpg?1641910003.9025092",
+    "https://cdn.rebrickable.com/media/sets/21036-1/12061.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn.rebrickable.com/media/thumbs/mocs/moc-99324.jpg/180x144c.jpg?1643031038.69082",
+     "width": 180,
+     "height": 144
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn.rebrickable.com/media/mocs/moc-99324.jpg",
+     "width": 1920,
+     "height": 1027
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn.rebrickable.com/media/thumbs/sets/21036-1/12061.jpg/180x180p.jpg?1641910003.9025092",
+     "width": 180,
+     "height": 180
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn.rebrickable.com/media/sets/21036-1/12061.jpg",
+     "width": 2879,
+     "height": 2160
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "cdn.thinglink.me",
+  "steps": [
+   [
+    "(\\/api\\/image\\/[0-9a-zA-Z]+)\\/.*$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   61998
+  ],
+  "conditions": [
+   "domain === \"cdn.thinglink.me\""
+  ],
+  "samples": [
+   [
+    "https://cdn.thinglink.me/api/image/777977483742937091/1024/10/scaletowidth",
+    "https://cdn.thinglink.me/api/image/777977483742937091"
+   ],
+   [
+    "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx/320/320/scaledown",
+    "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn.thinglink.me/api/image/777977483742937091/1024/10/scaletowidth",
+     "width": 1024,
+     "height": 724
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn.thinglink.me/api/image/777977483742937091",
+     "width": 1920,
+     "height": 1358
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx/320/320/scaledown",
+     "width": 320,
+     "height": 178
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx",
+     "width": 759,
+     "height": 422
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "cdn107.com",
+  "steps": [
+   [
+    "_[a-z]*(\\.[^/.]*)$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   57695
+  ],
+  "conditions": [
+   "domain_nosub === \"cdn107.com\""
+  ],
+  "samples": [
+   [
+    "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1_sm.jpg",
+    "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1.jpg"
+   ],
+   [
+    "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c_lg.jpg",
+    "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1_sm.jpg",
+     "width": 50,
+     "height": 50
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1.jpg",
+     "width": 1425,
+     "height": 1425
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c_lg.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c.jpg",
+     "width": 320,
+     "height": 320
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "cdnstatic.rg.ru",
+  "steps": [
+   [
+    "\\/(?:resize|crop)[0-9]+x[0-9]+\\/+uploads\\/+",
+    "",
+    "/uploads/"
+   ]
+  ],
+  "sourceLines": [
+   120013
+  ],
+  "conditions": [
+   "domain === \"cdnstatic.rg.ru\""
+  ],
+  "samples": [
+   [
+    "https://cdnstatic.rg.ru/crop300x200/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+    "https://cdnstatic.rg.ru/uploads/images/2022/10/25/11p_niz-1_c44.jpg"
+   ],
+   [
+    "https://cdnstatic.rg.ru/resize925x617/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+    "https://cdnstatic.rg.ru/uploads/images/2022/10/25/11p_niz-1_c44.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdnstatic.rg.ru/crop300x200/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+     "width": 300,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdnstatic.rg.ru/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+     "width": 1000,
+     "height": 667
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdnstatic.rg.ru/resize925x617/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+     "width": 925,
+     "height": 616
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdnstatic.rg.ru/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
+     "width": 1000,
+     "height": 667
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "celebshq.com",
+  "steps": [
+   [
+    "(\\/pics\\/+[^/]+\\/+[^/]+)_(?:small|big)thumb_(\\.[^/.]+)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   104643
+  ],
+  "conditions": [
+   "domain_nowww === \"celebshq.com\""
+  ],
+  "samples": [
+   [
+    "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453_smallthumb_.jpg",
+    "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453.jpg"
+   ],
+   [
+    "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832_bigthumb_.jpg",
+    "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453_smallthumb_.jpg",
+     "width": 150,
+     "height": 150
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453.jpg",
+     "width": 495,
+     "height": 640
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832_bigthumb_.jpg",
+     "width": 269,
+     "height": 380
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832.jpg",
+     "width": 453,
+     "height": 640
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "createphotocalendars.com",
+  "steps": [
+   [
+    "(\\/studio\\/+generated[a-zA-Z]+\\/+[^/]*\\/+)thumbs\\/+",
+    "i",
+    "$1/"
+   ]
+  ],
+  "sourceLines": [
+   86246
+  ],
+  "conditions": [
+   "domain_nowww === \"createphotocalendars.com\""
+  ],
+  "samples": [
+   [
+    "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73/thumbs/1611324236.jpg",
+    "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73//1611324236.jpg"
+   ],
+   [
+    "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73/thumbs/1611324236.jpg",
+    "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73//1611324236.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73/thumbs/1611324236.jpg",
+     "width": 214,
+     "height": 300
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73//1611324236.jpg",
+     "width": 856,
+     "height": 1200
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73/thumbs/1611324236.jpg",
+     "width": 214,
+     "height": 300
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73//1611324236.jpg",
+     "width": 856,
+     "height": 1200
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "dilangwyn.com",
+  "steps": [
+   [
+    "(\\/images\\/+[0-9]+-[^/.]+)Thmb(\\.[^/.]+)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   116954
+  ],
+  "conditions": [
+   "domain_nowww === \"dilangwyn.com\""
+  ],
+  "samples": [
+   [
+    "http://dilangwyn.com/images/04-DilanThmb.jpg",
+    "http://dilangwyn.com/images/04-Dilan.jpg"
+   ],
+   [
+    "http://dilangwyn.com/images/02-DilanThmb.jpg",
+    "http://dilangwyn.com/images/02-Dilan.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://dilangwyn.com/images/04-DilanThmb.jpg",
+     "width": 500,
+     "height": 500
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://dilangwyn.com/images/04-Dilan.jpg",
+     "width": 1800,
+     "height": 1200
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://dilangwyn.com/images/02-DilanThmb.jpg",
+     "width": 500,
+     "height": 500
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://dilangwyn.com/images/02-Dilan.jpg",
+     "width": 900,
+     "height": 1200
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "dlcdnwebimgs.asus.com",
+  "steps": [
+   [
+    "(\\/gain\\/+[-0-9a-fA-F]{20,})\\/.*",
+    "",
+    "$1/"
+   ]
+  ],
+  "sourceLines": [
+   120963
+  ],
+  "conditions": [
+   "domain === \"dlcdnwebimgs.asus.com\""
+  ],
+  "samples": [
+   [
+    "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/w80/fwebp",
+    "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/"
+   ],
+   [
+    "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/w717/h525/w292",
+    "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/w80/fwebp",
+     "width": 80,
+     "height": 80
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/",
+     "width": 2400,
+     "height": 2400
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/w717/h525/w292",
+     "width": 292,
+     "height": 292
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/",
+     "width": 2000,
+     "height": 2000
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "expo.advance.net",
+  "steps": [
+   [
+    "(\\/img\\/[0-9a-f]+\\/+)(?:(?:height|width)[0-9]+\\/+)?([a-z0-9]{3}_[^/.]+\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "$1orig/$2"
+   ]
+  ],
+  "sourceLines": [
+   86567
+  ],
+  "conditions": [
+   "domain === \"expo.advance.net\""
+  ],
+  "samples": [
+   [
+    "https://expo.advance.net/img/10fd4522c8/width960/9e6_ansah3.jpeg",
+    "https://expo.advance.net/img/10fd4522c8/orig/9e6_ansah3.jpeg"
+   ],
+   [
+    "https://expo.advance.net/img/b4ec5c8a56/width960/877_03strippermarch12.jpeg",
+    "https://expo.advance.net/img/b4ec5c8a56/orig/877_03strippermarch12.jpeg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://expo.advance.net/img/10fd4522c8/width960/9e6_ansah3.jpeg",
+     "width": 960,
+     "height": 624
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://expo.advance.net/img/10fd4522c8/orig/9e6_ansah3.jpeg",
+     "width": 3260,
+     "height": 2119
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://expo.advance.net/img/b4ec5c8a56/width960/877_03strippermarch12.jpeg",
+     "width": 960,
+     "height": 672
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://expo.advance.net/img/b4ec5c8a56/orig/877_03strippermarch12.jpeg",
+     "width": 1024,
+     "height": 717
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "expofashionmagazine.com",
+  "steps": [
+   [
+    "(\\/uploads\\/+[^/]*\\/+(?:[0-9]{4}\\/+[0-9]{2}\\/+)?)[wh][0-9]+px_",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   89308
+  ],
+  "conditions": [
+   "domain_nowww === \"expofashionmagazine.com\""
+  ],
+  "samples": [
+   [
+    "https://www.expofashionmagazine.com/uploads/fotos_noticias/w500px_5110-1394556993.jpg",
+    "https://www.expofashionmagazine.com/uploads/fotos_noticias/5110-1394556993.jpg"
+   ],
+   [
+    "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/w500px_13968-114605.jpg",
+    "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/13968-114605.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.expofashionmagazine.com/uploads/fotos_noticias/w500px_5110-1394556993.jpg",
+     "width": 500,
+     "height": 750
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.expofashionmagazine.com/uploads/fotos_noticias/5110-1394556993.jpg",
+     "width": 1000,
+     "height": 1499
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/w500px_13968-114605.jpg",
+     "width": 500,
+     "height": 750
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/13968-114605.jpg",
+     "width": 683,
+     "height": 1024
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "fimgs.net",
+  "steps": [
+   [
+    "\\/(?:images|mdimg)\\/+([^/]*)\\/+[^/.]*\\.([0-9]+\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "/images/$1/o.$2"
+   ]
+  ],
+  "sourceLines": [
+   79723
+  ],
+  "conditions": [
+   "domain_nowww === \"fimgs.net\""
+  ],
+  "samples": [
+   [
+    "https://fimgs.net/mdimg/secundar/t.34184.jpg",
+    "https://fimgs.net/images/secundar/o.34184.jpg"
+   ],
+   [
+    "https://fimgs.net/mdimg/perfume/375x500.31629.jpg",
+    "https://fimgs.net/images/perfume/o.31629.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fimgs.net/mdimg/secundar/t.34184.jpg",
+     "width": 130,
+     "height": 97
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fimgs.net/images/secundar/o.34184.jpg",
+     "width": 960,
+     "height": 1342
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fimgs.net/mdimg/perfume/375x500.31629.jpg",
+     "width": 375,
+     "height": 500
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fimgs.net/images/perfume/o.31629.jpg",
+     "width": 450,
+     "height": 600
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "gaia.adage.com",
+  "steps": [
+   [
+    "\\/images\\/bin\\/image\\/[^/]*\\/",
+    "",
+    "/images/bin/image/"
+   ]
+  ],
+  "sourceLines": [
+   47445
+  ],
+  "conditions": [
+   "domain === \"gaia.adage.com\""
+  ],
+  "samples": [
+   [
+    "http://gaia.adage.com/images/bin/image/x-large/GettyImages90319988832.jpg?1515686676",
+    "http://gaia.adage.com/images/bin/image/GettyImages90319988832.jpg?1515686676"
+   ],
+   [
+    "http://gaia.adage.com/images/bin/image/medium/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099",
+    "http://gaia.adage.com/images/bin/image/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://gaia.adage.com/images/bin/image/x-large/GettyImages90319988832.jpg?1515686676",
+     "width": 642,
+     "height": 428
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://gaia.adage.com/images/bin/image/GettyImages90319988832.jpg?1515686676",
+     "width": 1200,
+     "height": 800
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://gaia.adage.com/images/bin/image/medium/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099",
+     "width": 322,
+     "height": 215
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://gaia.adage.com/images/bin/image/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099",
+     "width": 1200,
+     "height": 800
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "galeria.cdn.velvet.hu",
+  "steps": [
+   [
+    "(\\/[0-9]+_[0-9a-f]{10,})_(?:xs?|bpc|[lmt])\\.",
+    "",
+    "$1."
+   ]
+  ],
+  "sourceLines": [
+   66975
+  ],
+  "conditions": [
+   "domain === \"galeria.cdn.velvet.hu\""
+  ],
+  "samples": [
+   [
+    "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490_bpc.jpg",
+    "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490.jpg"
+   ],
+   [
+    "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8_x.jpg",
+    "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490_bpc.jpg",
+     "width": 707,
+     "height": 976
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490.jpg",
+     "width": 2832,
+     "height": 3911
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8_x.jpg",
+     "width": 1300,
+     "height": 735
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8.jpg",
+     "width": 4173,
+     "height": 2358
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "gazeta.ua",
+  "steps": [
+   [
+    "(\\/img2?\\/+)[a-z]+\\/+([a-z]+\\/+[0-9]+\\/+[0-9]+(?:_[0-9]+)?)_[^/]*(\\.[^/.]*)$",
+    "",
+    "$1original/$2$3"
+   ]
+  ],
+  "sourceLines": [
+   77034
+  ],
+  "conditions": [
+   "domain_nosub === \"gazeta.ua\" && domain.match(/^static[0-9]*\\./)"
+  ],
+  "samples": [
+   [
+    "https://static2.gazeta.ua/img2/cache/preview/858/858985_a_290_232.jpg?v=0",
+    "https://static2.gazeta.ua/img2/original/preview/858/858985.jpg?v=0"
+   ],
+   [
+    "https://static.gazeta.ua/img/cache/gallery/702/702376_1_w_570.jpg?v=0",
+    "https://static.gazeta.ua/img/original/gallery/702/702376_1.jpg?v=0"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://static2.gazeta.ua/img2/cache/preview/858/858985_a_290_232.jpg?v=0",
+     "width": 290,
+     "height": 232
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://static2.gazeta.ua/img2/original/preview/858/858985.jpg?v=0",
+     "width": 600,
+     "height": 480
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://static.gazeta.ua/img/cache/gallery/702/702376_1_w_570.jpg?v=0",
+     "width": 570,
+     "height": 855
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://static.gazeta.ua/img/original/gallery/702/702376_1.jpg?v=0",
+     "width": 634,
+     "height": 951
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "girlsnews.tv",
+  "steps": [
+   [
+    "(\\/reimage\\/+y[0-9]+\\/+m[0-9]+\\/+)w[0-9]+\\/+(?:[^?#]*\\/)?",
+    "",
+    "$1w0/"
+   ]
+  ],
+  "sourceLines": [
+   128117
+  ],
+  "conditions": [
+   "domain_nowww === \"girlsnews.tv\""
+  ],
+  "samples": [
+   [
+    "https://www.girlsnews.tv/reimage/y2024/m05/w288/img240520_IMG_0019.jpg",
+    "https://www.girlsnews.tv/reimage/y2024/m05/w0/img240520_IMG_0019.jpg"
+   ],
+   [
+    "https://girlsnews.tv/reimage/y2024/m05/w0/h100/1/1/img240515_IMG_0299.jpg",
+    "https://girlsnews.tv/reimage/y2024/m05/w0/img240515_IMG_0299.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.girlsnews.tv/reimage/y2024/m05/w288/img240520_IMG_0019.jpg",
+     "width": 288,
+     "height": 433
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.girlsnews.tv/reimage/y2024/m05/w0/img240520_IMG_0019.jpg",
+     "width": 669,
+     "height": 1004
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://girlsnews.tv/reimage/y2024/m05/w0/h100/1/1/img240515_IMG_0299.jpg",
+     "width": 100,
+     "height": 100
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://girlsnews.tv/reimage/y2024/m05/w0/img240515_IMG_0299.jpg",
+     "width": 669,
+     "height": 1004
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "gonet.cz",
+  "steps": [
+   [
+    "\\/[0-9]+(\\/+[0-9a-f]\\/+[0-9a-f]{10,}\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "/full$1"
+   ]
+  ],
+  "sourceLines": [
+   88183
+  ],
+  "conditions": [
+   "domain_nowww === \"gonet.cz\""
+  ],
+  "samples": [
+   [
+    "http://gonet.cz/~tri65dnigalerie/porad/250/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
+    "http://gonet.cz/~tri65dnigalerie/porad/full/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg"
+   ],
+   [
+    "http://gonet.cz/~tri65dnigalerie/osoba/250/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg",
+    "http://gonet.cz/~tri65dnigalerie/osoba/full/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://gonet.cz/~tri65dnigalerie/porad/250/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
+     "width": 250,
+     "height": 167
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://gonet.cz/~tri65dnigalerie/porad/full/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
+     "width": 1497,
+     "height": 1000
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://gonet.cz/~tri65dnigalerie/osoba/250/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg",
+     "width": 250,
+     "height": 245
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://gonet.cz/~tri65dnigalerie/osoba/full/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg",
+     "width": 563,
+     "height": 552
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "hairstyles.thehairstyler.com",
+  "steps": [
+   [
+    "(\\/[0-9]*\\/)[^/]*\\/([^/]*)$",
+    "",
+    "$1original/$2"
+   ]
+  ],
+  "sourceLines": [
+   57703
+  ],
+  "conditions": [
+   "domain === \"hairstyles.thehairstyler.com\""
+  ],
+  "samples": [
+   [
+    "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/icon/short-straight-hairstyle.jpg",
+    "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/original/short-straight-hairstyle.jpg"
+   ],
+   [
+    "https://hairstyles.thehairstyler.com/hairstyles/images/20324/tiny/short-straight-hairstyle-with-bangs.jpg",
+    "https://hairstyles.thehairstyler.com/hairstyles/images/20324/original/short-straight-hairstyle-with-bangs.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/icon/short-straight-hairstyle.jpg",
+     "width": 200,
+     "height": 240
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/original/short-straight-hairstyle.jpg",
+     "width": 863,
+     "height": 1036
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://hairstyles.thehairstyler.com/hairstyles/images/20324/tiny/short-straight-hairstyle-with-bangs.jpg",
+     "width": 100,
+     "height": 120
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://hairstyles.thehairstyler.com/hairstyles/images/20324/original/short-straight-hairstyle-with-bangs.jpg",
+     "width": 200,
+     "height": 240
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "harry-potter.net.pl",
+  "steps": [
+   [
+    "(\\/images\\/photoalbum\\/[^/]*\\/[^/]*)_t[0-9](\\.[^/.]*)$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   73579
+  ],
+  "conditions": [
+   "domain_nowww === \"harry-potter.net.pl\""
+  ],
+  "samples": [
+   [
+    "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8_t2.jpg",
+    "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8.jpg"
+   ],
+   [
+    "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia_t1.jpg",
+    "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8_t2.jpg",
+     "width": 333,
+     "height": 500
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8.jpg",
+     "width": 449,
+     "height": 675
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia_t1.jpg",
+     "width": 100,
+     "height": 67
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia.jpg",
+     "width": 649,
+     "height": 432
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "i.daily.jp",
+  "steps": [
+   [
+    "(\\/Images\\/+)(?:b_)?([0-9]+\\.[a-z]+)(?:[?#].*)?$",
+    "",
+    "$1f_$2"
+   ]
+  ],
+  "sourceLines": [
+   127966
+  ],
+  "conditions": [
+   "domain === \"i.daily.jp\""
+  ],
+  "samples": [
+   [
+    "https://i.daily.jp/horse/2016/12/14/Images/09750568.jpg",
+    "https://i.daily.jp/horse/2016/12/14/Images/f_09750568.jpg"
+   ],
+   [
+    "https://i.daily.jp/gossip/2024/11/09/Images/b_18323608.jpg",
+    "https://i.daily.jp/gossip/2024/11/09/Images/f_18323608.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.daily.jp/horse/2016/12/14/Images/09750568.jpg",
+     "width": 447,
+     "height": 450
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.daily.jp/horse/2016/12/14/Images/f_09750568.jpg",
+     "width": 954,
+     "height": 960
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.daily.jp/gossip/2024/11/09/Images/b_18323608.jpg",
+     "width": 89,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.daily.jp/gossip/2024/11/09/Images/f_18323608.jpg",
+     "width": 427,
+     "height": 960
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "i.fod.fujitv.co.jp",
+  "steps": [
+   [
+    "\\/imf\\/+synth\\/+[^/]+\\/+img\\/",
+    "",
+    "/img/"
+   ]
+  ],
+  "sourceLines": [
+   136160
+  ],
+  "conditions": [
+   "domain === \"i.fod.fujitv.co.jp\""
+  ],
+  "samples": [
+   [
+    "https://i.fod.fujitv.co.jp/imf/synth/w=300,h=300,a=0,u=0,f=webp:auto/img/person/W14-1542.jpg",
+    "https://i.fod.fujitv.co.jp/img/person/W14-1542.jpg"
+   ],
+   [
+    "https://i.fod.fujitv.co.jp/imf/synth/h=490,a=0,u=1,f=webp:auto/img/program/20de/episode/20de110006_a648c8277a86ce88ff686f36d25f94442avod.jpg",
+    "https://i.fod.fujitv.co.jp/img/program/20de/episode/20de110006_a648c8277a86ce88ff686f36d25f94442avod.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.fod.fujitv.co.jp/imf/synth/w=300,h=300,a=0,u=0,f=webp:auto/img/person/W14-1542.jpg",
+     "width": 300,
+     "height": 300
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.fod.fujitv.co.jp/img/person/W14-1542.jpg",
+     "width": 600,
+     "height": 600
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.fod.fujitv.co.jp/imf/synth/h=490,a=0,u=1,f=webp:auto/img/program/20de/episode/20de110006_a648c8277a86ce88ff686f36d25f94442avod.jpg",
+     "width": 871,
+     "height": 490
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.fod.fujitv.co.jp/img/program/20de/episode/20de110006_a648c8277a86ce88ff686f36d25f94442avod.jpg",
+     "width": 1920,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "i.gzn.jp",
+  "steps": [
+   [
+    "_[a-z](\\.[^/.]*)$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   59550
+  ],
+  "conditions": [
+   "domain === \"i.gzn.jp\" || // https://galeri4.uludagsozluk.com/120/_168878_m.jpg // https://galeri4.uludagsozluk.com/120/_168878.jpg -- 2164x2900 (domain_nosub === \"uludagsozluk.com\" && domain.match(/^galeri[0-9]*\\./))"
+  ],
+  "samples": [
+   [
+    "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf_m.jpg",
+    "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf.jpg"
+   ],
+   [
+    "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00_m.jpg",
+    "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf_m.jpg",
+     "width": 560,
+     "height": 315
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.gzn.jp/img/2016/05/05/costume-players-fashion-machiasobi16/P368001cf.jpg",
+     "width": 1200,
+     "height": 675
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00_m.jpg",
+     "width": 400,
+     "height": 225
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.gzn.jp/img/2018/04/25/amazon-route-53-hacked/00.jpg",
+     "width": 1280,
+     "height": 720
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "i.kfs.io",
+  "steps": [
+   [
+    "\\/(?:fit|cropresize)\\/+[0-9]+x[0-9]+(\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "/original$1"
+   ]
+  ],
+  "sourceLines": [
+   68570
+  ],
+  "conditions": [
+   "domain === \"i.kfs.io\""
+  ],
+  "samples": [
+   [
+    "https://i.kfs.io/album/global/9442692,0v1/fit/500x500.jpg",
+    "https://i.kfs.io/album/global/9442692,0v1/original.jpg"
+   ],
+   [
+    "https://i.kfs.io/playlist/global/28537322v1/cropresize/200x200.jpg",
+    "https://i.kfs.io/playlist/global/28537322v1/original.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.kfs.io/album/global/9442692,0v1/fit/500x500.jpg",
+     "width": 500,
+     "height": 500
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.kfs.io/album/global/9442692,0v1/original.jpg",
+     "width": 1400,
+     "height": 1400
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.kfs.io/playlist/global/28537322v1/cropresize/200x200.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.kfs.io/playlist/global/28537322v1/original.jpg",
+     "width": 500,
+     "height": 500
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "i.mdel.net",
+  "steps": [
+   [
+    "(\\/i\\/db\\/[0-9]+\\/[0-9]+\\/[0-9]+\\/[0-9]+)-[0-9]+[a-z]n?(\\.[^/.]*)$",
+    "",
+    "$1-orig$2"
+   ]
+  ],
+  "sourceLines": [
+   78861
+  ],
+  "conditions": [
+   "domain === \"i.mdel.net\""
+  ],
+  "samples": [
+   [
+    "https://i.mdel.net/i/db/2017/1/635631/635631-500w.jpg",
+    "https://i.mdel.net/i/db/2017/1/635631/635631-orig.jpg"
+   ],
+   [
+    "https://i.mdel.net/i/db/2016/10/599643/599643-80tn.jpg",
+    "https://i.mdel.net/i/db/2016/10/599643/599643-orig.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.mdel.net/i/db/2017/1/635631/635631-500w.jpg",
+     "width": 500,
+     "height": 612
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.mdel.net/i/db/2017/1/635631/635631-orig.jpg",
+     "width": 883,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://i.mdel.net/i/db/2016/10/599643/599643-80tn.jpg",
+     "width": 160,
+     "height": 160
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://i.mdel.net/i/db/2016/10/599643/599643-orig.jpg",
+     "width": 900,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "icdn.cda.pl",
+  "steps": [
+   [
+    "(\\/vid\\/+[a-z]+\\/+[0-9]+\\/+)[0-9]+x[0-9]+\\/+([0-9a-f]{10,})\\.(?:webp|jpg)(?:[?#].*)?$",
+    "",
+    "$1$2.jpg"
+   ]
+  ],
+  "sourceLines": [
+   90208
+  ],
+  "conditions": [
+   "domain === \"icdn.cda.pl\""
+  ],
+  "samples": [
+   [
+    "https://icdn.cda.pl/vid/premium/26834983/180x252/0fed3abeb2db8c587136c972dbe4c377.webp",
+    "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg"
+   ],
+   [
+    "https://icdn.cda.pl/vid/premium/26834983/299x446/0fed3abeb2db8c587136c972dbe4c377.jpg",
+    "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://icdn.cda.pl/vid/premium/26834983/180x252/0fed3abeb2db8c587136c972dbe4c377.webp",
+     "width": 180,
+     "height": 252
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg",
+     "width": 585,
+     "height": 818
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://icdn.cda.pl/vid/premium/26834983/299x446/0fed3abeb2db8c587136c972dbe4c377.jpg",
+     "width": 299,
+     "height": 418
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg",
+     "width": 585,
+     "height": 818
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "ilmessaggero.it",
+  "steps": [
+   [
+    "(\\/(?:photogallery_img|photos)\\/+)MED\\/+",
+    "",
+    "$1HIGH/"
+   ]
+  ],
+  "sourceLines": [
+   105589
+  ],
+  "conditions": [
+   "domain_nowww === \"ilmessaggero.it\""
+  ],
+  "samples": [
+   [
+    "https://www.ilmessaggero.it/photogallery_img/MED/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
+    "https://www.ilmessaggero.it/photogallery_img/HIGH/13/54/101354_20150410_95078_w_baker_k_minogue.jpg"
+   ],
+   [
+    "https://www.ilmessaggero.it/photos/MED/22/99/32299_LGG_20100115_8241_ba1.jpg",
+    "https://www.ilmessaggero.it/photos/HIGH/22/99/32299_LGG_20100115_8241_ba1.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.ilmessaggero.it/photogallery_img/MED/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
+     "width": 480,
+     "height": 639
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.ilmessaggero.it/photogallery_img/HIGH/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
+     "width": 660,
+     "height": 879
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.ilmessaggero.it/photos/MED/22/99/32299_LGG_20100115_8241_ba1.jpg",
+     "width": 620,
+     "height": 337
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.ilmessaggero.it/photos/HIGH/22/99/32299_LGG_20100115_8241_ba1.jpg",
+     "width": 960,
+     "height": 4166
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "im.tiscali.cz",
+  "steps": [
+   [
+    "(\\/[0-9]{4}\\/+[0-9]{2}\\/+[0-9]{2}\\/+[^/?#]+)\\.[0-9]+(?:[?#].*)?$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   133214
+  ],
+  "conditions": [
+   "domain === \"im.tiscali.cz\""
+  ],
+  "samples": [
+   [
+    "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp.432",
+    "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp"
+   ],
+   [
+    "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp.720",
+    "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp.432",
+     "width": 432,
+     "height": 432
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp",
+     "width": 999,
+     "height": 999
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp.720",
+     "width": 720,
+     "height": 405
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp",
+     "width": 1400,
+     "height": 788
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "images.allocine.fr",
+  "steps": [
+   [
+    "\\/[rc]_[0-9]+_[0-9]+\\/+pictures\\/+",
+    "",
+    "/pictures/"
+   ]
+  ],
+  "sourceLines": [
+   72565
+  ],
+  "conditions": [
+   "domain === \"images.allocine.fr\""
+  ],
+  "samples": [
+   [
+    "http://images.allocine.fr/c_160_213/pictures/18/06/08/14/35/0842353.jpg",
+    "http://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg"
+   ],
+   [
+    "https://images.allocine.fr/r_660_0/pictures/18/06/08/14/35/0842353.jpg",
+    "https://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://images.allocine.fr/c_160_213/pictures/18/06/08/14/35/0842353.jpg",
+     "width": 160,
+     "height": 213
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg",
+     "width": 1175,
+     "height": 1600
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.allocine.fr/r_660_0/pictures/18/06/08/14/35/0842353.jpg",
+     "width": 660,
+     "height": 899
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg",
+     "width": 1175,
+     "height": 1600
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "images.techhive.com",
+  "steps": [
+   [
+    "-[a-z]+(?:\\.[^/.]*)?(\\.[^/.]*)$",
+    "",
+    "-orig$1"
+   ]
+  ],
+  "sourceLines": [
+   60029
+  ],
+  "conditions": [
+   "domain === \"images.techhive.com\" || domain === \"images.idgesg.net\""
+  ],
+  "samples": [
+   [
+    "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-large.jpg",
+    "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-orig.jpg"
+   ],
+   [
+    "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-carousel.idge.jpg",
+    "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-orig.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-large.jpg",
+     "width": 580,
+     "height": 326
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-orig.jpg",
+     "width": 1920,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-carousel.idge.jpg",
+     "width": 300,
+     "height": 225
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.techhive.com/images/article/2016/10/20161010204135_1-100687365-orig.jpg",
+     "width": 1920,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.championat.com",
+  "steps": [
+   [
+    "\\/[sc]\\/+[0-9]+x[0-9]+\\/+",
+    "",
+    "/"
+   ]
+  ],
+  "sourceLines": [
+   126802
+  ],
+  "conditions": [
+   "domain === \"img.championat.com\""
+  ],
+  "samples": [
+   [
+    "https://img.championat.com/s/735x490/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
+    "https://img.championat.com/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg"
+   ],
+   [
+    "https://img.championat.com/c/1200x900/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg",
+    "https://img.championat.com/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.championat.com/s/735x490/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
+     "width": 653,
+     "height": 490
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.championat.com/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
+     "width": 660,
+     "height": 495
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.championat.com/c/1200x900/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg",
+     "width": 1200,
+     "height": 900
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.championat.com/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg",
+     "width": 1350,
+     "height": 900
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.drillspin.com",
+  "steps": [
+   [
+    "(:\\/\\/[^/]*\\/[a-z]+\\/)[0-9]+\\/",
+    "",
+    "$1orig/"
+   ]
+  ],
+  "sourceLines": [
+   61848
+  ],
+  "conditions": [
+   "domain === \"img.drillspin.com\""
+  ],
+  "samples": [
+   [
+    "http://img.drillspin.com/oi/200/06/DSAX259106.jpg",
+    "http://img.drillspin.com/oi/orig/06/DSAX259106.jpg"
+   ],
+   [
+    "http://img.drillspin.com/ar/144/27/DSAX317727.jpg",
+    "http://img.drillspin.com/ar/orig/27/DSAX317727.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://img.drillspin.com/oi/200/06/DSAX259106.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://img.drillspin.com/oi/orig/06/DSAX259106.jpg",
+     "width": 270,
+     "height": 360
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://img.drillspin.com/ar/144/27/DSAX317727.jpg",
+     "width": 144,
+     "height": 144
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://img.drillspin.com/ar/orig/27/DSAX317727.jpg",
+     "width": 200,
+     "height": 200
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.gazeta.ru",
+  "steps": [
+   [
+    "(\\/files[0-9]*\\/+[0-9]+\\/+[0-9]+\\/+[^/]+)-pic[0-9]*(?:_[0-9a-z_]+)?-[0-9]+x[0-9]+-[0-9]+\\.",
+    "",
+    "$1."
+   ]
+  ],
+  "sourceLines": [
+   120451
+  ],
+  "conditions": [
+   "domain === \"img.gazeta.ru\""
+  ],
+  "samples": [
+   [
+    "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710-pic4_zoom-1500x1500-39398.jpg",
+    "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710.jpg"
+   ],
+   [
+    "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639-pic905-895x505-37993.jpg",
+    "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710-pic4_zoom-1500x1500-39398.jpg",
+     "width": 1500,
+     "height": 1000
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710.jpg",
+     "width": 2100,
+     "height": 1400
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639-pic905-895x505-37993.jpg",
+     "width": 895,
+     "height": 505
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639.jpg",
+     "width": 1500,
+     "height": 844
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.karaoketexty.sk",
+  "steps": [
+   [
+    "(\\/img\\/+[^/]+\\/+[0-9]+\\/+(?:[0-9]+\\/+)?)thumb\\/+thumb-",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   99944
+  ],
+  "conditions": [
+   "domain === \"img.karaoketexty.sk\""
+  ],
+  "samples": [
+   [
+    "https://img.karaoketexty.sk/img/artists/13343/thumb/thumb-selena-gomez-567033.jpg",
+    "https://img.karaoketexty.sk/img/artists/13343/selena-gomez-567033.jpg"
+   ],
+   [
+    "https://img.karaoketexty.sk/img//covers/756/75608/thumb/thumb-covers-53638.jpg",
+    "https://img.karaoketexty.sk/img//covers/756/75608/covers-53638.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.karaoketexty.sk/img/artists/13343/thumb/thumb-selena-gomez-567033.jpg",
+     "width": 133,
+     "height": 100
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.karaoketexty.sk/img/artists/13343/selena-gomez-567033.jpg",
+     "width": 500,
+     "height": 375
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.karaoketexty.sk/img//covers/756/75608/thumb/thumb-covers-53638.jpg",
+     "width": 90,
+     "height": 80
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.karaoketexty.sk/img//covers/756/75608/covers-53638.jpg",
+     "width": 440,
+     "height": 387
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.neirong.plus",
+  "steps": [
+   [
+    "(:\\/\\/[^/]+\\/+)[0-9]+x[0-9]+\\/+o\\/+",
+    "",
+    "$1o/"
+   ]
+  ],
+  "sourceLines": [
+   118283
+  ],
+  "conditions": [
+   "domain === \"img.neirong.plus\""
+  ],
+  "samples": [
+   [
+    "https://img.neirong.plus/960x540/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
+    "https://img.neirong.plus/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg"
+   ],
+   [
+    "https://img.neirong.plus/960x540/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg",
+    "https://img.neirong.plus/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.neirong.plus/960x540/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
+     "width": 960,
+     "height": 540
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.neirong.plus/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
+     "width": 2130,
+     "height": 1198
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.neirong.plus/960x540/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg",
+     "width": 960,
+     "height": 540
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.neirong.plus/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg",
+     "width": 2160,
+     "height": 1215
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.onestore.co.kr",
+  "steps": [
+   [
+    "\\/[0-9]+_[0-9]+_(?:F[0-9]+_)?[0-9]+\\/",
+    "",
+    "/0_0_100/"
+   ]
+  ],
+  "sourceLines": [
+   56943
+  ],
+  "conditions": [
+   "domain === \"img.onestore.co.kr\""
+  ],
+  "samples": [
+   [
+    "http://img.onestore.co.kr/thumbnails/img_sac/0_423_F20_95/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/preview/0000677987_DP000103.jpg",
+    "http://img.onestore.co.kr/thumbnails/img_sac/0_0_100/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/preview/0000677987_DP000103.jpg"
+   ],
+   [
+    "http://img.onestore.co.kr/thumbnails/img_sac/182_182_F10_95/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/original/0000677987_DP000101.png",
+    "http://img.onestore.co.kr/thumbnails/img_sac/0_0_100/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/original/0000677987_DP000101.png"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://img.onestore.co.kr/thumbnails/img_sac/0_423_F20_95/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/preview/0000677987_DP000103.jpg",
+     "width": 237,
+     "height": 423
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://img.onestore.co.kr/thumbnails/img_sac/0_0_100/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/preview/0000677987_DP000103.jpg",
+     "width": 1080,
+     "height": 1920
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://img.onestore.co.kr/thumbnails/img_sac/182_182_F10_95/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/original/0000677987_DP000101.png",
+     "width": 182,
+     "height": 182
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://img.onestore.co.kr/thumbnails/img_sac/0_0_100/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/original/0000677987_DP000101.png",
+     "width": 212,
+     "height": 212
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "img.rgstatic.com",
+  "steps": [
+   [
+    "(\\/content\\/+[^/]+\\/+[-0-9a-f]{10,}\\/+[^/?#.]+-)[0-9]+\\.",
+    "",
+    "$1original."
+   ]
+  ],
+  "sourceLines": [
+   126765
+  ],
+  "conditions": [
+   "domain === \"img.rgstatic.com\""
+  ],
+  "samples": [
+   [
+    "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-1920.jpg",
+    "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-original.jpg"
+   ],
+   [
+    "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-780.jpg",
+    "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-original.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-1920.jpg",
+     "width": 1920,
+     "height": 1080
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-original.jpg",
+     "width": 2000,
+     "height": 1125
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-780.jpg",
+     "width": 780,
+     "height": 1170
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-original.jpg",
+     "width": 1000,
+     "height": 1500
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "jpopsuki.eu",
+  "steps": [
+   [
+    "(\\/static\\/+images\\/+[a-z]+\\/+[0-9]+)\\.th(\\.[^/.]+)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   104687
+  ],
+  "conditions": [
+   "domain_nowww === \"jpopsuki.eu\""
+  ],
+  "samples": [
+   [
+    "https://jpopsuki.eu/static/images/torrents/220699.th.jpg",
+    "https://jpopsuki.eu/static/images/torrents/220699.jpg"
+   ],
+   [
+    "https://jpopsuki.eu/static/images/artists/1358.th.jpg",
+    "https://jpopsuki.eu/static/images/artists/1358.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://jpopsuki.eu/static/images/torrents/220699.th.jpg",
+     "width": 220,
+     "height": 220
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://jpopsuki.eu/static/images/torrents/220699.jpg",
+     "width": 1400,
+     "height": 1400
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://jpopsuki.eu/static/images/artists/1358.th.jpg",
+     "width": 220,
+     "height": 330
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://jpopsuki.eu/static/images/artists/1358.jpg",
+     "width": 1000,
+     "height": 1500
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "lff.lv",
+  "steps": [
+   [
+    "(\\/files\\/+images(?:_comet\\/+[0-9a-f]+\\/+[0-9a-f]+)?\\/+)_resized\\/+([^/.?#]+)_[0-9]+_[0-9]+(?:_cut)?\\.",
+    "",
+    "$1$2."
+   ]
+  ],
+  "sourceLines": [
+   133857
+  ],
+  "conditions": [
+   "domain_nowww === \"lff.lv\""
+  ],
+  "samples": [
+   [
+    "https://lff.lv/files/images_comet/82/2/_resized/8224d8613094e05f08f332dbe8a8a7f64e5a62f2_140_0.jpg",
+    "https://lff.lv/files/images_comet/82/2/8224d8613094e05f08f332dbe8a8a7f64e5a62f2.jpg"
+   ],
+   [
+    "https://lff.lv/files/images/_resized/0000033226_800_640_cut.jpg",
+    "https://lff.lv/files/images/0000033226.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://lff.lv/files/images_comet/82/2/_resized/8224d8613094e05f08f332dbe8a8a7f64e5a62f2_140_0.jpg",
+     "width": 140,
+     "height": 210
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://lff.lv/files/images_comet/82/2/8224d8613094e05f08f332dbe8a8a7f64e5a62f2.jpg",
+     "width": 341,
+     "height": 512
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://lff.lv/files/images/_resized/0000033226_800_640_cut.jpg",
+     "width": 800,
+     "height": 640
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://lff.lv/files/images/0000033226.jpg",
+     "width": 1125,
+     "height": 547
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "livesport.ru",
+  "steps": [
+   [
+    "\\/picture--[0-9]+(\\.[^/.]*)(?:[?#].*)$",
+    "",
+    "/picture$1"
+   ]
+  ],
+  "sourceLines": [
+   84923
+  ],
+  "conditions": [
+   "domain_nowww === \"livesport.ru\" || // https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture--510.jpg?1565438230 // https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture.jpg domain === \"cdn.livesport.ru\""
+  ],
+  "samples": [
+   [
+    "https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture--510.jpg?1565438230",
+    "https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture.jpg"
+   ],
+   [
+    "https://www.livesport.ru/l/tips/hockey/2019/03/09/capitals_devils/picture--240.jpg?1551958561",
+    "https://www.livesport.ru/l/tips/hockey/2019/03/09/capitals_devils/picture.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture--510.jpg?1565438230",
+     "width": 510,
+     "height": 287
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture.jpg",
+     "width": 730,
+     "height": 411
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.livesport.ru/l/tips/hockey/2019/03/09/capitals_devils/picture--240.jpg?1551958561",
+     "width": 240,
+     "height": 135
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.livesport.ru/l/tips/hockey/2019/03/09/capitals_devils/picture.jpg",
+     "width": 730,
+     "height": 411
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "lovethispic.com",
+  "steps": [
+   [
+    "\\/uploaded_images\\/+thumbs\\/+",
+    "",
+    "/uploaded_images/"
+   ]
+  ],
+  "sourceLines": [
+   84106
+  ],
+  "conditions": [
+   "domain_nosub === \"lovethispic.com\""
+  ],
+  "samples": [
+   [
+    "https://cache.lovethispic.com/uploaded_images/thumbs/286682-Lily-Collins.jpg",
+    "https://cache.lovethispic.com/uploaded_images/286682-Lily-Collins.jpg"
+   ],
+   [
+    "https://www.lovethispic.com/uploaded_images/thumbs/139183-The-Beautiful-Angelina-Jolie.jpg",
+    "https://www.lovethispic.com/uploaded_images/139183-The-Beautiful-Angelina-Jolie.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cache.lovethispic.com/uploaded_images/thumbs/286682-Lily-Collins.jpg",
+     "width": 195,
+     "height": 163
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cache.lovethispic.com/uploaded_images/286682-Lily-Collins.jpg",
+     "width": 480,
+     "height": 563
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.lovethispic.com/uploaded_images/thumbs/139183-The-Beautiful-Angelina-Jolie.jpg",
+     "width": 195,
+     "height": 163
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.lovethispic.com/uploaded_images/139183-The-Beautiful-Angelina-Jolie.jpg",
+     "width": 640,
+     "height": 639
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "m.blog.hu",
+  "steps": [
+   [
+    "(\\/image\\/+[^/]*\\/+[^/]*\\/+)(?:smnxs-([^/]*)|([0-9]+)sm)(\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "$1$2$3$4"
+   ]
+  ],
+  "sourceLines": [
+   88688
+  ],
+  "conditions": [
+   "domain === \"m.blog.hu\""
+  ],
+  "samples": [
+   [
+    "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/smnxs-_forum_ns4w_org_016.jpg",
+    "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/_forum_ns4w_org_016.jpg"
+   ],
+   [
+    "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703sm.jpg",
+    "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/smnxs-_forum_ns4w_org_016.jpg",
+     "width": 145,
+     "height": 180
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/_forum_ns4w_org_016.jpg",
+     "width": 816,
+     "height": 1011
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703sm.jpg",
+     "width": 120,
+     "height": 159
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703.jpg",
+     "width": 1502,
+     "height": 2000
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "media.bizj.us",
+  "steps": [
+   [
+    "(\\/view\\/img\\/[0-9]+\\/[^/*]*)(?:\\*|%2A)[^/.]*(\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   79752
+  ],
+  "conditions": [
+   "domain === \"media.bizj.us\""
+  ],
+  "samples": [
+   [
+    "http://media.bizj.us/view/img/10161410/megan-fox-20162*300xx2000-2000-0-125.jpg",
+    "http://media.bizj.us/view/img/10161410/megan-fox-20162.jpg"
+   ],
+   [
+    "https://media.bizj.us/view/img/3768711/thomas-dave-wendys%2A100xx1600-1600-0-67.jpg",
+    "https://media.bizj.us/view/img/3768711/thomas-dave-wendys.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://media.bizj.us/view/img/10161410/megan-fox-20162*300xx2000-2000-0-125.jpg",
+     "width": 300,
+     "height": 300
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://media.bizj.us/view/img/10161410/megan-fox-20162.jpg",
+     "width": 1024,
+     "height": 1536
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media.bizj.us/view/img/3768711/thomas-dave-wendys%2A100xx1600-1600-0-67.jpg",
+     "width": 100,
+     "height": 100
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media.bizj.us/view/img/3768711/thomas-dave-wendys.jpg",
+     "width": 1024,
+     "height": 1479
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "media.senscritique.com",
+  "steps": [
+   [
+    "(\\/media\\/+[0-9]{8,}\\/+)[0-9]+(?:[_x][0-9]+)?\\/+([^/]*\\.[^/.]*)(?:[?#].*)?$",
+    "",
+    "$10/$2"
+   ]
+  ],
+  "sourceLines": [
+   44683
+  ],
+  "conditions": [
+   "domain === \"media.senscritique.com\""
+  ],
+  "samples": [
+   [
+    "https://media.senscritique.com/media/000017848056/130/Ant_Man_et_la_Guepe.jpg",
+    "https://media.senscritique.com/media/000017848056/0/Ant_Man_et_la_Guepe.jpg"
+   ],
+   [
+    "https://media.senscritique.com/media/000004655645/150x230/Sanja_Mikitisin.jpg",
+    "https://media.senscritique.com/media/000004655645/0/Sanja_Mikitisin.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media.senscritique.com/media/000017848056/130/Ant_Man_et_la_Guepe.jpg",
+     "width": 130,
+     "height": 177
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media.senscritique.com/media/000017848056/0/Ant_Man_et_la_Guepe.jpg",
+     "width": 1503,
+     "height": 2048
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media.senscritique.com/media/000004655645/150x230/Sanja_Mikitisin.jpg",
+     "width": 150,
+     "height": 230
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media.senscritique.com/media/000004655645/0/Sanja_Mikitisin.jpg",
+     "width": 183,
+     "height": 276
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "mim.p7s1.io",
+  "steps": [
+   [
+    "(\\/pis\\/+[^/]+\\/+[^/]+\\/+)profile[^/?#]+(?:[?#].*)?$",
+    "",
+    "$1profile:original"
+   ]
+  ],
+  "sourceLines": [
+   128296
+  ],
+  "conditions": [
+   "domain === \"mim.p7s1.io\""
+  ],
+  "samples": [
+   [
+    "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:ezone-teaser940x528",
+    "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:original"
+   ],
+   [
+    "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original?w=1200&rect=643%2C0%2C3859%2C2894",
+    "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:ezone-teaser940x528",
+     "width": 940,
+     "height": 529
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:original",
+     "width": 1920,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original?w=1200&rect=643%2C0%2C3859%2C2894",
+     "width": 1200,
+     "height": 900
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original",
+     "width": 5000,
+     "height": 2812
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "nusabali.com",
+  "steps": [
+   [
+    "(\\/article_images\\/[0-9]+\\/[^/]*)-(?:thumb|800)(-[0-9]+-[0-9]+-[0-9]+-[0-9]+_[0-9]+\\.[^/.]*)$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   61930
+  ],
+  "conditions": [
+   "domain_nowww === \"nusabali.com\""
+  ],
+  "samples": [
+   [
+    "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-thumb-2018-05-14-153840_0.jpg",
+    "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-2018-05-14-153840_0.jpg"
+   ],
+   [
+    "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-800-2018-05-14-153840_0.jpg",
+    "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-2018-05-14-153840_0.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-thumb-2018-05-14-153840_0.jpg",
+     "width": 560,
+     "height": 400
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-2018-05-14-153840_0.jpg",
+     "width": 850,
+     "height": 489
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-800-2018-05-14-153840_0.jpg",
+     "width": 800,
+     "height": 460
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-2018-05-14-153840_0.jpg",
+     "width": 850,
+     "height": 489
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "photocloud.sbs.co.kr",
+  "steps": [
+   [
+    "(:\\/\\/[^/]+\\/+)([^/]+\\/+)thumb\\/+([0-9a-f]{10,})-(?:[0-9]+|c[0-9]+x[0-9]+)\\.",
+    "",
+    "$1origin/edit/$2$3-p."
+   ]
+  ],
+  "sourceLines": [
+   32328
+  ],
+  "conditions": [
+   "domain === \"photocloud.sbs.co.kr\""
+  ],
+  "samples": [
+   [
+    "https://photocloud.sbs.co.kr/S01_P462511102/thumb/65279fd45d38a2208180fe79-640.jpg",
+    "https://photocloud.sbs.co.kr/origin/edit/S01_P462511102/65279fd45d38a2208180fe79-p.jpg"
+   ],
+   [
+    "https://photocloud.sbs.co.kr/S01_P462511102/thumb/64f95cccc483fa1f61ab61c1-c600x600.jpg",
+    "https://photocloud.sbs.co.kr/origin/edit/S01_P462511102/64f95cccc483fa1f61ab61c1-p.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://photocloud.sbs.co.kr/S01_P462511102/thumb/65279fd45d38a2208180fe79-640.jpg",
+     "width": 640,
+     "height": 427
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://photocloud.sbs.co.kr/origin/edit/S01_P462511102/65279fd45d38a2208180fe79-p.jpg",
+     "width": 2700,
+     "height": 1800
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://photocloud.sbs.co.kr/S01_P462511102/thumb/64f95cccc483fa1f61ab61c1-c600x600.jpg",
+     "width": 600,
+     "height": 600
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://photocloud.sbs.co.kr/origin/edit/S01_P462511102/64f95cccc483fa1f61ab61c1-p.jpg",
+     "width": 2700,
+     "height": 1800
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "pricespy-75b8.kxcdn.com",
+  "steps": [
+   [
+    "(\\/product\\/+[^/]+\\/+)(?:140|280)\\/+",
+    "",
+    "$1800/"
+   ]
+  ],
+  "sourceLines": [
+   119098
+  ],
+  "conditions": [
+   "domain === \"pricespy-75b8.kxcdn.com\""
+  ],
+  "samples": [
+   [
+    "https://pricespy-75b8.kxcdn.com/product/standard/140/5727009.jpg",
+    "https://pricespy-75b8.kxcdn.com/product/standard/800/5727009.jpg"
+   ],
+   [
+    "https://pricespy-75b8.kxcdn.com/product/front/280/4277132.jpg",
+    "https://pricespy-75b8.kxcdn.com/product/front/800/4277132.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://pricespy-75b8.kxcdn.com/product/standard/140/5727009.jpg",
+     "width": 140,
+     "height": 140
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://pricespy-75b8.kxcdn.com/product/standard/800/5727009.jpg",
+     "width": 600,
+     "height": 600
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://pricespy-75b8.kxcdn.com/product/front/280/4277132.jpg",
+     "width": 280,
+     "height": 280
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://pricespy-75b8.kxcdn.com/product/front/800/4277132.jpg",
+     "width": 500,
+     "height": 369
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "r.mtdata.ru",
+  "steps": [
+   [
+    ":\\/\\/[^/]*\\/[a-z][-0-9]+x[-0-9]+\\/",
+    "",
+    "://mtdata.ru/"
+   ]
+  ],
+  "sourceLines": [
+   72662
+  ],
+  "conditions": [
+   "domain === \"r.mtdata.ru\""
+  ],
+  "samples": [
+   [
+    "https://r.mtdata.ru/c50x50/u2/photoE179/20222887187-0/original.jpg#20222887187",
+    "https://mtdata.ru/u2/photoE179/20222887187-0/original.jpg#20222887187"
+   ],
+   [
+    "https://r.mtdata.ru/r480x-/u23/photo7A49/20855335731-0/original.jpeg#20855335731",
+    "https://mtdata.ru/u23/photo7A49/20855335731-0/original.jpeg#20855335731"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://r.mtdata.ru/c50x50/u2/photoE179/20222887187-0/original.jpg#20222887187",
+     "width": 50,
+     "height": 50
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://mtdata.ru/u2/photoE179/20222887187-0/original.jpg#20222887187",
+     "width": 465,
+     "height": 708
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://r.mtdata.ru/r480x-/u23/photo7A49/20855335731-0/original.jpeg#20855335731",
+     "width": 480,
+     "height": 336
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://mtdata.ru/u23/photo7A49/20855335731-0/original.jpeg#20855335731",
+     "width": 600,
+     "height": 420
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "s-cdn.sportbox.ru",
+  "steps": [
+   [
+    "\\/images\\/+styles\\/+[^/]+\\/+",
+    "",
+    "/images/styles/upload/"
+   ]
+  ],
+  "sourceLines": [
+   96789
+  ],
+  "conditions": [
+   "domain === \"s-cdn.sportbox.ru\""
+  ],
+  "samples": [
+   [
+    "https://s-cdn.sportbox.ru/images/styles/500x280n/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+    "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg"
+   ],
+   [
+    "https://s-cdn.sportbox.ru/images/styles/960_auto/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+    "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://s-cdn.sportbox.ru/images/styles/500x280n/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+     "width": 500,
+     "height": 280
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+     "width": 1200,
+     "height": 600
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://s-cdn.sportbox.ru/images/styles/960_auto/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+     "width": 960,
+     "height": 480
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
+     "width": 1200,
+     "height": 600
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "s3c.es",
+  "steps": [
+   [
+    "(\\/imag\\/+_v[0-9]+\\/+[0-9]+x[0-9]+\\/+(?:[0-9a-f]\\/+){3})[0-9]+x_",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   99469
+  ],
+  "conditions": [
+   "domain_nosub === \"s3c.es\""
+  ],
+  "samples": [
+   [
+    "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/880x_VictoriaJustice.jpg",
+    "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/VictoriaJustice.jpg"
+   ],
+   [
+    "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/770x_Pocco7.jpg",
+    "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/Pocco7.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/880x_VictoriaJustice.jpg",
+     "width": 880,
+     "height": 1351
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/VictoriaJustice.jpg",
+     "width": 2560,
+     "height": 3931
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/770x_Pocco7.jpg",
+     "width": 770,
+     "height": 433
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/Pocco7.jpg",
+     "width": 4493,
+     "height": 2527
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "soemo.co.uk",
+  "steps": [
+   [
+    "(:\\/\\/[^/]+\\/+images\\/+[^/]+)x(\\.[^/.]+)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   104168
+  ],
+  "conditions": [
+   "domain_nowww === \"soemo.co.uk\""
+  ],
+  "samples": [
+   [
+    "https://www.soemo.co.uk/images/emo_guy26x.jpg",
+    "https://www.soemo.co.uk/images/emo_guy26.jpg"
+   ],
+   [
+    "https://www.soemo.co.uk/images/bless_the_fallx.jpg",
+    "https://www.soemo.co.uk/images/bless_the_fall.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.soemo.co.uk/images/emo_guy26x.jpg",
+     "width": 120,
+     "height": 161
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.soemo.co.uk/images/emo_guy26.jpg",
+     "width": 420,
+     "height": 557
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.soemo.co.uk/images/bless_the_fallx.jpg",
+     "width": 256,
+     "height": 161
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.soemo.co.uk/images/bless_the_fall.jpg",
+     "width": 382,
+     "height": 240
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "thoimoi.vn",
+  "steps": [
+   [
+    "(\\/stores\\/+news_dataimages\\/+[^/]*\\/+[0-9]{6}\\/+[0-9]+\\/+[0-9]+\\/+)[a-z_]+\\/+",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   92164
+  ],
+  "conditions": [
+   "domain_nowww === \"thoimoi.vn\" || // http://www.vir.com.vn/stores/news_dataimages/hung/022018/22/09/in_article/croped/fred-gives-shakhtar-edge-over-roma.jpg // http://www.vir.com.vn/stores/news_dataimages/hung/022018/22/09/fred-gives-shakhtar-edge-over-roma.jpg domain_nowww === \"vir.com.vn\" || // htt"
+  ],
+  "samples": [
+   [
+    "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/in_article/5109_1.jpg",
+    "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/5109_1.jpg"
+   ],
+   [
+    "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/thumbnail/1603_selenagomezwedayapril252019billboard1548_thumb.jpg",
+    "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/1603_selenagomezwedayapril252019billboard1548_thumb.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/in_article/5109_1.jpg",
+     "width": 510,
+     "height": 356
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://thoimoi.vn/stores/news_dataimages/thuhuong/072019/29/22/5109_1.jpg",
+     "width": 660,
+     "height": 460
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/thumbnail/1603_selenagomezwedayapril252019billboard1548_thumb.jpg",
+     "width": 250,
+     "height": 157
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/1603_selenagomezwedayapril252019billboard1548_thumb.jpg",
+     "width": 860,
+     "height": 537
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "ton.eu",
+  "steps": [
+   [
+    "\\/data\\/+images-(?:sm|md|lg)(-[^/]+)?\\/+",
+    "",
+    "/data/images-xl$1/"
+   ]
+  ],
+  "sourceLines": [
+   133913
+  ],
+  "conditions": [
+   "domain_nowww === \"ton.eu\""
+  ],
+  "samples": [
+   [
+    "https://www.ton.eu/data/images-md/4059-p.o.v.plus.png",
+    "https://www.ton.eu/data/images-xl/4059-p.o.v.plus.png"
+   ],
+   [
+    "https://www.ton.eu/data/images-sm-5-3/3417-pov-plus-canteen-4-2-1.png",
+    "https://www.ton.eu/data/images-xl-5-3/3417-pov-plus-canteen-4-2-1.png"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.ton.eu/data/images-md/4059-p.o.v.plus.png",
+     "width": 700,
+     "height": 525
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.ton.eu/data/images-xl/4059-p.o.v.plus.png",
+     "width": 1420,
+     "height": 1065
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://www.ton.eu/data/images-sm-5-3/3417-pov-plus-canteen-4-2-1.png",
+     "width": 460,
+     "height": 276
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://www.ton.eu/data/images-xl-5-3/3417-pov-plus-canteen-4-2-1.png",
+     "width": 1420,
+     "height": 852
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "tr-osdcp.qunarzz.com",
+  "steps": [
+   [
+    "(\\/img\\/+[0-9a-f]+\\.[^/._]*)(?:_r)?_[0-9]+x[0-9]+x[0-9]+_[0-9a-f]+\\.[^/.]*(?:[?#].*)?$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   87399
+  ],
+  "conditions": [
+   "domain === \"tr-osdcp.qunarzz.com\""
+  ],
+  "samples": [
+   [
+    "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg_480x320x95_6291d9bf.jpg",
+    "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg"
+   ],
+   [
+    "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg_r_640x426x70_b1440af3.jpg",
+    "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg_480x320x95_6291d9bf.jpg",
+     "width": 481,
+     "height": 320
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg",
+     "width": 2047,
+     "height": 1363
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg_r_640x426x70_b1440af3.jpg",
+     "width": 640,
+     "height": 426
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg",
+     "width": 2047,
+     "height": 1363
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "vip-public.people.com.cn",
+  "steps": [
+   [
+    "(\\/photo\\/+[0-9]{4}\\/+.*\\/[0-9a-f]{10,}[0-9a-zA-Z]+)_[sm]\\.",
+    "",
+    "$1_l."
+   ]
+  ],
+  "sourceLines": [
+   67008
+  ],
+  "conditions": [
+   "domain === \"vip-public.people.com.cn\""
+  ],
+  "samples": [
+   [
+    "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_s.jpg",
+    "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg"
+   ],
+   [
+    "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_m.jpg",
+    "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_s.jpg",
+     "width": 400,
+     "height": 267
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg",
+     "width": 1024,
+     "height": 683
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_m.jpg",
+     "width": 800,
+     "height": 534
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg",
+     "width": 1024,
+     "height": 683
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "wallls.com",
+  "steps": [
+   [
+    "\\/uploads\\/[^/]*\\/([0-9]*\\/[0-9]*\\/)([0-9]*\\.[^/.]*)$",
+    "",
+    "/uploads/original/$1wallls.com_$2"
+   ]
+  ],
+  "sourceLines": [
+   59061
+  ],
+  "conditions": [
+   "domain_nosub === \"wallls.com\" && domain.match(/w[0-9]*\\.wallls.com/)"
+  ],
+  "samples": [
+   [
+    "http://w4.wallls.com/uploads/high-thumbnail/201702/01/121462.jpg",
+    "http://w4.wallls.com/uploads/original/201702/01/wallls.com_121462.jpg"
+   ],
+   [
+    "http://w4.wallls.com/uploads/thumbnail/201711/21/157267.jpg",
+    "http://w4.wallls.com/uploads/original/201711/21/wallls.com_157267.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://w4.wallls.com/uploads/high-thumbnail/201702/01/121462.jpg",
+     "width": 700,
+     "height": 392
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://w4.wallls.com/uploads/original/201702/01/wallls.com_121462.jpg",
+     "width": 8000,
+     "height": 4500
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://w4.wallls.com/uploads/thumbnail/201711/21/157267.jpg",
+     "width": 290,
+     "height": 182
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://w4.wallls.com/uploads/original/201711/21/wallls.com_157267.jpg",
+     "width": 1920,
+     "height": 1080
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "xportsnews.com",
+  "steps": [
+   [
+    "(\\/contents\\/+images\\/+upload\\/+.*\\/)thm_",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   81949
+  ],
+  "conditions": [
+   "domain_nowww === \"xportsnews.com\" || // http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg // http://image.xportsnews.com/contents/images/upload/article/2019/0325/1553467878556277.jpg domain === \"image.xportsnews.com\""
+  ],
+  "samples": [
+   [
+    "http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg",
+    "http://image.xportsnews.com/contents/images/upload/article/2019/0325/1553467878556277.jpg"
+   ],
+   [
+    "http://www.xportsnews.com/contents/images/upload/article/2018/0410/thm_1523320335801841.jpg",
+    "http://www.xportsnews.com/contents/images/upload/article/2018/0410/1523320335801841.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg",
+     "width": 160,
+     "height": 240
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://image.xportsnews.com/contents/images/upload/article/2019/0325/1553467878556277.jpg",
+     "width": 550,
+     "height": 825
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://www.xportsnews.com/contents/images/upload/article/2018/0410/thm_1523320335801841.jpg",
+     "width": 160,
+     "height": 106
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://www.xportsnews.com/contents/images/upload/article/2018/0410/1523320335801841.jpg",
+     "width": 550,
+     "height": 367
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
+ },
+ {
+  "domain": "youla.io",
+  "steps": [
+   [
+    "(\\/files\\/+images\\/+)[0-9]+_[0-9]+(?:_[^/]+)?\\/+((?:[0-9a-f]{2}\\/+){2}[0-9a-f]{10,})",
+    "",
+    "$1orig/$2"
+   ]
+  ],
+  "sourceLines": [
+   125048
+  ],
+  "conditions": [
+   "domain_nosub === \"youla.io\""
+  ],
+  "samples": [
+   [
+    "https://cache3.youla.io/files/images/780_780/58/58/5858042628c4aa0b56053e46.jpg",
+    "https://cache3.youla.io/files/images/orig/58/58/5858042628c4aa0b56053e46.jpg"
+   ],
+   [
+    "https://cdn0.youla.io/files/images/720_720_out/61/7e/617e7900195b997ec6474b50-1.jpg",
+    "https://cdn0.youla.io/files/images/orig/61/7e/617e7900195b997ec6474b50-1.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cache3.youla.io/files/images/780_780/58/58/5858042628c4aa0b56053e46.jpg",
+     "width": 780,
+     "height": 780
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cache3.youla.io/files/images/orig/58/58/5858042628c4aa0b56053e46.jpg",
+     "width": 1125,
+     "height": 2000
+    },
+    "improved": true,
+    "proxied": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://cdn0.youla.io/files/images/720_720_out/61/7e/617e7900195b997ec6474b50-1.jpg",
+     "width": 720,
+     "height": 720
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://cdn0.youla.io/files/images/orig/61/7e/617e7900195b997ec6474b50-1.jpg",
+     "width": 2000,
+     "height": 2000
+    },
+    "improved": true,
+    "proxied": false
+   }
+  ],
+  "qualityNote": "2026-12-02 扩站；2 组可测，2 组面积变大。"
  }
 ]

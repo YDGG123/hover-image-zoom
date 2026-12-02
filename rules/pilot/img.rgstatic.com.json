@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.rgstatic.com",
+  "label": "img.rgstatic.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L126765",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-1920.jpg",
+      "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-original.jpg",
+      "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-780.jpg",
+      "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-original.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；1920×1080 → 2000×1125；780×1170 → 1000×1500。只迁移 src/userscript.ts 第 126765 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-rgstatic-com-126765",
+      "name": "img.rgstatic.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/content\\/+[^/]+\\/+[-0-9a-f]{10,}\\/+[^/?#.]+-)[0-9]+\\.",
+          "",
+          "$1original."
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

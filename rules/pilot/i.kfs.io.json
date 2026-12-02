@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "i.kfs.io",
+  "label": "i.kfs.io（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L68570",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://i.kfs.io/album/global/9442692,0v1/fit/500x500.jpg",
+      "https://i.kfs.io/album/global/9442692,0v1/original.jpg",
+      "https://i.kfs.io/playlist/global/28537322v1/cropresize/200x200.jpg",
+      "https://i.kfs.io/playlist/global/28537322v1/original.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；500×500 → 1400×1400；200×200 → 500×500。只迁移 src/userscript.ts 第 68570 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-i-kfs-io-68570",
+      "name": "i.kfs.io 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/(?:fit|cropresize)\\/+[0-9]+x[0-9]+(\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "/original$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

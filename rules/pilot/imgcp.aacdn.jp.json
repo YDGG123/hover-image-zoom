@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "imgcp.aacdn.jp",
+  "label": "imgcp.aacdn.jp（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L63012",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://imgcp.aacdn.jp/img-a/488/auto/global-aaj-front/article/2017/10/59d2800498c16_59d27ee42664e_1369399827.JPG",
+      "https://imgcp.aacdn.jp/img-a/auto/auto/global-aaj-front/article/2017/10/59d2800498c16_59d27ee42664e_1369399827.JPG",
+      "https://imgcp.aacdn.jp/img-a/488/auto/global-aaj-front/article/2017/04/58dfa1fb6bf8b_58df9dd195c06_277476442.JPG",
+      "https://imgcp.aacdn.jp/img-a/auto/auto/global-aaj-front/article/2017/04/58dfa1fb6bf8b_58df9dd195c06_277476442.JPG"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组可测，2 组面积变大；488×312 → 1006×644；488×313 → 1720×1102。只迁移 src/userscript.ts 第 63012 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-imgcp-aacdn-jp-63012",
+      "name": "imgcp.aacdn.jp 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\/img-a\\/[0-9a-z]+\\/[0-9a-z]+\\/",
+          "",
+          "/img-a/auto/auto/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -24,16 +24,16 @@
 | 至少 1 个有效源注释样本 | 2,829 |
 | 无有效源注释样本 | 355 |
 | 初始同域至少 3 个有效样本候选 | 186 |
-| 验证记录（含 2026-12-02 恢复与扩站） | 191 |
-| 线上 `pass` | 54 |
+| 验证记录（含 2026-12-02 两轮扩站） | 250 |
+| 线上 `pass` 记录 | 113 |
 | 线上 `fail` | 2 |
-| 线上 `insufficient` | 131 |
+| 线上 `insufficient` | 124 |
 | 主动拒绝质量不合格 | 3 |
 | 敏感站点排除 | 1（`homepornbay.com`；其余 9 个误伤已恢复） |
 
-总目录 `3,184` 条的分布：`sample-pass-only` 2,448、`no-sample` 342、`excluded-sensitive` 210、`live-insufficient` 130、`live-pass` 52、`live-fail` 2。`sample-pass-only` 只证明规则能复现源注释，不代表当前线上可用，因此不进入公共包。
+总目录 `3,184` 条的分布：`sample-pass-only` 2,388、`no-sample` 342、`excluded-sensitive` 210、`live-insufficient` 124、`live-pass` 118、`live-fail` 2。`sample-pass-only` 只证明规则能复现源注释，不代表当前线上可用，因此不进入公共包。
 
-## 线上通过（54 个域，已写入 `rules/pilot`）
+## 线上通过（120 个域，已写入 `rules/pilot`）
 
 | 域名 | 实测/变大 | 证据 |
 |---|---:|---|
@@ -99,6 +99,10 @@
 
 三个主动拒绝项：`beicon.ru` 单张 1040×587 → 632×470（49%），`imgcp.aacdn.jp` 单张 1720×1102 → 860×551（25%），`yelpcdn.com` 单张 1000×1000 → 1000×750（75%）。它们虽然有 2 张变大，但不满足“不能明显把原图改小”的质量门槛。
 
+## 第二批扩站（66 个域，2026-12-02）
+
+本轮从 471 个“真实域名 + 同域至少 2 组样本”候选中实测 67 个通过，剔除 1 个成人站图片宿主后写入 66 个域；全部为 2 组或 3 组可测、至少 2 组面积变大。逐域证据见 `RESULTS.md`。
+
 ## 误伤恢复与未恢复项
 
 2026-12-02 恢复了 9 个被宽泛敏感词过滤器误伤的域，其中 6 个完成 3 组实测并进入 pilot：`assets.goodhousekeeping.co.uk`、`fdn.gsmarena.com`、`g.denik.cz`、`images.kolonmall.com`、`popsugar-assets.com`、`onsugar.com`。剩余 3 个不再标记为敏感，但因站点 502 / 403 或域名已改作他用，未完成 3 组实测，未进 pilot：`okeinfo.net`、`static.flaixfm.cat`、`wallpapersmug.com`。
@@ -107,16 +111,16 @@
 
 - **2,448 个 sample-pass-only**：规则能复现源注释，但没有做当前线上验证；不能因为“源码里有注释”就当成已验证。
 - **342 个 no-sample**：源注释没有可配对的 before/after URL，未做规则级验证。
-- **131 个 live-insufficient**：候选样本在当前网络下可测不足 3 对；不是规则结论，不能推断站点永久不可用。
+- **124 个 live-insufficient**：候选样本在当前网络下可测不足 3 对；不是规则结论，不能推断站点永久不可用。
 - **2 个 live-fail**：`etsystatic.com` 的规则移除参数后尺寸不变；`lockerdome.com` 只有 1/3 张变大。
 - **210 个敏感分支**：总目录中已脱敏；`homepornbay.com` 保持排除，9 个误伤已恢复复核。
 
 ## 文件
 
 - `catalog.json`：3,184 条静态提取目录，含来源行、域名、steps、有效样本数和状态。
-- `verification.json`：191 个候选的逐对样本、HTTP 状态、前后尺寸和最终状态。
-- `RESULTS.md`：54 个通过域的可读表。
-- `../pilot/<domain>.json`：54 个 `verified: pass` 的 v2 规则。
+- `verification.json`：250 个候选的逐对样本、HTTP 状态、前后尺寸和最终状态。
+- `RESULTS.md`：120 个通过域的可读表。
+- `../pilot/<domain>.json`：120 个 MaxURL `verified: pass` 的 v2 规则（含 6 个恢复域）。
 
 ## 限制
 

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "dilangwyn.com",
+  "label": "dilangwyn.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L116954",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "http://dilangwyn.com/images/04-DilanThmb.jpg",
+      "http://dilangwyn.com/images/04-Dilan.jpg",
+      "http://dilangwyn.com/images/02-DilanThmb.jpg",
+      "http://dilangwyn.com/images/02-Dilan.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；500×500 → 1800×1200；500×500 → 900×1200。只迁移 src/userscript.ts 第 116954 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-dilangwyn-com-116954",
+      "name": "dilangwyn.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/images\\/+[0-9]+-[^/.]+)Thmb(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

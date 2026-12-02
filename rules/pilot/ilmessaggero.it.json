@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "ilmessaggero.it",
+  "label": "ilmessaggero.it（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L105589",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.ilmessaggero.it/photogallery_img/MED/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
+      "https://www.ilmessaggero.it/photogallery_img/HIGH/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
+      "https://www.ilmessaggero.it/photos/MED/22/99/32299_LGG_20100115_8241_ba1.jpg",
+      "https://www.ilmessaggero.it/photos/HIGH/22/99/32299_LGG_20100115_8241_ba1.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；480×639 → 660×879；620×337 → 960×4166。只迁移 src/userscript.ts 第 105589 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-ilmessaggero-it-105589",
+      "name": "ilmessaggero.it 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/(?:photogallery_img|photos)\\/+)MED\\/+",
+          "",
+          "$1HIGH/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

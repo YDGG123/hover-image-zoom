@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.neirong.plus",
+  "label": "img.neirong.plus（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L118283",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.neirong.plus/960x540/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
+      "https://img.neirong.plus/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
+      "https://img.neirong.plus/960x540/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg",
+      "https://img.neirong.plus/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；960×540 → 2130×1198；960×540 → 2160×1215。只迁移 src/userscript.ts 第 118283 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-neirong-plus-118283",
+      "name": "img.neirong.plus 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(:\\/\\/[^/]+\\/+)[0-9]+x[0-9]+\\/+o\\/+",
+          "",
+          "$1o/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

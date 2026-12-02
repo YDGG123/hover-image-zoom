@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "media.senscritique.com",
+  "label": "media.senscritique.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L44683",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://media.senscritique.com/media/000017848056/130/Ant_Man_et_la_Guepe.jpg",
+      "https://media.senscritique.com/media/000017848056/0/Ant_Man_et_la_Guepe.jpg",
+      "https://media.senscritique.com/media/000004655645/150x230/Sanja_Mikitisin.jpg",
+      "https://media.senscritique.com/media/000004655645/0/Sanja_Mikitisin.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；130×177 → 1503×2048；150×230 → 183×276。只迁移 src/userscript.ts 第 44683 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-media-senscritique-com-44683",
+      "name": "media.senscritique.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/media\\/+[0-9]{8,}\\/+)[0-9]+(?:[_x][0-9]+)?\\/+([^/]*\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$10/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

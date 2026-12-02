@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "im.tiscali.cz",
+  "label": "im.tiscali.cz（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L133214",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp.432",
+      "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp",
+      "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp.720",
+      "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；432×432 → 999×999；720×405 → 1400×788。只迁移 src/userscript.ts 第 133214 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-im-tiscali-cz-133214",
+      "name": "im.tiscali.cz 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/[0-9]{4}\\/+[0-9]{2}\\/+[0-9]{2}\\/+[^/?#]+)\\.[0-9]+(?:[?#].*)?$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

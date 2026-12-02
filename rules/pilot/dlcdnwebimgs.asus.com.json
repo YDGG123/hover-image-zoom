@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "dlcdnwebimgs.asus.com",
+  "label": "dlcdnwebimgs.asus.com（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L120963",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/w80/fwebp",
+      "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/",
+      "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/w717/h525/w292",
+      "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；80×80 → 2400×2400；292×292 → 2000×2000。只迁移 src/userscript.ts 第 120963 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-dlcdnwebimgs-asus-com-120963",
+      "name": "dlcdnwebimgs.asus.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/gain\\/+[-0-9a-fA-F]{20,})\\/.*",
+          "",
+          "$1/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

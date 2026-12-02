@@ -2,9 +2,9 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前规则库已验证 119 站；本文件关注国际/跨区站点，已登记 111 个：
+当前规则库已验证 207 站；本文件关注国际/跨区站点，已登记 175 个：
 
-- 已验证：111 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅、The Movie Database）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
+- 已验证：175 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅、The Movie Database）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
 - 候选规则：GitHub blob/source 两条已收口为 `fail`（source 无放大收益、blob 503 阻断）；站点层面无待验证候选。
 - 暂缓：3 站（京东、搜狐、ArtStation）。
 
@@ -12,12 +12,16 @@
 
 新增 19 个国际域：误伤恢复 6 个（Good Housekeeping、GSMArena、Deník、Kolon Mall、PopSugar、OnSugar），扩站 13 个（ABC News、BYU Broadcasting、80 Level、Asia Tatler、Zaiko CDN、Animate Times CDN、VEVO Image Cache、Notícias ao Minuto、Steam Static、Marvel Terrigen、Nonograms、Rock Antenne Hamburg、Star Walk）。
 
+## 2026-12-02 第二批扩站（66 个域）
+
+新增 66 个 MaxURL 域，其中 64 个为国际/跨区站点；另有 2 个国内 CDN/媒体域（`vip-public.people.com.cn`、`tr-osdcp.qunarzz.com`）。累计 207 个已验证站点、175 个国际/跨区站点。
+
 ## 发布边界
 
 - 候选规则只放 `rules/candidates/`，保持 `verified: untested`。
 - 不因为“规则结构合法”或“来源是 MIT”就把候选搬进 `rules/pilot/`。
 - 公共包只接受 `verified: pass`；国际站候选不参与当前公共包。
-- 当前 111 个国际/跨区已验证站点足够支撑第一版 v2 试点；国内站另计，剩余候选不阻塞发布。
+- 当前 175 个国际/跨区已验证站点足够支撑第一版 v2 试点；国内站另计，剩余候选不阻塞发布。
 
 ## 什么才算验证通过
 

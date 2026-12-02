@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "expo.advance.net",
+  "label": "expo.advance.net（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L86567",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://expo.advance.net/img/10fd4522c8/width960/9e6_ansah3.jpeg",
+      "https://expo.advance.net/img/10fd4522c8/orig/9e6_ansah3.jpeg",
+      "https://expo.advance.net/img/b4ec5c8a56/width960/877_03strippermarch12.jpeg",
+      "https://expo.advance.net/img/b4ec5c8a56/orig/877_03strippermarch12.jpeg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组可测，2 组面积变大；960×624 → 3260×2119；960×672 → 1024×717。只迁移 src/userscript.ts 第 86567 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-expo-advance-net-86567",
+      "name": "expo.advance.net 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/img\\/[0-9a-f]+\\/+)(?:(?:height|width)[0-9]+\\/+)?([a-z0-9]{3}_[^/.]+\\.[^/.]*)(?:[?#].*)?$",
+          "",
+          "$1orig/$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

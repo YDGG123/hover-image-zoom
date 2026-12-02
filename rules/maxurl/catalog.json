@@ -653,7 +653,7 @@
   ],
   "condition": "domain === \"photocloud.sbs.co.kr\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://photocloud.sbs.co.kr/S01_P462511102/thumb/65279fd45d38a2208180fe79-640.jpg",
@@ -664,7 +664,8 @@
     "https://photocloud.sbs.co.kr/origin/edit/S01_P462511102/64f95cccc483fa1f61ab61c1-p.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0027",
@@ -3074,7 +3075,7 @@
   ],
   "condition": "domain === \"media.senscritique.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://media.senscritique.com/media/000017848056/130/Ant_Man_et_la_Guepe.jpg",
@@ -3085,7 +3086,8 @@
     "https://media.senscritique.com/media/000004655645/0/Sanja_Mikitisin.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0122",
@@ -5030,7 +5032,7 @@
   ],
   "condition": "domain === \"gaia.adage.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://gaia.adage.com/images/bin/image/x-large/GettyImages90319988832.jpg?1515686676",
@@ -5041,7 +5043,8 @@
     "http://gaia.adage.com/images/bin/image/Bud-Light-Super-Bowl-2018---Bud-Knight.jpg?1517433099"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0198",
@@ -7671,7 +7674,7 @@
   ],
   "condition": "domain_nosub === \"4sqi.net\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://igx.4sqi.net/img/general/200x200/14154508__KFDGWAVvjjTcK6pEKNuQER_10kmzcBR7eU3BWbYGG4.jpg",
@@ -7682,7 +7685,8 @@
     "https://fastly.4sqi.net/img/general/original/12267819_ZAYNBPR7UX7mVSGBdJfRKEIjAbB3Rwq5WrvTENLVPhA.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0303",
@@ -8899,7 +8903,7 @@
   ],
   "condition": "domain_nowww === \"hdqwalls.com\"",
   "validSamples": 3,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "http://www.hdqwalls.com/wallpapers/bthumb/victoria-justice-4-do.jpg",
@@ -8914,7 +8918,8 @@
     "http://hdqwalls.com/wallpapers/emma-watson-16-pic.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：3 组可测，3 组面积变大。"
  },
  {
   "id": "maxurl-0352",
@@ -10123,7 +10128,7 @@
   ],
   "condition": "domain === \"img.onestore.co.kr\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://img.onestore.co.kr/thumbnails/img_sac/0_423_F20_95/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/preview/0000677987_DP000103.jpg",
@@ -10134,7 +10139,8 @@
     "http://img.onestore.co.kr/thumbnails/img_sac/0_0_100/data6/android/201411/19/IF1423406830820110607140552/0000677987/img/original/0000677987_DP000101.png"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0400",
@@ -10582,7 +10588,7 @@
   ],
   "condition": "domain_nosub === \"cdn107.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://album2.cdn107.com/70/4d/704d6c866c741cced6136951968c51a1_sm.jpg",
@@ -10593,7 +10599,8 @@
     "http://artist1.cdn107.com/16a/16a9b15e1220b200bb67f5fb4a46004c.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0417",
@@ -10610,7 +10617,7 @@
   ],
   "condition": "domain === \"hairstyles.thehairstyler.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://hairstyles.thehairstyler.com/hairstyle_views/front_view_images/12346/icon/short-straight-hairstyle.jpg",
@@ -10621,7 +10628,8 @@
     "https://hairstyles.thehairstyler.com/hairstyles/images/20324/original/short-straight-hairstyle-with-bangs.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0418",
@@ -11129,7 +11137,7 @@
   ],
   "condition": "domain_nosub === \"wallls.com\" && domain.match(/w[0-9]*\\.wallls.com/)",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://w4.wallls.com/uploads/high-thumbnail/201702/01/121462.jpg",
@@ -11142,7 +11150,8 @@
   ],
   "hostRegexes": [
    "w[0-9]*\\.wallls.com"
-  ]
+  ],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0439",
@@ -11510,7 +11519,7 @@
   ],
   "condition": "domain === \"i.gzn.jp\" || // https://galeri4.uludagsozluk.com/120/_168878_m.jpg // https://galeri4.uludagsozluk.com/120/_168878.jpg -- 2164x2900 (domain_nosub === \"uludagsozluk.com\" && domain.match(/^galeri[0-9]*\\./))",
   "validSamples": 3,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://galeri4.uludagsozluk.com/120/_168878_m.jpg",
@@ -11527,7 +11536,8 @@
   ],
   "hostRegexes": [
    "^galeri[0-9]*\\."
-  ]
+  ],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0454",
@@ -11749,7 +11759,7 @@
   ],
   "condition": "domain === \"www.atpress.ne.jp\"",
   "validSamples": 4,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.atpress.ne.jp/releases/112459/js_img_112459_3.jpg",
@@ -11764,7 +11774,8 @@
     "https://www.atpress.ne.jp/releases/264569/img_264569_2.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：3 组可测，3 组面积变大。"
  },
  {
   "id": "maxurl-0463",
@@ -12157,7 +12168,7 @@
   ],
   "condition": "domain === \"images.techhive.com\" || domain === \"images.idgesg.net\"",
   "validSamples": 3,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://images.techhive.com/images/article/2016/10/20161010210440_1-100687367-large.jpg",
@@ -12172,7 +12183,8 @@
     "https://images.idgesg.net/images/article/2018/02/ryzen_3_2200g_3-100748962-orig.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0479",
@@ -13077,7 +13089,7 @@
   ],
   "condition": "domain === \"img.drillspin.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://img.drillspin.com/oi/200/06/DSAX259106.jpg",
@@ -13088,7 +13100,8 @@
     "http://img.drillspin.com/ar/orig/27/DSAX317727.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0514",
@@ -13373,7 +13386,7 @@
   ],
   "condition": "domain_nowww === \"nusabali.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-thumb-2018-05-14-153840_0.jpg",
@@ -13384,7 +13397,8 @@
     "https://www.nusabali.com/article_images/30694/berryhardianto-juara-australia-terbuka-2018-2018-05-14-153840_0.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0525",
@@ -13401,7 +13415,7 @@
   ],
   "condition": "domain === \"cdn.thinglink.me\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cdn.thinglink.me/api/image/777977483742937091/1024/10/scaletowidth",
@@ -13412,7 +13426,8 @@
     "https://cdn.thinglink.me/api/image/7DceLftyMsyaZX9oqTXFcE7JbZyn6cssUmHn51dNeQmevWkfEcAcPYixtKrfTusWGcpZMjktM4d2KAD1wDjMx"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0526",
@@ -14078,7 +14093,7 @@
   ],
   "condition": "domain === \"imgcp.aacdn.jp\"",
   "validSamples": 3,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://imgcp.aacdn.jp/img-a/488/auto/global-aaj-front/article/2017/10/59d2800498c16_59d27ee42664e_1369399827.JPG",
@@ -14093,7 +14108,8 @@
     "https://imgcp.aacdn.jp/img-a/auto/auto/global-aaj-front/article/2017/02/589a9891100fd_589a94dd4439c_950604468.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：3 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0553",
@@ -14783,7 +14799,7 @@
   ],
   "condition": "domain_nosub === \"trrsf.com\" && domain.match(/p[0-9]*\\.trrsf\\.com/)",
   "validSamples": 3,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "https://p2.trrsf.com/image/fget/cf/940/0/images.terra.com/2014/09/17/7-rihanna.jpg",
@@ -14800,7 +14816,8 @@
   ],
   "hostRegexes": [
    "p[0-9]*\\.trrsf\\.com"
-  ]
+  ],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0581",
@@ -17158,7 +17175,7 @@
   ],
   "condition": "domain === \"galeria.cdn.velvet.hu\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181090_3894b2054ee7c5970b88db90513f9490_bpc.jpg",
@@ -17169,7 +17186,8 @@
     "https://galeria.cdn.velvet.hu/trend/2011/06/17/divathetek_bemutatok_a_vilagban_2011_junius/2181088_1a2eaa7e8131c033f736627e248f26e8.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0675",
@@ -17229,7 +17247,7 @@
   ],
   "condition": "domain === \"vip-public.people.com.cn\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_s.jpg",
@@ -17240,7 +17258,8 @@
     "https://vip-public.people.com.cn/photo/2022/9/2/4d1f8011a76b4224935b9f23c93bea89vS20_l.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0678",
@@ -18548,7 +18567,7 @@
   ],
   "condition": "domain === \"i.kfs.io\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://i.kfs.io/album/global/9442692,0v1/fit/500x500.jpg",
@@ -18559,7 +18578,8 @@
     "https://i.kfs.io/playlist/global/28537322v1/original.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0730",
@@ -21342,7 +21362,7 @@
   ],
   "condition": "domain === \"images.allocine.fr\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://images.allocine.fr/c_160_213/pictures/18/06/08/14/35/0842353.jpg",
@@ -21353,7 +21373,8 @@
     "https://images.allocine.fr/pictures/18/06/08/14/35/0842353.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0840",
@@ -21558,7 +21579,7 @@
   ],
   "condition": "domain === \"r.mtdata.ru\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://r.mtdata.ru/c50x50/u2/photoE179/20222887187-0/original.jpg#20222887187",
@@ -21569,7 +21590,8 @@
     "https://mtdata.ru/u23/photo7A49/20855335731-0/original.jpeg#20855335731"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0848",
@@ -22758,7 +22780,7 @@
   ],
   "condition": "domain_nowww === \"harry-potter.net.pl\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia-8_t2.jpg",
@@ -22769,7 +22791,8 @@
     "http://www.harry-potter.net.pl/images/photoalbum/album_63/emma-watson-vogue-australia.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-0894",
@@ -27547,7 +27570,7 @@
   ],
   "condition": "domain_nosub === \"gazeta.ua\" && domain.match(/^static[0-9]*\\./)",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://static2.gazeta.ua/img2/cache/preview/858/858985_a_290_232.jpg?v=0",
@@ -27560,7 +27583,8 @@
   ],
   "hostRegexes": [
    "^static[0-9]*\\."
-  ]
+  ],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1084",
@@ -30438,7 +30462,7 @@
   ],
   "condition": "domain === \"i.mdel.net\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://i.mdel.net/i/db/2017/1/635631/635631-500w.jpg",
@@ -30449,7 +30473,8 @@
     "https://i.mdel.net/i/db/2016/10/599643/599643-orig.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1199",
@@ -31778,7 +31803,7 @@
   ],
   "condition": "domain_nowww === \"fimgs.net\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://fimgs.net/mdimg/secundar/t.34184.jpg",
@@ -31789,7 +31814,8 @@
     "https://fimgs.net/images/perfume/o.31629.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1251",
@@ -31866,7 +31892,7 @@
   ],
   "condition": "domain === \"media.bizj.us\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://media.bizj.us/view/img/10161410/megan-fox-20162*300xx2000-2000-0-125.jpg",
@@ -31877,7 +31903,8 @@
     "https://media.bizj.us/view/img/3768711/thomas-dave-wendys.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1254",
@@ -34039,7 +34066,7 @@
   ],
   "condition": "domain_nowww === \"xportsnews.com\" || // http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg // http://image.xportsnews.com/contents/images/upload/article/2019/0325/1553467878556277.jpg domain === \"image.xportsnews.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://image.xportsnews.com/contents/images/upload/article/2019/0325/thm_1553467878556277.jpg",
@@ -34050,7 +34077,8 @@
     "http://www.xportsnews.com/contents/images/upload/article/2018/0410/1523320335801841.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1340",
@@ -36255,7 +36283,7 @@
   ],
   "condition": "domain_nosub === \"lovethispic.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cache.lovethispic.com/uploaded_images/thumbs/286682-Lily-Collins.jpg",
@@ -36266,7 +36294,8 @@
     "https://www.lovethispic.com/uploaded_images/139183-The-Beautiful-Angelina-Jolie.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1430",
@@ -37639,7 +37668,7 @@
   ],
   "condition": "domain_nowww === \"livesport.ru\" || // https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture--510.jpg?1565438230 // https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture.jpg domain === \"cdn.livesport.ru\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cdn.livesport.ru/l/football/2019/08/10/5_tour_rpl/picture--510.jpg?1565438230",
@@ -37650,7 +37679,8 @@
     "https://www.livesport.ru/l/tips/hockey/2019/03/09/capitals_devils/picture.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1486",
@@ -39848,7 +39878,7 @@
   ],
   "condition": "domain_nowww === \"createphotocalendars.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.createphotocalendars.com/studio/generatedjpgs/donnald73/thumbs/1611324236.jpg",
@@ -39859,7 +39889,8 @@
     "https://www.createphotocalendars.com/Studio/GeneratedJpgs/donnald73//1611324236.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1575",
@@ -40248,7 +40279,7 @@
   ],
   "condition": "domain === \"expo.advance.net\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://expo.advance.net/img/10fd4522c8/width960/9e6_ansah3.jpeg",
@@ -40259,7 +40290,8 @@
     "https://expo.advance.net/img/b4ec5c8a56/orig/877_03strippermarch12.jpeg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1591",
@@ -41146,7 +41178,7 @@
   ],
   "condition": "domain === \"tr-osdcp.qunarzz.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg_480x320x95_6291d9bf.jpg",
@@ -41157,7 +41189,8 @@
     "https://tr-osdcp.qunarzz.com/tr-osd-tr-space/img/52f18a97a55338e80b2e78874890cd23.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1628",
@@ -42449,7 +42482,7 @@
   ],
   "condition": "domain_nowww === \"gonet.cz\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://gonet.cz/~tri65dnigalerie/porad/250/e/e2f1e023b9b9838d1c602a7894e0e2ac.jpg",
@@ -42460,7 +42493,8 @@
     "http://gonet.cz/~tri65dnigalerie/osoba/full/d/d0c9bfc0283dd0a1d810d09d7ebd719c.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1680",
@@ -43271,7 +43305,7 @@
   ],
   "condition": "domain === \"m.blog.hu\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/smnxs-_forum_ns4w_org_016.jpg",
@@ -43282,7 +43316,8 @@
     "https://m.blog.hu/ko/kotta/image/katy%20perry/thirteen/906419703.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1713",
@@ -44432,7 +44467,7 @@
   ],
   "condition": "domain_nowww === \"expofashionmagazine.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.expofashionmagazine.com/uploads/fotos_noticias/w500px_5110-1394556993.jpg",
@@ -44443,7 +44478,8 @@
     "https://www.expofashionmagazine.com/uploads/fotos_noticias/2016/09/13968-114605.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1760",
@@ -44754,7 +44790,7 @@
   ],
   "condition": "domain_nosub === \"animeanime.jp\"",
   "validSamples": 6,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "https://animeanime.jp/imgs/slider/260061.png",
@@ -44769,7 +44805,8 @@
     "https://animeanime.jp/imgs/p/sQnw7oxGTTu4umdJ9vPIDqGgI6ytrq_oqaqr/113500.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1773",
@@ -45662,7 +45699,7 @@
   ],
   "condition": "domain === \"icdn.cda.pl\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://icdn.cda.pl/vid/premium/26834983/180x252/0fed3abeb2db8c587136c972dbe4c377.webp",
@@ -45673,7 +45710,8 @@
     "https://icdn.cda.pl/vid/premium/26834983/0fed3abeb2db8c587136c972dbe4c377.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1809",
@@ -49010,7 +49048,7 @@
   ],
   "condition": "domain_nowww === \"thoimoi.vn\" || // http://www.vir.com.vn/stores/news_dataimages/hung/022018/22/09/in_article/croped/fred-gives-shakhtar-edge-over-roma.jpg // http://www.vir.com.vn/stores/news_dataimages/hung/022018/22/09/fred-gives-shakhtar-edge-over-roma.jpg domain_nowww === \"vir.com.vn\" || // htt",
   "validSamples": 3,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://petrotimes.vn/stores/news_dataimages/vuongthanhtam/032016/07/11/thumbnail/ai-la-nu-nghe-si-quyen-luc-nhat-the-gioi.jpg",
@@ -49025,7 +49063,8 @@
     "https://thoimoi.vn/stores/news_dataimages/thuhuong/042019/26/09/1603_selenagomezwedayapril252019billboard1548_thumb.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-1947",
@@ -52547,7 +52586,7 @@
   ],
   "condition": "domain_nosub === \"vnecdn.net\" && domain.match(/^(?:(?:vcdn|i)-[^.]*|(?:.*\\.)?img)\\./)",
   "validSamples": 4,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "https://vcdn-ione.vnecdn.net/2018/02/04/topoppp-1681-1517742371_500x300.jpg",
@@ -52564,7 +52603,8 @@
   ],
   "hostRegexes": [
    "^(?:(?:vcdn|i)-[^.]*|(?:.*\\.)?img)\\."
-  ]
+  ],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2093",
@@ -53487,7 +53527,7 @@
   ],
   "condition": "domain === \"cdn-yotpo-images-production.yotpo.com\"",
   "validSamples": 3,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "https://cdn-yotpo-images-production.yotpo.com/Product/94816388/77914457/facebook.png?1564765419",
@@ -53502,7 +53542,8 @@
     "http://cdn-yotpo-images-production.yotpo.com/Account/278495/87773147/original.jpg?1563232768"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2132",
@@ -54003,7 +54044,7 @@
   ],
   "condition": "domain === \"s-cdn.sportbox.ru\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://s-cdn.sportbox.ru/images/styles/500x280n/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg",
@@ -54014,7 +54055,8 @@
     "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/87/56/f3be108cd045dbec14554b3b3eaf56a863f913b4c9b33192010649.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2153",
@@ -57306,7 +57348,7 @@
   ],
   "condition": "domain_nosub === \"s3c.es\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://s04.s3c.es/imag/_v0/2560x3931/6/6/0/880x_VictoriaJustice.jpg",
@@ -57317,7 +57359,8 @@
     "https://s03.s3c.es/imag/_v0/4493x2527/8/a/e/Pocco7.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2290",
@@ -57700,7 +57743,7 @@
   ],
   "condition": "domain === \"img.karaoketexty.sk\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.karaoketexty.sk/img/artists/13343/thumb/thumb-selena-gomez-567033.jpg",
@@ -57711,7 +57754,8 @@
     "https://img.karaoketexty.sk/img//covers/756/75608/covers-53638.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2306",
@@ -60133,7 +60177,7 @@
   ],
   "condition": "domain_nowww === \"soemo.co.uk\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.soemo.co.uk/images/emo_guy26x.jpg",
@@ -60144,7 +60188,8 @@
     "https://www.soemo.co.uk/images/bless_the_fall.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2408",
@@ -60740,7 +60785,7 @@
   ],
   "condition": "domain_nowww === \"celebshq.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://celebshq.com/pics/jessica-biel/celebshq_dot_com_-_jessica-biel-Y201804202223009453_smallthumb_.jpg",
@@ -60751,7 +60796,8 @@
     "https://celebshq.com/pics/bella-thorne/celebshq_dot_com_-_bella-thorne-G201804202222002832.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2432",
@@ -60768,7 +60814,7 @@
   ],
   "condition": "domain_nowww === \"jpopsuki.eu\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://jpopsuki.eu/static/images/torrents/220699.th.jpg",
@@ -60779,7 +60825,8 @@
     "https://jpopsuki.eu/static/images/artists/1358.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2433",
@@ -61349,7 +61396,7 @@
   ],
   "condition": "domain_nowww === \"ilmessaggero.it\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.ilmessaggero.it/photogallery_img/MED/13/54/101354_20150410_95078_w_baker_k_minogue.jpg",
@@ -61360,7 +61407,8 @@
     "https://www.ilmessaggero.it/photos/HIGH/22/99/32299_LGG_20100115_8241_ba1.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2456",
@@ -64576,7 +64624,7 @@
   ],
   "condition": "domain_nowww === \"dilangwyn.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "http://dilangwyn.com/images/04-DilanThmb.jpg",
@@ -64587,7 +64635,8 @@
     "http://dilangwyn.com/images/02-Dilan.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2589",
@@ -65532,7 +65581,7 @@
   ],
   "condition": "domain === \"img.neirong.plus\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.neirong.plus/960x540/o/5b/10/5b10df10dc0d11eb874c411417e9f524.jpg",
@@ -65543,7 +65592,8 @@
     "https://img.neirong.plus/o/41/35/4135cc20d89a11eb8eeda3d39e4ca93d.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2628",
@@ -66586,7 +66636,7 @@
   ],
   "condition": "domain === \"pricespy-75b8.kxcdn.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://pricespy-75b8.kxcdn.com/product/standard/140/5727009.jpg",
@@ -66597,7 +66647,8 @@
     "https://pricespy-75b8.kxcdn.com/product/front/800/4277132.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2671",
@@ -66662,7 +66713,7 @@
   ],
   "condition": "domain === \"cdn.rebrickable.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cdn.rebrickable.com/media/thumbs/mocs/moc-99324.jpg/180x144c.jpg?1643031038.69082",
@@ -66673,7 +66724,8 @@
     "https://cdn.rebrickable.com/media/sets/21036-1/12061.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2674",
@@ -67321,7 +67373,7 @@
   ],
   "condition": "domain === \"cdnstatic.rg.ru\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cdnstatic.rg.ru/crop300x200/uploads/images/2022/10/25/11p_niz-1_c44.jpg",
@@ -67332,7 +67384,8 @@
     "https://cdnstatic.rg.ru/uploads/images/2022/10/25/11p_niz-1_c44.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2703",
@@ -67662,7 +67715,7 @@
   ],
   "condition": "domain === \"img.gazeta.ru\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.gazeta.ru/files3/713/15638713/upload-8T4A0710-pic4_zoom-1500x1500-39398.jpg",
@@ -67673,7 +67726,8 @@
     "https://img.gazeta.ru/files3/784/13456784/AP_21025219541639.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2716",
@@ -67867,7 +67921,7 @@
   ],
   "condition": "domain === \"dlcdnwebimgs.asus.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://dlcdnwebimgs.asus.com/gain/4008fdce-f050-4a02-980c-299cdd100c20/w80/fwebp",
@@ -67878,7 +67932,8 @@
     "https://dlcdnwebimgs.asus.com/gain/442388A8-C91B-4EC5-952F-4AC5931A09A1/"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2724",
@@ -70244,7 +70299,7 @@
   ],
   "condition": "domain_nosub === \"youla.io\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://cache3.youla.io/files/images/780_780/58/58/5858042628c4aa0b56053e46.jpg",
@@ -70255,7 +70310,8 @@
     "https://cdn0.youla.io/files/images/orig/61/7e/617e7900195b997ec6474b50-1.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2825",
@@ -71511,7 +71567,7 @@
   ],
   "condition": "domain === \"img.rgstatic.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.rgstatic.com/content/movie/48e374b5-08ed-49bd-a920-71fd74a71f85/backdrop-1920.jpg",
@@ -71522,7 +71578,8 @@
     "https://img.rgstatic.com/content/movie/fe1688d1-3d8f-493f-8ec4-8b5d28fe6e14/poster-original.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2878",
@@ -71587,7 +71644,7 @@
   ],
   "condition": "domain === \"img.championat.com\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.championat.com/s/735x490/news/big/b/b/anna-pogorilaja_14602722361049245269.jpg",
@@ -71598,7 +71655,8 @@
     "https://img.championat.com/news/big/y/r/anna-pogorilaja-samaja-gorjachaja-figuristka-rossii_16035392891022242366.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2881",
@@ -72907,7 +72965,7 @@
   ],
   "condition": "domain === \"i.daily.jp\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://i.daily.jp/horse/2016/12/14/Images/09750568.jpg",
@@ -72918,7 +72976,8 @@
     "https://i.daily.jp/gossip/2024/11/09/Images/f_18323608.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2935",
@@ -73141,7 +73200,7 @@
   ],
   "condition": "domain_nowww === \"girlsnews.tv\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.girlsnews.tv/reimage/y2024/m05/w288/img240520_IMG_0019.jpg",
@@ -73152,7 +73211,8 @@
     "https://girlsnews.tv/reimage/y2024/m05/w0/img240515_IMG_0299.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2944",
@@ -73341,7 +73401,7 @@
   ],
   "condition": "domain === \"mim.p7s1.io\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://mim.p7s1.io/pis/mw/1a4ajq5FgV8h73OMk30hSmQ3ksnTujGLThfZrJTemL4yREOdH4xmFMinlxemkCY1nZ8eOvuOHXqT69lkeQx2EfPTgCBdofDvzF6jm54Oi70UOg/profile:ezone-teaser940x528",
@@ -73352,7 +73412,8 @@
     "https://mim.p7s1.io/pis/ld/e9e8zChLCVyZ-c1vEwXZAanB-DJ78rnq2V2gRWTHzVV6NywNWMSJCEGmZ4YSENP-WRL0b9lo2z_IfR63zTDrzZgVPU1C_Bs-q1UyOtErtP7vQ66yLAURn7F9Qzy_2jxg4stqAOah-GU/profile:original"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-2952",
@@ -76685,7 +76746,7 @@
   ],
   "condition": "domain === \"im.tiscali.cz\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_1x1.webp.432",
@@ -76696,7 +76757,8 @@
     "https://im.tiscali.cz/press/2025/10/26/1800425-profimedia-1047686898-base_16x9.webp"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-3088",
@@ -77052,7 +77114,7 @@
   ],
   "condition": "domain_nowww === \"lff.lv\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://lff.lv/files/images_comet/82/2/_resized/8224d8613094e05f08f332dbe8a8a7f64e5a62f2_140_0.jpg",
@@ -77063,7 +77125,8 @@
     "https://lff.lv/files/images/0000033226.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-3103",
@@ -77132,7 +77195,7 @@
   ],
   "condition": "domain_nowww === \"ton.eu\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://www.ton.eu/data/images-md/4059-p.o.v.plus.png",
@@ -77143,7 +77206,8 @@
     "https://www.ton.eu/data/images-xl-5-3/3417-pov-plus-canteen-4-2-1.png"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-3106",
@@ -77607,7 +77671,7 @@
   ],
   "condition": "domain === \"img.zeit.de\"",
   "validSamples": 3,
-  "status": "live-insufficient",
+  "status": "live-pass",
   "samples": [
    [
     "https://img.zeit.de/sport/2026-02/lindsey-vonn-sturz-olympia-abfahrt/wide__1000x562__desktop",
@@ -77622,7 +77686,8 @@
     "https://img.zeit.de/sport/2026-02/olympische-winterspiele-italien-vonn/original"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-3125",
@@ -77922,7 +77987,7 @@
   ],
   "condition": "domain === \"i.fod.fujitv.co.jp\"",
   "validSamples": 2,
-  "status": "sample-pass-only",
+  "status": "live-pass",
   "samples": [
    [
     "https://i.fod.fujitv.co.jp/imf/synth/w=300,h=300,a=0,u=0,f=webp:auto/img/person/W14-1542.jpg",
@@ -77933,7 +77998,8 @@
     "https://i.fod.fujitv.co.jp/img/program/20de/episode/20de110006_a648c8277a86ce88ff686f36d25f94442avod.jpg"
    ]
   ],
-  "hostRegexes": []
+  "hostRegexes": [],
+  "qualityNote": "2026-12-02 扩站：2 组可测，2 组面积变大。"
  },
  {
   "id": "maxurl-3137",
