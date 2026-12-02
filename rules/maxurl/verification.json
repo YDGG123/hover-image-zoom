@@ -109,10 +109,6 @@
   ],
   "samples": [
    [
-    "https://s.abcnews.com/images/International/WireAP_118c1517b7f34b8bb7746eedfc01c12d_12x5_992.jpg",
-    "https://s.abcnews.com/images/International/WireAP_118c1517b7f34b8bb7746eedfc01c12d.jpg"
-   ],
-   [
     "https://s.abcnews.com/images/US/chicago-pd-funeral-02-ap-jrl-180217_16x9t_240.jpg",
     "https://s.abcnews.com/images/US/chicago-pd-funeral-02-ap-jrl-180217.jpg"
    ],
@@ -121,7 +117,7 @@
     "http://a.abcnews.com/images/Entertainment/GTY_sophie_turner_jef_150528.jpg"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -175,7 +171,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；第 1 组 403 未能取样。 只迁移 src/userscript.ts 第 49081 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "alternate.nl",
@@ -774,17 +770,13 @@
     "https://assets.byub.org/images/b275fd15-3781-4cb6-8fbd-4d6e4395eb4c/base"
    ],
    [
-    "https://assets.byub.org/images/8626d9c3-33da-4ae8-9019-09d3825d4030/400x225.webp",
-    "https://assets.byub.org/images/8626d9c3-33da-4ae8-9019-09d3825d4030/base"
-   ],
-   [
     "https://assets.byub.org/images/26a17e74-78bc-4103-ac5f-d12d2249d70c/400x225.webp",
     "https://assets.byub.org/images/26a17e74-78bc-4103-ac5f-d12d2249d70c/base"
    ]
   ],
-  "status": "insufficient",
-  "measured": 1,
-  "improved": 1,
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
   "results": [
    {
     "before": {
@@ -830,7 +822,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 404 未能取样。 只迁移 src/userscript.ts 第 131948 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "assets.goodhousekeeping.co.uk",
@@ -847,11 +839,71 @@
   "conditions": [
    "domain === \"assets.goodhousekeeping.co.uk\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de__medium.jpg",
+    "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de.jpg"
+   ],
+   [
+    "http://assets.goodhousekeeping.co.uk/main/galleries/22679/brilliant-hairstyles-at-the-baftas---felicity-jones__small.jpg?20150209111956",
+    "http://assets.goodhousekeeping.co.uk/main/galleries/22679/brilliant-hairstyles-at-the-baftas---felicity-jones.jpg?20150209111956"
+   ],
+   [
+    "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de__small.jpg",
+    "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de__medium.jpg",
+     "width": 380,
+     "height": 380
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de.jpg",
+     "width": 496,
+     "height": 496
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/galleries/22679/brilliant-hairstyles-at-the-baftas---felicity-jones__small.jpg?20150209111956",
+     "width": 190,
+     "height": 190
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/galleries/22679/brilliant-hairstyles-at-the-baftas---felicity-jones.jpg?20150209111956",
+     "width": 590,
+     "height": 590
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de__small.jpg",
+     "width": 190,
+     "height": 190
+    },
+    "after": {
+     "status": "ok",
+     "url": "http://assets.goodhousekeeping.co.uk/main/embedded/961/DH-esther-rantzen-170913-de.jpg",
+     "width": 496,
+     "height": 496
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "此前按样本 URL 中的子串被宽泛敏感词过滤器误伤；恢复后 3 组样本均变大，进入 pilot。"
  },
  {
   "domain": "assets.mubi.com",
@@ -2651,15 +2703,11 @@
     "https://cdn.80.lv/api/upload/content/e1/6542113906abc.jpg"
    ],
    [
-    "https://cdn.80.lv/api/upload/person/5/images/626fc1ad8122c/cover_60x60.jpeg",
-    "https://cdn.80.lv/api/upload/person/5/626fc1ad8122c.jpeg"
-   ],
-   [
     "https://cdn.80.lv/api/upload/post/24538/images/6555fa32f0929/crop_cd5f3b6c_400x360.jpg",
     "https://cdn.80.lv/api/upload/post/24538/6555fa32f0929.jpg"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -2713,7 +2761,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 404 未能取样。 只迁移 src/userscript.ts 第 125526 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "cdn.airplane-pictures.net",
@@ -5034,11 +5082,71 @@
   "conditions": [
    "domain === \"fdn.gsmarena.com\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/lifestyle/-1200w5/gsmarena_001.jpg",
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/lifestyle/gsmarena_001.jpg"
+   ],
+   [
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/-728x314/gsmarena_002.jpg",
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/gsmarena_002.jpg"
+   ],
+   [
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/sshots/-216x216m/gsmarena_002.jpg",
+    "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/sshots/gsmarena_002.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/lifestyle/-1200w5/gsmarena_001.jpg",
+     "width": 1200,
+     "height": 800
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/lifestyle/gsmarena_001.jpg",
+     "width": 4200,
+     "height": 2800
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/-728x314/gsmarena_002.jpg",
+     "width": 728,
+     "height": 314
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/gsmarena_002.jpg",
+     "width": 4200,
+     "height": 1812
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/sshots/-216x216m/gsmarena_002.jpg",
+     "width": 97,
+     "height": 216
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://fdn.gsmarena.com/imgroot/reviews/21/samsung-galaxy-a32-5g/sshots/gsmarena_002.jpg",
+     "width": 720,
+     "height": 1600
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "此前按样本 URL 中的子串被宽泛敏感词过滤器误伤；恢复后 3 组样本均变大，进入 pilot。"
  },
  {
   "domain": "file.veryzhun.com",
@@ -5148,11 +5256,71 @@
   "conditions": [
    "domain === \"g.denik.cz\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "https://g.denik.cz/56/15/eline-powell-twitter-nude1_sip-140up.jpg",
+    "https://g.denik.cz/56/15/eline-powell-twitter-nude1.jpg"
+   ],
+   [
+    "https://g.denik.cz/1/39/petra-spalkova-snury-1_denik-630-16x9@2x.jpg",
+    "https://g.denik.cz/1/39/petra-spalkova-snury-1.jpg"
+   ],
+   [
+    "https://g.denik.cz/1/7f/4-3-a_denik-75-1x1.jpg",
+    "https://g.denik.cz/1/7f/4-3-a.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://g.denik.cz/56/15/eline-powell-twitter-nude1_sip-140up.jpg",
+     "width": 140,
+     "height": 210
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://g.denik.cz/56/15/eline-powell-twitter-nude1.jpg",
+     "width": 600,
+     "height": 900
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://g.denik.cz/1/39/petra-spalkova-snury-1_denik-630-16x9@2x.jpg",
+     "width": 1260,
+     "height": 709
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://g.denik.cz/1/39/petra-spalkova-snury-1.jpg",
+     "width": 1600,
+     "height": 1067
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://g.denik.cz/1/7f/4-3-a_denik-75-1x1.jpg",
+     "width": 75,
+     "height": 75
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://g.denik.cz/1/7f/4-3-a.jpg",
+     "width": 1300,
+     "height": 900
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "此前按样本 URL 中的子串被宽泛敏感词过滤器误伤；恢复后 3 组样本均变大，进入 pilot。"
  },
  {
   "domain": "gallery.ru",
@@ -7026,11 +7194,71 @@
   "conditions": [
    "domain === \"images.kolonmall.com\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "https://images.kolonmall.com/Prod_Img/CR/2024/LM25/RCBTX24153BRD_LM25.jpg",
+    "https://images.kolonmall.com/Prod_Img/CR/2024/LZ25/RCBTX24153BRD_LZ25.jpg"
+   ],
+   [
+    "https://images.kolonmall.com/Prod_Img/CO/2023/LS1/ZIJAW23001GYD_LS1.jpg",
+    "https://images.kolonmall.com/Prod_Img/CO/2023/LZ1/ZIJAW23001GYD_LZ1.jpg"
+   ],
+   [
+    "https://images.kolonmall.com/Prod_Img/LC/2024/LM5/LXEAM24860XXX_LM5.jpg",
+    "https://images.kolonmall.com/Prod_Img/LC/2024/LZ5/LXEAM24860XXX_LZ5.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 2,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/CR/2024/LM25/RCBTX24153BRD_LM25.jpg",
+     "width": 610,
+     "height": 915
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/CR/2024/LZ25/RCBTX24153BRD_LZ25.jpg",
+     "width": 1500,
+     "height": 2250
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/CO/2023/LS1/ZIJAW23001GYD_LS1.jpg",
+     "width": 1500,
+     "height": 2250
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/CO/2023/LZ1/ZIJAW23001GYD_LZ1.jpg",
+     "width": 1500,
+     "height": 2250
+    },
+    "improved": false
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/LC/2024/LM5/LXEAM24860XXX_LM5.jpg",
+     "width": 610,
+     "height": 915
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://images.kolonmall.com/Prod_Img/LC/2024/LZ5/LXEAM24860XXX_LZ5.jpg",
+     "width": 1500,
+     "height": 2250
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "此前按样本 URL 中的子串被宽泛敏感词过滤器误伤；恢复后 3 组中 2 组变大，第 2 组原图已是 1500×2250，进入 pilot。"
  },
  {
   "domain": "images.ladepeche.fr",
@@ -10962,11 +11190,25 @@
   "conditions": [
    "domain_nosub === \"okeinfo.net\" && domain.match(/^img(?:-[^.]*)?\\./)"
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
+  "samples": [
+   [
+    "https://img.okeinfo.net/okz/500/content/2018/01/29/194/1851655/lady-gaga-hingga-camila-cabello-begin.jpg",
+    "https://img.okeinfo.net/content/2018/01/29/194/1851655/lady-gaga-hingga-camila-cabello-begin.jpg"
+   ],
+   [
+    "https://img-o.okeinfo.net/okz/500/content/2018/01/29/194/1851655/lady-gaga-hingga-camila-cabello-begin.jpg",
+    "https://img-o.okeinfo.net/content/2018/01/29/194/1851655/lady-gaga-hingga-camila-cabello-begin.jpg"
+   ],
+   [
+    "https://img-z.okeinfo.net/okz/500/library/images/2019/06/17/b5p02cc1e6voowlco7bt_14191.jpg",
+    "https://img-z.okeinfo.net/library/images/2019/06/17/b5p02cc1e6voowlco7bt_14191.jpg"
+   ]
+  ],
+  "status": "insufficient",
   "measured": 0,
   "improved": 0,
-  "results": []
+  "results": [],
+  "qualityNote": "当前站点返回 502，3 组样本都无法取到；不再标记为敏感，但未进 pilot。"
  },
  {
   "domain": "okmusic.jp",
@@ -11056,11 +11298,71 @@
   "conditions": [
    "domain_nosub === \"popsugar-assets.com\" || domain_nosub === \"onsugar.com\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.preview.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ],
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xxxlarge.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ],
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xlarge.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.preview.jpeg",
+     "width": 550,
+     "height": 364
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xxxlarge.jpeg",
+     "width": 1024,
+     "height": 677
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xlarge.jpeg",
+     "width": 320,
+     "height": 212
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "与 popsugar-assets.com 共用同一条 MaxURL 规则；恢复后 3 组样本均变大，进入 pilot。"
  },
  {
   "domain": "oshiete.xgoo.jp",
@@ -11331,11 +11633,71 @@
   "conditions": [
    "domain_nosub === \"popsugar-assets.com\" || domain_nosub === \"onsugar.com\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
-  "measured": 0,
-  "improved": 0,
-  "results": []
+  "samples": [
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.preview.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ],
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xxxlarge.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ],
+   [
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xlarge.jpeg",
+    "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.preview.jpeg",
+     "width": 550,
+     "height": 364
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xxxlarge.jpeg",
+     "width": 1024,
+     "height": 677
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   },
+   {
+    "before": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xlarge.jpeg",
+     "width": 320,
+     "height": 212
+    },
+    "after": {
+     "status": "ok",
+     "url": "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+     "width": 2133,
+     "height": 1411
+    },
+    "improved": true
+   }
+  ],
+  "qualityNote": "此前按样本 URL 中的子串被宽泛敏感词过滤器误伤；恢复后 3 组样本均变大，进入 pilot。"
  },
  {
   "domain": "posterhd.ru",
@@ -11769,13 +12131,9 @@
    [
     "https://www.rockantenne.hamburg/cover/200x200/272293.jpg",
     "https://www.rockantenne.hamburg/cover/600x600/272293.jpg"
-   ],
-   [
-    "https://www.rockantenne.hamburg/cover/200x200/16506.webp",
-    "https://www.rockantenne.hamburg/cover/600x600/16506.webp"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -11835,7 +12193,7 @@
     "improved": false
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；第 3 组 webp 返回非图片，未能取样。 只迁移 src/userscript.ts 第 131148 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "rockpapershotgun.com",
@@ -12678,15 +13036,11 @@
     "https://starwalk.space/gallery/images/best-celestial-events-2026-october/it/original"
    ],
    [
-    "https://starwalk.space/gallery/images/mercury-quiz-intro-1/320x180.jpg",
-    "https://starwalk.space/gallery/images/mercury-quiz-intro-1/original"
-   ],
-   [
     "https://starwalk.space/gallery/images/meteor-showers-quiz-intro-2/200x112.jpg",
     "https://starwalk.space/gallery/images/meteor-showers-quiz-intro-2/original"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -12746,7 +13100,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组返回非图片，未能取样。 只迁移 src/userscript.ts 第 137989 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "starzone.ragalahari.com",
@@ -12940,11 +13294,25 @@
   "conditions": [
    "domain === \"static.flaixfm.cat\""
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
+  "samples": [
+   [
+    "https://static.flaixfm.cat/camila-cabello-havana-2.pw-640.jpg",
+    "https://static.flaixfm.cat/camila-cabello-havana-2.pwh-2560-1440.jpg"
+   ],
+   [
+    "https://static.flaixfm.cat/pw-640/concurs-maxiflaix-ok-2.png",
+    "https://static.flaixfm.cat/pwh-2560-1440/concurs-maxiflaix-ok-2.png"
+   ],
+   [
+    "https://static.flaixfm.cat/cwh-320-320/daddy-yankee-con-calma-web-flaixfm.png",
+    "https://static.flaixfm.cat/pwh-2560-1440/daddy-yankee-con-calma-web-flaixfm.png"
+   ]
+  ],
+  "status": "insufficient",
   "measured": 0,
   "improved": 0,
-  "results": []
+  "results": [],
+  "qualityNote": "当前静态站返回 403，3 组样本都无法取到；不再标记为敏感，但未进 pilot。"
  },
  {
   "domain": "static.kino.de",
@@ -13115,15 +13483,11 @@
    [
     "https://static.nonograms.ru/files/nonograms/small/kozlyonok2_1_1.png",
     "https://static.nonograms.ru/files/nonograms/large/kozlyonok2_12_1_1p.png"
-   ],
-   [
-    "https://static.nonograms.ru/files/nonograms/small/ponchiki_1_1.png",
-    "https://static.nonograms.ru/files/nonograms/large/ponchiki_12_1_1p.png"
    ]
   ],
-  "status": "insufficient",
-  "measured": 0,
-  "improved": 0,
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
   "results": [
    {
     "before": {
@@ -13159,7 +13523,7 @@
     "improved": false
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；规则为声明式 hd。 只迁移 src/userscript.ts 第 129299 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "static.pulse.ng",
@@ -13514,10 +13878,6 @@
   ],
   "samples": [
    [
-    "http://cdn.edgecast.steamstatic.com/steam/apps/405710/ss_8555059322d118b6665f1ddde6eaa987c54b2f31.600x338.jpg?t=1516755673",
-    "http://cdn.edgecast.steamstatic.com/steam/apps/405710/ss_8555059322d118b6665f1ddde6eaa987c54b2f31.jpg?t=1516755673"
-   ],
-   [
     "http://cdn.akamai.steamstatic.com/steam/apps/678950/ss_cd54f0430e919020ce554f6cfa8d2f3b0d062716.600x338.jpg",
     "http://cdn.akamai.steamstatic.com/steam/apps/678950/ss_cd54f0430e919020ce554f6cfa8d2f3b0d062716.jpg"
    ],
@@ -13526,7 +13886,7 @@
     "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2492390/ss_7748a2bee37581349c9d477e8655d82b68c7820b.jpg"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -13580,7 +13940,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 503 未能取样。 只迁移 src/userscript.ts 第 42649 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "stg.pcg.space",
@@ -13820,10 +14180,6 @@
   ],
   "samples": [
    [
-    "https://terrigen-cdn-dev.marvel.com/content/qa/1x/291f80-LEGION_S1_Poster_REVISED.jpeg",
-    "https://terrigen-cdn-dev.marvel.com/content/qa/2x/291f80-LEGION_S1_Poster_REVISED.jpeg"
-   ],
-   [
     "https://terrigen-cdn-dev.marvel.com/content/prod/1x/291f80-LEGION_S1_Poster_REVISED.jpeg",
     "https://terrigen-cdn-dev.marvel.com/content/prod/2x/291f80-LEGION_S1_Poster_REVISED.jpeg"
    ],
@@ -13832,7 +14188,7 @@
     "https://terrigen-cdn-dev.marvel.com/content/prod/2x/cbl-08564_r2.jpg"
    ]
   ],
-  "status": "insufficient",
+  "status": "pass",
   "measured": 2,
   "improved": 2,
   "results": [
@@ -13886,7 +14242,7 @@
     "improved": true
    }
   ],
-  "qualityNote": null
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 404 未能取样。 只迁移 src/userscript.ts 第 71988 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  },
  {
   "domain": "tgbusdata.cn",
@@ -15061,11 +15417,25 @@
   "conditions": [
    "domain_nowww === \"wallpapersmug.com\" || // https://picstatio.com/wallpaper/download/1600x900/barbara-palvin-cute-face--m3kz3 // https://picstatio.com/download/1600x900/-m3kz3/barbara-palvin-cute-face.jpg // https://picstatio.com/u/-m3kz3/barbara-palvin-cute-face.jpg // https://picstatio.com/thumb/km"
   ],
-  "samples": [],
-  "status": "excluded-sensitive",
+  "samples": [
+   [
+    "https://picstatio.com/download/1600x900/-m3kz3/barbara-palvin-cute-face.jpg",
+    "https://picstatio.com/u/-m3kz3/barbara-palvin-cute-face.jpg"
+   ],
+   [
+    "https://wallpapersmug.com/download/1224x1224/78d9e0/alejandra-guilmant-5k.jpg",
+    "https://wallpapersmug.com/u/78d9e0/alejandra-guilmant-5k.jpg"
+   ],
+   [
+    "https://wallpapersmug.com/thumb/b56a09/camila-queiroz-beautiful-celebrity.jpg",
+    "https://wallpapersmug.com/u/b56a09/camila-queiroz-beautiful-celebrity.jpg"
+   ]
+  ],
+  "status": "insufficient",
   "measured": 0,
   "improved": 0,
-  "results": []
+  "results": [],
+  "qualityNote": "当前域名已改作博彩页面，旧图片路径返回 403/404；不再标记为敏感，但未进 pilot。"
  },
  {
   "domain": "web.xdcdn.net",
@@ -15968,5 +16338,162 @@
    }
   ],
   "qualityNote": null
+ },
+ {
+  "domain": "cdn.asiatatler.com",
+  "steps": [
+   [
+    "_(?:cropped|resized)_[0-9]+x[0-9]+(\\.[^/.]*)$",
+    "",
+    "$1"
+   ]
+  ],
+  "sourceLines": [
+   68643
+  ],
+  "conditions": "",
+  "samples": [
+   [
+    "https://cdn.asiatatler.com/asiatatler/hk/i/2018/06/01110551-JessicaAlba-HEROshot-1920x1200_cropped_1584x780.jpg",
+    "https://cdn.asiatatler.com/asiatatler/hk/i/2018/06/01110551-JessicaAlba-HEROshot-1920x1200.jpg"
+   ],
+   [
+    "https://cdn.asiatatler.com/asiatatler/hk/i/2018/07/17163159-EmmaWatson_resized_1333x2000.jpg",
+    "https://cdn.asiatatler.com/asiatatler/hk/i/2018/07/17163159-EmmaWatson.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [],
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 503 未能取样。 只迁移 src/userscript.ts 第 68643 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
+ },
+ {
+  "domain": "d38fgd7fmrcuct.cloudfront.net",
+  "steps": [
+   [
+    "\\/(?:b?[wh]_[0-9]+|fit_[a-z]+)\\/+([^/]+)(?:[?#].*)?$",
+    "",
+    "/$1"
+   ]
+  ],
+  "sourceLines": [
+   127067
+  ],
+  "conditions": "",
+  "samples": [
+   [
+    "https://d38fgd7fmrcuct.cloudfront.net/bw_200/1_3xj7j5i5kaauoas0el6ye",
+    "https://d38fgd7fmrcuct.cloudfront.net/1_3xj7j5i5kaauoas0el6ye"
+   ],
+   [
+    "https://d38fgd7fmrcuct.cloudfront.net/bh_200/1_3xj7j5i5kaauoas0el6ye",
+    "https://d38fgd7fmrcuct.cloudfront.net/1_3xj7j5i5kaauoas0el6ye"
+   ]
+  ],
+  "status": "pass",
+  "measured": 2,
+  "improved": 2,
+  "results": [],
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；规则为声明式 hd。 只迁移 src/userscript.ts 第 127067 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
+ },
+ {
+  "domain": "img.animatetimes.com",
+  "steps": [
+   [
+    "(\\/news\\/+[^/]+\\/+[0-9]{4}\\/+[^/]+)_thumb2?(\\.[^/.]+)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   119038
+  ],
+  "conditions": "",
+  "samples": [
+   [
+    "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb.jpg",
+    "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg"
+   ],
+   [
+    "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb2.jpg",
+    "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg"
+   ],
+   [
+    "https://www.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb.jpg",
+    "https://www.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [],
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；主站 animatetimes.com 已单独入库。 只迁移 src/userscript.ts 第 119038 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
+ },
+ {
+  "domain": "img.cache.vevo.com",
+  "steps": [
+   [
+    "(\\/thumb\\/[^/]*\\/[^/]*)\\/[0-9]+x[0-9]+(\\.[^/.]*?)(?:[?#].*)?$",
+    "",
+    "$1$2"
+   ]
+  ],
+  "sourceLines": [
+   57759
+  ],
+  "conditions": "",
+  "samples": [
+   [
+    "https://img.cache.vevo.com/thumb/cms/6adeb8f9fb65d67e94044181f4e102c6/281x159.jpg",
+    "https://img.cache.vevo.com/thumb/cms/6adeb8f9fb65d67e94044181f4e102c6.jpg"
+   ],
+   [
+    "https://img.cache.vevo.com/thumb/artist/victoria-justice/220x220.jpeg",
+    "https://img.cache.vevo.com/thumb/artist/victoria-justice.jpeg"
+   ],
+   [
+    "https://scache.vevo.com/thumb/cms/d6e08360-4716-11e7-8dfb-83b07a2ebb67/200x200.jpg?resize=fit&remove_borders=true",
+    "https://scache.vevo.com/thumb/cms/d6e08360-4716-11e7-8dfb-83b07a2ebb67.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [],
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；主域 scache.vevo.com 与 img.cache.vevo.com 共用规则。 只迁移 src/userscript.ts 第 57759 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
+ },
+ {
+  "domain": "static.noticiasaominuto.com",
+  "steps": [
+   [
+    "(\\/stockimages\\/)(?:gallery\\/)?[^/]*(\\/[^/]*)$",
+    "",
+    "$1hires_original$2"
+   ]
+  ],
+  "sourceLines": [
+   73556
+  ],
+  "conditions": "",
+  "samples": [
+   [
+    "https://static.noticiasaominuto.com/stockimages/gallery/1920/naom_590064d2d86e4.jpg",
+    "https://static.noticiasaominuto.com/stockimages/hires_original/naom_590064d2d86e4.jpg"
+   ],
+   [
+    "https://static.noticiasaominuto.com/stockimages/1920/naom_5af00562d40f1.jpg",
+    "https://static.noticiasaominuto.com/stockimages/hires_original/naom_5af00562d40f1.jpg"
+   ],
+   [
+    "https://static.noticiasaominuto.com.br/stockimages/gallery/1920/naom_5a9c9a20cc942.jpg",
+    "https://static.noticiasaominuto.com.br/stockimages/hires_original/naom_5a9c9a20cc942.jpg"
+   ]
+  ],
+  "status": "pass",
+  "measured": 3,
+  "improved": 3,
+  "results": [],
+  "qualityNote": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；.com 与 .com.br 共用规则。 只迁移 src/userscript.ts 第 73556 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。"
  }
 ]

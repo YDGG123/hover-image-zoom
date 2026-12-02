@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.animatetimes.com",
+  "label": "Animate Times CDN（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L119038",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb.jpg",
+      "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg",
+      "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb2.jpg",
+      "https://img.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg",
+      "https://www.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67_thumb.jpg",
+      "https://www.animatetimes.com/news/visual/2014/1416755526_1_1_e9ca0f898270b02dd98d481e79a1dd67.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；主站 animatetimes.com 已单独入库。 只迁移 src/userscript.ts 第 119038 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-animatetimes-com-119038",
+      "name": "img.animatetimes.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/news\\/+[^/]+\\/+[0-9]{4}\\/+[^/]+)_thumb2?(\\.[^/.]+)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

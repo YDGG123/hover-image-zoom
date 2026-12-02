@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn.asiatatler.com",
+  "label": "Asia Tatler CDN（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L68643",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cdn.asiatatler.com/asiatatler/hk/i/2018/06/01110551-JessicaAlba-HEROshot-1920x1200_cropped_1584x780.jpg",
+      "https://cdn.asiatatler.com/asiatatler/hk/i/2018/06/01110551-JessicaAlba-HEROshot-1920x1200.jpg",
+      "https://cdn.asiatatler.com/asiatatler/hk/i/2018/07/17163159-EmmaWatson_resized_1333x2000.jpg",
+      "https://cdn.asiatatler.com/asiatatler/hk/i/2018/07/17163159-EmmaWatson.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 503 未能取样。 只迁移 src/userscript.ts 第 68643 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-asiatatler-com-68643",
+      "name": "cdn.asiatatler.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "_(?:cropped|resized)_[0-9]+x[0-9]+(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

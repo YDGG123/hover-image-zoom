@@ -1,12 +1,12 @@
 {
   "summary": {
-    "generatedAt": "2026-12-01",
+    "generatedAt": "2026-12-02",
     "legacyDomains": 325,
     "legacyRules": 676,
     "hdRules": 673,
     "sourceRules": 3,
     "cleanRules": 0,
-    "pilotTotal": 100,
+    "pilotTotal": 119,
     "pilotOverlap": 35,
     "pilotDomains": 35,
     "candidateDomains": 0,

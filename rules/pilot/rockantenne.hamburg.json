@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "rockantenne.hamburg",
+  "label": "Rock Antenne Hamburg（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L131148",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.rockantenne.hamburg/cover/300x300/164886.jpg",
+      "https://www.rockantenne.hamburg/cover/600x600/164886.jpg",
+      "https://www.rockantenne.hamburg/cover/200x200/272293.jpg",
+      "https://www.rockantenne.hamburg/cover/600x600/272293.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；第 3 组 webp 返回非图片，未能取样。 只迁移 src/userscript.ts 第 131148 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-rockantenne-hamburg-131148",
+      "name": "rockantenne.hamburg 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/cover\\/+)(?:300x300|200x200)\\/+",
+          "",
+          "$1600x600/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "cdn.80.lv",
+  "label": "80 Level CDN（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L125526",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://cdn.80.lv/api/upload/content/e1/images/6542113906abc/widen_920x0.jpg",
+      "https://cdn.80.lv/api/upload/content/e1/6542113906abc.jpg",
+      "https://cdn.80.lv/api/upload/post/24538/images/6555fa32f0929/crop_cd5f3b6c_400x360.jpg",
+      "https://cdn.80.lv/api/upload/post/24538/6555fa32f0929.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；另一组 404 未能取样。 只迁移 src/userscript.ts 第 125526 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-cdn-80-lv-125526",
+      "name": "cdn.80.lv 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/api\\/+upload\\/+[a-z]+\\/+[0-9a-f]+\\/+)images\\/+([0-9a-f]{10,})\\/+[^/.]+(\\.[a-z]+)(?:[?#].*)?$",
+          "",
+          "$1$2$3"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

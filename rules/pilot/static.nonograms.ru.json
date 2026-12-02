@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "domain": "static.nonograms.ru",
+  "label": "Nonograms（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L129299",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://static.nonograms.ru/files/nonograms/small/ribachok3_1_1.png",
+      "https://static.nonograms.ru/files/nonograms/large/ribachok3_12_1_1p.png",
+      "https://static.nonograms.ru/files/nonograms/small/kozlyonok2_1_1.png",
+      "https://static.nonograms.ru/files/nonograms/large/kozlyonok2_12_1_1p.png"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：2 组源样本线上均变大；规则为声明式 hd。 只迁移 src/userscript.ts 第 129299 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-static-nonograms-ru-129299",
+      "name": "static.nonograms.ru 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/files\\/+nonograms\\/+)small\\/+([^/]+)_(1_1)(\\.)",
+          "",
+          "$1large/$2_12_$3p$4"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

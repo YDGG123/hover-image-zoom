@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "popsugar-assets.com",
+  "label": "PopSugar Assets（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L33075",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.preview.jpeg",
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xxxlarge.jpeg",
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg",
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.xlarge.jpeg",
+      "https://media1.popsugar-assets.com/files/2010/08/34/3/301/3019466/36cde93e8d75bf68_HeidiMont_Denis_60124316_Max.jpeg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。此域此前被宽泛敏感词过滤器按样本 URL 子串误伤，本次恢复并重新验证；只迁移 src/userscript.ts 第 33075 行的纯 URL 重写，按源注释样本实测 3 组，均面积变大。规则是声明式 hd，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-popsugar-assets-com-33075",
+      "name": "popsugar-assets.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "\\.(?:preview|x*large)(?:_(?:[0-9x]+|wm))?(\\.[^/.]*)$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

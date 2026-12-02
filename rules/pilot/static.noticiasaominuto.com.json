@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "static.noticiasaominuto.com",
+  "label": "Notícias ao Minuto（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L73556",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://static.noticiasaominuto.com/stockimages/gallery/1920/naom_590064d2d86e4.jpg",
+      "https://static.noticiasaominuto.com/stockimages/hires_original/naom_590064d2d86e4.jpg",
+      "https://static.noticiasaominuto.com/stockimages/1920/naom_5af00562d40f1.jpg",
+      "https://static.noticiasaominuto.com/stockimages/hires_original/naom_5af00562d40f1.jpg",
+      "https://static.noticiasaominuto.com.br/stockimages/gallery/1920/naom_5a9c9a20cc942.jpg",
+      "https://static.noticiasaominuto.com.br/stockimages/hires_original/naom_5a9c9a20cc942.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；.com 与 .com.br 共用规则。 只迁移 src/userscript.ts 第 73556 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-static-noticiasaominuto-com-73556",
+      "name": "static.noticiasaominuto.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/stockimages\\/)(?:gallery\\/)?[^/]*(\\/[^/]*)$",
+          "",
+          "$1hires_original$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

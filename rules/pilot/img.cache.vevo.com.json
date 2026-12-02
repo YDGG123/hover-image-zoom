@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "img.cache.vevo.com",
+  "label": "VEVO Image Cache（MaxURL）",
+  "provenance": {
+    "origin": "upstream",
+    "sourceRef": "maxurl",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qsniyg/maxurl/blob/585ccd66b10426a1f6ebe430095989cd556b50fe/src/userscript.ts#L57759",
+    "commit": "585ccd66b10426a1f6ebe430095989cd556b50fe",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://img.cache.vevo.com/thumb/cms/6adeb8f9fb65d67e94044181f4e102c6/281x159.jpg",
+      "https://img.cache.vevo.com/thumb/cms/6adeb8f9fb65d67e94044181f4e102c6.jpg",
+      "https://img.cache.vevo.com/thumb/artist/victoria-justice/220x220.jpeg",
+      "https://img.cache.vevo.com/thumb/artist/victoria-justice.jpeg",
+      "https://scache.vevo.com/thumb/cms/d6e08360-4716-11e7-8dfb-83b07a2ebb67/200x200.jpg?resize=fit&remove_borders=true",
+      "https://scache.vevo.com/thumb/cms/d6e08360-4716-11e7-8dfb-83b07a2ebb67.jpg"
+    ]
+  },
+  "note": "Image Max URL 585ccd6（Apache-2.0）。扩站：3 组源样本线上均变大；主域 scache.vevo.com 与 img.cache.vevo.com 共用规则。 只迁移 src/userscript.ts 第 57759 行的纯 URL 重写，不包含 MaxURL 的 DOM/API/跨请求逻辑。",
+  "hd": [
+    {
+      "id": "maxurl-img-cache-vevo-com-57759",
+      "name": "img.cache.vevo.com 原图",
+      "loop": false,
+      "steps": [
+        [
+          "(\\/thumb\\/[^/]*\\/[^/]*)\\/[0-9]+x[0-9]+(\\.[^/.]*?)(?:[?#].*)?$",
+          "",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
