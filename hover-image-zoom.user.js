@@ -1495,6 +1495,152 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         reader.readAsText(file);
     }
 
+    // 本地用户规则包：只读用户选择的 JSON 文件，不联网、不订阅、不自动更新。
+    // 规则按 domain 写入各站自己的 image_zoom_config_<domain>，不碰官方规则包。
+    const USER_RULE_PACK_MAX_FILE = 2 * 1024 * 1024;
+    const USER_RULE_PACK_MAX_RULES = 200;
+    const USER_RULE_PACK_MAX_PATTERN = 1000;
+    const USER_RULE_PACK_MAX_REPLACE = 500;
+
+    function userRulePackDomain(raw) {
+        let d = String(raw || '').trim().toLowerCase();
+        d = d.replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+        if (!d || d.length > 120 || d.indexOf('..') >= 0 || !/^[a-z0-9.-]+$/.test(d)) return '';
+        return d;
+    }
+
+    function userRuleSignature(r) {
+        return [r.domain, r.scope, r.phase, r.pattern, r.flags, r.replace].join('\u0001');
+    }
+
+    function userRulesFromSiteRule(obj) {
+        const out = [];
+        ['hd', 'clean'].forEach(function (phase) {
+            (Array.isArray(obj[phase]) ? obj[phase] : []).forEach(function (rule) {
+                const step = (rule && Array.isArray(rule.steps)) ? rule.steps[0] : null;
+                if (!step || !step[0]) return;
+                const pattern = String(step[0]);
+                const flags = typeof step[1] === 'string' ? step[1] : '';
+                const replace = typeof step[2] === 'string' ? step[2] : (typeof step[1] === 'string' ? step[1] : '');
+                out.push({
+                    domain: obj.domain,
+                    scope: 'site',
+                    phase: phase,
+                    pattern: pattern,
+                    flags: flags,
+                    replace: replace,
+                    label: (rule && (rule.name || rule.label)) || obj.label || ''
+                });
+            });
+        });
+        return out;
+    }
+
+    function extractUserRulePack(payload) {
+        let raw = [];
+        if (Array.isArray(payload)) raw = payload;
+        else if (payload && payload.kind === 'site-rule') raw = userRulesFromSiteRule(payload);
+        else if (payload && Array.isArray(payload.rules)) raw = payload.rules;
+        else if (payload && payload.kind === 'user-rule-pack' && Array.isArray(payload.rules)) raw = payload.rules;
+        else return { rules: [], skipped: 0, error: '没有找到 rules 数组' };
+
+        const rules = [];
+        let skipped = 0;
+        raw.slice(0, USER_RULE_PACK_MAX_RULES).forEach(function (r, i) {
+            if (!r || typeof r !== 'object') { skipped++; return; }
+            const domain = userRulePackDomain(r.domain || (r.scope === 'global' ? '' : currentDomain));
+            // 规则包只做按站导入：global 规则涉及跨站存储，不在这个入口里假装支持。
+            if (!domain || r.scope === 'global') { skipped++; return; }
+            const pattern = typeof r.pattern === 'string' ? r.pattern : '';
+            const replace = typeof r.replace === 'string' ? r.replace : '';
+            const flags = (typeof r.flags === 'string' ? r.flags : '').replace(/[^gimsuy]/g, '');
+            if (!pattern || pattern.length > USER_RULE_PACK_MAX_PATTERN) { skipped++; return; }
+            if (replace.length > USER_RULE_PACK_MAX_REPLACE) { skipped++; return; }
+            try { new RegExp(pattern, flags); } catch (e) { skipped++; return; }
+            rules.push({
+                id: 'u' + Date.now() + '_' + i,
+                label: String(r.label || r.name || '').slice(0, 60),
+                phase: r.phase === 'clean' ? 'clean' : 'hd',
+                pattern: pattern,
+                flags: flags,
+                replace: replace,
+                enabled: r.enabled !== false,
+                scope: 'site',
+                domain: domain
+            });
+        });
+        if (raw.length > USER_RULE_PACK_MAX_RULES) skipped += raw.length - USER_RULE_PACK_MAX_RULES;
+        return { rules: rules, skipped: skipped, error: '' };
+    }
+
+    // 返回 { imported, skipped, domains }；只写用户规则，不动任何官方数据。
+    function applyUserRulePack(rules) {
+        const byDomain = new Map();
+        rules.forEach(function (r) {
+            if (!byDomain.has(r.domain)) byDomain.set(r.domain, []);
+            byDomain.get(r.domain).push(r);
+        });
+        let imported = 0;
+        let skipped = 0;
+        let domains = 0;
+        byDomain.forEach(function (list, domain) {
+            const key = 'image_zoom_config_' + domain;
+            const existing = storageGet(key, null);
+            const base = (existing && typeof existing === 'object') ? existing : {};
+            const oldRules = normalizeUserUrlRules(base.userUrlRules || []);
+            const seen = new Set(oldRules.map(userRuleSignature));
+            const add = [];
+            list.forEach(function (r) {
+                const sig = userRuleSignature(r);
+                if (seen.has(sig)) { skipped++; return; }
+                seen.add(sig);
+                add.push(r);
+            });
+            if (!add.length) return;
+            const merged = normalizeUserUrlRules(oldRules.concat(add));
+            const accepted = Math.max(0, merged.length - oldRules.length);
+            imported += accepted;
+            skipped += add.length - accepted;
+            if (!accepted) return;
+            try {
+                storageSet(key, Object.assign({}, base, { userUrlRules: merged }));
+            } catch (e) {
+                imported -= accepted;
+                skipped += accepted;
+                return;
+            }
+            domains++;
+            if (domain === currentDomain) config.userUrlRules = merged;
+        });
+        if (byDomain.has(currentDomain)) saveConfig();
+        return { imported: imported, skipped: skipped, domains: domains };
+    }
+
+    function importUserRulePackFromFile(file, onDone) {
+        if (!file) return;
+        if (file.size > USER_RULE_PACK_MAX_FILE) { showToast('导入失败：规则包超过 2MB'); return; }
+        const reader = new FileReader();
+        reader.onerror = () => showToast('导入失败：无法读取文件');
+        reader.onload = () => {
+            let text = String(reader.result || '');
+            if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);   // Windows 记事本可能带 BOM
+            let payload = null;
+            try { payload = JSON.parse(text); }
+            catch (e) { showToast('导入失败：不是有效的 JSON 文件'); return; }
+            const parsed = extractUserRulePack(payload);
+            if (parsed.error) { showToast('导入失败：' + parsed.error); return; }
+            if (!parsed.rules.length) { showToast('导入失败：没有可用的站点规则'); return; }
+            const domains = new Set(parsed.rules.map(function (r) { return r.domain; }));
+            const msg = '将导入 ' + parsed.rules.length + ' 条规则，涉及 ' + domains.size + ' 个站点'
+                + (parsed.skipped ? ('；另有 ' + parsed.skipped + ' 条跳过') : '')
+                + '。只写入本地用户规则，不联网、不修改官方规则包。继续？';
+            if (typeof confirm === 'function' && !confirm(msg)) return;
+            const res = applyUserRulePack(parsed.rules);
+            if (typeof onDone === 'function') onDone(res);
+        };
+        reader.readAsText(file);
+    }
+
 
     // 2. 触发资格判定：此刻是否样式可见（fade 型轮播的 opacity:0 待播帧在此被拒）。
     function isImgVisibleNow(img) {
@@ -1845,6 +1991,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 执行单条规则（含 loop 收敛）。lastRewrite 记录最近一次「规则真的改写了地址」，供面板展示是否生效。
     // 安全闸：URL 规则不得「凭空引入」去水印/免费原图标记。站点自己提供的授权地址
     // （source 规则）原样含这些标记时不受影响；只有规则把缩略图改写成 nowater 才拦下。
+    // ★ 只约束官方来源（pack / builtin）；用户自己写/导入的规则不在这里做内容审查。
     const WATERMARK_BYPASS_TOKENS = /(?:nowater|no_water|watermark[-_]?free)/i;
     let lastRuleHit = null;
 
@@ -1856,7 +2003,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 u = u.replace(rule.steps[i][0], rule.steps[i][1]);
             }
         } while (rule.loop && u !== prev);
-        if (u !== url && !WATERMARK_BYPASS_TOKENS.test(url) && WATERMARK_BYPASS_TOKENS.test(u)) {
+        if (rule.origin !== 'user' && u !== url && !WATERMARK_BYPASS_TOKENS.test(url) && WATERMARK_BYPASS_TOKENS.test(u)) {
             u = url;
         }
         if (record && u !== url) {
@@ -2629,6 +2776,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 steps: [[r.pattern, r.flags, r.replace]]
             });
             if (!internal) return;
+            internal.origin = 'user';   // 用户规则不经过官方内容安全闸
             (r.phase === 'clean' ? userClean : userHd).push(internal);
         });
         clean = userClean.concat(clean);
@@ -8409,6 +8557,11 @@ const bilibiliVolumeModule = (function() {
                                         </div>
                                     </div>
                                     <div id="izUrlRuleList"></div>
+                                    <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                                        <button id="izUrlRuleImportBtn" class="iz-btn-sm">📥 导入本地规则包</button>
+                                        <span style="font-size:11px;color:var(--iz-tx-muted);line-height:1.5;">只读本地 JSON；不联网、不订阅、不自动更新；请遵守站点条款</span>
+                                    </div>
+                                    <input type="file" id="izUrlRuleImportInput" accept="application/json,.json" style="display:none">
                                     <details style="margin-top:12px;">
                                         <summary style="font-size:12px;color:var(--iz-tx-muted);cursor:pointer;user-select:none;">高级：手写匹配规则 / 导出</summary>
                                         <div style="margin-top:10px;padding:12px;background:var(--iz-bg-3);border-radius:var(--iz-r-md);">
@@ -9163,6 +9316,24 @@ const bilibiliVolumeModule = (function() {
         }
 
         function wireAdvancedRegex() {
+
+            // 本地规则包导入：只合并用户规则，不碰云端包/内置规则。
+            const importBtn = $('izUrlRuleImportBtn');
+            const importInput = $('izUrlRuleImportInput');
+            if (importBtn && importInput) {
+                importBtn.addEventListener('click', () => importInput.click());
+                importInput.addEventListener('change', () => {
+                    const file = importInput.files && importInput.files[0];
+                    if (!file) return;
+                    importInput.value = '';   // 允许连续选择同一个文件
+                    importUserRulePackFromFile(file, (res) => {
+                        commitUrlRules();
+                        const msg = '已导入 ' + res.imported + ' 条规则，涉及 ' + res.domains + ' 个站点'
+                            + (res.skipped ? ('；跳过 ' + res.skipped + ' 条重复/无效项') : '');
+                        showSaveToast(msg);
+                    });
+                });
+            }
 
             // 高级：手写正则（保留给会写的人）
             $('izUrlRuleSave').addEventListener('click', () => {

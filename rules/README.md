@@ -51,7 +51,7 @@ https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/rules/<domain>.j
   - `extract` 支持 `raw`、`json`（点路径，如 `murl`）、`urlParam`（查询参数，可配 `decode: 0..2`）。
   - 单域最多 5 条；`selector` ≤200、`attr` ≤64、`path` ≤100，只接受 `http/https` 结果。
   - 5.9.4 的必应/百度 `source` 已写入签名规则包；脚本内置声明仍作为取不到规则包时的兜底。
-  - **付费/登录后才可见的原图，必须由站点自己写进 DOM**（如千图 `#tool_no_water_pic_url`）；不允许用规则把缩略图改写成 `nowater` / `no_water` / `watermark-free`。运行时会对「凭空引入」这些标记的 URL 改写直接拒绝。
+  - **付费/登录后才可见的原图，必须由站点自己写进 DOM**（如千图 `#tool_no_water_pic_url`）；官方规则不允许把缩略图改写成 `nowater` / `no_water` / `watermark-free`。运行时会对官方规则（内置 / 云端包）中「凭空引入」这些标记的 URL 改写直接拒绝；用户自己添加或从本地规则包导入的规则不做内容级拦截，只做格式与正则安全校验。
 - `steps` 用 `[pattern, flags, replace]` 三元组，由 `new RegExp(pattern, flags)` 编译。
 - `match`（可选）：`new RegExp(match, 'i')`，用于限定规则的适用域名。
   ⚠️ **不写 `match` 的规则对任何 URL 都执行**（管线是 `if (r.match && !r.match.test(u)) continue;`），
