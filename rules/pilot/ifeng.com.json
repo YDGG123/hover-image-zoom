@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "domain": "ifeng.com",
+  "label": "凤凰网",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.ifeng.com/",
+      "https://d.ifengimg.com/w480_h270_q90_webp/x0.ifengimg.com/ucms/2026_49/22644CD2D3877EED38045E1A44CD08A349B79D7D_size267_w596_h335.png",
+      "https://x0.ifengimg.com/ucms/2026_49/22644CD2D3877EED38045E1A44CD08A349B79D7D_size267_w596_h335.png",
+      "https://d.ifengimg.com/w175_h98_q90_webp/x0.ifengimg.com/ucms/2026_49/F865E13057620E72FF30FBD566DB411121685B32_size2644_w1600_h900.png",
+      "https://x0.ifengimg.com/ucms/2026_49/F865E13057620E72FF30FBD566DB411121685B32_size2644_w1600_h900.png",
+      "https://d.ifengimg.com/w360_h203_q90_webp/x0.ifengimg.com/ucms/2026_49/6014E1C5537E34A22D69EBEA3C4FD05598455180_size95_w975_h549.jpg",
+      "https://x0.ifengimg.com/ucms/2026_49/6014E1C5537E34A22D69EBEA3C4FD05598455180_size95_w975_h549.jpg"
+    ]
+  },
+  "note": "第一方规则：凤凰网首页直接取样，d.ifengimg.com 的 w*/h*/q*/webp 代理路径包着 x*.ifengimg.com 源图；去掉 d.ifengimg.com 代理前缀回到源图。3 张均 200：480×270 → 596×335、175×98 → 1600×900、360×203 → 975×549。只处理 d.ifengimg.com 的代理路径，不动已经是源图的 x0/p0 直链。",
+  "hd": [
+    {
+      "id": "hv-ifeng-d-wrapper-original",
+      "name": "去掉 d.ifengimg 代理前缀",
+      "loop": false,
+      "match": "d\\.ifengimg\\.com",
+      "steps": [
+        [
+          "^(?:https?:)?//d\\.ifengimg\\.com/[^/]+/((?:x\\d+|p\\d+)\\.ifengimg\\.com/.+)$",
+          "i",
+          "https://$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

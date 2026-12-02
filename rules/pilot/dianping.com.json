@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "domain": "dianping.com",
+  "label": "大众点评",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.dianping.com/guangzhou",
+      "https://p0.meituan.net/coverpic/6225b87ce2148c5e45c9914a185cf5f4340641.jpg%40538w_717h_1e_1c_1l%7Cwatermark%3D0",
+      "https://p0.meituan.net/coverpic/6225b87ce2148c5e45c9914a185cf5f4340641.jpg",
+      "https://p0.meituan.net/coverpic/a3bc1cebf0723d44741ee007e1ee3e3c269602.jpg%40538w_717h_1e_1c_1l%7Cwatermark%3D0",
+      "https://p0.meituan.net/coverpic/a3bc1cebf0723d44741ee007e1ee3e3c269602.jpg",
+      "https://p0.meituan.net/coverpic/be2acf8ae8594ba622c504c81532b7ff311089.jpg%40538w_717h_1e_1c_1l%7Cwatermark%3D0",
+      "https://p0.meituan.net/coverpic/be2acf8ae8594ba622c504c81532b7ff311089.jpg",
+      "https://p0.meituan.net/userheadpicbackend/de2541ce3947ac5f510ddadcf349d57a705537.jpg%4048w_48h_1e_1c_1l%7Cwatermark%3D0",
+      "https://p0.meituan.net/userheadpicbackend/de2541ce3947ac5f510ddadcf349d57a705537.jpg"
+    ]
+  },
+  "note": "第一方规则：大众点评城市页直接取样，p0.meituan.net 的封面/头像 URL 带百分号编码的 %40 处理段；去掉 %40 及其后处理参数回到原图。3 张封面 538×717 分别变为 1080×1440、1080×1920、1080×1920，头像 48×48 变为 1120×1120，改写后均 200。只处理 meituan.net 的 p*/img/osp 图片，不碰 qcloud.dpfile.com 的固定封面。",
+  "hd": [
+    {
+      "id": "hv-dianping-meituan-encoded-process",
+      "name": "去掉 %40 图片处理段",
+      "loop": false,
+      "match": "meituan\\.net",
+      "steps": [
+        [
+          "^(https?://(?:p\\d|img|osp)\\.meituan\\.net/.+?\\.(?:jpe?g|png|webp|gif))(?:(?:%40)|@).*$",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

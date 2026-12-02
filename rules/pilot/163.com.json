@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "domain": "163.com",
+  "label": "网易",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.163.com/",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fpic-bucket.ws.126.net%2Fphoto%2F0007%2F2019-05-10%2FEER8T4OTNVDB0007NOS.jpg&thumbnail=260y164&quality=100&type=jpg",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fpic-bucket.ws.126.net%2Fphoto%2F0007%2F2019-05-10%2FEER8T4OTNVDB0007NOS.jpg&quality=100&type=jpg",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1202%2F25fe899dj00tpeeux0012c0007s003wc.jpg&thumbnail=160y80&quality=100&type=jpg",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1202%2F25fe899dj00tpeeux0012c0007s003wc.jpg&quality=100&type=jpg",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1202%2F3dfe1014p00tpehv9005gc0007s003wc.png&thumbnail=280y140&quality=100&type=jpg",
+      "https://nimg.ws.126.net/?url=http%3A%2F%2Fcms-bucket.ws.126.net%2F2026%2F1202%2F3dfe1014p00tpehv9005gc0007s003wc.png&quality=100&type=jpg"
+    ]
+  },
+  "note": "第一方规则：网易首页直接取样，nimg.ws.126.net 的 ?url=...&thumbnail=... 代理图去掉 thumbnail 参数，回到源图尺寸；3 张样本均 200：260×164 → 1921×1358、160×80 → 280×140、280×140 → 280×140（第三张源图本身同尺寸，无损失）。保留 url/quality/type 参数，不直接改写源站，避免跨域和编码问题。",
+  "hd": [
+    {
+      "id": "hv-163-nimg-drop-thumbnail",
+      "name": "去掉 thumbnail 缩略参数",
+      "loop": false,
+      "match": "nimg\\.ws\\.126\\.net",
+      "steps": [
+        [
+          "([?&])thumbnail=[^&]*&",
+          "",
+          "$1"
+        ],
+        [
+          "([?&])thumbnail=[^&]*$",
+          "",
+          ""
+        ],
+        [
+          "[?&]$",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
