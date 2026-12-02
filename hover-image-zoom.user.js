@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.6
+// @version      5.9.7
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.6';
+    return '5.9.7';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -7795,14 +7795,12 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：修复悬停预览把画面暗部当黑边裁掉的问题，并新增「自动裁掉纯黑边」开关。</p>
-                            <div class="izn-hgroup"><h4>新功能与修复</h4><ul>
-                                <li>🐞 黑边误裁修复：旧判定把「偏暗」当成黑边，夜景、深色封面会被切掉一大条（实测汽车之家封面左侧被裁掉 13%）。新判定只认「整行整列 98.5% 以上是纯黑」且亮度均匀，单边最多裁 12%，裁掉超过 30% 面积直接放弃。</li>
-                                <li>🎚️ 新增开关：配置面板 →「触发与交互」→「预览画质」→「自动裁掉图片四周的纯黑边」，默认开启；关掉后任何图都完整显示。</li>
-                                <li>⚡ 判定改在 320px 缩略图上做：不再对大图逐像素扫描，命中更稳，大图也不卡。</li>
+                            <p class="izn-hnew">本次更新：修复规则包自动更新后刷新面板状态时的 ReferenceError。</p>
+                            <div class="izn-hgroup"><h4>修复</h4><ul>
+                                <li>🐞 规则包自动更新不再报错：更新完成后用来刷新面板状态的钩子放错了作用域，控制台会抛 ReferenceError，面板里的规则包状态停在打开那一刻的旧快照。已移到模块作用域，更新完成后会正常刷新「本站命中 / 无专属规则」。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>🔒 规则包未变（仍是 224 站 / 229 条），本次只改预览渲染逻辑。</li>
+                                <li>🔒 规则包未变（仍是 224 站 / 229 条），本次只改这一处。</li>
                                 <li>本版无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
@@ -7851,9 +7849,8 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🐞 悬停预览不再乱裁边 —— 旧判定把画面偏暗的地方当黑边切掉（汽车之家封面左侧被裁 13%）。现在只裁「整行整列纯黑」的边，单边最多 12%。</div>
-                    <div class="iz-update-item">🎚️ 新增开关 —— 配置面板 →「触发与交互」→「预览画质」→「自动裁掉图片四周的纯黑边」，默认开启；关掉就完整显示原图。</div>
-                    <div class="iz-update-item">⚡ 更快更稳 —— 黑边判定改在 320px 缩略图上做，大图不再逐像素扫描。</div>
+                    <div class="iz-update-item">🐞 规则包自动更新不再报错 —— 更新完成后刷新面板状态的钩子放错了作用域，控制台会抛 ReferenceError，面板里的规则包状态停在旧快照。</div>
+                    <div class="iz-update-item">🔧 已移到模块作用域 —— 自动更新完成后会正常刷新「本站命中 / 无专属规则」；规则包与权限均未变。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -9018,10 +9015,6 @@ const bilibiliVolumeModule = (function() {
                 });
             });
         }
-
-        // 规则包状态原先只在「构建面板」与「手动更新/回滚」后渲染；自动更新完成后若面板正开着，
-        // 就会一直显示打开那一刻的过期快照（如仍写着「本站无专属规则」）→ 留一个钩子让自动路径也能刷新。
-        let refreshPackStatusIfOpen = function () { };
 
         function wireRulePack() {
 
@@ -10254,6 +10247,11 @@ const bilibiliVolumeModule = (function() {
         setTimeout(() => overlay.classList.remove('anim-in'), 400);
     }
 
+
+    // 规则包状态原先只在「构建面板」与「手动更新/回滚」后渲染；自动更新完成后若面板正开着，
+    // 就会一直显示打开那一刻的过期快照（如仍写着「本站无专属规则」）→ 留一个钩子让自动路径也能刷新。
+    // 钩子属于模块作用域：createConfigPanel 里赋值、mainInit 的自动更新回调里调用。
+    let refreshPackStatusIfOpen = function () { };
 
     // 12. 主初始化
     // 颜色标记：🟢 性能/结构优化区 · 🟡 兼容性相关区（改动需重点测试）· 🔴 hover 放大核心链路（避免直接重构）。

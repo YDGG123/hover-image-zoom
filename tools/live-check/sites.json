@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-02",
+  "note": "对应 rules/pilot/TEST-MATRIX.md 的 20 站主清单；只验真实页面能否触发悬停，不代表规则收益。",
+  "sites": [
+    { "name": "Bing 图片", "url": "https://cn.bing.com/images/search?q=cat" },
+    { "name": "百度图片", "url": "https://image.baidu.com/search/index?tn=baiduimage&word=%E7%8C%AB" },
+    { "name": "知乎", "url": "https://www.zhihu.com/question/19550225" },
+    { "name": "豆瓣", "url": "https://www.douban.com/" },
+    { "name": "淘宝", "url": "https://s.taobao.com/search?q=%E6%9D%AF%E5%AD%90" },
+    { "name": "1688", "url": "https://s.1688.com/selloffer/offer_search.htm?keywords=%E6%9D%AF%E5%AD%90" },
+    { "name": "GitHub", "url": "https://github.com/YDGG123/hover-image-zoom" },
+    { "name": "B 站", "url": "https://www.bilibili.com/" },
+    { "name": "京东", "url": "https://search.jd.com/Search?keyword=%E6%9D%AF%E5%AD%90&enc=utf-8" },
+    { "name": "微博", "url": "https://m.weibo.cn/" },
+    { "name": "小红书", "url": "https://www.xiaohongshu.com/explore" },
+    { "name": "搜狐", "url": "https://www.sohu.com/" },
+    { "name": "站酷", "url": "https://www.zcool.com.cn/" },
+    { "name": "ArtStation", "url": "https://www.artstation.com/" },
+    { "name": "Behance", "url": "https://www.behance.net/" },
+    { "name": "Flickr", "url": "https://www.flickr.com/" },
+    { "name": "Imgur", "url": "https://imgur.com/" },
+    { "name": "Reddit", "url": "https://www.reddit.com/" },
+    { "name": "YouTube", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+    { "name": "Pinterest", "url": "https://www.pinterest.com/" }
+  ]
+}

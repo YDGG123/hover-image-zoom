@@ -387,6 +387,38 @@ PhotoShow 仅用于发现站点；未复制其规则实现。除千图只读站�
 
 虎扑头像 1535×1535 达标，保留。回撤后 `rules/pilot` 为 224 个文件 / 229 条规则。
 
+
+## 2026-12-02 真实页面悬停验收（live-check）
+
+与上面的规则收益测试不同：这一轮用 `tools/live-check` 注入脚本 + 真实鼠标移动，只看「真实页面能不能触发、预览比例对不对、有没有运行时异常」，不评判高清规则。云主机 IP 会遇到登录墙和反爬，`blocked` / `crash` 不代表脚本有问题。
+
+| 站点 | 结果 | 信息栏 / 说明 |
+|---|---|---|
+| Bing 图片 | pass | 329×185 · tse3-mm.cn.bing.net · 4/6（比例偏差 0.28%） |
+| 百度图片 | pass | 1440×2560 · JPEG · pic.rmb.bdstatic.com（已升级原图，比例偏差 0.05%） |
+| 知乎 | blocked | HTTP 403，登录/反爬拦截 |
+| 豆瓣 | pass | 600×900 · JPG · pic.arkread.com（比例偏差 0.00%） |
+| 淘宝 | pass | 412×224 · PNG · img.alicdn.com（比例偏差 0.06%） |
+| 1688 | no-trigger | 只渲染 1 张 400×156 横幅，疑似反爬/未登录 |
+| GitHub | pass | 450×450 · camo.githubusercontent.com（比例偏差 0.00%） |
+| B 站 | pass | 976×549 · AVIF · i0.hdslb.com（比例偏差 0.18%） |
+| 京东 | pass | 320×320 · PNG · img13.360buyimg.com（比例偏差 0.00%） |
+| 微博 | pass | 480×948 · JPG · wx2.sinaimg.cn（比例偏差 0.05%） |
+| 小红书 | no-image | 匿名访问无 ≥200×120 的图片（登录墙） |
+| 搜狐 | crash | HTTP 响应失败，云端 IP 被拦 |
+| 站酷 | pass | 520×390 · PNG · img.zcool.cn（比例偏差 0.79%） |
+| ArtStation | crash | 网络不可达 |
+| Behance | crash | 网络不可达 |
+| Flickr | crash | 网络不可达 |
+| Imgur | crash | 网络连接被关闭 |
+| Reddit | crash | 网络不可达 |
+| YouTube | crash | 网络不可达 |
+| Pinterest | crash | 网络不可达 |
+
+- 9 站触发成功，预览宽高比偏差均 ≤0.8%，其中百度图片把 800×1422 升级到 1440×2560。
+- 全部页面均未出现脚本相关 `pageerror`；本轮修掉的 `refreshPackStatusIfOpen` ReferenceError 在复测中不再出现。
+- 7 个国际站点在当前云主机网络下不可达（`ERR_TUNNEL_CONNECTION_FAILED`），需要在能直连的网络环境补测。
+
 ## 决策
 
 1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。
