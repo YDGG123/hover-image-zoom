@@ -12,16 +12,10 @@
       "https://www.52pojie.cn/thread-2117334-1-1.html",
       "https://attach.52pojie.cn/forum/202610/20/163120lpzbbggcppz1ccww.png",
       "https://www.52pojie.cn/thread-972681-1-1.html",
-      "https://attach.52pojie.cn/forum/201906/10/175413dbxblhxhm8x9mxxm.jpg",
-      "https://avatar.52pojie.cn/data/avatar/000/78/59/47_avatar_small.jpg",
-      "https://avatar.52pojie.cn/data/avatar/000/78/59/47_avatar_middle.jpg",
-      "https://avatar.52pojie.cn/data/avatar/002/53/82/28_avatar_small.jpg",
-      "https://avatar.52pojie.cn/data/avatar/002/53/82/28_avatar_middle.jpg",
-      "https://avatar.52pojie.cn/data/avatar/001/20/32/55_avatar_small.jpg",
-      "https://avatar.52pojie.cn/data/avatar/001/20/32/55_avatar_middle.jpg"
+      "https://attach.52pojie.cn/forum/201906/10/175413dbxblhxhm8x9mxxm.jpg"
     ]
   },
-  "note": "第一方规则：吾爱破解帖子页直接取样。附件图在页面上是 1×1 的 none.gif，但 img 的 file/zoomfile 属性就是完整附件直链，因此用 source 读取 img[file]，不猜 URL；2/2：760×630 PNG、3000×1607 JPEG，均 200。另加头像 hd 窄规则：_avatar_small → _avatar_middle，3/3 48×48 → 120×120；_avatar_big 实测仍为 120×120，不再往上改。",
+  "note": "第一方规则：吾爱破解帖子页直接取样。附件图在页面上是 1×1 的 none.gif，但 img 的 file/zoomfile 属性就是完整附件直链，因此用 source 读取 img[file]，不猜 URL；2/2：760×630 PNG、3000×1607 JPEG，均 200。头像分支按 500px 质量门槛撤下：_avatar_middle 仅 120×120，放大到小图预览会明显发虚。",
   "source": [
     {
       "id": "hv-52pojie-attachment-file",
@@ -35,20 +29,6 @@
       "maxLength": 16384
     }
   ],
-  "hd": [
-    {
-      "id": "hv-52pojie-avatar-middle",
-      "name": "头像 small → middle",
-      "loop": false,
-      "match": "avatar\\.52pojie\\.cn",
-      "steps": [
-        [
-          "_avatar_small(\\.(?:jpe?g|png|gif))$",
-          "i",
-          "_avatar_middle$1"
-        ]
-      ]
-    }
-  ],
+  "hd": [],
   "clean": []
 }

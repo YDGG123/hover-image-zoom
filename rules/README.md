@@ -155,7 +155,7 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 
 - `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
 - `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
-- `rules/pilot/`：227 个已验证的 v2 文件 / 233 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图，随后补美团、当当、bilibili 游戏 WIKI 3 站，苏宁、大众点评、网易、凤凰网 4 站，以及吾爱破解、数码之家、虎扑、3DMGAME论坛、专门网论坛、家电论坛、耳机大家坛、汽车之家论坛 8 个论坛），当前**不在** `index.json` 中，不会上线。
+- `rules/pilot/`：224 个已验证的 v2 文件 / 229 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图，随后补美团、当当、bilibili 游戏 WIKI 3 站，苏宁、大众点评、网易、凤凰网 4 站，以及吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛 5 个论坛），当前**不在** `index.json` 中，不会上线。
 - `rules/hoverzoom/`：Hover Zoom+ 332 个插件的逐条核查目录、130 个候选站点的验证记录和结果表。
 - `rules/candidates/`：已写 v2 结构但未完成真实页面验证的候选规则；不能进入公共包。
 - `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。
