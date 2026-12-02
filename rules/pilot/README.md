@@ -1,8 +1,8 @@
 # Rule Schema v2 样板
 
-本目录不是当前线上规则包的一部分，不会被 `rules/index.json` 引用。
+本目录是 224 个已验证 v2 文件的源样板；2026-12-02 起已并入公共签名包，`rules/index.json` 引用同名域，`rules/<domain>.json` 为同内容副本。
 
-用途：在迁移 325 条 legacy 规则前，先用已验证的第一方站点验证：
+用途：用已验证的第一方 / 上游站点替换 325 条 legacy 规则：
 
 - `schemaVersion: 2`
 - `provenance` 来源字段

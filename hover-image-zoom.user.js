@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.4
+// @version      5.9.5
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.4';
+    return '5.9.5';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -654,20 +654,15 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
-        // —— 5.9.4 更新说明 / 更新弹窗 ——
-        '本次更新：站点反馈闭环、诊断信息升级、站点规则复制、图片搜索原图还原、GitHub 反馈模板。': 'This update: a site-report loop, richer diagnostics, per-rule copy, sharper image search, and a GitHub issue form.',
-        '🐞 站点反馈闭环：站点适配里新增「这个网站没放大？报告问题」，自动带上完整诊断信息和最近一次未触发原因；只打开编辑页，不自动提交。': '🐞 Site-report loop: “Site not zooming? Report it” in Site fit opens a prefilled issue with full diagnostics and the latest miss reason; it only opens the editor and never submits for you.',
-        '🩺 诊断信息升级：新增脚本管理器与「最近未触发」，并把站点规则数量拆成「生效站点规则 / URL 规则」。': '🩺 Diagnostics upgraded: the userscript manager and “Last miss” are included, and rule counts are split into active site rules and URL rules.',
-        '📋 单条站点规则可复制：导出为带 kind: "site-rule" 的 JSON，直接贴到 Issue 或规则库。': '📋 Copy one site rule: exports JSON with kind: "site-rule" for an issue or the rule library.',
-        '🧾 GitHub 新增「站点没放大 / 预览异常」Issue 表单，手动反馈也能结构化填写。': '🧾 New GitHub issue form for “Site not zooming / preview problem”, so manual reports are structured too.',
+        // —— 5.9.5 更新说明 / 更新弹窗 ——
+        '本次更新：本地规则包导入、授权原图读取、224 站规则包换血、低清头像规则回撤。': 'This update: local rule-pack import, authorized originals, a 224-site rule pack refresh, and low-resolution avatar pruning.',
+        '📥 本地规则包导入：配置面板 →「换图规则」→「我的规则」可导入本地 JSON 用户规则包；按域名追加、自动去重，只读你选的文件，不联网。': '📥 Local rule-pack import: open Settings → “Image rules” → “My rules” and pick a local JSON user rule pack. Rules are appended per domain and deduped; only the file you pick is read — no network.',
+        '🖼️ 授权原图读取：声明式 source 新增 document 范围，可读取页面为当前图片声明的授权原图字段；只进高清候选池，失败保持缩略图。': '🖼️ Authorized originals: declarative source now supports document scope, reading the original URL the page declares for the current image. It only feeds the HD candidate pool; the thumbnail stays if it fails.',
+        '🌐 规则包换血：公共包切换为 224 个已验证 v2 站点，新增 179 个域，含吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛；旧 PhotoShow 派生规则退出公共签名包。': '🌐 Rule-pack refresh: the public pack now carries 224 verified v2 sites, including 179 new domains and five Chinese forums (52pojie, Hupu, JDBBS, Erji, Autohome). Legacy PhotoShow-derived rules leave the public signed pack.',
+        '🧹 低清头像回撤：结果长边不足 500px 的头像规则不再进公共包，避免小头像放大后更糊。': '🧹 Low-res avatar pruning: avatar rules whose result is under 500px on the long edge no longer enter the public pack, so tiny avatars are not stretched into blur.',
         '兼容与隐私': 'Compatibility & privacy',
-        '🔒 反馈只打开 GitHub 编辑页，不自动提交；诊断信息不含图片地址、页面内容或 Cookie。': '🔒 Reporting only opens the GitHub editor and never submits; diagnostics contain no image URLs, page content, or cookies.',
-        '🧩 规则复制只包含规则本身，不包含页面内容或截图。': '🧩 Rule copy contains only the rule itself — no page content or screenshots.',
+        '🔒 本地导入只读你选的文件，不上传、不订阅；规则包仍只含数据，不执行代码。': '🔒 Local import only reads the file you pick; nothing is uploaded or subscribed. Rule packs remain data-only and never execute code.',
         '本版无新增权限、无协议变更（仍 GPL-3.0）。': 'No new permissions or license changes in this release (still GPL-3.0).',
-        '🐞 站点没放大？当场报告 —— 站点适配新增报告入口，自动带上诊断信息和最近未触发原因。': '🐞 Site not zooming? Report it on the spot — a new entry in Site fit carries diagnostics and the latest miss reason.',
-        '🩺 诊断信息更具体 —— 新增脚本管理器、最近未触发原因；站点规则数量分开统计。': '🩺 Sharper diagnostics — userscript manager, latest miss reason, and separate site-rule counts.',
-        '🔍 图片搜索原图还原 —— 必应 / 百度图片从页面声明的原图字段取图，不再放大缩略图；失败保持缩略图。': '🔍 Sharper image search — Bing / Baidu images use the original URL declared by the page instead of upscaling the thumbnail; on failure the thumbnail stays.',
-        '📋 规则可复制 —— 每条站点规则一键复制 JSON，直接贴到 Issue 或规则库。': '📋 Copy rules — one click per site rule to copy JSON for an issue or the rule library.',
         // —— 5.9.3 更新说明 / 更新弹窗 ——
         '固定倍数不再被压回来': 'Fixed scale stays put',
         '—— 设 2× / 3× 就按这个倍数出图，超出屏幕也不缩；提示会告诉你怎么用滚轮看全。': '— 2× / 3× now stays at that size even past the screen edge; the hint tells you how to scroll to see it all.',
@@ -7773,16 +7768,15 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：站点反馈闭环、诊断信息升级、站点规则复制、图片搜索原图还原、GitHub 反馈模板。</p>
+                            <p class="izn-hnew">本次更新：本地规则包导入、授权原图读取、224 站规则包换血、低清头像规则回撤。</p>
                             <div class="izn-hgroup"><h4>新功能与修复</h4><ul>
-                                <li>🐞 站点反馈闭环：站点适配里新增「这个网站没放大？报告问题」，自动带上完整诊断信息和最近一次未触发原因；只打开编辑页，不自动提交。</li>
-                                <li>🩺 诊断信息升级：新增脚本管理器与「最近未触发」，并把站点规则数量拆成「生效站点规则 / URL 规则」。</li>
-                                <li>📋 单条站点规则可复制：导出为带 kind: "site-rule" 的 JSON，直接贴到 Issue 或规则库。</li>
-                                <li>🧾 GitHub 新增「站点没放大 / 预览异常」Issue 表单，手动反馈也能结构化填写。</li>
+                                <li>📥 本地规则包导入：配置面板 →「换图规则」→「我的规则」可导入本地 JSON 用户规则包；按域名追加、自动去重，只读你选的文件，不联网。</li>
+                                <li>🖼️ 授权原图读取：声明式 source 新增 document 范围，可读取页面为当前图片声明的授权原图字段；只进高清候选池，失败保持缩略图。</li>
+                                <li>🌐 规则包换血：公共包切换为 224 个已验证 v2 站点，新增 179 个域，含吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛；旧 PhotoShow 派生规则退出公共签名包。</li>
+                                <li>🧹 低清头像回撤：结果长边不足 500px 的头像规则不再进公共包，避免小头像放大后更糊。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>🔒 反馈只打开 GitHub 编辑页，不自动提交；诊断信息不含图片地址、页面内容或 Cookie。</li>
-                                <li>🧩 规则复制只包含规则本身，不包含页面内容或截图。</li>
+                                <li>🔒 本地导入只读你选的文件，不上传、不订阅；规则包仍只含数据，不执行代码。</li>
                                 <li>本版无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>

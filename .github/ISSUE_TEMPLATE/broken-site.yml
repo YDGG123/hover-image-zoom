@@ -34,7 +34,7 @@ body:
     id: version
     attributes:
       label: HoverVista 版本
-      placeholder: 5.9.4
+      placeholder: 5.9.5
     validations:
       required: true
 
