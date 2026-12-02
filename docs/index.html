@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.9.5
+   悬景 HoverVista · 产品介绍站 v5.9.6
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -540,7 +540,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
   .reveal{opacity:1;transform:none}
 }
 
-/* —— 以下复刻 HoverVista 5.9.5 配置面板（作用域 .hv-panel） —— */
+/* —— 以下复刻 HoverVista 5.9.6 配置面板（作用域 .hv-panel） —— */
 .hv-panel{
   --iz-bg-1:rgba(255,255,255,.92);--iz-bg-2:rgba(255,255,255,.55);--iz-bg-3:#ffffff;--iz-bg-4:rgba(248,250,252,.8);--iz-bg-5:#f1f5f9;
   --iz-bd-1:rgba(203,213,225,.75);--iz-bd-2:#dbe3ec;
@@ -707,7 +707,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.5</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.6</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -748,7 +748,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     </a>
     <a class="mm-link" href="#changelog">
       <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="mm-txt"><b>更新日志</b><small>5.9.5 改了什么</small></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.9.6 改了什么</small></span>
       <span class="mm-arrow">→</span>
     </a>
     <a class="mm-link" href="rules.html">
@@ -768,7 +768,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.9.5 · 规则包换血 · 本地导入</span>
+      <span class="eyebrow reveal">v5.9.6 · 悬停不再乱裁边</span>
       <h1 class="reveal">鼠标停一下，<br>大图就<span class="grad">自己浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转、不打断阅读。悬停即放大、移开即收起；现在还能直接看视频、翻图集、一键打包下载。</p>
       <div class="hero-actions reveal">
@@ -1466,7 +1466,16 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.9.5<small>最新版本</small></div>
+        <div class="log-ver">v5.9.6<small>最新版本</small></div>
+        <div>
+          <h4>悬停预览不再乱裁边</h4>
+          <p>修掉了「自动黑边裁剪」把画面暗部当黑边切掉的 bug：旧口径只要一行里「偏暗」就算黑边，夜景、深色封面放大后会被切掉一大条（实测一张 1280×497 的夜拍封面，左侧被裁 13.1%、顶部 7.2%）。</p>
+          <p>新口径只认「整行整列 98.5% 以上是纯黑、且亮度均匀」，单边最多裁 12%，一次裁掉超过 30% 面积直接放弃；判定改在 320px 缩略图上做，大图不再逐像素扫描。</p>
+          <p>配置面板新增「自动裁掉图片四周的纯黑边」开关（触发与交互 → 预览画质），默认开启，关掉就完整显示原图。规则包未变，仍是 224 站 / 229 条。</p>
+        </div>
+      </div>
+      <div class="log">
+        <div class="log-ver">v5.9.5</div>
         <div>
           <h4>224 站规则包换血 · 本地规则包导入</h4>
           <p>公共签名规则包从 325 个 legacy 域切换为 224 个已验证的 v2 站点：179 个新增域，45 个重叠域用重写版本替换；新增吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛 5 个国内论坛。旧的 PhotoShow 派生规则退出公共包，只留在 legacy/ 做回归。</p>

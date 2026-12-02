@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.5
+// @version      5.9.6
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.5';
+    return '5.9.6';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -1289,6 +1289,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         videoHoverPreview: true,   // ★ 视频悬停预览（悬停视频/视频卡片时静音播放）
         galleryPreload: true,      // ★ 图集邻图预加载（翻页前预热前后张的高清地址；省流量/2G 自动跳过）
         showImageInfo: true,
+        autoCropBlackBars: true,   // ★ 自动裁掉图片四周的纯黑边（判定从严，只认整行整列纯黑；暗部画面不裁）
         previewPlacement: 'center', // 显示位置：center=屏幕居中（默认）/ around=原图周围不遮挡
         previewTransition: 'dock',  // 入场动效：dock 从原图弹出（默认）/ spotlight 从原图绽开 / fade 直接淡入
         zoomMode: 'adaptive',
@@ -1344,6 +1345,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         v.blurDismiss = typeof v.blurDismiss === 'boolean' ? v.blurDismiss : true;
         v.videoHoverPreview = typeof v.videoHoverPreview === 'boolean' ? v.videoHoverPreview : true;
         v.galleryPreload = typeof v.galleryPreload === 'boolean' ? v.galleryPreload : true;
+        v.autoCropBlackBars = typeof v.autoCropBlackBars === 'boolean' ? v.autoCropBlackBars : true;
         v.previewPlacement = ['center', 'around'].indexOf(v.previewPlacement) >= 0 ? v.previewPlacement : 'center';
         v.previewTransition = ['dock', 'spotlight', 'fade'].indexOf(v.previewTransition) >= 0 ? v.previewTransition : 'dock';
         // ★ 旧默认(1200/980)一次性迁移到「跟随视口」(3000/3000)：老用户存储里存着旧默认值，
@@ -3005,61 +3007,77 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
 
 // 本函数为唯一实现（含滚轮保护分支）。
+    // ★ 黑边检测只在缩略图上做：大图 getImageData 既慢又容易被零星噪点带偏。
+    const CROP_PROBE_MAX = 320;
+    function cropProbeSize(w, h) {
+        const s = Math.min(1, CROP_PROBE_MAX / Math.max(1, w, h));
+        return { sw: Math.max(8, Math.round(w * s)), sh: Math.max(8, Math.round(h * s)) };
+    }
+
     function cropBlackBars(imgEl) {
         try {
             if (imgEl.dataset.zoomCropped) return;
+            if (config.autoCropBlackBars === false) return;
             const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
             if (!w || !h) return;
+            const probe = cropProbeSize(w, h);
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = probe.sw;
+            canvas.height = probe.sh;
             const ctx = canvas.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(imgEl, 0, 0);
+            ctx.drawImage(imgEl, 0, 0, probe.sw, probe.sh);
             let data;
             try {
-                data = ctx.getImageData(0, 0, w, h).data;
+                data = ctx.getImageData(0, 0, probe.sw, probe.sh).data;
             } catch (e) {
                 // 跨域图 drawImage 后 canvas 被 taint（getImageData 抛 SecurityError），
                 // 改用 GM_xmlhttpRequest 抓成同源 blob 再读像素裁剪（用户脚本特权，绕过 CORS）。
                 cropBlackBarsViaGm(imgEl, w, h);
                 return;
             }
-            performBlackCrop(imgEl, imgEl, w, h, data);
+            performBlackCrop(imgEl, imgEl, w, h, data, probe.sw, probe.sh);
         } catch (e) { }
     }
 
     // 黑边裁剪主体：srcImg 必须是「同源」图源（同源时是 imgEl，跨域时是 GM proxy），
     // 否则 out.drawImage 会再次污染 canvas、toBlob 失败。
-    function performBlackCrop(imgEl, srcImg, w, h, data) {
+    function performBlackCrop(imgEl, srcImg, w, h, data, sw, sh) {
         try {
+            sw = sw || w; sh = sh || h;
             let transparentCount = 0;
-            const total = w * h, step = Math.max(1, Math.floor(total / 20000));
+            const total = sw * sh, step = Math.max(1, Math.floor(total / 20000));
             let sampled = 0;
             for (let i = 0; i < total; i += step) {
                 if (data[i * 4 + 3] < 10) transparentCount++;
                 sampled++;
             }
             if (transparentCount / sampled > 0.05) return;
-            // 黑边亮度阈值 36：容忍「不纯黑的黑边」（JPEG 压缩 / 深灰边框，RGB 25~40），避免该侧裁不掉。
-            const threshold = 36;
-            const isContent = (i) => data[i + 3] > 10 &&
-                (data[i] > threshold || data[i + 1] > threshold || data[i + 2] > threshold);
-            // 判「整行/整列是否为黑边」：内容像素占比 < 15%（BAR_RATIO）或平均亮度 < 42（BAR_LUMA）即算黑边。
-            const BAR_RATIO = 0.15;
-            const BAR_LUMA = 42;   // 平均亮度(0~255)低于此值 → 直接判为黑边
+            // 黑边判定口径（从严：宁可少裁，也不许把画面暗部当黑边切掉）：
+            //   ① 近黑像素：三通道都 ≤ 16 且不透明（真黑边的 JPEG 噪声通常 ≤ 12）
+            //   ② 一行/列里近黑像素占比 ≥ 98.5%
+            //   ③ 该行/列平均亮度 ≤ 12，且亮度标准差 ≤ 6（黑边是均匀纯色，夜景暗部不是）
+            const NEAR_BLACK = 16;
+            const BAR_PIXEL_RATIO = 0.985;
+            const BAR_MAX_LUMA = 12;
+            const BAR_MAX_STD = 6;
+            const isNearBlack = (i) => data[i + 3] > 10 &&
+                data[i] <= NEAR_BLACK && data[i + 1] <= NEAR_BLACK && data[i + 2] <= NEAR_BLACK;
             const rowIsBar = (y0) => {
-                let cnt = 0, sum = 0;
-                for (let x0 = 0; x0 < w; x0++) {
-                    const i = (y0 * w + x0) * 4;
-                    if (isContent(i)) cnt++;
-                    sum += data[i] + data[i + 1] + data[i + 2];
+                let near = 0, sum = 0, sumSq = 0;
+                for (let x0 = 0; x0 < sw; x0++) {
+                    const i = (y0 * sw + x0) * 4;
+                    if (isNearBlack(i)) near++;
+                    const l = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                    sum += l; sumSq += l * l;
                 }
-                return cnt < w * BAR_RATIO || (sum / (w * 3)) < BAR_LUMA;
+                const mean = sum / sw;
+                const std = Math.sqrt(Math.max(0, sumSq / sw - mean * mean));
+                return near / sw >= BAR_PIXEL_RATIO && mean <= BAR_MAX_LUMA && std <= BAR_MAX_STD;
             };
             // 桥接扫描：允许跳过黑边内部孤立的内容行/列（水印·文字·噪点），连续非黑边行 ≤ maxGap 时可跳过，
-            // 超过则判定进入内容区、回退到最后一个黑边行。
-            const MAX_GAP_R = Math.max(3, Math.round(h * 0.03));
-            const MAX_GAP_C = Math.max(3, Math.round(w * 0.03));
+            // 超过则判定进入内容区、回退到最后一个黑边行。（maxGap 按缩略图口径算）
+            const MAX_GAP_R = Math.max(2, Math.round(sh * 0.02));
+            const MAX_GAP_C = Math.max(2, Math.round(sw * 0.02));
             const scanEdge = (start, dir, len, isBarFn, maxGap) => {
                 let pos = start, lastBar = start - dir, gap = 0;
                 while (pos >= 0 && pos < len) {
@@ -3070,32 +3088,42 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 return lastBar;   // 最后一个黑边行/列的位置（无则 start-dir）
             };
             // 阶段①：先裁上下黑边（行）
-            let top = scanEdge(0, 1, h, rowIsBar, MAX_GAP_R) + 1;
-            if (top >= h) return;
-            let bottom = scanEdge(h - 1, -1, h, rowIsBar, MAX_GAP_R) - 1;
+            let top = scanEdge(0, 1, sh, rowIsBar, MAX_GAP_R) + 1;
+            if (top >= sh) return;
+            let bottom = scanEdge(sh - 1, -1, sh, rowIsBar, MAX_GAP_R) - 1;
             if (bottom < top) return;
             // 阶段②：再裁左右黑边（列）——只在已确定的 [top,bottom] 内容行范围内判定，
             // 否则上下各占大半黑边的图会把每一列都拉到黑边水平、整幅被判成黑边。
             const innerH = bottom - top + 1;
             const colIsBar = (x0) => {
-                let cnt = 0, sum = 0;
+                let near = 0, sum = 0, sumSq = 0;
                 for (let y0 = top; y0 <= bottom; y0++) {
-                    const i = (y0 * w + x0) * 4;
-                    if (isContent(i)) cnt++;
-                    sum += data[i] + data[i + 1] + data[i + 2];
+                    const i = (y0 * sw + x0) * 4;
+                    if (isNearBlack(i)) near++;
+                    const l = (data[i] + data[i + 1] + data[i + 2]) / 3;
+                    sum += l; sumSq += l * l;
                 }
-                return cnt < innerH * BAR_RATIO || (sum / (innerH * 3)) < BAR_LUMA;
+                const mean = sum / innerH;
+                const std = Math.sqrt(Math.max(0, sumSq / innerH - mean * mean));
+                return near / innerH >= BAR_PIXEL_RATIO && mean <= BAR_MAX_LUMA && std <= BAR_MAX_STD;
             };
-            let left = scanEdge(0, 1, w, colIsBar, MAX_GAP_C) + 1;
-            let right = scanEdge(w - 1, -1, w, colIsBar, MAX_GAP_C) - 1;
-            // ★ 单边最多裁 45%（旧值 25% 会把「超过 1/4 的大黑边」裁不干净，只裁掉一部分）
-            const CROP_CAP = 0.45;
-            top = Math.min(top, Math.floor(h * CROP_CAP));
-            bottom = Math.max(bottom, h - 1 - Math.floor(h * CROP_CAP));
-            left = Math.min(left, Math.floor(w * CROP_CAP));
-            right = Math.max(right, w - 1 - Math.floor(w * CROP_CAP));
+            let left = scanEdge(0, 1, sw, colIsBar, MAX_GAP_C) + 1;
+            let right = scanEdge(sw - 1, -1, sw, colIsBar, MAX_GAP_C) - 1;
+            if (right < left) return;
+            // 缩略图坐标 → 原图坐标
+            const kx = w / sw, ky = h / sh;
+            // ★ 单边最多裁 12%（旧值 45% 一旦误判就会把画面切掉一大条）
+            const CROP_CAP = 0.12;
+            left = Math.min(Math.round(left * kx), Math.floor(w * CROP_CAP));
+            right = Math.max(Math.round(right * kx), w - 1 - Math.floor(w * CROP_CAP));
+            top = Math.min(Math.round(top * ky), Math.floor(h * CROP_CAP));
+            bottom = Math.max(Math.round(bottom * ky), h - 1 - Math.floor(h * CROP_CAP));
             const cw = right - left + 1, ch = bottom - top + 1;
-            if (cw >= w * 0.9 && ch >= h * 0.9) return;
+            // 裁掉超过 30% 面积的一律不做：真黑边很少这么夸张，误判时损失太大
+            if (cw * ch < w * h * 0.7) return;
+            // 只裁掉几个像素的「边」没有意义，还容易因缩放插值误伤，直接放过
+            const MIN_TRIM = Math.max(2, Math.round(Math.min(w, h) * 0.01));
+            if ((w - cw) < MIN_TRIM && (h - ch) < MIN_TRIM) return;
             if (cw < 20 || ch < 20) return;
             const out = document.createElement('canvas');
             out.width = cw;
@@ -3165,13 +3193,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 const proxy = new Image();
                 proxy.onload = () => {
                     try {
+                        const probe = cropProbeSize(w, h);
                         const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
+                        canvas.width = probe.sw;
+                        canvas.height = probe.sh;
                         const ctx = canvas.getContext('2d', { willReadFrequently: true });
-                        ctx.drawImage(proxy, 0, 0);
-                        const data = ctx.getImageData(0, 0, w, h).data;   // blob 同源，不污染
-                        performBlackCrop(imgEl, proxy, w, h, data);
+                        ctx.drawImage(proxy, 0, 0, probe.sw, probe.sh);
+                        const data = ctx.getImageData(0, 0, probe.sw, probe.sh).data;   // blob 同源，不污染
+                        performBlackCrop(imgEl, proxy, w, h, data, probe.sw, probe.sh);
                     } catch (e) { }
                 };
                 proxy.onerror = () => { };
@@ -7242,8 +7271,6 @@ const bilibiliVolumeModule = (function() {
                 #izUpdateNotice .iz-update-body{padding:0 18px 14px 18px;font-size:12.5px;line-height:1.75;color:var(--iz-tx-muted)}
                 #izUpdateNotice .iz-update-item{padding:8px 10px;background:var(--iz-bg-4);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-sm);margin-top:7px}
                 #izUpdateNotice .iz-update-item:first-child{margin-top:0}
-                #izUpdateNotice .iz-update-footer{display:flex;justify-content:flex-end;padding:12px 18px 14px;border-top:1px solid var(--iz-bd-1);background:var(--iz-bg-2)}
-                #izUpdateNotice .iz-update-ok{padding:8px 16px;font-size:12px;border-radius:var(--iz-r-sm)}
                 @keyframes izUpdateSlide{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
                 @keyframes izUpdateFadeOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
                 #izIntroOverlay.anim-in{animation:izOverlayFade .35s ease}
@@ -7768,15 +7795,14 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：本地规则包导入、授权原图读取、224 站规则包换血、低清头像规则回撤。</p>
+                            <p class="izn-hnew">本次更新：修复悬停预览把画面暗部当黑边裁掉的问题，并新增「自动裁掉纯黑边」开关。</p>
                             <div class="izn-hgroup"><h4>新功能与修复</h4><ul>
-                                <li>📥 本地规则包导入：配置面板 →「换图规则」→「我的规则」可导入本地 JSON 用户规则包；按域名追加、自动去重，只读你选的文件，不联网。</li>
-                                <li>🖼️ 授权原图读取：声明式 source 新增 document 范围，可读取页面为当前图片声明的授权原图字段；只进高清候选池，失败保持缩略图。</li>
-                                <li>🌐 规则包换血：公共包切换为 224 个已验证 v2 站点，新增 179 个域，含吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛；旧 PhotoShow 派生规则退出公共签名包。</li>
-                                <li>🧹 低清头像回撤：结果长边不足 500px 的头像规则不再进公共包，避免小头像放大后更糊。</li>
+                                <li>🐞 黑边误裁修复：旧判定把「偏暗」当成黑边，夜景、深色封面会被切掉一大条（实测汽车之家封面左侧被裁掉 13%）。新判定只认「整行整列 98.5% 以上是纯黑」且亮度均匀，单边最多裁 12%，裁掉超过 30% 面积直接放弃。</li>
+                                <li>🎚️ 新增开关：配置面板 →「触发与交互」→「预览画质」→「自动裁掉图片四周的纯黑边」，默认开启；关掉后任何图都完整显示。</li>
+                                <li>⚡ 判定改在 320px 缩略图上做：不再对大图逐像素扫描，命中更稳，大图也不卡。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>🔒 本地导入只读你选的文件，不上传、不订阅；规则包仍只含数据，不执行代码。</li>
+                                <li>🔒 规则包未变（仍是 224 站 / 229 条），本次只改预览渲染逻辑。</li>
                                 <li>本版无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
@@ -7825,10 +7851,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🐞 站点没放大？当场报告 —— 站点适配新增报告入口，自动带上诊断信息和最近未触发原因。</div>
-                    <div class="iz-update-item">🩺 诊断信息更具体 —— 新增脚本管理器、最近未触发原因；站点规则数量分开统计。</div>
-                    <div class="iz-update-item">🔍 图片搜索原图还原 —— 必应 / 百度图片从页面声明的原图字段取图，不再放大缩略图；失败保持缩略图。</div>
-                    <div class="iz-update-item">📋 规则可复制 —— 每条站点规则一键复制 JSON，直接贴到 Issue 或规则库。</div>
+                    <div class="iz-update-item">🐞 悬停预览不再乱裁边 —— 旧判定把画面偏暗的地方当黑边切掉（汽车之家封面左侧被裁 13%）。现在只裁「整行整列纯黑」的边，单边最多 12%。</div>
+                    <div class="iz-update-item">🎚️ 新增开关 —— 配置面板 →「触发与交互」→「预览画质」→「自动裁掉图片四周的纯黑边」，默认开启；关掉就完整显示原图。</div>
+                    <div class="iz-update-item">⚡ 更快更稳 —— 黑边判定改在 320px 缩略图上做，大图不再逐像素扫描。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -8467,6 +8492,15 @@ const bilibiliVolumeModule = (function() {
                                     </div>
                                 </div>
                             </div>
+                            <div class="izn-sect">
+                                <div class="izn-sect-h"><b>预览画质</b></div>
+                                <div class="iz-switch-grid">
+                                    <div class="iz-switch-card" id="izCropBlackWrap" role="switch" tabindex="0" aria-checked="${config.autoCropBlackBars ? 'true' : 'false'}">
+                                        <div class="iz-toggle ${config.autoCropBlackBars ? 'active' : ''}" id="izCropBlackToggle"><div class="iz-knob"></div></div>
+                                        <div class="iz-switch-text"><div class="iz-switch-title">自动裁掉图片四周的纯黑边</div><div class="iz-switch-sub">只认「整行整列都是纯黑」的边；暗色照片、夜景不会被裁。</div></div>
+                                    </div>
+                                </div>
+                            </div>
                         </section>
 
                         <!-- ④ 固定模式参数 -->
@@ -8932,6 +8966,7 @@ const bilibiliVolumeModule = (function() {
             const it = $('izImageInfoToggle'); if (it) it.classList.toggle('active', config.showImageInfo);
             const vt = $('izVideoHoverToggle'); if (vt) vt.classList.toggle('active', config.videoHoverPreview);
             const gp = $('izGalleryPreloadToggle'); if (gp) gp.classList.toggle('active', config.galleryPreload !== false);
+            const cb = $('izCropBlackToggle'); if (cb) cb.classList.toggle('active', config.autoCropBlackBars !== false);
             const bl = $('izBiliToggle'); if (bl) bl.classList.toggle('active', bilibiliVolumeModule.isEnabled);
             // 数值参数：滑块与数字框一起校正，并重绘填充色与「已改」标记
             COMMON_PARAM_DEFS.concat(FIXED_PARAM_DEFS).forEach(p => syncParamControls(p.key, config[p.key]));
@@ -9760,6 +9795,14 @@ const bilibiliVolumeModule = (function() {
                 $('izGalleryPreloadToggle').classList.toggle('active', config.galleryPreload);
                 saveConfig();
                 showSaveToast(`图集邻图预加载 ${config.galleryPreload ? '已开启' : '已关闭'}`);
+            });
+
+            $('izCropBlackWrap').addEventListener('click', (e) => {
+                e.stopPropagation();
+                config.autoCropBlackBars = !config.autoCropBlackBars;
+                $('izCropBlackToggle').classList.toggle('active', config.autoCropBlackBars);
+                saveConfig();
+                showSaveToast(`自动裁掉纯黑边 ${config.autoCropBlackBars ? '已开启' : '已关闭（完整显示原图）'}`);
             });
 
 
