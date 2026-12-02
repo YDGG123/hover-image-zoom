@@ -270,6 +270,18 @@ Flickr 与 Reddit 都解决了此前的 TLS/Cloudflare 阻断：Flickr 用 Jina 
 
 当前 `rules/pilot` 为 219 个文件 / 224 条规则（含 4 条 `source`）。
 
+## 2026-12-02 追加国内论坛 3 站（第三批）
+
+按“论坛优先”补 3 个国内社区，重点覆盖 Discuz 附件、Discuz 头像和虎扑 OSS 预览参数：
+
+| 文件 | 规则 | 实测 |
+|---|---|---|
+| `52pojie.cn.json` | `source` 1 条 + `hd` 1 条 | 吾爱破解帖子里的附件图显示为 1×1 占位图，`img[file]` 是完整附件直链；2/2：760×630 PNG、3000×1607 JPEG。头像 `_avatar_small` → `_avatar_middle`；3/3：48×48 → 120×120 |
+| `mydigit.cn.json` | `hd` 1 条 | 数码之家 Discuz 头像 `size=small` → `size=big`；4/4：48×48 → 200×168、200×206、150×150、200×200 |
+| `hupu.com.json` | `hd` 1 条 | 虎扑帖子 `i*.hoopchina.com.cn` 的 `resize,w_800` → `w_2000`，保留 `format,webp`；3/3：800×4013 → 1080×5417、800×794 → 1088×1080、800×1067 → 1080×1440；头像去 `@150h_150w_2e`：150×150 → 1535×1535 |
+
+当前 `rules/pilot` 为 222 个文件 / 228 条规则（含 5 条 `source`）。
+
 候选规则放在 `rules/candidates/`，`verified` 不是 `pass` 的不会进入公共包；GitHub 两条已收口为 `fail`，当前没有待验证的第三方开源候选。
 
 ## 校验

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "domain": "hupu.com",
+  "label": "虎扑社区",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://bbs.hupu.com/644357341.html",
+      "https://i11.hoopchina.com.cn/882647d4107fa89955f44a36d0c45c75_w_1080_h_5417_.jpg?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_800/format,webp",
+      "https://i11.hoopchina.com.cn/882647d4107fa89955f44a36d0c45c75_w_1080_h_5417_.jpg?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_2000/format,webp",
+      "https://i10.hoopchina.com.cn/b438bcdafad991ea66a6c3b2328556a2_w_1088_h_1080_.jpg?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_800/format,webp",
+      "https://i10.hoopchina.com.cn/b438bcdafad991ea66a6c3b2328556a2_w_1088_h_1080_.jpg?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_2000/format,webp",
+      "https://i5.hoopchina.com.cn/b824b28c701367eae5ef288fe03243d5_w_1080_h_1440_.png?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_800/format,webp",
+      "https://i5.hoopchina.com.cn/b824b28c701367eae5ef288fe03243d5_w_1080_h_1440_.png?imageMogr2/format/webp/auto-orient?x-oss-process=image/resize,w_2000/format,webp",
+      "https://i3.hoopchina.com.cn/user/74af950fecf3c2bc6ffe7d2c2e1c7b5f_w_1535_h_1535_.jpg@150h_150w_2e",
+      "https://i3.hoopchina.com.cn/user/74af950fecf3c2bc6ffe7d2c2e1c7b5f_w_1535_h_1535_.jpg"
+    ]
+  },
+  "note": "第一方规则：虎扑帖子页直接取样，i*.hoopchina.com.cn 的 OSS 预览把 resize,w_800 提到 w_2000，保持 format,webp，避免拿到 HEIC 原图导致浏览器不显示；3 张 800×4013/800×794/800×1067 → 1080×5417/1088×1080/1080×1440，均 200 WebP。第二个步骤去掉头像 URL 的 @150h_150w_2e 档位，150×150 → 1535×1535、150×150 → 1022×1023。只处理 hoopchina.com.cn 的图片，不动活动静态图。",
+  "hd": [
+    {
+      "id": "hv-hupu-oss-w2000-and-avatar",
+      "name": "OSS 预览提到 2000 宽 / 去头像 @ 档位",
+      "loop": false,
+      "match": "hoopchina\\.com\\.cn",
+      "steps": [
+        [
+          "(x-oss-process=image/resize,)w_\\d+",
+          "",
+          "$1w_2000"
+        ],
+        [
+          "(@[^?]+)(?=\\?|$)",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
