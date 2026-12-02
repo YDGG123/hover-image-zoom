@@ -32,3 +32,23 @@ jobs:
 
       - name: Greasy Fork 描述与 README 同步检查
         run: node tools/build-mirror-docs.mjs --check
+
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Playwright 与 Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 规则包自动刷新回归（离线）
+        run: python tools/regression/panel_refresh_check.py

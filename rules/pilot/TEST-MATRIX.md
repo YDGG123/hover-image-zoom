@@ -419,6 +419,38 @@ PhotoShow 仅用于发现站点；未复制其规则实现。除千图只读站�
 - 全部页面均未出现脚本相关 `pageerror`；本轮修掉的 `refreshPackStatusIfOpen` ReferenceError 在复测中不再出现。
 - 7 个国际站点在当前云主机网络下不可达（`ERR_TUNNEL_CONNECTION_FAILED`），需要在能直连的网络环境补测。
 
+## 2026-12-02 扩展站点悬停复测（live-check，20 站）
+
+同一套 `tools/live-check` 真实鼠标悬停，覆盖 `sites-extra.json`。云主机访问国际站大量被拦，`crash` / `blocked` / `no-trigger` 只说明本机网络或页面变体，不代表脚本失效。
+
+| 站点 | 结果 | 信息栏 / 说明 |
+|---|---|---|
+| Unsplash | blocked | 云端 IP 被挡 |
+| Pexels | pass | 600×1067 · JPEG · images.pexels.com（源 444×789，3/10） |
+| Pixabay | pass | 1280×831 · JPG · cdn.pixabay.com（1/2） |
+| Bluesky | crash | ERR_TUNNEL_CONNECTION_FAILED |
+| GIPHY | pass | 480×480 · WEBP · media0.giphy.com（3/3） |
+| Dribbble | pass | 420×315 · JPG · cdn.dribbble.com（1/47；页面自身 video `play()` 报错） |
+| Wikimedia Commons | crash | ERR_TIMED_OUT |
+| Wallhaven | crash | ERR_TUNNEL_CONNECTION_FAILED |
+| BOOTH | no-trigger | 首屏无合格候选 |
+| Pixivision | no-trigger | 首屏无合格候选 |
+| Bangumi | crash | ERR_CONNECTION_CLOSED |
+| 腾讯视频 | pass | 1280×720 · pgdt.gtimg.cn（5/17） |
+| AcFun | pass | 964×494 · JPG · imgs.aixifan.com（4/5） |
+| bgm.tv | crash | ERR_CONNECTION_CLOSED |
+| chii.in | crash | ERR_TUNNEL_CONNECTION_FAILED |
+| pixiv.net | crash | ERR_TUNNEL_CONNECTION_FAILED |
+| 51miz | pass | 2880×753 · PNG · static-qn.51miz.com（32/32） |
+| Apple | pass | 1470×826 · JPG · apple.com（原图，源 1067×600） |
+| 携程 | pass | 1476×196 · JPG · dimg04.c-ctrip.com（5/5；页面自身 `capbarReserve` 未定义） |
+| TMDb | pass | 500×282 · JPG · media.themoviedb.org（1/6） |
+
+- 10 站触发成功，比例偏差均 ≤1.9%；7 站网络不可达、1 站登录墙、2 站首屏无候选。
+- 脚本侧无 `pageerror`；Dribbble 与携程的报错来自站点自身脚本。
+- 同轮用豆瓣首页单独验证 CSS 背景图链路：`--mode bg` 取到 5 个背景候选，触发 `1382×600 · JPG · img9.doubanio.com`。
+- 国际站需要在可直连网络（如本地 Mac）补测，云主机结果不写入规则 `verified`。
+
 ## 决策
 
 1. 不把剩余待重写站点一次性塞进 `rules/pilot/`，避免重演“批量导入、未逐站实测”。

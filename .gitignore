@@ -1,1 +1,3 @@
 docs/demo_shots/
+__pycache__/
+*.pyc

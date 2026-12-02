@@ -57,11 +57,47 @@ CANDIDATE_JS = """() => {
   });
 }"""
 
-HOVER_BOX_JS = """(i) => {
-  const im = window.__hvCheckImgs && window.__hvCheckImgs[i];
-  if (!im) return null;
-  im.scrollIntoView({ block: 'center', inline: 'center' });
-  const r = im.getBoundingClientRect();
+BG_CANDIDATE_JS = r"""() => {
+  const M = 200, N = 120;
+  const urlOf = (bg) => {
+    const m = /url\(["']?(.*?)["']?\)/.exec(bg || '');
+    return m ? m[1].slice(0, 160) : '';
+  };
+  const list = [...document.querySelectorAll('body *')].filter((el) => {
+    if (el.tagName === 'IMG') return false;
+    const cs = getComputedStyle(el);
+    if (!cs.backgroundImage || cs.backgroundImage === 'none' || !cs.backgroundImage.includes('url(')) return false;
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= M && r.height >= N && el.getClientRects().length > 0;
+  });
+  list.sort((a, b) => {
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    return (rb.width * rb.height) - (ra.width * ra.height);
+  });
+  window.__hvCheckBgs = list.slice(0, 12);
+  return window.__hvCheckBgs.map((el) => {
+    const r = el.getBoundingClientRect();
+    return { kind: 'bg', src: urlOf(getComputedStyle(el).backgroundImage),
+             nw: 0, nh: 0, top: Math.round(r.top + scrollY),
+             w: Math.round(r.width), h: Math.round(r.height) };
+  });
+}"""
+
+HOVER_BOX_JS = """([kind, i]) => {
+  const arr = kind === 'bg' ? window.__hvCheckBgs : window.__hvCheckImgs;
+  const el = arr && arr[i];
+  if (!el) return null;
+  el.scrollIntoView({ block: 'center', inline: 'center' });
+  const r = el.getBoundingClientRect();
+  return { x: r.x, y: r.y, w: r.width, h: r.height, top: r.top };
+}"""
+
+MEASURE_BOX_JS = """([kind, i]) => {
+  const arr = kind === 'bg' ? window.__hvCheckBgs : window.__hvCheckImgs;
+  const el = arr && arr[i];
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
   return { x: r.x, y: r.y, w: r.width, h: r.height, top: r.top };
 }"""
 
@@ -170,27 +206,39 @@ def run_site(browser, site, args, index):
 
     record['title'] = page.title()[:120]
     try:
-        record['candidates'] = page.evaluate(CANDIDATE_JS)
+        candidates = []
+        if args.mode in ('img', 'both'):
+            for i, item in enumerate(page.evaluate(CANDIDATE_JS)):
+                item.update(kind='img', idx=i)
+                candidates.append(item)
+        if args.mode in ('bg', 'both'):
+            for i, item in enumerate(page.evaluate(BG_CANDIDATE_JS)):
+                item.update(kind='bg', idx=i)
+                candidates.append(item)
+        record['candidates'] = candidates
     except Exception as e:
         record['candidates'] = []
         record['error'] = f'collect: {e}'
 
     hit = None
-    for i in range(min(len(record['candidates']), args.images)):
+    # both 模式下 <img> 与背景图各自保留试错预算，避免图片多的页面永远轮不到背景图
+    img_cands = [c for c in record['candidates'] if c['kind'] == 'img'][:args.images]
+    bg_cands = [c for c in record['candidates'] if c['kind'] == 'bg'][:args.images]
+    for cand in img_cands + bg_cands:
+        kind, idx = cand['kind'], cand['idx']
         try:
-            box = page.evaluate(HOVER_BOX_JS, i)
+            box = page.evaluate(HOVER_BOX_JS, [kind, idx])
             if not box or box['w'] < 40 or box['h'] < 30:
                 continue
             page.wait_for_timeout(350)
-            box = page.evaluate('(i) => { const r = window.__hvCheckImgs[i].getBoundingClientRect();'
-                                ' return {x:r.x,y:r.y,w:r.width,h:r.height,top:r.top}; }', i)
+            box = page.evaluate(MEASURE_BOX_JS, [kind, idx])
             if not box or box['y'] < 0 or box['y'] > 880 or box['w'] < 40:
                 continue
             page.mouse.move(box['x'] + box['w'] / 2, box['y'] + box['h'] / 2)
             page.wait_for_timeout(1300)
             state = page.evaluate(STATE_JS)
             if state.get('shown'):
-                hit = {'candidate': record['candidates'][i], 'state': state}
+                hit = {'candidate': cand, 'state': state}
                 break
             page.mouse.move(4, 4)
             page.wait_for_timeout(250)
@@ -208,7 +256,8 @@ def run_site(browser, site, args, index):
         prev = state.get('prev') or {}
         record['triggered'] = True
         record['info'] = state.get('text', '')
-        record['source'] = {'src': cand['src'], 'nw': cand['nw'], 'nh': cand['nh'],
+        record['kind'] = cand.get('kind', 'img')
+        record['source'] = {'src': cand['src'], 'nw': cand.get('nw', 0), 'nh': cand.get('nh', 0),
                             'shownW': cand['w'], 'shownH': cand['h']}
         record['preview'] = prev or None
         if prev.get('nw') and cand.get('nh'):
@@ -240,7 +289,9 @@ def main():
     ap.add_argument('--sites', help='站点清单 JSON')
     ap.add_argument('--only', nargs='+', help='按名称/域名过滤')
     ap.add_argument('--limit', type=int, help='只跑前 N 个')
-    ap.add_argument('--images', type=int, default=6, help='每个站点最多试几张图（默认 6）')
+    ap.add_argument('--images', type=int, default=6, help='每类候选最多试几个（默认 6；both 时 img/bg 各 6）')
+    ap.add_argument('--mode', choices=('img', 'bg', 'both'), default='both',
+                    help='测 <img> / CSS 背景图 / 两者都测（默认 both）')
     ap.add_argument('--timeout', type=int, default=40, help='单页加载超时秒数（默认 40）')
     ap.add_argument('--json', help='把逐站结果写成 JSON')
     ap.add_argument('--shots', help='命中时截图保存目录')

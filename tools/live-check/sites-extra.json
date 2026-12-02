@@ -1,0 +1,26 @@
+{
+  "updated": "2026-12-02",
+  "note": "对应 rules/pilot/TEST-MATRIX.md 的扩展站点清单；国际站可能受云主机网络限制。",
+  "sites": [
+    { "name": "Unsplash", "url": "https://unsplash.com/" },
+    { "name": "Pexels", "url": "https://www.pexels.com/" },
+    { "name": "Pixabay", "url": "https://pixabay.com/" },
+    { "name": "Bluesky", "url": "https://bsky.app/profile/bsky.app" },
+    { "name": "GIPHY", "url": "https://giphy.com/" },
+    { "name": "Dribbble", "url": "https://dribbble.com/" },
+    { "name": "Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/Main_Page" },
+    { "name": "Wallhaven", "url": "https://wallhaven.cc/" },
+    { "name": "BOOTH", "url": "https://booth.pm/ja" },
+    { "name": "Pixivision", "url": "https://www.pixivision.net/zh/" },
+    { "name": "Bangumi", "url": "https://bangumi.tv/" },
+    { "name": "腾讯视频", "url": "https://v.qq.com/" },
+    { "name": "AcFun", "url": "https://www.acfun.cn/" },
+    { "name": "bgm.tv", "url": "https://bgm.tv/" },
+    { "name": "chii.in", "url": "https://chii.in/" },
+    { "name": "pixiv.net", "url": "https://www.pixiv.net/" },
+    { "name": "51miz", "url": "https://www.51miz.com/" },
+    { "name": "Apple", "url": "https://www.apple.com/" },
+    { "name": "携程", "url": "https://www.ctrip.com/" },
+    { "name": "TMDb", "url": "https://www.themoviedb.org/" }
+  ]
+}

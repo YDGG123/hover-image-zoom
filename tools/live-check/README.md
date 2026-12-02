@@ -15,8 +15,14 @@
 pip install playwright
 playwright install chromium
 
-# 默认跑 sites.json 里的 20 站
+# 默认跑 sites.json 里的 20 站（<img> + CSS 背景图都测）
 python3 tools/live-check/live_check.py
+
+# 只测 CSS 背景图（验证 5.9.1 的背景图预览链路）
+python3 tools/live-check/live_check.py --mode bg --only douban
+
+# 只测 <img>，跳过背景图
+python3 tools/live-check/live_check.py --mode img
 
 # 只跑前 3 站，命中时截图，结果落 JSON
 python3 tools/live-check/live_check.py --limit 3 --shots /tmp/hv-shots --json /tmp/hv-live.json
@@ -36,7 +42,7 @@ python3 tools/live-check/live_check.py https://www.52pojie.cn/thread-2097399-1-1
 |---|---|
 | `pass` | 悬停触发，读到信息栏 |
 | `no-trigger` | 页面有图，但试了前 N 张都没触发（可能是背景图、canvas、覆盖层拦截，或规则/脚本问题） |
-| `no-image` | 页面没有 ≥200×120 的 `<img>`，不算失败 |
+| `no-image` | 页面没有 ≥200×120 的候选（`<img>` 或背景图），不算失败 |
 | `blocked` | 403 / 验证码 / 反爬页 |
 | `crash` | 浏览器或页面加载异常 |
 
@@ -49,5 +55,6 @@ python3 tools/live-check/live_check.py https://www.52pojie.cn/thread-2097399-1-1
 
 - `gm-shim.js` 是测试替身，不是油猴实现；`GM_xmlhttpRequest` 走 `fetch`，启动参数带 `--disable-web-security` 来模拟脚本特权跨域。
 - 云主机 IP 会遇到登录墙、验证码、地域限制；`blocked` 不代表脚本本身有问题。
-- 只测页面首屏附近、面积最大的前几张图，不覆盖滚动到很深的懒加载图。
+- 只测页面首屏附近、面积最大的前几个候选，不覆盖滚动到很深的懒加载图。
+- 背景图无法从 DOM 读自然尺寸，因此不计算比例偏差，只记录信息栏。
 - 登录态站点（小红书、微博部分页面）匿名访问的结果不能外推到登录后。
