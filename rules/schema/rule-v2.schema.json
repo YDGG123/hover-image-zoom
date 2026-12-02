@@ -150,7 +150,12 @@
           "maxLength": 200
         },
         "scope": {
-          "enum": ["self", "closest"]
+          "enum": ["self", "closest", "document"]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
         },
         "attr": {
           "type": "string",

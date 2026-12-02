@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "domain": "58pic.com",
+  "label": "千图网",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-02",
+    "evidence": [
+      "https://www.58pic.com/newpic/76578643.html"
+    ]
+  },
+  "note": "第一方：不猜测/拼接付费原图 URL。只在页面自己把 `#tool_no_water_pic_url` 填上时读取它，并且只作用于主预览图 `#preview-1`；未登录/未付费时该字段为空，规则不产生任何候选。PhotoShow 的 `w1024_nowater` 规则不进入本文件。",
+  "hd": [],
+  "clean": [],
+  "source": [
+    {
+      "id": "hv-cn-58pic-authorized-original",
+      "name": "千图登录/付费后站点提供的无水印图",
+      "selector": "#tool_no_water_pic_url",
+      "scope": "document",
+      "target": "#preview-1",
+      "attr": "value",
+      "extract": {
+        "type": "raw"
+      },
+      "maxLength": 16384
+    }
+  ]
+}

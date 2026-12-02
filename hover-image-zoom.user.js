@@ -1843,6 +1843,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     ];
 
     // 执行单条规则（含 loop 收敛）。lastRewrite 记录最近一次「规则真的改写了地址」，供面板展示是否生效。
+    // 安全闸：URL 规则不得「凭空引入」去水印/免费原图标记。站点自己提供的授权地址
+    // （source 规则）原样含这些标记时不受影响；只有规则把缩略图改写成 nowater 才拦下。
+    const WATERMARK_BYPASS_TOKENS = /(?:nowater|no_water|watermark[-_]?free)/i;
     let lastRuleHit = null;
 
     function applyUrlRule(url, rule, record) {
@@ -1853,6 +1856,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 u = u.replace(rule.steps[i][0], rule.steps[i][1]);
             }
         } while (rule.loop && u !== prev);
+        if (u !== url && !WATERMARK_BYPASS_TOKENS.test(url) && WATERMARK_BYPASS_TOKENS.test(u)) {
+            u = url;
+        }
         if (record && u !== url) {
             lastRuleHit = { id: rule.id, name: rule.name, from: url, to: u, at: Date.now() };
         }
@@ -2112,13 +2118,23 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (!r || r.enabled === false) continue;
             let el = null;
             try {
-                el = r.scope === 'self'
-                    ? (img.matches(r.selector) ? img : null)
-                    : (img.closest ? img.closest(r.selector) : null);
+                if (r.target && !img.matches(r.target)) continue;
+                if (r.scope === 'self') {
+                    el = img.matches(r.selector) ? img : null;
+                } else if (r.scope === 'document') {
+                    const doc = img.ownerDocument || document;
+                    el = doc.querySelector(r.selector);
+                } else {
+                    el = img.closest ? img.closest(r.selector) : null;
+                }
             } catch (e) { continue; }
             if (!el) continue;
             let raw = null;
             try { raw = el.getAttribute(r.attr); } catch (e) { raw = null; }
+            // <input hidden> 的原图字段常由脚本写 value 属性；attribute 为空时补读 property。
+            if ((raw === null || raw === '') && r.attr === 'value' && 'value' in el) {
+                try { raw = el.value; } catch (e) { }
+            }
             let val = '';
             try { val = extractDeclarativeValue(raw, r, base); } catch (e) { val = ''; }
             if (!val) continue;
@@ -2369,6 +2385,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     //   与 hd 的 URL 正则链分开：source 产出的地址只进「高清候选池」，不替换首屏 fallback。
     const SOURCE_RULE_MAX_PER_DOMAIN = 5;
     const SOURCE_RULE_MAX_SELECTOR = 200;
+    const SOURCE_RULE_MAX_TARGET = 200;
     const SOURCE_RULE_MAX_ATTR = 64;
     const SOURCE_RULE_MAX_PATH = 100;
     const SOURCE_RULE_MAX_VALUE = 16384;
@@ -2496,8 +2513,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const id = String(raw.id || '').trim().slice(0, 64);
         const selector = String(raw.selector || '').trim();
         const attr = String(raw.attr || '').trim();
-        const scope = raw.scope === 'self' || raw.scope === 'closest' ? raw.scope : '';
+        const scope = raw.scope === 'self' || raw.scope === 'closest' || raw.scope === 'document' ? raw.scope : '';
+        const target = String(raw.target || '').trim();
         if (!id || !selector || selector.length > SOURCE_RULE_MAX_SELECTOR || !scope) return null;
+        if (scope === 'document' && (!target || target.length > SOURCE_RULE_MAX_TARGET)) return null;
+        if (target && target.length > SOURCE_RULE_MAX_TARGET) return null;
         if (!attr || attr.length > SOURCE_RULE_MAX_ATTR || !/^[A-Za-z_:][-A-Za-z0-9_:.]*$/.test(attr)) return null;
         const extract = raw.extract;
         if (!extract || typeof extract !== 'object') return null;
@@ -2519,7 +2539,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return {
             id: 'src:' + id,
             name: String(raw.name || id).trim().slice(0, 80) || id,
-            selector, scope, attr, type, path, param, decode, maxLength,
+            selector, scope, target, attr, type, path, param, decode, maxLength,
             enabled: raw.enabled !== false
         };
     }

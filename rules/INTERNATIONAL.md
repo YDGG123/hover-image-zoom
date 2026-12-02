@@ -2,7 +2,7 @@
 
 国际站的网络情况不是“全部不可达”：iMac 的系统代理可以访问 YouTube，浏览器也正常工作；命令行测试必须显式继承系统代理，不能直接用未设置 `HTTPS_PROXY` / `HTTP_PROXY` 的 `curl` 判断不可达。
 
-当前规则库已验证 211 站；本文件关注国际/跨区站点，已登记 175 个：
+当前规则库已验证 212 站；本文件关注国际/跨区站点，已登记 175 个：
 
 - 已验证：175 站（含 YouTube 封面、Imgur、Behance、GitHub 头像、Pinterest、Unsplash、Pexels、Pixabay、Bluesky、GIPHY、Dribbble、Flickr、Reddit、Wikimedia Commons、Wallhaven、BOOTH、Pixivision、Bangumi、腾讯视频、pixiv 头像、Apple 首页横幅、The Movie Database）。新增的 `acfun.cn`、`bgm.tv`、`chii.in`、`51miz.com`、`ctrip.com` 为国内站，不并入本文件统计。
 - 候选规则：GitHub blob/source 两条已收口为 `fail`（source 无放大收益、blob 503 阻断）；站点层面无待验证候选。
@@ -14,7 +14,7 @@
 
 ## 2026-12-02 第二批扩站（66 个域）
 
-新增 66 个 MaxURL 域，其中 64 个为国际/跨区站点；另有 2 个国内 CDN/媒体域（`vip-public.people.com.cn`、`tr-osdcp.qunarzz.com`）。累计 211 个已验证站点、175 个国际/跨区站点。
+新增 66 个 MaxURL 域，其中 64 个为国际/跨区站点；另有 2 个国内 CDN/媒体域（`vip-public.people.com.cn`、`tr-osdcp.qunarzz.com`）。累计 212 个已验证站点、175 个国际/跨区站点。
 
 ## 发布边界
 

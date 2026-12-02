@@ -148,8 +148,14 @@ function checkSourceRules(list, origin, where) {
     if (!isNonEmptyString(rule.selector, 200)) {
       fail(`${at}: selector 必须是 1..200 字符`);
     }
-    if (rule.scope !== 'self' && rule.scope !== 'closest') {
-      fail(`${at}: scope 必须是 self 或 closest`);
+    if (rule.scope !== 'self' && rule.scope !== 'closest' && rule.scope !== 'document') {
+      fail(`${at}: scope 必须是 self / closest / document`);
+    }
+    if (rule.scope === 'document' && !isNonEmptyString(rule.target, 200)) {
+      fail(`${at}: document scope 必须提供 1..200 字符的 target`);
+    }
+    if (rule.target !== undefined && !isNonEmptyString(rule.target, 200)) {
+      fail(`${at}: target 必须是 1..200 字符`);
     }
     if (typeof rule.attr !== 'string' || !/^[A-Za-z_:][-A-Za-z0-9_:.]{0,63}$/.test(rule.attr)) {
       fail(`${at}: attr 非法：${String(rule.attr)}`);

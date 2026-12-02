@@ -332,8 +332,9 @@
 | 美叶 | https://meiye.art/ | **pass**；3/3：400×531 → 928×1232、400×714 → 816×1456、400×500 → 960×1200 | 第一方（去 `imageView2` 查询） |
 | BOSS直聘 | https://www.zhipin.com/ | **pass**；2/2：60×60 → 180×180、60×60 → 1024×1024 | 第一方（去 `x-oss-process=image/resize`） |
 | 斗鱼 | https://www.douyu.com/9999 | **pass**；2/2：48×48 → 200×200 | 第一方（头像 `_small` → `_big`） |
+| 千图网 | https://www.58pic.com/newpic/76578643.html | **pass（source-only）**；登录/付费前 `#tool_no_water_pic_url` 为空；只在站点填入授权原图时进入候选 | 第一方（`document` + `target: #preview-1`，不拼 URL） |
 
-PhotoShow 仅用于发现站点；未复制其规则实现。付费图库候选全部排除，对照见 `rules/photoshow-cn-coverage.md`。
+PhotoShow 仅用于发现站点；未复制其规则实现。除千图只读站点授权字段外，其余付费图库候选排除，对照见 `rules/photoshow-cn-coverage.md`。
 
 ## 决策
 

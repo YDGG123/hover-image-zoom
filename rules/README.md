@@ -47,10 +47,11 @@ https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/rules/<domain>.j
 - `hd`：**顺序全跑**，把缩略图地址升级成原图（对应脚本 `upgradeImgUrl`）。
 - `clean`：**命中即停**，清理背景图地址（对应 `cleanBgUrl`）。
 - `source`（可选，5.9.4+）：从页面 DOM 读原图候选，结果只进高清候选池；加载失败保持缩略图，不替换首屏 `fallbackSrc`。
-  - `scope: "self"` 只看当前 `<img>`；`scope: "closest"` 找最近祖先。
+  - `scope: "self"` 只看当前 `<img>`；`scope: "closest"` 找最近祖先；`scope: "document"` 从整页取站点自己暴露的字段，必须配 `target` 限定只作用于哪张图。
   - `extract` 支持 `raw`、`json`（点路径，如 `murl`）、`urlParam`（查询参数，可配 `decode: 0..2`）。
   - 单域最多 5 条；`selector` ≤200、`attr` ≤64、`path` ≤100，只接受 `http/https` 结果。
   - 5.9.4 的必应/百度 `source` 已写入签名规则包；脚本内置声明仍作为取不到规则包时的兜底。
+  - **付费/登录后才可见的原图，必须由站点自己写进 DOM**（如千图 `#tool_no_water_pic_url`）；不允许用规则把缩略图改写成 `nowater` / `no_water` / `watermark-free`。运行时会对「凭空引入」这些标记的 URL 改写直接拒绝。
 - `steps` 用 `[pattern, flags, replace]` 三元组，由 `new RegExp(pattern, flags)` 编译。
 - `match`（可选）：`new RegExp(match, 'i')`，用于限定规则的适用域名。
   ⚠️ **不写 `match` 的规则对任何 URL 都执行**（管线是 `if (r.match && !r.match.test(u)) continue;`），
@@ -154,7 +155,7 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 
 - `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
 - `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
-- `rules/pilot/`：211 个已验证的 v2 文件 / 216 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 4 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼），当前**不在** `index.json` 中，不会上线。
+- `rules/pilot/`：212 个已验证的 v2 文件 / 217 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图），当前**不在** `index.json` 中，不会上线。
 - `rules/hoverzoom/`：Hover Zoom+ 332 个插件的逐条核查目录、130 个候选站点的验证记录和结果表。
 - `rules/candidates/`：已写 v2 结构但未完成真实页面验证的候选规则；不能进入公共包。
 - `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。
