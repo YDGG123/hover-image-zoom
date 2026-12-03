@@ -25,7 +25,7 @@
 
 ## 看一遍
 
-<p align="center"><img src="https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero.jpg" width="560" alt="悬停放大，移开收起"></p>
+<p align="center"><img src="https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero.gif" width="640" alt="光标自动演示：悬停放大，移开收起"></p>
 
 ## 更多能力
 
