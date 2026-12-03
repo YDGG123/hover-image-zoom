@@ -2,15 +2,16 @@
 /**
  * 从 README.md 生成 Greasy Fork 的「附加信息」同步版：docs/readme-gf.md
  *
- * 为什么要单独生成一份：
- *   - Greasy Fork 用 Redcarpet + Sanitize 渲染，HTML 块里的 Markdown 不会被解析，
- *     直接把 GitHub 的 <details> + Markdown 搬过去，折叠区会原样吐出 "### v5.9.5"、"**加粗**"。
- *   - Greasy Fork 不开启自动链接，裸 URL 不会变成可点链接。
+ * 为什么不能直接把 README.md 贴到 Greasy Fork：
+ *   - Greasy Fork 用 Redcarpet + Sanitize 渲染，和 GitHub README 不是一套格式；
+ *   - 不认 GitHub 的 <details> / <summary> 折叠块，HTML 块里的 Markdown 也不会被解析；
+ *   - 不自动把裸 URL 变成链接；
+ *   - 相对链接会指向 Greasy Fork 页面，而不是仓库。
  *
- * 规则：
- *   1. 只保留最新一版在折叠区外（原样沿用 README 的最新版本段落）；
- *   2. 折叠区（<details>）内改用原生 HTML 列表，一个版本一行，取该版本的一句话摘要；
- *   3. 裸 URL 转成 Markdown 链接。
+ * 所以这里生成一份纯 Markdown 版本：
+ *   - 不带 details / summary / 其它 raw HTML；
+ *   - 链接全部绝对化；
+ *   - 更新日志只留最新版，完整历史指向 GitHub 的 CHANGELOG.md。
  *
  * 用法：node tools/build-mirror-docs.mjs [--check]
  *   --check 只校验不写文件，生成结果与现有文件不一致时退出码为 1（CI 用）。
@@ -22,90 +23,82 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcPath = path.join(root, 'README.md');
+const changelogPath = path.join(root, 'CHANGELOG.md');
 const outPath = path.join(root, 'docs', 'readme-gf.md');
 const checkOnly = process.argv.includes('--check');
 
-const lines = fs.readFileSync(srcPath, 'utf8').split('\n');
+const REPO = 'https://github.com/YDGG123/hover-image-zoom';
+const SITE = 'https://ydgg123.github.io/hover-image-zoom/';
+const CHANGELOG = `${REPO}/blob/main/CHANGELOG.md`;
 
-// ---- 1. 定位更新日志里的折叠区（README 里只有这一处） ----
-const start = lines.indexOf('<details>');
-const end = lines.indexOf('</details>');
-if (start === -1 || end === -1 || end < start) {
-    console.error('未找到 <details>…</details> 折叠区，README 结构可能变了');
+if (!fs.existsSync(changelogPath)) {
+    console.error('未找到 CHANGELOG.md，README 的更新历史链接会失效');
     process.exit(1);
 }
 
-// ---- 2. 解析各版本：标题 + 一句话摘要 ----
-const body = lines.slice(start + 2, end);
-const versions = [];
-let cur = null;
-for (const line of body) {
-    const h = line.match(/^###\s+(.+)$/);
-    if (h) {
-        if (cur) versions.push(cur);
-        cur = { head: h[1].trim(), quote: '', bullets: [] };
-        continue;
-    }
-    if (!cur) continue;
-    if (line.startsWith('> ') && !cur.quote && cur.bullets.length === 0) {
-        cur.quote = line.slice(2).trim();
-    } else if (line.startsWith('- ')) {
-        cur.bullets.push(line.slice(2).trim());
-    }
-}
-if (cur) versions.push(cur);
-if (!versions.length) {
-    console.error('折叠区里没有解析到版本，README 结构可能变了');
-    process.exit(1);
-}
+let text = fs.readFileSync(srcPath, 'utf8');
 
-const stripInline = (s) =>
-    s
-        .replace(/\*\*(.+?)\*\*/g, '$1')
-        .replace(/`(.+?)`/g, '<code>$1</code>')
-        .replace(/\[(.+?)\]\((.+?)\)/g, '$1');
+// ---- 1. GitHub 专属的居中 Hero 图改成 GF 可用的演示入口 ----
+text = text.replace(
+    /<p\s+align="center">[\s\S]*?<\/p>\n?/i,
+    `[打开在线演示](${SITE})，把鼠标放到示例图上就能看到实际效果。\n`
+);
 
-const clip = (s, max = 100) => {
-    if (s.length <= max) return s;
-    const cut = s.slice(0, max);
-    for (const sep of ['。', '；', '，']) {
-        const at = cut.lastIndexOf(sep);
-        if (at > 0) return cut.slice(0, at).replace(/[，；,;\s]+$/, '') + '…';
+// ---- 2. 链接绝对化：相对路径在 GF 会指到 greasyfork.org ----
+text = text.replace(/\]\((docs\/[^)]+)\)/g, `](${REPO}/blob/main/$1)`);
+text = text.replace(/\[查看更新历史 →\]\(CHANGELOG\.md\)/g, `[查看更新历史 →](${CHANGELOG})`);
+text = text.replace(/\]\((?!https?:\/\/|mailto:|#)([^)]+)\)/g, `](${REPO}/blob/main/$1)`);
+
+// ---- 3. 裸 URL 转 Markdown 链接（GF 不自动识别），跳过代码块 ----
+let inFence = false;
+const linked = text.split('\n').map((line) => {
+    if (/^\s*```/.test(line)) {
+        inFence = !inFence;
+        return line;
     }
-    return cut.replace(/[，；,;\s]+$/, '') + '…';
-};
-
-const items = versions.map((v) => {
-    const m = v.head.match(/^(v[\w.]+(?:\s*[～~]\s*v?[\w.]+)?)/);
-    const ver = m ? m[1] : v.head;
-    const rest = v.head.slice(ver.length).replace(/^[\s—-]+/, '');
-    const desc = clip(stripInline(v.quote || rest || v.bullets[0] || ''));
-    return desc
-        ? `  <li><strong>${ver}</strong> — ${desc}</li>`
-        : `  <li><strong>${ver}</strong></li>`;
+    if (inFence) return line;
+    return line.replace(/(?<![(<\[])(https?:\/\/[^\s<>()（）]+)/g, (raw) => {
+        let url = raw;
+        let tail = '';
+        const m = url.match(/[。，、；！？]+$/);
+        if (m) {
+            tail = m[0];
+            url = url.slice(0, -tail.length);
+        }
+        const label = url.replace(/^https?:\/\//, '');
+        return `[${label}](${url})${tail}`;
+    });
 });
 
-const block = ['<details>', '<summary>查看更新历史</summary>', '', '<ul>', ...items, '</ul>', '', '</details>'];
+const outText = `${linked.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 
-// ---- 3. 替换折叠区 ----
-const out = [...lines.slice(0, start), ...block, ...lines.slice(end + 1)];
-
-// ---- 4. 裸 URL 转 Markdown 链接（GF 不自动识别） ----
-const outText = out
-    .map((line) => {
-        if (/^\s*</.test(line)) return line; // HTML 行（img 等）不动
-        return line.replace(/(?<![(<\[])(https?:\/\/[^\s<>()（）]+)/g, (url) => {
-            let tail = '';
-            const m = url.match(/[。，、；！？]+$/);
-            if (m) {
-                tail = m[0];
-                url = url.slice(0, -tail.length);
-            }
-            const label = url.replace(/^https?:\/\//, '');
-            return `[${label}](${url})${tail}`;
-        });
-    })
-    .join('\n');
+// ---- 4. 出稿前守住 GF 的格式边界 ----
+const visible = outText.replace(/`[^`]*`/g, '');
+const forbidden = [
+    ['<details>', /<details[\s>]/i],
+    ['<summary>', /<summary[\s>]/i],
+    ['<p>', /<p[\s>]/i],
+    ['<ul>', /<ul[\s>]/i],
+    ['<li>', /<li[\s>]/i],
+    ['<strong>', /<strong[\s>]/i],
+    ['<code>', /<code[\s>]/i],
+    ['align 属性', /\balign=/i],
+    ['相对 docs 链接', /\]\(docs\//],
+];
+const bad = forbidden.filter(([, re]) => re.test(visible)).map(([name]) => name);
+if (bad.length) {
+    console.error(`生成的 Greasy Fork 版本仍含不兼容内容：${bad.join('、')}`);
+    process.exit(1);
+}
+if (!outText.includes(CHANGELOG)) {
+    console.error('生成的 Greasy Fork 版本没有指向 CHANGELOG.md 的绝对链接');
+    process.exit(1);
+}
+const latest = (text.match(/^###\s*v([\d.]+)/m) || [])[1] || '';
+if (latest && !outText.includes(`### v${latest}`)) {
+    console.error(`生成的 Greasy Fork 版本没有保留最新版 v${latest}`);
+    process.exit(1);
+}
 
 const prev = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : null;
 if (checkOnly) {
@@ -113,13 +106,13 @@ if (checkOnly) {
         console.error('docs/readme-gf.md 与 README.md 不同步，请运行 node tools/build-mirror-docs.mjs');
         process.exit(1);
     }
-    console.log(`docs/readme-gf.md 与 README 同步（${versions.length} 个历史版本）`);
+    console.log(`docs/readme-gf.md 与 README 同步（GF 纯 Markdown · 最新版 v${latest}）`);
     process.exit(0);
 }
 
 if (prev !== outText) {
     fs.writeFileSync(outPath, outText);
-    console.log(`已生成 docs/readme-gf.md（${versions.length} 个历史版本，${outText.length} 字符）`);
+    console.log(`已生成 docs/readme-gf.md（GF 纯 Markdown · 最新版 v${latest} · ${outText.length} 字符）`);
 } else {
-    console.log(`docs/readme-gf.md 无需改动（${versions.length} 个历史版本）`);
+    console.log(`docs/readme-gf.md 无需改动（GF 纯 Markdown · 最新版 v${latest}）`);
 }

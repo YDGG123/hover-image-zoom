@@ -683,6 +683,21 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
+        // —— 5.9.7 更新说明 / 更新弹窗 ——
+        '本次更新：配置面板换新、放大与动图优化、悬浮球与规则包修复。': 'This update: a settings-panel UI refresh, smoother zoom and animated images, plus floating-ball and rule-pack fixes.',
+        '🎛️ 配置面板换新：8 分区圆泡导航，面板 UI 更新，切页更顺；保存、重置、清空都有反馈。': '🎛️ Settings panel refresh: 8-section bubble navigation and a UI update, with smoother page switching and clear feedback for save, reset and clear.',
+        '⚡ 放大更顺、动图更稳：优化入场帧率；GIF 跳过黑边裁剪，高清动图也能正常升级。': '⚡ Smoother zoom, steadier animations: faster entrance rendering; GIFs skip black-bar cropping and HD animations can upgrade normally.',
+        '🐞 修复：规则包自动更新后的面板报错已修；悬浮球不再压住面板。': '🐞 Fixes: the panel error after automatic rule-pack updates is gone, and the floating ball no longer covers the panel.',
+        '🎛️ 8 个分区换成数字圆泡导航，三张白卡 + 每页小脸，面板 UI 更新；切页按方向淡入，导航胶囊跟随，左右方向键可循环。': '🎛️ The 8 sections now use numbered bubble navigation, three white cards and a character face per page, with a UI update; pages fade in by direction, the nav pill follows, and ←/→ cycle through sections.',
+        '✅ 保存、恢复本站默认（二次确认）、清空历史（可撤销）都有明确状态反馈；卡片入场、开关、折叠、悬停眯眼等动效补齐，并适配减少动态效果偏好。': '✅ Save, reset this site (with confirmation) and clear history (undoable) now give clear feedback; card entrance, switches, folding and hover-squint motions are filled in, with reduced-motion support.',
+        '⚡ 外壳与信息栏移除高开销毛玻璃，反馈截图改为按需编码，入场期间关闭容器过渡，放大弹出更顺。': '⚡ The shell and info bar no longer use costly frosted glass; feedback screenshots are encoded on demand and container transitions are off during entrance, so the preview appears more smoothly.',
+        '🎞️ GIF 跳过黑边裁剪；高清候选只接受动图地址，并补齐 blob / 动画 WebP / APNG / AVIF 文件头探测，高分辨率动图可正常升级，不再被静态图顶掉。': '🎞️ GIFs skip black-bar cropping; HD candidates must be animated URLs, with header detection for blob / animated WebP / APNG / AVIF, so higher-resolution animations upgrade without being replaced by stills.',
+        '🐞 修复滚轮模式黑边裁剪的作用域错误。': '🐞 Fixed a scope error in black-bar cropping in wheel mode.',
+        '🧲 悬浮球气泡收起、齿轮限制在视口内、面板打开时自动隐藏，避免压住面板。': '🧲 The floating ball collapses its tooltips, keeps its gear inside the viewport and hides while the panel is open, so it no longer covers the panel.',
+        '🐞 规则包自动更新后刷新面板状态不再抛 ReferenceError；补齐英文状态提示与历史撤销。': '🐞 Refreshing the panel after an automatic rule-pack update no longer throws a ReferenceError; English status hints and history undo are filled in.',
+        '规则包未变（仍是 224 站 / 229 条）；无新增权限、无协议变更（仍 GPL-3.0）。': 'Rule packs are unchanged (still 224 sites / 229 rules); no new permissions or license changes (still GPL-3.0).',
+        '放大与动图': 'Zoom & animations',
+        '悬浮球与修复': 'Floating ball & fixes',
         // —— 5.9.5 更新说明 / 更新弹窗 ——
         '本次更新：本地规则包导入、授权原图读取、224 站规则包换血、低清头像规则回撤。': 'This update: local rule-pack import, authorized originals, a 224-site rule pack refresh, and low-resolution avatar pruning.',
         '📥 本地规则包导入：配置面板 →「换图规则」→「我的规则」可导入本地 JSON 用户规则包；按域名追加、自动去重，只读你选的文件，不联网。': '📥 Local rule-pack import: open Settings → “Image rules” → “My rules” and pick a local JSON user rule pack. Rules are appended per domain and deduped; only the file you pick is read — no network.',
@@ -8687,13 +8702,22 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：修复规则包自动更新后刷新面板状态时的 ReferenceError。</p>
-                            <div class="izn-hgroup"><h4>修复</h4><ul>
-                                <li>🐞 规则包自动更新不再报错：更新完成后用来刷新面板状态的钩子放错了作用域，控制台会抛 ReferenceError，面板里的规则包状态停在打开那一刻的旧快照。已移到模块作用域，更新完成后会正常刷新「本站命中 / 无专属规则」。</li>
+                            <p class="izn-hnew">本次更新：配置面板换新、放大与动图优化、悬浮球与规则包修复。</p>
+                            <div class="izn-hgroup"><h4>配置面板</h4><ul>
+                                <li>🎛️ 8 个分区换成数字圆泡导航，三张白卡 + 每页小脸，面板 UI 更新；切页按方向淡入，导航胶囊跟随，左右方向键可循环。</li>
+                                <li>✅ 保存、恢复本站默认（二次确认）、清空历史（可撤销）都有明确状态反馈；卡片入场、开关、折叠、悬停眯眼等动效补齐，并适配减少动态效果偏好。</li>
+                            </ul></div>
+                            <div class="izn-hgroup"><h4>放大与动图</h4><ul>
+                                <li>⚡ 外壳与信息栏移除高开销毛玻璃，反馈截图改为按需编码，入场期间关闭容器过渡，放大弹出更顺。</li>
+                                <li>🎞️ GIF 跳过黑边裁剪；高清候选只接受动图地址，并补齐 blob / 动画 WebP / APNG / AVIF 文件头探测，高分辨率动图可正常升级，不再被静态图顶掉。</li>
+                                <li>🐞 修复滚轮模式黑边裁剪的作用域错误。</li>
+                            </ul></div>
+                            <div class="izn-hgroup"><h4>悬浮球与修复</h4><ul>
+                                <li>🧲 悬浮球气泡收起、齿轮限制在视口内、面板打开时自动隐藏，避免压住面板。</li>
+                                <li>🐞 规则包自动更新后刷新面板状态不再抛 ReferenceError；补齐英文状态提示与历史撤销。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>🔒 规则包未变（仍是 224 站 / 229 条），本次只改这一处。</li>
-                                <li>本版无新增权限、无协议变更（仍 GPL-3.0）。</li>
+                                <li>规则包未变（仍是 224 站 / 229 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
                     </div>
@@ -8741,8 +8765,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🐞 规则包自动更新不再报错 —— 更新完成后刷新面板状态的钩子放错了作用域，控制台会抛 ReferenceError，面板里的规则包状态停在旧快照。</div>
-                    <div class="iz-update-item">🔧 已移到模块作用域 —— 自动更新完成后会正常刷新「本站命中 / 无专属规则」；规则包与权限均未变。</div>
+                    <div class="iz-update-item">🎛️ 配置面板换新：8 分区圆泡导航，面板 UI 更新，切页更顺；保存、重置、清空都有反馈。</div>
+                    <div class="iz-update-item">⚡ 放大更顺、动图更稳：优化入场帧率；GIF 跳过黑边裁剪，高清动图也能正常升级。</div>
+                    <div class="iz-update-item">🐞 修复：规则包自动更新后的面板报错已修；悬浮球不再压住面板。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>

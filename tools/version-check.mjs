@@ -6,7 +6,7 @@
  *   node tools/version-check.mjs
  *
  * 只做「同一份事实在多处出现，必须一致」的检查，不重复 rule-v2-check 的规则体校验：
- *   1. 版本号：user.js / meta.js / SCRIPT_VERSION 兜底 / README 更新日志 / 介绍页 / Issue 模板
+ *   1. 版本号：user.js / meta.js / SCRIPT_VERSION 兜底 / README 更新日志 / CHANGELOG / 介绍页 / Issue 模板
  *   2. meta.js 必须与 user.js 的 ==UserScript== 头完全一致（update-meta 工作流的产物）
  *   3. 规则包口径：index.json 的 domains/hashes/stats 与实际规则文件、rules/README.md 顶部统计一致
  *   4. 签名基本形态：算法、签名长度
@@ -29,6 +29,7 @@ function check(name, pass, detail = '') {
 const userJs = read('hover-image-zoom.user.js');
 const metaJs = read('hover-image-zoom.meta.js');
 const readme = read('README.md');
+const changelog = read('CHANGELOG.md');
 const docs = read('docs/index.html');
 const issueTpl = read('.github/ISSUE_TEMPLATE/broken-site.yml');
 const rulesReadme = read('rules/README.md');
@@ -40,6 +41,7 @@ const metaVersion = (metaJs.match(/^\/\/\s*@version\s+(\S+)/m) || [])[1] || '';
 const fallbackVersion =
   (userJs.match(/const SCRIPT_VERSION[\s\S]{0,400}?return '([\d.]+)'/) || [])[1] || '';
 const readmeVersion = (readme.match(/^###\s*v([\d.]+)/m) || [])[1] || '';
+const changelogVersion = (changelog.match(/^##\s*v([\d.]+)/m) || [])[1] || '';
 const docsVersion = (docs.match(/产品介绍站\s*v([\d.]+)/) || [])[1] || '';
 const issueVersion = (issueTpl.match(/placeholder:\s*([\d.]+)/) || [])[1] || '';
 
@@ -47,6 +49,7 @@ check('user.js 有合法 @version', /^\d+\.\d+\.\d+$/.test(jsVersion), `读到 "
 check('meta.js @version 与 user.js 一致', metaVersion === jsVersion, `meta=${metaVersion} user=${jsVersion}`);
 check('SCRIPT_VERSION 兜底与 @version 一致', fallbackVersion === jsVersion, `兜底=${fallbackVersion} @version=${jsVersion}`);
 check('README 最新更新日志标题与 @version 一致', readmeVersion === jsVersion, `README=v${readmeVersion} @version=${jsVersion}`);
+check('CHANGELOG 最新版本与 @version 一致', changelogVersion === jsVersion, `CHANGELOG=v${changelogVersion} @version=${jsVersion}`);
 check('介绍页版本号与 @version 一致', docsVersion === jsVersion, `docs=v${docsVersion} @version=${jsVersion}`);
 check('Issue 模板 placeholder 与 @version 一致', issueVersion === jsVersion, `模板=${issueVersion} @version=${jsVersion}`);
 
