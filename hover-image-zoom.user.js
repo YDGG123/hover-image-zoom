@@ -3044,7 +3044,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     }
 
     // GIF 等动图不能走 canvas 裁剪：裁剪会把每一帧压成一张静态 JPEG，动画直接没了。
-    // 只按 URL 判断（含 query），足够覆盖站点里的 .gif；blob 源由 createInstance 时的原始地址判断。
+    // 这里只按 URL 判断（含 query）覆盖常见的 .gif；blob/无后缀/WebP/APNG 由 ensureAnimationState 读文件头兜底。
     function isGifLikeUrl(url) {
         if (!url) return false;
         const raw = String(url);
@@ -3062,9 +3062,357 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         }
     }
 
+    // ★ 黑边裁剪 / 高清替换前的动画探测。
+    // URL 只能识别 .gif；blob:、animated WebP、APNG 必须看文件头。只在「已经确认有黑边」
+    // 或「高清候选准备替换」时调用，避免给普通预览增加网络请求。
+    const ANIM_HEAD_MAX = 64 * 1024;
+    const ANIM_HEAD_CACHE_MAX = 48;
+    const animHeadCache = new Map();     // url -> Promise<{bytes,mime}>
+
+    function normalizeMime(v) {
+        return String(v || '').split(';')[0].trim().toLowerCase();
+    }
+
+    function imageFormatFromUrl(url) {
+        if (!url) return '';
+        const raw = String(url);
+        const dm = /^data:image\/(gif|webp|png|jpe?g|avif)(?:[;,]|$)/i.exec(raw);
+        if (dm) {
+            const x = dm[1].toLowerCase();
+            return (x === 'jpg' || x === 'jpeg' || x === 'jpe') ? 'jpeg' : x;
+        }
+        if (/^blob:/i.test(raw)) return '';
+        try {
+            const u = new URL(raw, location.href);
+            // 图床常见的格式参数优先于路径后缀：xxx.jpg?format=webp 实际可能是 WebP。
+            const q = ['wx_fmt', 'format', 'fm', 'type'].map(function (k) {
+                return String(u.searchParams.get(k) || '').toLowerCase();
+            }).filter(Boolean)[0] || '';
+            if (q === 'jpg' || q === 'jpeg' || q === 'jpe') return 'jpeg';
+            if (q === 'gif') return 'gif';
+            if (q === 'webp') return 'webp';
+            if (q === 'png') return 'png';
+            if (q === 'apng') return 'apng';
+            if (q === 'avif') return 'avif';
+            const base = (u.pathname.split('/').pop() || '').toLowerCase();
+            const ext = base.indexOf('.') >= 0 ? base.split('.').pop() : '';
+            if (ext === 'jpg' || ext === 'jpeg' || ext === 'jpe' || ext === 'jfif') return 'jpeg';
+            if (ext === 'gif') return 'gif';
+            if (ext === 'webp') return 'webp';
+            if (ext === 'png') return 'png';
+            if (ext === 'apng') return 'apng';
+            if (ext === 'avif') return 'avif';
+        } catch (e) { }
+        return '';
+    }
+
+    function mimeOfHeader(headers) {
+        const m = /(?:^|\r?\n)content-type\s*:\s*([^\r\n;]+)/i.exec(String(headers || ''));
+        return m ? m[1].trim().toLowerCase() : '';
+    }
+
+    // 只读前 max 字节；服务器忽略 Range 时及时取消流，避免把整张大图读完。
+    function readResponseHead(res, max) {
+        return (async function () {
+            if (!res || !res.body || typeof res.body.getReader !== 'function') {
+                const buf = await res.arrayBuffer();
+                return new Uint8Array(buf).slice(0, max);
+            }
+            const reader = res.body.getReader();
+            const chunks = [];
+            let total = 0;
+            try {
+                while (total < max) {
+                    const step = await reader.read();
+                    if (step.done) break;
+                    const v = step.value;
+                    if (!v || !v.length) continue;
+                    const take = v.subarray(0, max - total);
+                    chunks.push(take.slice());
+                    total += take.length;
+                }
+            } finally {
+                try { await reader.cancel(); } catch (e) { }
+            }
+            const out = new Uint8Array(total);
+            let off = 0;
+            chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+            return out;
+        })();
+    }
+
+    function fetchAnimationHead(url) {
+        return (async function () {
+            if (!url) throw new Error('empty url');
+            if (/^blob:/i.test(url) || /^data:/i.test(url)) {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('local ' + res.status);
+                if (/^blob:/i.test(url)) {
+                    const blob = await res.blob();
+                    const buf = await blob.slice(0, ANIM_HEAD_MAX).arrayBuffer();
+                    return { bytes: new Uint8Array(buf), mime: normalizeMime(blob.type || res.headers.get('content-type')) };
+                }
+                return { bytes: await readResponseHead(res, ANIM_HEAD_MAX), mime: normalizeMime(res.headers.get('content-type')) };
+            }
+            if (!/^https?:/i.test(url)) throw new Error('unsupported url');
+            // 先走浏览器 fetch；同源/CORS 放行时能利用缓存和流式截断。
+            try {
+                const res = await fetch(url, {
+                    credentials: 'omit',
+                    headers: { Range: 'bytes=0-' + (ANIM_HEAD_MAX - 1) }
+                });
+                if (res.ok) {
+                    return { bytes: await readResponseHead(res, ANIM_HEAD_MAX), mime: normalizeMime(res.headers.get('content-type')) };
+                }
+            } catch (e) { }
+            // 跨域/防盗链回退到脚本身份；Range 不被支持时会拿到整张图，但只截取前 64KB。
+            if (typeof GM_xmlhttpRequest !== 'function') throw new Error('no gm xhr');
+            return new Promise(function (resolve, reject) {
+                GM_xmlhttpRequest({
+                    method: 'GET',
+                    url: url,
+                    headers: { Range: 'bytes=0-' + (ANIM_HEAD_MAX - 1) },
+                    responseType: 'arraybuffer',
+                    timeout: 5000,
+                    onload: function (res) {
+                        try {
+                            if (!res || res.status >= 400 || !res.response) return reject(new Error('http ' + (res && res.status)));
+                            const buf = res.response;
+                            const bytes = buf instanceof ArrayBuffer
+                                ? new Uint8Array(buf, 0, Math.min(buf.byteLength, ANIM_HEAD_MAX))
+                                : new Uint8Array(0);
+                            resolve({ bytes: bytes, mime: normalizeMime(mimeOfHeader(res.responseHeaders)) });
+                        } catch (e) { reject(e); }
+                    },
+                    onerror: function () { reject(new Error('gm error')); },
+                    ontimeout: function () { reject(new Error('gm timeout')); }
+                });
+            });
+        })();
+    }
+
+    function getAnimationHead(url) {
+        const key = String(url || '');
+        if (!key) return Promise.reject(new Error('empty url'));
+        if (animHeadCache.has(key)) return animHeadCache.get(key);
+        const p = fetchAnimationHead(key);
+        animHeadCache.set(key, p);
+        if (animHeadCache.size > ANIM_HEAD_CACHE_MAX) {
+            const oldest = animHeadCache.keys().next().value;
+            animHeadCache.delete(oldest);
+        }
+        p.catch(function () { animHeadCache.delete(key); });
+        return p;
+    }
+
+    function asciiAt(bytes, off, len) {
+        if (!bytes || off < 0 || off + len > bytes.length) return '';
+        let s = '';
+        for (let i = 0; i < len; i++) s += String.fromCharCode(bytes[off + i]);
+        return s;
+    }
+
+    function pngAnimationFromHead(bytes) {
+        if (bytes.length < 8 || bytes[0] !== 0x89 || bytes[1] !== 0x50) return 'unknown';
+        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        let off = 8;
+        while (off + 12 <= bytes.length) {
+            const size = dv.getUint32(off, false);
+            if (size > 0x7fffffff) return 'unknown';
+            const type = asciiAt(bytes, off + 4, 4);
+            if (type === 'acTL') return 'animated';
+            // APNG 规范要求 acTL 位于第一个 IDAT 之前；看到 IDAT/IEND 仍没有它就是普通 PNG。
+            if (type === 'IDAT' || type === 'IEND') return 'static';
+            off += 12 + size;
+        }
+        return 'unknown';
+    }
+
+    function webpAnimationFromHead(bytes) {
+        if (bytes.length < 16 || asciiAt(bytes, 0, 4) !== 'RIFF' || asciiAt(bytes, 8, 4) !== 'WEBP') return 'unknown';
+        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        let off = 12, sawVp8x = false;
+        while (off + 8 <= bytes.length) {
+            const type = asciiAt(bytes, off, 4);
+            const size = dv.getUint32(off + 4, true);
+            if (type === 'ANIM' || type === 'ANMF') return 'animated';
+            if (type === 'VP8X') {
+                sawVp8x = true;
+                // VP8X flags 的 bit 1 是 animation；ANIM/ANMF 块是更直接的证据。
+                if (off + 8 < bytes.length && (bytes[off + 8] & 0x02)) return 'animated';
+            }
+            if (type === 'VP8 ' || type === 'VP8L') return 'static';
+            if (size > 0x7fffffff) return 'unknown';
+            off += 8 + size + (size & 1);
+        }
+        return sawVp8x ? 'static' : 'unknown';
+    }
+
+    function avifAnimationFromHead(bytes) {
+        // AVIF 是 ISO BMFF：ftyp box 的 major/compatible brands 里出现 avis 表示动画序列。
+        if (bytes.length < 12 || asciiAt(bytes, 4, 4) !== 'ftyp') return 'unknown';
+        const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+        const boxSize = dv.getUint32(0, false);
+        const end = Math.min(bytes.length, boxSize > 8 ? boxSize : bytes.length);
+        const brands = [];
+        for (let off = 8; off + 4 <= end; off += 4) brands.push(asciiAt(bytes, off, 4));
+        if (brands.indexOf('avis') >= 0) return 'animated';
+        if (brands.indexOf('avif') >= 0 || brands.indexOf('mif1') >= 0) return 'static';
+        return 'unknown';
+    }
+
+    // GIF 头本身不区分静态/动态；扫描到第二个 Image Descriptor 才算动画。
+    // 64KB 内没走完（首帧特别大）则返回 unknown，宁可放弃升级，不把静态首帧当动画。
+    function gifAnimationFromHead(bytes) {
+        if (!bytes || bytes.length < 13) return 'unknown';
+        const sig = asciiAt(bytes, 0, 6);
+        if (sig !== 'GIF87a' && sig !== 'GIF89a') return 'unknown';
+        let off = 13;
+        const packed = bytes[10];
+        if (packed & 0x80) {
+            off += (1 << ((packed & 0x07) + 1)) * 3;   // 全局调色板
+            if (off > bytes.length) return 'unknown';
+        }
+        let frames = 0;
+        const skipSubBlocks = function () {
+            while (off < bytes.length) {
+                const size = bytes[off++];
+                if (size === 0) return true;
+                if (off + size > bytes.length) return false;
+                off += size;
+            }
+            return false;
+        };
+        while (off < bytes.length) {
+            const marker = bytes[off++];
+            if (marker === 0x3B) {   // trailer
+                return frames >= 2 ? 'animated' : (frames === 1 ? 'static' : 'unknown');
+            }
+            if (marker === 0x21) {   // extension：label + sub-blocks
+                if (off >= bytes.length) return 'unknown';
+                off++;
+                if (!skipSubBlocks()) return 'unknown';
+                continue;
+            }
+            if (marker === 0x2C) {   // image descriptor
+                if (off + 9 > bytes.length) return 'unknown';
+                const ipacked = bytes[off + 8];
+                off += 9;
+                if (ipacked & 0x80) {
+                    off += (1 << ((ipacked & 0x07) + 1)) * 3;   // 局部调色板
+                    if (off > bytes.length) return 'unknown';
+                }
+                if (off >= bytes.length) return 'unknown';
+                off++;   // LZW minimum code size
+                frames++;
+                if (frames >= 2) return 'animated';
+                if (!skipSubBlocks()) return 'unknown';
+                continue;
+            }
+            return 'unknown';
+        }
+        return 'unknown';
+    }
+
+    function animationFromHead(bytes, mime) {
+        const m = normalizeMime(mime);
+        const len = bytes ? bytes.length : 0;
+        if (len >= 6) {
+            const sig = asciiAt(bytes, 0, 6);
+            if (sig === 'GIF87a' || sig === 'GIF89a') return gifAnimationFromHead(bytes);
+            if (len >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50) return pngAnimationFromHead(bytes);
+            if (len >= 12 && asciiAt(bytes, 0, 4) === 'RIFF' && asciiAt(bytes, 8, 4) === 'WEBP') return webpAnimationFromHead(bytes);
+            if (len >= 12 && asciiAt(bytes, 4, 4) === 'ftyp') return avifAnimationFromHead(bytes);
+            if (len >= 2 && bytes[0] === 0xff && bytes[1] === 0xd8) return 'static';
+        }
+        if (m.indexOf('gif') >= 0 || m.indexOf('apng') >= 0) return 'animated';
+        if (m.indexOf('jpeg') >= 0 || m.indexOf('jpg') >= 0) return 'static';
+        return 'unknown';
+    }
+
+    function detectAnimationStateFromUrls(urls) {
+        return (async function () {
+            for (let i = 0; i < urls.length; i++) {
+                const u = urls[i];
+                if (!u) continue;
+                const fmt = imageFormatFromUrl(u);
+                if (fmt === 'gif' || fmt === 'apng') return 'animated';
+                if (fmt === 'jpeg') return 'static';
+                try {
+                    const head = await getAnimationHead(u);
+                    const state = animationFromHead(head.bytes, head.mime);
+                    if (state !== 'unknown') return state;
+                } catch (e) { }
+            }
+            return 'unknown';
+        })();
+    }
+
+    // 三态：animated / static / unknown。unknown 按“宁可不裁”处理，优先保住动画。
+    function ensureAnimationState(inst, imgEl) {
+        if (inst && inst.animState) return Promise.resolve(inst.animState);
+        if (inst && inst.isGif) { inst.animState = 'animated'; return Promise.resolve('animated'); }
+        if (inst && inst.animStatePromise) return inst.animStatePromise;
+        const actual = imgEl && (imgEl.currentSrc || imgEl.src || '');
+        const urls = [];
+        if (actual) urls.push(actual);
+        if (inst && inst.infoSrc && urls.indexOf(inst.infoSrc) < 0) {
+            // 当前显示的是 blob（通常是防盗链/高清代理）时，先探测实际 blob；
+            // 原地址只有在本身也可能动画时才作为第二候选，避免用 .jpg 原地址把未知 blob 误判成静态。
+            const fmt = imageFormatFromUrl(inst.infoSrc);
+            if (!/^blob:/i.test(actual) || fmt === 'gif' || fmt === 'apng' || fmt === 'webp' || fmt === 'png' || fmt === 'avif') {
+                urls.push(inst.infoSrc);
+            }
+        }
+        if (!urls.length) {
+            if (inst) inst.animState = 'unknown';
+            return Promise.resolve('unknown');
+        }
+        const p = detectAnimationStateFromUrls(urls).then(function (state) {
+            if (inst) { inst.animState = state; inst.animStatePromise = null; }
+            return state;
+        }, function () {
+            if (inst) { inst.animState = 'unknown'; inst.animStatePromise = null; }
+            return 'unknown';
+        });
+        if (inst) inst.animStatePromise = p;
+        return p;
+    }
+
+    // 候选图动画校验：只在源图已确认 animated 时调用，避免给静态图的高清替换增加请求。
+    // 候选是 JPEG 必然静态；GIF 头无法区分静态/动态，沿用“GIF 视为动画”的旧口径；
+    // WebP/APNG/PNG/AVIF/blob/无后缀必须读头确认，且 2.5 秒拿不到结论就按 unknown 放弃升级。
+    const ANIM_CANDIDATE_TIMEOUT = 2500;
+    function withAnimationProbeTimeout(p) {
+        return new Promise(function (resolve) {
+            let settled = false;
+            const timer = setTimeout(function () {
+                if (!settled) { settled = true; resolve('unknown'); }
+            }, ANIM_CANDIDATE_TIMEOUT);
+            p.then(function (state) {
+                if (!settled) { settled = true; clearTimeout(timer); resolve(state); }
+            }, function () {
+                if (!settled) { settled = true; clearTimeout(timer); resolve('unknown'); }
+            });
+        });
+    }
+    function ensureCandidateAnimationState(url, blobUrl) {
+        const actual = String(blobUrl || url || '');
+        if (!actual) return Promise.resolve('unknown');
+        const fmt = imageFormatFromUrl(actual);
+        if (fmt === 'jpeg') return Promise.resolve('static');
+        // GIF 不直接当 animated：候选可能是静态 GIF，必须读头数帧。
+        const p = getAnimationHead(actual).then(function (head) {
+            return animationFromHead(head.bytes, head.mime);
+        }, function () {
+            return 'unknown';
+        });
+        return withAnimationProbeTimeout(p);
+    }
+
     function cropBlackBars(imgEl, inst) {
         try {
-            if (inst && inst.isGif) return;   // 动图优先保动画，宁可不裁黑边
+            if (inst && (inst.isGif || inst.animState === 'animated')) return;   // 动图优先保动画，宁可不裁黑边
             if (imgEl.dataset.zoomCropped) return;
             if (config.autoCropBlackBars === false) return;
             const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
@@ -3081,17 +3429,22 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             } catch (e) {
                 // 跨域图 drawImage 后 canvas 被 taint（getImageData 抛 SecurityError），
                 // 改用 GM_xmlhttpRequest 抓成同源 blob 再读像素裁剪（用户脚本特权，绕过 CORS）。
-                cropBlackBarsViaGm(imgEl, w, h);
+                cropBlackBarsViaGm(imgEl, w, h, inst);
                 return;
             }
-            performBlackCrop(imgEl, imgEl, w, h, data, probe.sw, probe.sh);
+            performBlackCrop(imgEl, imgEl, w, h, data, probe.sw, probe.sh, inst);
         } catch (e) { }
     }
 
     // 黑边裁剪主体：srcImg 必须是「同源」图源（同源时是 imgEl，跨域时是 GM proxy），
     // 否则 out.drawImage 会再次污染 canvas、toBlob 失败。
-    function performBlackCrop(imgEl, srcImg, w, h, data, sw, sh) {
+    async function performBlackCrop(imgEl, srcImg, w, h, data, sw, sh, inst) {
         try {
+            if (!imgEl) return;
+            const cropInst = inst || (imgEl.parentNode && imgEl.parentNode.__zoomInstance) || null;
+            if (!cropInst) return;   // 没有实例就无法判断动画，宁可不裁
+            const cropToken = (cropInst.__cropToken = (cropInst.__cropToken || 0) + 1);
+            const cropSrcToken = String(cropInst.infoSrc || '') + '|' + String(imgEl.currentSrc || imgEl.src || '');
             sw = sw || w; sh = sh || h;
             let transparentCount = 0;
             const total = sw * sh, step = Math.max(1, Math.floor(total / 20000));
@@ -3174,6 +3527,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             const MIN_TRIM = Math.max(2, Math.round(Math.min(w, h) * 0.01));
             if ((w - cw) < MIN_TRIM && (h - ch) < MIN_TRIM) return;
             if (cw < 20 || ch < 20) return;
+            // 真正开始 canvas 裁剪之前才做动画判断：静态 JPEG 立即返回，只有 WebP/PNG/blob/无后缀
+            // 这类可能动画的源才需要读 64KB 头；拿不准（unknown）时保留原图，绝不再把动画压静。
+            const animState = await ensureAnimationState(cropInst, imgEl);
+            if (animState !== 'static') return;
+            if (cropInst.__cropToken !== cropToken || !imgEl.isConnected) return;
+            const nowSrcToken = String(cropInst.infoSrc || '') + '|' + String(imgEl.currentSrc || imgEl.src || '');
+            if (nowSrcToken !== cropSrcToken) return;
             const out = document.createElement('canvas');
             out.width = cw;
             out.height = ch;
@@ -3181,6 +3541,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             imgEl.dataset.zoomCropped = '1';
             out.toBlob((blob) => {
                 if (!blob) return;
+                if (cropInst.__cropToken !== cropToken || !imgEl.isConnected) return;
+                // 异步 toBlob 期间可能已经换上高清图；infoSrc / 当前 src 变了就放弃旧裁图，
+                // 否则旧裁图会反向覆盖刚换上的高清图，甚至 revoke 掉高清 blob。
+                const nowSrcToken = String(cropInst.infoSrc || '') + '|' + String(imgEl.currentSrc || imgEl.src || '');
+                if (nowSrcToken !== cropSrcToken) return;
                 const url = URL.createObjectURL(blob);
                 if (imgEl.__zoomBlobUrl) URL.revokeObjectURL(imgEl.__zoomBlobUrl);
                 imgEl.__zoomBlobUrl = url;
@@ -3239,7 +3604,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // ★ 跨域图的黑边裁剪：GM_xmlhttpRequest 抓成同源 blob → 加载 proxy 图 → 读像素 → 走同一裁剪主体。
     //   只对 http(s) 跨域图启用；data:/blob: 本就同源（不会触发污染分支），无需处理。
     //   GM 抓取失败（断网/防盗链且 GM 也被拒）则放弃裁剪，保留原图，不影响预览本身。
-    function cropBlackBarsViaGm(imgEl, w, h) {
+    function cropBlackBarsViaGm(imgEl, w, h, inst) {
         try {
             if (imgEl.dataset.zoomCropGm) return;   // 防重入（同一张图只抓一次）
             const src = imgEl.src;
@@ -3249,6 +3614,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 const proxy = new Image();
                 proxy.onload = () => {
                     try {
+                        // GM 抓取是异步的；等待期间如果已经换了高清图 / 已经被裁过，旧代理不能再动当前图。
+                        if (imgEl.dataset.zoomCropped || (inst && inst.usingHiRes) || imgEl.src !== src) return;
                         const probe = cropProbeSize(w, h);
                         const canvas = document.createElement('canvas');
                         canvas.width = probe.sw;
@@ -3256,7 +3623,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         const ctx = canvas.getContext('2d', { willReadFrequently: true });
                         ctx.drawImage(proxy, 0, 0, probe.sw, probe.sh);
                         const data = ctx.getImageData(0, 0, probe.sw, probe.sh).data;   // blob 同源，不污染
-                        performBlackCrop(imgEl, proxy, w, h, data, probe.sw, probe.sh);
+                        performBlackCrop(imgEl, proxy, w, h, data, probe.sw, probe.sh, inst);
                     } catch (e) { }
                 };
                 proxy.onerror = () => { };
@@ -4816,7 +5183,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     aroundRect: aroundRect,
                     wheelZoom: !!config.wheelZoom,
                     // 动图不参与黑边裁剪与高清候选替换：canvas/静态候选都会把 GIF 变成一张静止图。
+                    // animState 是裁剪/高清替换的三态闸门：animated / static / unknown（未知按不裁处理）。
                     isGif: isGifLikeUrl(rawSrc) || isGifLikeUrl(fallbackSrc),
+                    animState: (isGifLikeUrl(rawSrc) || isGifLikeUrl(fallbackSrc)) ? 'animated' : '',
                     zoomBaseW: config.wheelZoom ? wheelBaseW : rect.width,
                     zoomBaseH: config.wheelZoom ? wheelBaseH : rect.height,
                     imageRatio: naturalRatio
@@ -5019,23 +5388,55 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 const hdExtra = elSources.concat(hd.primary, hd.variants)
                     .filter(function (u, i, a) { return u && a.indexOf(u) === i && hdPrimary.indexOf(u) < 0; })
                     .slice(0, HD_MAX_CANDIDATES);
-                // GIF：只接受同样是 GIF 的候选；静态候选换上来会让动画停住，宁愿不升级。
+                // GIF：保留原来的 URL 过滤；其他格式不再按源图动画一刀切，
+                // 由 applyHiRes 对最终候选读头确认“候选本身也是动画”，确认后才允许替换。
                 const hdCandidates = inst.isGif
                     ? hdPrimary.concat(hdExtra).filter(function (u) { return isGifLikeUrl(u); })
                     : hdPrimary.concat(hdExtra);
                 const ac = currentAbort;
-                const applyHiRes = (finalUrl, blobUrl) => {
+                const applyHiRes = (finalUrl, blobUrl, candidateAnimPromise) => {
                     if (ac && ac.signal.aborted) return;
                     if (inst.generation !== generation) return;
                     if (!zoomedImg.isConnected) { if (blobUrl) releaseBlobUrl(blobUrl); return; }
                     if (!blobUrl && zoomedImg.src === finalUrl) return;
-                    if (zoomedImg.__zoomBlobUrl) releaseBlobUrl(zoomedImg.__zoomBlobUrl);
-                    zoomedImg.__zoomBlobUrl = blobUrl || null;
-                    delete zoomedImg.dataset.zoomCropped;
-                    inst.usingHiRes = true;
-                    inst.infoSrc = finalUrl;
-                    zoomedImg.src = blobUrl || finalUrl;
-                    updateImageInfo(inst);
+                    // 候选 blob 已经是当前图时不要再走替换；否则失败分支 release 会误撤销正在显示的 blob。
+                    if (blobUrl && zoomedImg.src === blobUrl) return;
+                    // GIF 在候选阶段已限于 GIF，直接放行；其他格式先看源图：
+                    // 源图是动画时，候选也必须确认是动画才换；静态源保持原有升级行为。
+                    const hdToken = (inst.__hdToken = (inst.__hdToken || 0) + 1);
+                    const srcAtStart = String(inst.infoSrc || '');
+                    // 候选 blob 可能被多个预览共用；只有它已经不是当前图时才能撤销，
+                    // 否则并发的旧 apply 回调会把刚换上的图 revoke 成裂图。
+                    const dropCandidate = function () {
+                        if (blobUrl && zoomedImg.src !== blobUrl) releaseBlobUrl(blobUrl);
+                    };
+                    const gate = (function () {
+                        if (inst.isGif) return Promise.resolve(true);
+                        return ensureAnimationState(inst, zoomedImg).then(function (sourceState) {
+                            if (sourceState !== 'animated') return sourceState === 'static';
+                            const candidateAnim = candidateAnimPromise || ensureCandidateAnimationState(finalUrl, blobUrl);
+                            return candidateAnim.then(function (candidateState) {
+                                return candidateState === 'animated';
+                            });
+                        });
+                    })();
+                    gate.then(function (allow) {
+                        if (!allow) { dropCandidate(); return; }
+                        if (ac && ac.signal.aborted) { dropCandidate(); return; }
+                        if (inst.generation !== generation || inst.__hdToken !== hdToken) { dropCandidate(); return; }
+                        if (!zoomedImg.isConnected) { dropCandidate(); return; }
+                        if (!blobUrl && zoomedImg.src === finalUrl) return;
+                        if (String(inst.infoSrc || '') !== srcAtStart) { dropCandidate(); return; }
+                        if (zoomedImg.__zoomBlobUrl) releaseBlobUrl(zoomedImg.__zoomBlobUrl);
+                        zoomedImg.__zoomBlobUrl = blobUrl || null;
+                        delete zoomedImg.dataset.zoomCropped;
+                        // 作废所有还在路上的旧裁图：它们晚到时不能覆盖高清结果。
+                        inst.__cropToken = (inst.__cropToken || 0) + 1;
+                        inst.usingHiRes = true;
+                        inst.infoSrc = finalUrl;
+                        zoomedImg.src = blobUrl || finalUrl;
+                        updateImageInfo(inst);
+                    }).catch(function () { dropCandidate(); });
                 };
                 if (hdCandidates.length) {
                     if (HV_DEBUG) { inst.hdDiag = '最终结果' + hdPrimary.length + '·备选' + hdExtra.length; updateImageInfo(inst); }
@@ -5065,7 +5466,15 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         if (ac && ac.signal.aborted) return;
                         const best = pickBestCandidate(loaded, needMax, sourceLongSide);
                         if (HV_DEBUG) { inst.hdDiag = hdCandidates.length + '候选·探成' + loaded.length + '·选' + (best ? Math.max(best.w, best.h) + 'px' : '无') + '·需' + needMax + '·源' + sourceLongSide + (extra || ''); }
-                        if (best) { applyHiRes(best.url, null); return; }
+                        if (best) {
+                            // 源图已确认是动画时，选完候选就开始读头（与 apply 里的源图闸门并行）；
+                            // 源图状态尚未确定则不预探测，避免给静态图白跑一次。
+                            const candidateAnim = (!inst.isGif && inst.animState === 'animated' && best.url !== zoomedImg.src)
+                                ? ensureCandidateAnimationState(best.url, null)
+                                : null;
+                            applyHiRes(best.url, null, candidateAnim);
+                            return;
+                        }
                         // 全部直连失败（一个都没加载成功）→ 防盗链绕过（以脚本身份抓第一候选）
                         // 注意：候选「加载成功但都比源图小」不算失败，此时保持源图预览，不做负升级。
                         if (!loaded.length) {
@@ -6851,6 +7260,7 @@ const bilibiliVolumeModule = (function() {
             const s = document.createElement('style');
             s.textContent = `
                 #zoomDockZone{position:fixed;right:0;top:50%;transform:translateY(-50%);width:110px;height:120px;z-index:100000;pointer-events:none}
+                #zoomDockZone.iz-dock-suppressed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
                 #zoomDockZone.open{pointer-events:auto}
                 #zoomDock{position:absolute;right:-20px;top:10px;width:44px;height:44px;border-radius:22px 0 0 22px;background:rgba(52,211,153,.20)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(52,211,153,.32)!important;border-right:none;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;display:flex;align-items:center;justify-content:center;padding-left:2px;transition:right .35s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,background .3s ease;opacity:.6;pointer-events:auto;cursor:pointer;z-index:100001}
                 #zoomDockZone.open #zoomDock{right:0;opacity:1}
@@ -6869,9 +7279,9 @@ const bilibiliVolumeModule = (function() {
                 #zoomSettings:hover{background:rgba(30,36,64,.85)!important;border-color:rgba(251,191,36,.35)!important;box-shadow:0 4px 28px rgba(251,191,36,.18)}
                 #zoomSettings .icon-svg--gear{width:16px;height:16px;stroke:rgba(255,255,255,.9);stroke-width:2;fill:none;transition:stroke .3s,transform .6s ease;pointer-events:none}
                 #zoomSettings:hover .icon-svg--gear{stroke:#fbbf24;transform:rotate(60deg)}
-                .zoom-bubble-tip{position:fixed;background:rgba(20,20,40,.80);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.90);padding:6px 16px;border-radius:10px;font-size:12px;font-weight:450;letter-spacing:.3px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease .2s;z-index:100003;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+                .zoom-bubble-tip{position:fixed;background:rgba(20,20,40,.80);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.90);padding:6px 16px;border-radius:10px;font-size:12px;font-weight:450;letter-spacing:.3px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease;z-index:100003;box-shadow:0 8px 30px rgba(0,0,0,.4)}
                 .zoom-bubble-tip::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:rgba(20,20,40,.80);border-right:0}
-                .zoom-bubble-tip.visible{opacity:1}
+                .zoom-bubble-tip.visible{opacity:1;transition-delay:.16s}
                 body.zoom-dock-dragging,body.zoom-dock-dragging *{transition:none!important;cursor:grabbing!important;user-select:none!important}
                 body.zoom-dock-dragging #zoomDock{cursor:grabbing!important}
                 /* ===== 放大图外壳（hull）与信息栏（capbar）===== */
@@ -7778,6 +8188,25 @@ const bilibiliVolumeModule = (function() {
 
 
     let toggleButton = null, gearButton = null, dockZone = null, dockTip = null, settingsTip = null;
+    let dockCloseApi = null;   // 当前 dock 的收起入口，供“鼠标移出窗口”等全局兜底调用
+    let dockExitBound = false;
+
+    // 悬浮区高 120px：除了 44px 的球，下方还有齿轮。只按球的高度限制 top，
+    // 拖到窗口底部时齿轮会掉出视口，设置入口就点不到了。
+    function dockMaxTop() {
+        const zoneH = Math.max(120, (dockZone && dockZone.offsetHeight) || 0);
+        return Math.max(0, window.innerHeight - zoneH);
+    }
+    function clampDockTop(v) {
+        const n = Number(v);
+        if (!Number.isFinite(n)) return 0;
+        return Math.max(0, Math.min(dockMaxTop(), n));
+    }
+
+    function setDockSuppressed(on) {
+        if (on && dockCloseApi) dockCloseApi();
+        if (dockZone) dockZone.classList.toggle('iz-dock-suppressed', !!on);
+    }
 
     function createDockButton() {
         // 防御性去重：万一仍走到这里两次，先清掉旧的，避免出现两个控制球
@@ -7816,54 +8245,116 @@ const bilibiliVolumeModule = (function() {
         const savedTop = storageGet(`image_zoom_dock_top_${currentDomain}`);
         if (savedTop !== undefined && savedTop !== null) {
             dockZone.style.transform = 'none';
-            dockZone.style.top = savedTop + 'px';
+            dockZone.style.top = clampDockTop(savedTop) + 'px';
         }
 
-        let leaveTimer = null;
+        let leaveTimer = null, positionTimer = null;
 
+        // 只负责定位，不负责显示。之前这里顺手 add('visible')，
+        // 320ms 后的“补定位”会在鼠标已经离开、气泡已收起后又把它点亮。
         function positionTips() {
+            if (!dockZone || !toggleButton || !gearButton || !dockTip || !settingsTip) return;
             const dr = toggleButton.getBoundingClientRect(), gr = gearButton.getBoundingClientRect();
             dockTip.style.top = (dr.top + dr.height / 2) + 'px';
             dockTip.style.right = (window.innerWidth - dr.left + 8) + 'px';
             dockTip.style.transform = 'translateY(-50%)';
-            dockTip.classList.add('visible');
             settingsTip.style.top = (gr.top + gr.height / 2) + 'px';
             settingsTip.style.right = (window.innerWidth - gr.left + 8) + 'px';
             settingsTip.style.transform = 'translateY(-50%)';
+        }
+
+        function showTips() {
+            if (!dockTip || !settingsTip) return;
+            positionTips();
+            dockTip.classList.add('visible');
             settingsTip.classList.add('visible');
         }
 
         function hideTips() {
-            dockTip.classList.remove('visible');
-            settingsTip.classList.remove('visible');
+            if (dockTip) dockTip.classList.remove('visible');
+            if (settingsTip) settingsTip.classList.remove('visible');
+        }
+
+        function closeDock() {
+            clearTimeout(leaveTimer); leaveTimer = null;
+            clearTimeout(positionTimer); positionTimer = null;
+            if (dockZone) dockZone.classList.remove('open');
+            hideTips();
+        }
+        dockCloseApi = closeDock;
+
+        function openDock() {
+            if (!dockZone) return;
+            clearTimeout(leaveTimer); leaveTimer = null;
+            clearTimeout(positionTimer); positionTimer = null;
+            dockZone.classList.add('open');
+            updateTipText();
+            showTips();
+            // 等展开动画走完再补一次定位；只定位，不再改可见性
+            positionTimer = setTimeout(function () {
+                positionTimer = null;
+                if (dockZone && dockZone.classList.contains('open')) positionTips();
+            }, 360);
         }
 
         function updateTipText() {
-            if (isHomepageZoomDisabled()) dockTip.innerHTML = '主页已禁用图片放大 <span style="opacity:.5">设置中可开启</span>';
-            else if (!isEnabled) dockTip.innerHTML = '图片放大已关闭 <span style="opacity:.4">点击开启</span>';
-            else dockTip.innerHTML = '图片放大已开启 <span style="opacity:.4">点击关闭</span>';
+            const en = isEnUI();
+            if (isHomepageZoomDisabled()) {
+                dockTip.innerHTML = en
+                    ? 'Image zoom disabled on homepage <span style="opacity:.5">Enable in Settings</span>'
+                    : '主页已禁用图片放大 <span style="opacity:.5">设置中可开启</span>';
+            } else if (!isEnabled) {
+                dockTip.innerHTML = en
+                    ? 'Image zoom off <span style="opacity:.4">Click to enable</span>'
+                    : '图片放大已关闭 <span style="opacity:.4">点击开启</span>';
+            } else {
+                dockTip.innerHTML = en
+                    ? 'Image zoom on <span style="opacity:.4">Click to disable</span>'
+                    : '图片放大已开启 <span style="opacity:.4">点击关闭</span>';
+            }
         }
 
-        toggleButton.addEventListener('mouseenter', () => {
+        toggleButton.addEventListener('mouseenter', openDock);
+        dockZone.addEventListener('mouseenter', () => {
             clearTimeout(leaveTimer);
-            dockZone.classList.add('open');
-            updateTipText();
-            positionTips();
-            setTimeout(positionTips, 320);
+            leaveTimer = null;
         });
-        dockZone.addEventListener('mouseenter', () => clearTimeout(leaveTimer));
         dockZone.addEventListener('mouseleave', () => {
-            leaveTimer = setTimeout(() => {
-                if (dockZone.matches(':hover')) return;
-                dockZone.classList.remove('open');
-                hideTips();
-            }, 200);
+            clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(closeDock, 160);
         });
+
+        // 兜底：鼠标快速移出窗口、切换应用或标签页隐藏时，mouseleave 有时不会到达 dockZone。
+        // 这些事件统一收起，避免气泡卡在屏幕上。
+        if (!dockExitBound) {
+            dockExitBound = true;
+            document.addEventListener('mouseleave', function (e) {
+                if (e && e.relatedTarget) return;
+                if (dockCloseApi) dockCloseApi();
+            }, true);
+            window.addEventListener('mouseout', function (e) {
+                if (e && (e.relatedTarget || e.toElement)) return;
+                if (dockCloseApi) dockCloseApi();
+            }, true);
+            window.addEventListener('blur', function () {
+                if (dockCloseApi) dockCloseApi();
+            });
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden && dockCloseApi) dockCloseApi();
+            });
+            window.addEventListener('resize', function () {
+                if (!dockZone) return;
+                const top = parseFloat(dockZone.style.top);
+                if (Number.isFinite(top)) dockZone.style.top = clampDockTop(top) + 'px';
+            });
+        }
 
         toggleButton.addEventListener('click', (e) => {
             e.stopPropagation();
             if (isHomepageZoomDisabled()) {
-                showToast('当前网站主页已禁用图片放大，可在设置面板中开启');
+                showToast(isEnUI()
+                    ? 'Image zoom is disabled on this homepage. Enable it in Settings.'
+                    : '当前网站主页已禁用图片放大，可在设置面板中开启');
                 return;
             }
             toggleEnabled();
@@ -7872,6 +8363,7 @@ const bilibiliVolumeModule = (function() {
 
         gearButton.addEventListener('click', (e) => {
             e.stopPropagation();
+            closeDock();
             toggleConfigPanel();
         });
 
@@ -7882,7 +8374,7 @@ const bilibiliVolumeModule = (function() {
             const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
             function syncY(topPx) {
-                dockZone.style.top = clamp(topPx, 0, window.innerHeight - toggleButton.offsetHeight) + 'px';
+                dockZone.style.top = clamp(topPx, 0, dockMaxTop()) + 'px';
             }
 
             toggleButton.addEventListener('click', function(e) {
@@ -7926,6 +8418,9 @@ const bilibiliVolumeModule = (function() {
         })();
 
         updateButtonState();
+        // 面板开着时从脚本菜单重新显示悬浮球，也不能让它压在遮罩上面
+        const openPanel = document.getElementById('izModalOverlay');
+        if (openPanel && openPanel.style.display === 'flex') dockZone.classList.add('iz-dock-suppressed');
     }
 
 
@@ -7935,6 +8430,7 @@ const bilibiliVolumeModule = (function() {
     function applyDockVisibility() {
         if (!IS_TOP) return;
         if (isDockHidden()) {
+            if (dockCloseApi) { dockCloseApi(); dockCloseApi = null; }
             [dockZone, dockTip, settingsTip].forEach(function (el) {
                 if (el && el.parentNode) el.parentNode.removeChild(el);
             });
@@ -8024,7 +8520,9 @@ const bilibiliVolumeModule = (function() {
             zoomFSM.dispatch('RESET');
             bgZoomLayer.hide();
         }
-        showToast(disabled ? '已禁用当前网站主页的图片放大功能' : '已启用当前网站主页的图片放大功能');
+        showToast(disabled
+            ? (isEnUI() ? 'Image zoom disabled on this homepage' : '已禁用当前网站主页的图片放大功能')
+            : (isEnUI() ? 'Image zoom enabled on this homepage' : '已启用当前网站主页的图片放大功能'));
         updateButtonState();
         refreshPanelHomepageSection();
     }
@@ -9605,7 +10103,17 @@ const bilibiliVolumeModule = (function() {
                     renderHistory();
                     iznSync();   // ★ 角标（导航栏历史条数）也要跟着归零，否则列表空了角标还挂着旧数
                     showUndoToast('历史记录已清空', function () {
-                        try { storageSet(HISTORY_KEY, before); } catch (e) { }
+                        try {
+                            // 清空后的 5 秒里可能又看了新图；撤销只补回旧记录，不能把新记录一起覆盖掉。
+                            const now = getHistory();
+                            const seen = new Set();
+                            const merged = now.concat(before).filter(function (x) {
+                                if (!x || !x.u || seen.has(x.u)) return false;
+                                seen.add(x.u);
+                                return true;
+                            }).slice(0, HISTORY_MAX);
+                            storageSet(HISTORY_KEY, merged);
+                        } catch (e) { }
                         renderHistory();
                         iznSync();
                         showSaveToast('已恢复历史记录');
@@ -10670,6 +11178,7 @@ const bilibiliVolumeModule = (function() {
                     overlay.style.display = 'none';
                     overlay.classList.remove('anim-out');
                     if (overlay.__izHideTransient) overlay.__izHideTransient();
+                    setDockSuppressed(false);
                 }, 220);
             }
 
@@ -10890,6 +11399,7 @@ const bilibiliVolumeModule = (function() {
             overlay.style.display = 'none';
             if (overlay.__izHideTransient) overlay.__izHideTransient();
             if (overlay.__izRestoreFocus) overlay.__izRestoreFocus();
+            setDockSuppressed(false);
             return;
         }
         overlay.__izReturnFocus = document.activeElement;
@@ -10903,6 +11413,7 @@ const bilibiliVolumeModule = (function() {
         overlay.classList.remove('anim-out');
         overlay.classList.add('anim-in');
         overlay.style.display = 'flex';
+        setDockSuppressed(true);
         if (overlay.__izSyncGlide) overlay.__izSyncGlide(true);
         requestAnimationFrame(function () { if (overlay.__izSyncGlide) overlay.__izSyncGlide(true); });
         setTimeout(() => { try { overlay.focus({ preventScroll: true }); } catch (e) { } }, 30);
