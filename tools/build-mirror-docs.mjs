@@ -30,8 +30,8 @@ const checkOnly = process.argv.includes('--check');
 const REPO = 'https://github.com/YDGG123/hover-image-zoom';
 const SITE = 'https://ydgg123.github.io/hover-image-zoom/';
 const CHANGELOG = `${REPO}/blob/main/CHANGELOG.md`;
-// GF 描述里用的演示图：直接录的介绍页首屏演示（浏览器窗口里悬停放大），
-// 跟站点首页看到的完全一致；和 README 的 readme-hero.gif 分开存，互不影响。
+// GF 描述里用的演示图兜底：README 的 hero 若不是绝对地址，就用这张
+// （介绍页首屏那段「浏览器窗口里悬停放大」，与站点首页一致）。
 const HERO_GF = `${REPO.replace('github.com', 'cdn.jsdelivr.net/gh')}@main/ocs/images/readme-hero-home.gif`;
 
 if (!fs.existsSync(changelogPath)) {
@@ -46,7 +46,9 @@ let text = fs.readFileSync(srcPath, 'utf8');
 // 演示图本身就是「打开在线演示」那页的首屏演示，不再额外加一行文字链接。
 text = text.replace(/<p\s+align="center">([\s\S]*?)<\/p>\n?/i, (_m, inner) => {
     const alt = (inner.match(/\salt="([^"]*)"/i) || [, '演示：鼠标停一下，缩略图变成高清图'])[1];
-    return `![${alt}](${HERO_GF})\n`;
+    // README 里已经是绝对地址（jsDelivr）就直接沿用，避免两边各写一份路径
+    const src = (inner.match(/\ssrc="(https?:\/\/[^"]+)"/i) || [])[1] || HERO_GF;
+    return `![${alt}](${src})\n`;
 });
 
 // ---- 1b. 表格 → 两段列表（GF 的 Markdown 不支持 table，会挤成一团）----
