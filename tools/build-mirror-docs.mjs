@@ -38,11 +38,17 @@ if (!fs.existsSync(changelogPath)) {
 
 let text = fs.readFileSync(srcPath, 'utf8');
 
-// ---- 1. GitHub 专属的居中 Hero 图改成 GF 可用的演示入口 ----
-text = text.replace(
-    /<p\s+align="center">[\s\S]*?<\/p>\n?/i,
-    `[打开在线演示](${SITE})，把鼠标放到示例图上就能看到实际效果。\n`
-);
+// ---- 1. GitHub 专属的居中 Hero 图 → GF 可用的 Markdown 图片 + 演示入口 ----
+// GF 不接受 <p align="center">，但认 ![](https://) 的图片；把 hero 图原样转出来，
+// 否则 GF 页面上只剩一行文字，用户看不到任何动图。
+text = text.replace(/<p\s+align="center">([\s\S]*?)<\/p>\n?/i, (_m, inner) => {
+    const img = inner.match(/<img[^>]*?\ssrc="([^"]+)"[^>]*>/i);
+    const demo = `[打开在线演示](${SITE})，把鼠标放到示例图上就能看到实际效果。\n`;
+    if (!img) return demo;
+    const src = img[1];
+    const alt = (inner.match(/\salt="([^"]*)"/i) || [, '演示：鼠标停一下，缩略图变成高清图'])[1];
+    return `![${alt}](${src})\n\n${demo}`;
+});
 
 // ---- 2. 链接绝对化：相对路径在 GF 会指到 greasyfork.org ----
 text = text.replace(/\]\((docs\/[^)]+)\)/g, `](${REPO}/blob/main/$1)`);

@@ -4,6 +4,8 @@
 
 ![version](https://img.shields.io/badge/version-5.9.8-1f6feb) ![sites](https://img.shields.io/badge/sites-232-2ea44f) ![license](https://img.shields.io/badge/license-GPL--3.0-fe7d37) ![platform](https://img.shields.io/badge/platform-用户脚本-555)
 
+![光标演示：悬停放大，移开收起](https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero.gif)
+
 [打开在线演示](https://ydgg123.github.io/hover-image-zoom/)，把鼠标放到示例图上就能看到实际效果。
 
 以前：点开链接 → 新标签载入 → 图看完 → 返回上一页 → 找不到刚才读到哪。
