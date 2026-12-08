@@ -4,9 +4,7 @@
 
 ![version](https://img.shields.io/badge/version-5.9.8-1f6feb) ![sites](https://img.shields.io/badge/sites-232-2ea44f) ![license](https://img.shields.io/badge/license-GPL--3.0-fe7d37) ![platform](https://img.shields.io/badge/platform-用户脚本-555)
 
-![光标演示：悬停放大，移开收起](https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero.gif)
-
-[打开在线演示](https://ydgg123.github.io/hover-image-zoom/)，把鼠标放到示例图上就能看到实际效果。
+![光标演示：悬停放大，移开收起](https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero-home.gif)
 
 以前：点开链接 → 新标签载入 → 图看完 → 返回上一页 → 找不到刚才读到哪。
 
@@ -24,12 +22,19 @@
 
 ## 它会 / 它不会
 
-| 它会 | 它不会 |
-| --- | --- |
-| 把缩略图换成原图：7 类尺寸识别 + `srcset` / `data-*`，只升不降 | 不打开新标签页，不跳转、不打断阅读 |
-| 停在图上就出图，移开就收起，滚轮还能放大 | 不上传图片地址、浏览记录或任何数据 |
-| 232 个站点装完即用，没有专属规则的站走通用识别 | 不改网站排版，不替换页面上的原图 |
-| 动态加载、图集、背景图、视频卡片都能预览 | 不和网站自己的看图器（Lightbox / Fancybox）抢 |
+**它会**
+
+- 把缩略图换成原图：7 类尺寸识别 + `srcset` / `data-*`，只升不降
+- 停在图上就出图，移开就收起，滚轮还能放大
+- 232 个站点装完即用，没有专属规则的站走通用识别
+- 动态加载、图集、背景图、视频卡片都能预览
+
+**它不会**
+
+- 不打开新标签页，不跳转、不打断阅读
+- 不上传图片地址、浏览记录或任何数据
+- 不改网站排版，不替换页面上的原图
+- 不和网站自己的看图器（Lightbox / Fancybox）抢
 
 ## 不止 `<img>`
 

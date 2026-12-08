@@ -30,6 +30,9 @@ const checkOnly = process.argv.includes('--check');
 const REPO = 'https://github.com/YDGG123/hover-image-zoom';
 const SITE = 'https://ydgg123.github.io/hover-image-zoom/';
 const CHANGELOG = `${REPO}/blob/main/CHANGELOG.md`;
+// GF 描述里用的演示图：直接录的介绍页首屏演示（浏览器窗口里悬停放大），
+// 跟站点首页看到的完全一致；和 README 的 readme-hero.gif 分开存，互不影响。
+const HERO_GF = `${REPO.replace('github.com', 'cdn.jsdelivr.net/gh')}@main/ocs/images/readme-hero-home.gif`;
 
 if (!fs.existsSync(changelogPath)) {
     console.error('未找到 CHANGELOG.md，README 的更新历史链接会失效');
@@ -38,16 +41,25 @@ if (!fs.existsSync(changelogPath)) {
 
 let text = fs.readFileSync(srcPath, 'utf8');
 
-// ---- 1. GitHub 专属的居中 Hero 图 → GF 可用的 Markdown 图片 + 演示入口 ----
-// GF 不接受 <p align="center">，但认 ![](https://) 的图片；把 hero 图原样转出来，
-// 否则 GF 页面上只剩一行文字，用户看不到任何动图。
+// ---- 1. GitHub 专属的居中 Hero 图 → GF 可用的 Markdown 图片 ----
+// GF 不接受 <p align="center">，也不认相对路径；换成线上可访问的演示图。
+// 演示图本身就是「打开在线演示」那页的首屏演示，不再额外加一行文字链接。
 text = text.replace(/<p\s+align="center">([\s\S]*?)<\/p>\n?/i, (_m, inner) => {
-    const img = inner.match(/<img[^>]*?\ssrc="([^"]+)"[^>]*>/i);
-    const demo = `[打开在线演示](${SITE})，把鼠标放到示例图上就能看到实际效果。\n`;
-    if (!img) return demo;
-    const src = img[1];
     const alt = (inner.match(/\salt="([^"]*)"/i) || [, '演示：鼠标停一下，缩略图变成高清图'])[1];
-    return `![${alt}](${src})\n\n${demo}`;
+    return `![${alt}](${HERO_GF})\n`;
+});
+
+// ---- 1b. 表格 → 两段列表（GF 的 Markdown 不支持 table，会挤成一团）----
+text = text.replace(/(^|\n)(\|[^\n]*\|\n\|[-\s:|]+\|\n(?:\|[^\n]*\|\n?)+)/g, (_m, lead, block) => {
+    const rows = block.trim().split('\n')
+        .map((line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
+    const header = rows[0];
+    const body = rows.slice(2);
+    if (header.length === 2) {
+        const col = (i) => body.map((r) => `- ${r[i]}`).join('\n');
+        return `${lead}**${header[0]}**\n\n${col(0)}\n\n**${header[1]}**\n\n${col(1)}\n`;
+    }
+    return `${lead}${body.map((r) => `- ${r.join('：')}`).join('\n')}\n`;
 });
 
 // ---- 2. 链接绝对化：相对路径在 GF 会指到 greasyfork.org ----
