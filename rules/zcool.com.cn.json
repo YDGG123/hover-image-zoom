@@ -7,28 +7,25 @@
     "sourceRef": "hovervista",
     "license": "GPL-3.0-or-later",
     "verified": "pass",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-08",
     "evidence": [
-      "https://www.zcool.com.cn/"
+      "https://img.zcool.cn/community/6b17c1ed1fbba2ctyatg0t2845.png?k=7f0f8d4207d25764d7ee857788a8ed93&t=6b197b00&x-oss-process=image/resize,m_fill,w_520,h_390,limit_1/auto-orient,1/sharpen,100/quality,q_80",
+      "https://img.zcool.cn/community/01d29e5e7c71c6a801216518f40e03.jpg?x-oss-process=image/resize,m_fill,w_160,h_160,limit_0/auto-orient,1/sharpen,100/quality,q_100/format,webp&k=b3af04096739266ef8726791b8a16ebc&t=6b2087ea",
+      "https://img.zcool.cn/community/6b17a63e7c36acs9p9pq0u7647.png?k=13bc1f24aa693eb47bb4435706f96a7e&t=6b197b00&x-oss-process=image/resize,m_fill,w_520,h_390,limit_1/auto-orient,1/sharpen,100/quality,q_80"
     ]
   },
-  "note": "第一方规则：去掉 img.zcool.cn 的 x-oss-process 处理段；真实首页取样 520×390 缩略图还原为 1200×900 / 1322×991。",
+  "note": "第一方：真浏览器（Playwright + Chromium）打开首页与 discover 页取样。站酷缩略写在 `x-oss-process=image/resize,m_fill,w_520,h_390,...` 里，`k`/`t` 是必须保留的签名参数；实测签名不校验 resize 参数本身，但会校验参数顺序与完整性。⚠️ 2026-12-08 修正：原先整段删 `x-oss-process`，遇到 `?x-oss-process=…&k=…` 这种把处理段排在签名前面的写法会拼出 `…jpg&k=…` 的坏 URL（403），且删掉 `format,webp` 会改格式。改为把 resize 段整体改写为 `image/resize,w_3000`（不动参数顺序、保留 k/t、保持原始宽高比、不裁切）：520×390 → 2757×2068 / 1041×781 / 1920×1440，160×160 → 1080×1080（4/4 变大）。只匹配 `image/resize`，`image/format,webp` 这类已是原尺寸的横幅不碰。",
   "hd": [
     {
-      "id": "hv-zcool-strip-oss-process",
-      "name": "去掉 x-oss-process 处理段",
+      "id": "hv-zcool-resize-to-large",
+      "name": "resize 段改写为 w_3000 原图",
       "loop": false,
       "match": "zcool\\.cn",
       "steps": [
         [
-          "[?&]x-oss-process=[^&]+",
+          "x-oss-process=image/resize[^&]*",
           "",
-          ""
-        ],
-        [
-          "\\?$",
-          "",
-          ""
+          "x-oss-process=image/resize,w_3000"
         ]
       ]
     }

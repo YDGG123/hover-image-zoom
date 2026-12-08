@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "domain": "tmall.com",
+  "label": "天猫",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://img.alicdn.com/bao/upload/O1CN01ZCMYYW1V9susucOvw_!!6000000002611-2-yinhe.png_360x360q90.jpg",
+      "https://img.alicdn.com/bao/uploaded/i3/2222762501492/O1CN01xOFRycjB0oK1chua_!!4611686018427381108-0-item_pic.jpg_360x360q60.jpg_.webp",
+      "https://img.alicdn.com/bao/upload/O1CN01e9Amhz1uPKph0CxLw_!!6000000006029-0-yinhe.jpg_360x360q90.jpg"
+    ]
+  },
+  "note": "第一方：与淘宝/1688 同一套阿里系 CDN，天猫页面的商品图在 `_!!<id>-<n>-item_pic.jpg` 之后再拼一段 `_360x360q90.jpg`（有时还带 `_.webp` 尾巴），把这段后缀去掉即 800×800 原图。实测 360×360 → 800×800（3/3）。规则内容与 taobao.com.json 一致，仅域不同：规则按页面域名取，天猫页面上不会命中淘宝的规则文件。",
+  "hd": [
+    {
+      "id": "hv-tmall-alicdn-suffix",
+      "name": "阿里系 CDN 缩略图后缀",
+      "loop": true,
+      "match": "alicdn\\.com",
+      "steps": [
+        [
+          "(_!![\\w\\-.,]+?\\.(?:jpg|jpeg|png|webp))_[\\w.\\-]+$",
+          "i",
+          "$1"
+        ],
+        [
+          "\\.(jpg|jpeg|png|webp)_[\\w.]+$",
+          "i",
+          ".$1"
+        ],
+        [
+          "_\\.(webp|jpg|jpeg|png)$",
+          "i",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

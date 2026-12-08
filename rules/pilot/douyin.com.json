@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "domain": "douyin.com",
+  "label": "抖音",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://p9-pc-sign.douyinpic.com/image-cut-tos/dp_104b90abdd0cc8b41fb9c072c7c48b62~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?biz_tag=aweme_video&from=1189464143&lk3s=46e5c84f&s=PackSourceEnum_DOUYIN_WEB_NEW_PAGE&sc=cover&se=false&x-expires=1797940800&x-signature=X%2F%2BzKNoHMcQD%2FhJXP1AJ5vYjzV8%3D",
+      "https://p3-pc-sign.douyinpic.com/image-cut-tos/dp_a9cbf4276e22534d6327d1a775c9e67f~tplv-dy-resize-walign-adapt-aq:540:q75.jpeg?biz_tag=aweme_video&from=1189464143&lk3s=46e5c84f&s=PackSourceEnum_DOUYIN_WEB_NEW_PAGE&sc=cover&se=false&x-expires=1797940800&x-signature=WoVFPEzad5AWl5xxoKCZ%2Fo%2F1B0I%3D",
+      "https://p3-pc-sign.douyinpic.com/image-cut-tos/e63b6136703b55514c90f51fbb561ede~tplv-dy-vqe2-sr-opt1:640:480:q80.webp?from=1189464143&lk3s=46e5c84f&x-expires=1797595200&x-signature=cN%2B%2F2s5seXTJMEEep0UHmKKD7TY%3D"
+    ]
+  },
+  "note": "第一方：登录后真浏览器取样（精选推荐流 + 搜索结果页）。视频封面挂在 `p<数字>-pc-sign.douyinpic.com/image-cut-tos/<id>~tplv-...:540:q75.jpeg` 上，签名覆盖整条 URI —— 原地改模板参数（540→1080）、删模板、删 query 全部 403，必须换域。同对象在无签名域 `p3-pc.douyinpic.com` 可直读，且 `~noop.jpeg` 即原图：540×304 → 2560×1440（5/5 变大，含 640×480 webp 模板对象 1446×1085）。因此规则做两件事：签名域换到 p3-pc（p1/p9 无此域），模板段整段换成 ~noop.jpeg 并丢掉签名 query。只处理 `/image-cut-tos/` 桶：`tos-cn-i-dy/`、`tos-cn-i-*` 下的对象（图文笔记原图）在无签名域一律 403，`/aweme/*/aweme-avatar/` 头像是 100×100 小图，均不匹配。抖音图文卡片本身已按 `~noop` 供原图（1440×1920、2160×3240），无需处理。",
+  "hd": [
+    {
+      "id": "hv-douyin-sign-domain-to-noop",
+      "name": "签名域 image-cut-tos 封面换 p3-pc 原图",
+      "loop": false,
+      "match": "douyinpic\\.com/image-cut-tos/",
+      "steps": [
+        [
+          "^(https?://)p\\d+-pc-sign\\.douyinpic\\.com(/image-cut-tos/[^~?#]+)~tplv-[^?#]+(?:\\?[^#]*)?$",
+          "i",
+          "$1p3-pc.douyinpic.com$2~noop.jpeg"
+        ]
+      ]
+    },
+    {
+      "id": "hv-douyin-template-to-noop",
+      "name": "无签名域模板段换 ~noop 原图",
+      "loop": false,
+      "match": "p3-pc\\.douyinpic\\.com/image-cut-tos/",
+      "steps": [
+        [
+          "^(https?://p3-pc\\.douyinpic\\.com/image-cut-tos/[^~?#]+)~tplv-[^?#]+(?:\\?[^#]*)?$",
+          "i",
+          "$1~noop.jpeg"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

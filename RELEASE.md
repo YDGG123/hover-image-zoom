@@ -23,6 +23,23 @@
 
 > `rules/` 目录里还混着 325 个 legacy 回归语料，**不要直接扫目录计数**，只认 `index.json` 的 `domains`。
 
+### 重签规则包（`tools/build-rulepack.mjs`）
+
+`index.json` 必须由私钥重签，否则客户端整包拒收（`sig-invalid`，沿用旧缓存）。私钥不进仓库，放在发布机的 `悬景…/HoverVista-测试/signing/hovervista-rules-key.pem`（配套公钥 `hovervista-rules-pub.b64`，与 `hover-image-zoom.user.js` 里的 `RULE_PACK_PUBKEY_SPKI` 必须一致）。
+
+```bash
+# ① 构建：同步 rules/<domain>.json（pilot 逐字节副本）+ 写 payload，不动 index.json
+node tools/build-rulepack.mjs                 # 默认 payload 落 /tmp/hovervista-rulepack-payload.json
+
+# ② 在持有私钥的机器上对 payload 原文签名（ECDSA P-256 / SHA-256，raw r||s 的 base64，88 字符）
+#    私钥不在手边时，把 payload 传过去签，只把签名串带回来
+
+# ③ 写回 index.json（复用同一份 payload，保证签名字节对得上）
+node tools/build-rulepack.mjs --signature '<88 字符 base64>'
+```
+
+`--sign key.pem` 可在持有私钥的机器上一步到位。改完跑 `node tools/version-check.mjs` 与 `python3 tools/regression/panel_refresh_check.py`（会校验新包能否被脚本验签加载）。
+
 ## 3. 发布步骤
 
 ```bash

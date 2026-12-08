@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "sspai.com",
+  "label": "少数派",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://cdnfile.sspai.com/2026/12/8/article/4c5d725e-b505-856f-7d64-ac4ed502c86e.png?imageMogr2/auto-orient/thumbnail/!516x338r/gravity/center/crop/516x338/ignore-error/1",
+      "https://cdnfile.sspai.com/2026/12/2/article/6c43788f-2658-d408-c5a7-b46afb2020e8.jpeg?imageMogr2/auto-orient/thumbnail/!1176x1176r/gravity/center/crop/1176x1176/ignore-error/1",
+      "https://cdnfile.sspai.com/11/3/2026/article/054bf5a5-7f4c-069d-c964-dfaacc6eff78.png?imageMogr2/auto-orient/thumbnail/!564x360r/gravity/center/crop/564x360/ignore-error/1"
+    ]
+  },
+  "note": "第一方：首页与文章页图片走 cdnfile.sspai.com，缩略完全由 ?imageMogr2 的 thumbnail/crop 参数控制；整段 query 去掉即原图。实测 516×338 → 2840×1416、1176×1176 → 2352×2352、564×360 → 1570×1002（3/3）。CDN 有防盗链，直连需带 Referer https://sspai.com/。",
+  "hd": [
+    {
+      "id": "hv-sspai-strip-mogr2",
+      "name": "去掉 imageMogr2 缩略 query",
+      "loop": false,
+      "match": "cdnfile\\.sspai\\.com",
+      "steps": [
+        [
+          "^(https?://cdnfile\\.sspai\\.com/[^?]+)\\?[^#]*imageMogr2[^#]*$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,7 +1,7 @@
 {
  "pack": "hovervista-rules",
- "version": 2026120201,
- "updatedAt": "2026-12-02T15:00:00+08:00",
+ "version": 2026120801,
+ "updatedAt": "2026-12-08T20:28:30+08:00",
  "domains": [
   "163.com",
   "1688.com",
@@ -53,6 +53,7 @@
   "dilangwyn.com",
   "dlcdnwebimgs.asus.com",
   "douban.com",
+  "douyin.com",
   "douyu.com",
   "dribbble.com",
   "ebay.at",
@@ -134,7 +135,9 @@
   "imgcp.aacdn.jp",
   "imgur.com",
   "ipravda.sk",
+  "jd.com",
   "jdbbs.com",
+  "jiemian.com",
   "jpopsuki.eu",
   "ldlc.com",
   "lff.lv",
@@ -187,6 +190,7 @@
   "soemo.co.uk",
   "spin.de",
   "spinchat.com",
+  "sspai.com",
   "starwalk.space",
   "starzone.ragalahari.com",
   "static.nonograms.ru",
@@ -198,8 +202,10 @@
   "tenor.com",
   "terrigen-cdn-dev.marvel.com",
   "themoviedb.org",
+  "thepaper.cn",
   "theplancollection.com",
   "thoimoi.vn",
+  "tmall.com",
   "tmcdn.co.nz",
   "ton.eu",
   "tonikawa.com",
@@ -222,6 +228,8 @@
   "wykop.pl",
   "xiaohongshu.com",
   "xportsnews.com",
+  "y.qq.com",
+  "yangkeduo.com",
   "youla.io",
   "youtube.com",
   "zcool.com.cn",
@@ -246,7 +254,7 @@
   "apple.com": "e70835bff0bde0f3a7f30d160333c21760cd235b5ac5e51ffa6e41e5eb2ca87a",
   "assets.byub.org": "60745e43839247e0e5456ce92d1dc9b01e5ed2055f3fe5473d08fe9ff6a58d3f",
   "assets.goodhousekeeping.co.uk": "567f82790539dae24a15fcfaddc40d348fad458bf2448dd31d0a5b456f563c79",
-  "autohome.com.cn": "fb2fd718d63bfea815139213ec970c470034e670e5a6af79ff906dfae3262322",
+  "autohome.com.cn": "a638b4da8a7c239cd46f54992104d46f03b0a428e65cbf0ab568ab3bc6364bed",
   "autoimg.cn": "970937eea24018fda2dcea4fda86564d28f6ac37327f029d992c084592e06354",
   "baidu.com": "ce330fcdffbbf5dbc4ee6b71c0b12bc809d5081f2d6918f361ddfdbaa0b81257",
   "bangumi.tv": "61cc08859b93525ba8606c3717fb1fcb770709d82e5e0d0c17d6166ddfcdd3ac",
@@ -278,7 +286,8 @@
   "dianping.com": "d1e2cf4a124d7986cb3e8520374838e53565dd27a7107c14dba31d977104d615",
   "dilangwyn.com": "d2102547c65d98f36d1487bf474876e4365337f779e5bacdfe9f89c22a0d97af",
   "dlcdnwebimgs.asus.com": "602804f27eb6244f02e5ab6308c44cdf28f40a9d577878752bc3389d71a0a0ce",
-  "douban.com": "ff30650fe87818a0018d6007da9298f045f4ebcd1a89e249a0297e071ddf2f35",
+  "douban.com": "3ce74225d66b2c1d493fcd8ef7a528a28b745456b8ca2ec40f781703ece9c5a3",
+  "douyin.com": "199d4464c3d5d0f5afe4043e86b57ba45336b50acfc7caca6ec1a7458ab6e5cf",
   "douyu.com": "13b0bd3429e54402d67e1b353fc7bda56a12c9a718b7d51cc1fe595ba9a8c226",
   "dribbble.com": "7a5cb79e9e9f49b946f01bd45ef53107748628998e965e852c276e501f13bb36",
   "ebay.at": "6ecccf5d1ce556bb32c2460436305d6de50ef19eeeb84314945315917621ff6d",
@@ -360,7 +369,9 @@
   "imgcp.aacdn.jp": "f182bc6e9049650c466c7e7374cf34b63bba67d00b1f246ba4f07d2a48256d04",
   "imgur.com": "eabea0e3ad9c6e265e4180529cee4d6b1c2f53dc6753607e86a9d5fa6119838f",
   "ipravda.sk": "05647fa9b0e27e594514f78e5524b77ca56538169a453220e1fb4954158cb446",
+  "jd.com": "f51f0f96a297baaf707b8173e30f65cf130cc85dd2cc2d642e1bb9f5a0100f24",
   "jdbbs.com": "6c53a42e3c1d657238a0e7af8a09198171b6cdb9ccfe95679bc9a84c75ee759a",
+  "jiemian.com": "60d34d5fcf497819706acb0779b0d1fea50fd09fb3fa2c5926b229953228c19d",
   "jpopsuki.eu": "c719300990c45466c79665f13549bd4494dd12f6f610cbf72b5095fc73aad779",
   "ldlc.com": "45a3f9268ed7a35930af920574c3fad38406ac92fc7308fc4cd7f5fa7ed428f1",
   "lff.lv": "80c51c4fce4bafef95212a17e3afeaa5b52f6f756a4009c54072d8c02e639673",
@@ -413,6 +424,7 @@
   "soemo.co.uk": "7ff1a83a340f306fbb2c77d5816f6d6adb7c139825d3fbd7732cbba42b53c346",
   "spin.de": "f15895063932bf75052c2bb36878546cf26d27217fa7d830aa7920d1ae9b967d",
   "spinchat.com": "f23ca1dc0b61e2d0961ee14bd215d0fb24b5f2fda4dcef3f088d23156740bd9c",
+  "sspai.com": "4a82f24bfadc202f4bf42349cfcf191054526e71122eae1998c8381d7d492473",
   "starwalk.space": "3bc7fcec8a860f7c67ff78c0e510a61f0ce19dd1d2a96624708240ce2859d404",
   "starzone.ragalahari.com": "fc26e4c57e134b2c7484c8e13820ff5d9a413bb557bbcd561f2127c4e712bdae",
   "static.nonograms.ru": "cbbd4b38e685c4bf22dab7976e5c218cd96827de44f6b71da0a73caadc026ad1",
@@ -424,8 +436,10 @@
   "tenor.com": "f0814236e51215449eedbd81aa0ec54a3bb6bfc68f5a9c2382be1c9701809f79",
   "terrigen-cdn-dev.marvel.com": "38c63aaeb0b24f57b6f78e397687b9cc3ee18cbadfe0853380d532073cfa0ba2",
   "themoviedb.org": "c280093ac9cdd71cab47c7d8cd2de13ba5f16ed8a9d37c689cb14b95a3301460",
+  "thepaper.cn": "1db60dffe9c7b5a23515ac95b5d4e76c3ffe71ca1294a6e19fb90fe0d3abad30",
   "theplancollection.com": "735b57625264088efe1b4d429827b5ac2c522f8155e470601fb552557c3f16a7",
   "thoimoi.vn": "e65bf50fdbf7e6e4a1aef2c4fe75be361abfd2aeaa6616e593c2d414480fb7c5",
+  "tmall.com": "c36e324c879ba0b8ebac827976010b6ad907fda5f36d077e9c9468fc0c95b766",
   "tmcdn.co.nz": "c6916c227f556da0fe6711bcd62893eea6e8929ad76c514dd2ff519b72eb0281",
   "ton.eu": "e1a568c8cf70195fecf0464e75276c4a5f9c5066a070be4caac5e24495132ce1",
   "tonikawa.com": "48d8a1a342d85b31a0a55b12347e48821b75c688336a165883ea080f0dec274d",
@@ -448,9 +462,11 @@
   "wykop.pl": "590f5bbb98d88da6b2b2004af332f8e27a5cb0351fee6bd25547b1b855dee1e1",
   "xiaohongshu.com": "0967657b99eb917453b233d081d6f25b38a5ab97dbff188981fc0e401bc08962",
   "xportsnews.com": "28dd5ac169113d80ab37a10180affaeec3e4cdfdb1bd3ab938cb1d67d9a541ff",
+  "y.qq.com": "e1fab6f2f4e14cedf9e1a485589714d9fc9e3f368399d04e8d63f75439c26e9b",
+  "yangkeduo.com": "b77c910e2468ac9e5e6c347c7e13a1fba300ed51a999a515c6a7d9559af8e1d2",
   "youla.io": "0a159c9854b237f4a56c087f03ef3f311d5a12e1e4dfcb1ea44bece13a93df29",
   "youtube.com": "10d78c1a3a3089453cf13d05f68c103fc9fcf8b4b15796754ef7368d02574b39",
-  "zcool.com.cn": "f6363c71ba1f29008c3ef15e6db976bebd2db2430cc6dabb86307bbb19741a17",
+  "zcool.com.cn": "59fefc1f05971a0223e7cdded7e0a904bd03c00f2c3515720c47ee54352e800b",
   "zhihu.com": "71f05ec2e1926e9a92493ae4ede36a9b5b9d9da1eaf3174aa0cda0768a8be50e",
   "zhipin.com": "121aebf0117f51117327cbb9e0dbf837a319dbb04fa614e731000141f404172b"
  },
@@ -525,7 +541,7 @@
   },
   "autohome.com.cn": {
    "clean": 0,
-   "hd": 1
+   "hd": 2
   },
   "autoimg.cn": {
    "clean": 0,
@@ -652,6 +668,10 @@
    "hd": 1
   },
   "douban.com": {
+   "clean": 0,
+   "hd": 2
+  },
+  "douyin.com": {
    "clean": 0,
    "hd": 2
   },
@@ -979,9 +999,17 @@
    "clean": 0,
    "hd": 1
   },
+  "jd.com": {
+   "clean": 0,
+   "hd": 3
+  },
   "jdbbs.com": {
    "clean": 0,
    "hd": 0
+  },
+  "jiemian.com": {
+   "clean": 0,
+   "hd": 1
   },
   "jpopsuki.eu": {
    "clean": 0,
@@ -1191,6 +1219,10 @@
    "clean": 0,
    "hd": 1
   },
+  "sspai.com": {
+   "clean": 0,
+   "hd": 1
+  },
   "starwalk.space": {
    "clean": 0,
    "hd": 1
@@ -1235,11 +1267,19 @@
    "clean": 0,
    "hd": 1
   },
+  "thepaper.cn": {
+   "clean": 0,
+   "hd": 1
+  },
   "theplancollection.com": {
    "clean": 0,
    "hd": 1
   },
   "thoimoi.vn": {
+   "clean": 0,
+   "hd": 1
+  },
+  "tmall.com": {
    "clean": 0,
    "hd": 1
   },
@@ -1331,6 +1371,14 @@
    "clean": 0,
    "hd": 1
   },
+  "y.qq.com": {
+   "clean": 0,
+   "hd": 1
+  },
+  "yangkeduo.com": {
+   "clean": 0,
+   "hd": 1
+  },
   "youla.io": {
    "clean": 0,
    "hd": 1
@@ -1353,5 +1401,5 @@
   }
  },
  "alg": "ECDSA-P256-SHA256",
- "signature": "NZbA1nUIwCcbF3LhkhOMSQHVjAYY28mU5yUPVKcciwUGpUeAAu2YWyThPr9l5rj28k3OdRGRLK1YuSG6kZZIBQ=="
+ "signature": "1vU+ajWb9tASa/ZbK3UPd2vmCmWiVZzMDeTHbBRziMn/2klQadi2BEAdAUtwZO6VFsAJnYHYEfCmr1Or3N6sRw=="
 }

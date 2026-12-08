@@ -2,8 +2,9 @@
 
 > 供 `HoverVista-5.9+` 使用：把「站点专属的图片地址变换规则」做成可更新数据。
 
-**站点数：224　规则条数：229（`hd` 222 + `source` 7）　`clean` 规则：0（原因见下）**
+**站点数：232　规则条数：241（`hd` 234 + `source` 7）　`clean` 规则：0（原因见下）**
 
+> ⚠️ 2026-12-08：`rules/pilot` 先新增少数派、界面新闻、澎湃新闻三站，再用真浏览器取样补京东、天猫、拼多多三站（合计 8 条 `hd`），随后在登录态下补抖音 1 站（`hd` 2 条），样板升到 231 域 / 239 条；随后复查既有规则并补 QQ音乐 1 站（含豆瓣 / 站酷 / 汽车之家 三处修正），现为 232 域 / 241 条，`index.json` 已重签为 v2026120801（232 域 / 241 条）。
 > ⚠️ 2026-12-02：公共包已切换为 224 个已验证 v2 域（`rules/pilot` 的同内容副本）；旧 325 个 PhotoShow 4.92.2 派生文件冻结在 `rules/` 仅作本地回归语料，**不再进入 `index.json` 公共签名包**。来源与许可证见下方「来源与许可」。
 
 > 上表数字与 `index.json` 的 `stats` 同源，可用 `探针/hv-rulepack-guard.sh` 一键复算校验（签名/哈希/stats 三者一致才算绿）。
@@ -133,13 +134,13 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 
 ## 收录站点
 
-收录 **224** 个已验证 v2 域，完整清单与逐域规则数见 `index.json` 的 `domains` / `stats`
+收录 **232** 个已验证 v2 域（`index.json` 已于 2026-12-08 重签为 232 域），完整清单与逐域规则数见 `index.json` 的 `domains` / `stats`
 （本地可用 `探针/hv-rulepack-gate.mjs` 离线复算每个域的 SHA-256 与条数）。
 本文件**不再手写站点表** —— 手写表会随包增长而失真（此前那版写着 24 站，实际早已 320+ 域）。
 
 ## 来源与许可（2026-12-02 复核）
 
-> ⚠️ `index.json` 现在只收录 `rules/pilot` 的 224 个已验证 v2 域；`rules/` 下另外保留的 325 个旧文件是 **legacy-unverified**，仅作本地回归语料，不进入公共签名包。旧文件中 323/325 个标注 `adaptedFrom: PhotoShow 4.92.2`，299/325 个标注“未逐站实测”。PhotoShow 的 `LICENSE` 写明 MIT 适用至 **2024-07-11**，**2024-07-12 起为 all rights reserved**；最后 MIT 版本是 `4.36.0`（提交 `5ae8167`）。因此：
+> ⚠️ `index.json` 现在只收录 `rules/pilot` 的 232 个已验证 v2 域；`rules/` 下另外保留的 325 个旧文件是 **legacy-unverified**，仅作本地回归语料，不进入公共签名包。旧文件中 323/325 个标注 `adaptedFrom: PhotoShow 4.92.2`，299/325 个标注“未逐站实测”。PhotoShow 的 `LICENSE` 写明 MIT 适用至 **2024-07-11**，**2024-07-12 起为 all rights reserved**；最后 MIT 版本是 `4.36.0`（提交 `5ae8167`）。因此：
 >
 > - 不再从当前 PhotoShow 解包新增规则；
 > - 旧 325 条只作本地回归语料，不进入新的公共签名包；
@@ -155,7 +156,7 @@ example.com：生效 6 条规则（自定义 0 / 规则包 1 / 内置 5）
 
 - `rules/SOURCES.json`：来源与许可证清单，区分 `first-party` / `upstream` / `legacy` / `permission`。
 - `rules/schema/rule-v2.schema.json`：v2 的 JSON Schema。
-- `rules/pilot/`：224 个已验证的 v2 文件 / 229 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图，随后补美团、当当、bilibili 游戏 WIKI 3 站，苏宁、大众点评、网易、凤凰网 4 站，以及吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛 5 个论坛）；**2026-12-02 起已并入 `index.json`，作为公共包源样板。**
+- `rules/pilot/`：232 个已验证的 v2 文件 / 241 条规则（含 first-party 与 upstream；Hover Zoom+ 批量迁移 63 个域、Image Max URL 批量迁移 120 个域，另有 GitHub、Flickr、Reddit、Wikimedia Commons 等前序样板；2026-12-02 新增 5 个国内第一方站：猫眼、美叶、BOSS直聘、斗鱼、千图，随后补美团、当当、bilibili 游戏 WIKI 3 站，苏宁、大众点评、网易、凤凰网 4 站，以及吾爱破解、虎扑、家电论坛、耳机大家坛、汽车之家论坛 5 个论坛；2026-12-08 新增少数派、界面新闻、澎湃新闻 3 个国内第一方站，京东、天猫、拼多多 3 个电商站，登录态下取的抖音，以及 QQ音乐）；**2026-12-02 起已并入 `index.json`，作为公共包源样板。**
 - `rules/hoverzoom/`：Hover Zoom+ 332 个插件的逐条核查目录、130 个候选站点的验证记录和结果表。
 - `rules/candidates/`：已写 v2 结构但未完成真实页面验证的候选规则；不能进入公共包。
 - `tools/rule-v2-check.mjs`：无第三方依赖的校验器；`--public` 会拒绝 `legacy` 和 `allowedInPublicPack: false` 的来源。

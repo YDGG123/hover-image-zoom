@@ -1,26 +1,23 @@
 {
   "schemaVersion": 2,
   "domain": "autohome.com.cn",
-  "label": "汽车之家论坛",
+  "label": "汽车之家",
   "provenance": {
     "origin": "first-party",
     "sourceRef": "hovervista",
     "license": "GPL-3.0-or-later",
     "verified": "pass",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-08",
     "evidence": [
       "https://club.autohome.com.cn/bbs/thread/9a7aa852a3d4486e/116723965-1.html",
       "https://club2.autoimg.cn/album/g34/M08/62/71/userphotos/2026/11/15/19/820_ChxpWGr5ndKAatjJABb7cMM9KTU343.jpg",
-      "https://club2.autoimg.cn/album/g34/M08/62/71/userphotos/2026/11/15/19/ChxpWGr5ndKAatjJABb7cMM9KTU343.jpg",
-      "https://club2.autoimg.cn/album/g34/M05/5E/46/userphotos/2026/11/15/19/820_ChtpWGr5ndKAa1clADbuLQne1Nc027.jpg",
-      "https://club2.autoimg.cn/album/g34/M05/5E/46/userphotos/2026/11/15/19/ChtpWGr5ndKAa1clADbuLQne1Nc027.jpg",
-      "https://club2.autoimg.cn/album/g34/M00/5E/46/userphotos/2026/11/15/19/820_ChtpWGr5ndCADYWuAAGgSg2bOWs078.jpg",
-      "https://club2.autoimg.cn/album/g34/M00/5E/46/userphotos/2026/11/15/19/ChtpWGr5ndCADYWuAAGgSg2bOWs078.jpg",
       "https://m1.autoimg.cn/clubdfs/g34/M05/39/AE/224x0_q95_c42_autohomecar__ChxpV2sDrGaALFLfAATZasgUnFg303.jpg",
-      "https://m1.autoimg.cn/clubdfs/g34/M05/39/AE/autohomecar__ChxpV2sDrGaALFLfAATZasgUnFg303.jpg"
+      "https://car3.autoimg.cn/cardfs/series/g33/M00/87/98/800x600_c42_autohomecar__ChxpVWqEF26AD80OAEqi_WjrFhw454.png",
+      "https://www2.autoimg.cn/chejiahaodfs/g33/M04/CA/EF/400x300_0_autohomecar__ChxpVmsX3VWAHsdfAAa6666k8Ww724.png",
+      "https://img3.autoimg.cn/chejiahaodfs/g34/M04/D1/9F/400x300_0_autohomecar__ChtpWGsX2YiAQvleAAUj_Ah7FJg956.jpg"
     ]
   },
-  "note": "第一方规则：汽车之家论坛帖子页直接取样。主图 club2.autoimg.cn/album/.../userphotos/... 去掉 820_ 前缀：3/3 均 200，820×1093 → 3072×4096、820×1093 → 3072×4096、820×1830 → 1276×2848；帖子内 m1.autoimg.cn/clubdfs 的 224x0_q95_c42_ 缩略前缀去掉：2/2，224×168 → 640×480。",
+  "note": "第一方：真浏览器（Playwright + Chromium）取样论坛帖子页与主站新闻页。论坛主图 club2.autoimg.cn/album/.../userphotos/... 去掉 820_ 前缀：3/3 均 200，820×1093 → 3072×4096；帖子内 m1.autoimg.cn/clubdfs 的 224x0_q95_c42_ 缩略前缀去掉：2/2，224×168 → 640×480。2026-12-08 补主站：`cardfs`（车系图）/`chejiahaodfs`（新闻与车家号）下的 `<宽>x<高>_<档位>_autohomecar__` 前缀同样可整段去掉，换成原图：800x600_c42 800×600 → 3840×2880、400x300_0 399×300 → 961×721、400×300 → 1280×960（3/3）。两条规则匹配前缀写法不同，互不覆盖。",
   "hd": [
     {
       "id": "hv-autohome-forum-photo-original",
@@ -37,6 +34,19 @@
           "^(https?://m\\d\\.autoimg\\.cn/clubdfs/.+/)(?:\\d+x\\d+_q\\d+_c\\d+_)([^/?]+\\.(?:jpe?g|png|webp))(?:[?#].*)?$",
           "i",
           "$1$2"
+        ]
+      ]
+    },
+    {
+      "id": "hv-autohome-strip-size-prefix",
+      "name": "cardfs / chejiahaodfs 去 <宽>x<高>_<档位>_ 前缀",
+      "loop": false,
+      "match": "autoimg\\.cn/(?:cardfs|chejiahaodfs)/",
+      "steps": [
+        [
+          "^(https?://[\\w.-]+\\.autoimg\\.cn/(?:cardfs|chejiahaodfs)/.+)/(?:\\d+x\\d+_[0-9a-z]{1,4}_)(autohomecar__[^/?]+)(?:[?#].*)?$",
+          "i",
+          "$1/$2"
         ]
       ]
     }

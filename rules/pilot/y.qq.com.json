@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "y.qq.com",
+  "label": "QQ音乐",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://music-file.y.qq.com/songlist/u/oivP7ioz7wnAoc/1083f/b5906475eb50c654ccea6b716e5e29a064ad5c99_8e44e.jpg?imageView2/4/w/300/h/300",
+      "https://music-file.y.qq.com/songlist/u/oKo5oics7wo/25445/a6c8bfba56d6324e26eba9a98229672b3ca9cfc9_b045c.jpg?imageView2/4/w/300/h/300",
+      "https://music-file.y.qq.com/songlist/u/oinP7KckoiCFoz/1685a/111dfe23a20efc72d2ee442e3aea24c200394f7f_64354.jpg?imageView2/4/w/300/h/300"
+    ]
+  },
+  "note": "第一方：真浏览器（Playwright + Chromium）打开 y.qq.com 首页取样。歌单/推荐封面走 `music-file.y.qq.com/songlist/u/...`，缩略靠 `?imageView2/4/w/300/h/300` 这类 query，整段 query 去掉即原图：300×300 → 1165×1165 / 1000×1000 / 1000×1000（4/4）。专辑封面 y.gtimg.cn 的 `T002R300x300M000…` 是另一套命名，本轮首页没取到样本，暂不处理。",
+  "hd": [
+    {
+      "id": "hv-qqmusic-strip-imageview2",
+      "name": "去掉 imageView2 缩略 query",
+      "loop": false,
+      "match": "music-file\\.y\\.qq\\.com/",
+      "steps": [
+        [
+          "^(https?://music-file\\.y\\.qq\\.com/[^?]+)\\?imageView2/[^#]*$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

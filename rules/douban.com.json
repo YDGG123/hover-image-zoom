@@ -7,29 +7,31 @@
     "sourceRef": "hovervista",
     "license": "GPL-3.0-or-later",
     "verified": "pass",
-    "verifiedAt": "2026-12-01",
+    "verifiedAt": "2026-12-08",
     "evidence": [
-      "https://www.douban.com/"
+      "https://img3.doubanio.com/view/photo/s_ratio_poster/public/p2241064547.webp",
+      "https://img2.doubanio.com/view/photo/s_ratio_poster/public/p2456564071.webp",
+      "https://img3.doubanio.com/view/subject/s/public/s35653880.webp"
     ]
   },
-  "note": "第一方样板：只迁移实测的 /view 与 /pview 尺寸段规则；头像规则来自 PhotoShow，未纳入本文件。",
+  "note": "第一方：真浏览器（Playwright + Chromium）打开 movie.douban.com / book.douban.com 取样。缩略由路径里的尺寸段控制，`view/photo/s_ratio_poster` 270×378 → `view/photo/l` 1080×1512，`view/subject/s` 270×432 → `view/subject/l` 1080×1562（4/4）。⚠️ 2026-12-08 修正：原先统一改 `raw`，实测 `raw` 对部分海报会 302 到 `…/l/public/public/<id>` 这种双 `public` 的错误地址（img2 的 p2456564071 就是），浏览器打开是空的；`l` 对照片与图书封面都稳定 200，故 `/view` 规则由 `raw` 改为 `l`。头像规则来自 PhotoShow，未纳入；`/pview` 只保留原规则，本轮没取到真实相册样本验证。",
   "hd": [
     {
-      "id": "hv-douban-view-raw",
-      "name": "/view 尺寸段 → raw（实测）",
+      "id": "hv-douban-view-l",
+      "name": "/view 尺寸段 → l 大图",
       "loop": false,
       "match": "doubanio\\.com",
       "steps": [
         [
           "(/view/[a-z_]+/)(?:s_ratio_poster|s_ratio|large|small|median|big|up|s|m|l)(/)",
           "",
-          "$1raw$2"
+          "$1l$2"
         ]
       ]
     },
     {
       "id": "hv-douban-pview-raw",
-      "name": "/pview 尺寸段 → raw（实测）",
+      "name": "/pview 尺寸段 → raw（沿用，未复验）",
       "loop": false,
       "match": "doubanio\\.com",
       "steps": [

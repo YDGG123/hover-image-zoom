@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "jiemian.com",
+  "label": "界面新闻",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://img.jiemian.com/101/original/20261208/179669983181270100_a470x313.png",
+      "https://img.jiemian.com/101/original/20261208/179669653489064200_a470x313.jpg",
+      "https://img.jiemian.com/101/original/20230817/169227272452050300_a154x100.jpeg"
+    ]
+  },
+  "note": "第一方：首页与频道页缩略图在扩展名前挂 _a<宽>x<高>（_a150x96 / _a154x100 / _a470x313），去掉该段即原图。实测 470×313 → 2146×1404、154×100 → 1618×878、470×313 → 5088×3392、154×100 → 840×480（5/6，唯一没变大的一张源图本身只有 150×96）。",
+  "hd": [
+    {
+      "id": "hv-jiemian-size-suffix",
+      "name": "去掉 _a宽x高 尺寸后缀",
+      "loop": false,
+      "match": "img\\.jiemian\\.com",
+      "steps": [
+        [
+          "^(https?://img\\.jiemian\\.com/.+?)_a\\d{2,4}x\\d{2,4}(\\.(?:jpe?g|png|webp|gif))$",
+          "i",
+          "$1$2"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

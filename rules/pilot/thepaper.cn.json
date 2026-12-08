@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "thepaper.cn",
+  "label": "澎湃新闻",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://imgpai.thepaper.cn/newpai/image/media/1796727079510_w2DeHD_1796727079734.jpg?x-oss-process=image/resize,w_332",
+      "https://imgpai.thepaper.cn/newpai/image/media/1796717947686_y8jiN4_1796717972079.png?x-oss-process=image/resize,w_1024",
+      "https://imgpai.thepaper.cn/newpai/image/media/1796719483064_Y7yxKK_1796719489663.jpg?x-oss-process=image/resize,w_1024"
+    ]
+  },
+  "note": "第一方：图片走阿里 OSS，列表页 w_332、正文 w_1024 都由 ?x-oss-process=image/resize 控制；去掉整段 query 即原图。实测 332×187 → 1035×582、1024×595 → 1644×956、1024×576 → 1035×582（3/3 命中，2 张明显变大，第 3 张源图本身就在 1035 宽附近，收益小）。",
+  "hd": [
+    {
+      "id": "hv-thepaper-strip-oss",
+      "name": "去掉 x-oss-process 缩略 query",
+      "loop": false,
+      "match": "imgpai\\.thepaper\\.cn",
+      "steps": [
+        [
+          "^(https?://imgpai\\.thepaper\\.cn/[^?]+)\\?[^#]*x-oss-process[^#]*$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "domain": "jd.com",
+  "label": "京东",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://img1.360buyimg.com/n4/jfs/t1/373518/35/18042/935/6944c2ecFb9200d61/0018066024467f68.jpg",
+      "https://img1.360buyimg.com/n4/jfs/t3166/188/1096082913/3198/e778f7e/57c62b4dN32e20072.jpg",
+      "https://img1.360buyimg.com/n4/jfs/t3085/198/6237351821/4819/4c453c63/589d6ea5N9fb0dfe6.jpg",
+      "https://img14.360buyimg.com/imagetools/jfs/t1/188604/23/47813/2205/66e3b4b9F53e58b3e/5a8b00e7c764a9ba.png"
+    ]
+  },
+  "note": "第一方：首页/列表页商品图走 img*.360buyimg.com 的 /n<档位>/ 目录（n4 = 100×100，n7 = 220×220，n1 = 350×350），换到 n0 即 800×800 原图；`imagetools/jfs/` 这种 60×60 工具图同样换到 n0。实测 n4 100×100 → n0 800×800（4/4），imagetools 60×60 → n0 800×800。搜索页要登录，样本取自未登录首页与商品卡。",
+  "hd": [
+    {
+      "id": "hv-jd-size-dir",
+      "name": "/n<档位>/ 目录换 n0 原图",
+      "loop": false,
+      "match": "360buyimg\\.com",
+      "steps": [
+        [
+          "^(https?://img\\d+\\.360buyimg\\.com)/n\\d+/",
+          "i",
+          "$1/n0/"
+        ]
+      ]
+    },
+    {
+      "id": "hv-jd-imagetools",
+      "name": "imagetools 缩略图换 n0",
+      "loop": false,
+      "match": "360buyimg\\.com",
+      "steps": [
+        [
+          "^(https?://img\\d+\\.360buyimg\\.com)/imagetools/(jfs/)",
+          "i",
+          "$1/n0/$2"
+        ]
+      ]
+    },
+    {
+      "id": "hv-jd-resize-prefix",
+      "name": "去掉 s450x450_ 之类的前缀",
+      "loop": false,
+      "match": "360buyimg\\.com",
+      "steps": [
+        [
+          "^(https?://img\\d+\\.360buyimg\\.com/n0/)s\\d+x\\d+_",
+          "i",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 2,
+  "domain": "yangkeduo.com",
+  "label": "拼多多",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-08",
+    "evidence": [
+      "https://img.pddpic.com/mms-goods-image/2026-09-04/1c42c693-5386-4627-ba09-073ebdc7ecd0.jpeg?imageMogr2/thumbnail/400x%7CimageView2/2/w/400/q/80",
+      "https://img.pddpic.com/mms-goods-image/2026-11-11/b9d50542-1b6f-44ee-8ac3-8d0974843490.jpeg.a.jpeg?imageMogr2/thumbnail/400x%7CimageView2/2/w/400/q/80",
+      "https://img.pddpic.com/mms-material-img/2026-03-17/9455fe52-f483-4130-8d0a-77881821b5f1.jpeg?imageMogr2/thumbnail/400x%7CimageView2/2/w/400/q/80"
+    ]
+  },
+  "note": "第一方：真浏览器（Playwright）打开 mobile.yangkeduo.com 取样。商品图在 img.pddpic.com/mms-* 下，缩略靠 ?imageMogr2/thumbnail/400x|imageView2/2/w/400/q/80 这类 query 控制，整段 query 去掉即原图。12/12 变大：400×400 → 800×800 / 1000×1000 / 1177×1177 / 1200×1200 / 1254×1254 / 1276×1276 / 1500×1500。只匹配 mms- 路径：`goods/`、`commimg/` 下的图标本身就是 117×117 的小图，去 query 不产生收益，故不处理。",
+  "hd": [
+    {
+      "id": "hv-pdd-strip-thumb-query",
+      "name": "去掉 imageMogr2/imageView2 缩略 query",
+      "loop": false,
+      "match": "img\\.pddpic\\.com/mms-",
+      "steps": [
+        [
+          "^(https?://img\\.pddpic\\.com/mms-[^?]+)\\?[^#]*(?:imageMogr2|imageView2)[^#]*$",
+          "",
+          "$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
