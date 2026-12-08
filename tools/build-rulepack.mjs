@@ -17,6 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,6 +97,41 @@ for (const e of entries) {
   hd += e.hd; source += e.source; clean += e.clean;
 }
 
+// 「本版新增」清单：手写 rules/highlights.json（含中文名，发版后清空）+ 与上一版 index 的自动差集
+const highlightsFile = path.join(rulesDir, 'highlights.json');
+let curatedItems = [];
+let curatedNote = '';
+if (fs.existsSync(highlightsFile)) {
+  try {
+    const h = JSON.parse(fs.readFileSync(highlightsFile, 'utf8'));
+    if (Array.isArray(h.items)) curatedItems = h.items;
+    if (typeof h.note === 'string') curatedNote = h.note.trim().slice(0, 120);
+  } catch {
+    console.warn('rules/highlights.json 解析失败，按空处理');
+  }
+}
+let prevDomains = [];
+try {
+  const prev = JSON.parse(execFileSync('git', ['show', 'HEAD:rules/index.json'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+  if (Array.isArray(prev.domains)) prevDomains = prev.domains;
+} catch { /* 首次构建 / 不在 git 仓库里：当作没有基线 */ }
+const autoAdded = prevDomains.length ? domains.filter((d) => prevDomains.indexOf(d) < 0) : [];
+const seen = new Set();
+const highlights = [];
+for (const it of curatedItems) {
+  const domain = String((it && it.domain) || '').trim().toLowerCase();
+  if (!domain || domains.indexOf(domain) < 0 || seen.has(domain)) continue;
+  const label = String((it && it.label) || '').trim().slice(0, 24) || domain;
+  seen.add(domain);
+  highlights.push({ domain, label });
+}
+for (const d of autoAdded) {
+  if (seen.has(d)) continue;
+  seen.add(d);
+  highlights.push({ domain: d, label: d });
+}
+while (highlights.length > 12) highlights.pop();
+
 const payload = {
   pack: 'hovervista-rules',
   version: nextVersion(),
@@ -103,6 +139,8 @@ const payload = {
   domains,
   hashes,
   stats,
+  highlights,
+  highlightNote: curatedNote,
   alg: 'ECDSA-P256-SHA256',
 };
 const payloadText = JSON.stringify(payload);
@@ -111,6 +149,7 @@ console.log(`规则源：${files.length} 个文件，可用 ${entries.length} �
 if (skipped.length) console.log(`跳过：\n  ${skipped.join('\n  ')}`);
 console.log(`条数：hd ${hd} / source ${source} / clean ${clean}（合计 ${hd + source + clean}）`);
 console.log(`version=${payload.version} updatedAt=${payload.updatedAt}`);
+console.log(`本版新增：${highlights.length ? highlights.map((h) => `${h.domain}${h.label === h.domain ? '' : `（${h.label}）`}`).join('、') : '无'}${curatedNote ? `　备注：${curatedNote}` : ''}`);
 console.log(`payload ${payloadText.length} 字节，sha256=${sha256(payloadText)}`);
 
 if (dry) {

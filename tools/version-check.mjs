@@ -49,6 +49,8 @@ check('user.js 有合法 @version', /^\d+\.\d+\.\d+$/.test(jsVersion), `读到 "
 check('meta.js @version 与 user.js 一致', metaVersion === jsVersion, `meta=${metaVersion} user=${jsVersion}`);
 check('SCRIPT_VERSION 兜底与 @version 一致', fallbackVersion === jsVersion, `兜底=${fallbackVersion} @version=${jsVersion}`);
 check('README 最新更新日志标题与 @version 一致', readmeVersion === jsVersion, `README=v${readmeVersion} @version=${jsVersion}`);
+const readmeBadge = (readme.match(/img\.shields\.io\/badge\/version-([\d.]+)-/) || [])[1] || '';
+check('README 首屏徽章版本与 @version 一致', readmeBadge === jsVersion, `徽章=${readmeBadge} @version=${jsVersion}`);
 check('CHANGELOG 最新版本与 @version 一致', changelogVersion === jsVersion, `CHANGELOG=v${changelogVersion} @version=${jsVersion}`);
 check('介绍页版本号与 @version 一致', docsVersion === jsVersion, `docs=v${docsVersion} @version=${jsVersion}`);
 check('Issue 模板 placeholder 与 @version 一致', issueVersion === jsVersion, `模板=${issueVersion} @version=${jsVersion}`);
@@ -112,6 +114,16 @@ if (statLine) {
 check('介绍页展示的站点数与 index.json 一致',
   docs.includes(`${domains.length} 个已验证站点`),
   `期望出现「${domains.length} 个已验证站点」`);
+
+// 首屏大字统计与「N 站适配」也不能停在旧数字
+const heroStat = docs.match(/<div class="hero-stat"><b>(\d+)<\/b><span>站点规则<\/span><\/div>/);
+check('介绍页首屏统计站点数与 index.json 一致',
+  !!heroStat && Number(heroStat[1]) === domains.length,
+  `首屏=${heroStat ? heroStat[1] : '未匹配'} index=${domains.length}`);
+const fitLine = docs.match(/<b>(\d+) 站适配<\/b>/);
+check('介绍页「N 站适配」与 index.json 一致',
+  !!fitLine && Number(fitLine[1]) === domains.length,
+  `适配=${fitLine ? fitLine[1] : '未匹配'} index=${domains.length}`);
 
 // ---------- 4. 签名形态 ----------
 const signature = typeof index.signature === 'string' ? index.signature : '';

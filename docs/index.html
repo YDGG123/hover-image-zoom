@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.9.7
+   悬景 HoverVista · 产品介绍站 v5.9.8
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -577,7 +577,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.7</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.8</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -612,7 +612,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     </a>
     <a class="mm-link" href="#changelog">
       <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="mm-txt"><b>更新日志</b><small>5.9.7 改了什么</small></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.9.8 改了什么</small></span>
       <span class="mm-arrow">→</span>
     </a>
     <a class="mm-link" href="rules.html">
@@ -632,7 +632,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.9.7 · 悬停即看 · 不打新页面</span>
+      <span class="eyebrow reveal">v5.9.8 · 悬停即看 · 不打新页面</span>
       <h1 class="reveal">鼠标停一下，<br>高清大图就<span class="grad">浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转，缩略图直接变高清图；移开就收起。</p>
       <p class="hero-sub reveal">GIF 照样动，背景图、图集、视频也能看。不改变原来的浏览习惯。</p>
@@ -644,7 +644,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
         <a class="btn btn-ghost" href="#features">先看演示</a>
       </div>
       <div class="hero-stats reveal">
-        <div class="hero-stat"><b>224</b><span>站点规则</span></div>
+        <div class="hero-stat"><b>232</b><span>站点规则</span></div>
         <div class="hero-stat"><b>7</b><span>类高清图识别</span></div>
         <div class="hero-stat"><b>0</b><span>上传 · 本地处理</span></div>
       </div>
@@ -712,7 +712,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
       </article>
       <article class="core-card reveal">
         <span class="core-n">03</span>
-        <b>224 站适配</b>
+        <b>232 站适配</b>
         <p>内置 232 个站点规则；没有专属规则也走通用识别。</p>
       </article>
       <article class="core-card reveal">
@@ -1090,7 +1090,18 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.9.7<small>最新版本</small></div>
+        <div class="log-ver">v5.9.8<small>最新版本</small></div>
+        <div>
+          <h4>规则包会提示，也能钉住版本</h4>
+          <p>规则包不再是「悄悄升级」：后台拿到新包后，底部轻提示一次「已更新到 v… · 新增 N 站」，五秒后自动淡出，旁边带「回滚」一点就退回上一版；齿轮右上角的小粉点只在真有新包时亮，打开面板即熄。首装、版本没变、拉取或验签失败都不会打扰你。</p>
+          <p>面板新增「固定当前版本」：开启后连校验请求都不再发出，彻底停在本地这一版；想升级时点「立即更新」即解除，回滚也会把固定一起挪到回滚后的版本。规则页还会直接列出「本版新增：少数派、界面新闻…」，隔了几版的用户也看得到这一版真实的名单。校验频率从一周改成一天，没变化时返回 304，几乎不耗流量。</p>
+          <p>要放大时先冒出来的三个点，换成 6 颗彩球自由漂移、同色黏连；悬浮球提示也不再挂着不走——快速甩出窗口、切到别的应用、页面浮层盖上来都会收起，最多 6 秒。悬浮区空白处也不再拦截鼠标，不会挡住页面按钮。</p>
+        </div>
+      </div>
+      <details class="older">
+        <summary>查看更新历史</summary>
+      <div class="log">
+        <div class="log-ver">v5.9.7</div>
         <div>
           <h4>配置面板换新 · 放大与动图优化</h4>
           <p>配置面板整体 UI 更新：8 个分区换成数字圆泡导航，三张白卡与每页小脸一起换新；切页按方向淡入，导航胶囊跟随，左右方向键可循环。保存、恢复本站默认（二次确认）、清空历史（可撤销）都有明确状态反馈。</p>
@@ -1098,8 +1109,6 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
           <p>同时修掉规则包自动更新后刷新面板状态的 ReferenceError；悬浮球气泡收起、齿轮限制在视口内、面板打开时自动隐藏。规则包未变（仍是 224 站 / 229 条），无新增权限、无协议变更。</p>
         </div>
       </div>
-      <details class="older">
-        <summary>查看更新历史</summary>
       <div class="log">
         <div class="log-ver">v5.9.6</div>
         <div>

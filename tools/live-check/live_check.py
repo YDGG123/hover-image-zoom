@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import statistics
+import re
 import sys
 import time
 from pathlib import Path
@@ -32,6 +33,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 USER_JS = ROOT / 'hover-image-zoom.user.js'
 SHIM = HERE / 'gm-shim.js'
+
+
+def _userscript_version():
+    m = re.search(r'@version\s+([\d.]+)', USER_JS.read_text(encoding='utf-8')[:4000])
+    return m.group(1) if m else ''
+
+
+CUR_VERSION = _userscript_version()
 
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36')
@@ -178,10 +187,9 @@ def run_site(browser, site, args, index):
         for (const k of Object.keys(localStorage)) {
           if (k.startsWith('gm:image_zoom_update_seen_')) localStorage.setItem(k, 'true');
         }
-        localStorage.setItem('gm:image_zoom_update_seen_5.9.6', 'true');
-        localStorage.setItem('gm:image_zoom_update_seen_5.9.7', 'true');
+        localStorage.setItem('gm:image_zoom_update_seen_' + __CUR_VERSION__, 'true');
       } catch (e) {}
-    """)
+    """.replace('__CUR_VERSION__', CUR_VERSION))
     page.add_init_script(SHIM.read_text(encoding='utf-8'))
     # document_start 时 documentElement 可能还没建好，脚本会读它的属性 → 等一拍再启动
     page.add_init_script(';(function boot(){\n'

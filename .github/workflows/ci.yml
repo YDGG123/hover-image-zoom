@@ -52,3 +52,9 @@ jobs:
 
       - name: 规则包自动刷新回归（离线）
         run: python tools/regression/panel_refresh_check.py
+
+      - name: 规则包更新提示回归（离线）
+        run: python tools/regression/pack_update_notice_check.py
+
+      - name: 悬浮球气泡收起回归（离线）
+        run: python tools/regression/dock_tip_check.py

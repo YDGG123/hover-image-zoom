@@ -1,7 +1,7 @@
 {
  "pack": "hovervista-rules",
- "version": 2026120801,
- "updatedAt": "2026-12-08T20:28:30+08:00",
+ "version": 2026120802,
+ "updatedAt": "2026-12-08T21:43:00+08:00",
  "domains": [
   "163.com",
   "1688.com",
@@ -1400,6 +1400,41 @@
    "hd": 1
   }
  },
+ "highlights": [
+  {
+   "domain": "sspai.com",
+   "label": "少数派"
+  },
+  {
+   "domain": "jiemian.com",
+   "label": "界面新闻"
+  },
+  {
+   "domain": "thepaper.cn",
+   "label": "澎湃新闻"
+  },
+  {
+   "domain": "jd.com",
+   "label": "京东"
+  },
+  {
+   "domain": "tmall.com",
+   "label": "天猫"
+  },
+  {
+   "domain": "yangkeduo.com",
+   "label": "拼多多"
+  },
+  {
+   "domain": "douyin.com",
+   "label": "抖音"
+  },
+  {
+   "domain": "y.qq.com",
+   "label": "QQ音乐"
+  }
+ ],
+ "highlightNote": "",
  "alg": "ECDSA-P256-SHA256",
- "signature": "1vU+ajWb9tASa/ZbK3UPd2vmCmWiVZzMDeTHbBRziMn/2klQadi2BEAdAUtwZO6VFsAJnYHYEfCmr1Or3N6sRw=="
+ "signature": "HViyCVKB9LJQ0Tlg7K8ad3wz+CcPOzTFMXNhDb3gjpc64XVYMKBJp7J/wscvZYPln1Leppj6KDoNZxNxONgZ/w=="
 }

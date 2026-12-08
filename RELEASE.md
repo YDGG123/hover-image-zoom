@@ -28,6 +28,7 @@
 `index.json` 必须由私钥重签，否则客户端整包拒收（`sig-invalid`，沿用旧缓存）。私钥不进仓库，放在发布机的 `悬景…/HoverVista-测试/signing/hovervista-rules-key.pem`（配套公钥 `hovervista-rules-pub.b64`，与 `hover-image-zoom.user.js` 里的 `RULE_PACK_PUBKEY_SPKI` 必须一致）。
 
 ```bash
+# ⓿ 先改 rules/highlights.json：本版新增的站点 + 中文名（发版后清空 items，避免下一版重复宣称）
 # ① 构建：同步 rules/<domain>.json（pilot 逐字节副本）+ 写 payload，不动 index.json
 node tools/build-rulepack.mjs                 # 默认 payload 落 /tmp/hovervista-rulepack-payload.json
 

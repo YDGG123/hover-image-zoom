@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.7
+// @version      5.9.8
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.7';
+    return '5.9.8';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -424,8 +424,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '高级：站点规则自定义': 'Advanced: custom site rules',
         '规则明细': 'Rule details',
         '规则包只提供「正则 → 替换」的数据，不执行任何代码。': 'The rule pack only supplies regex → replacement data; no code is executed.',
-        '下载后固定在本地；只有没取到本站规则、或超过一周未校验时才后台重探。': 'Pinned locally once downloaded; only rechecked when this site has no rules yet or they are over a week old.',
+        '本地缓存优先；本站没取到规则或超过一天未校验时才后台重探。': 'Local cache first; rechecked only when this site has no rules or they are over a day old.',
         '自动更新': 'Auto-update',
+        '固定当前版本': 'Pin current version',
+        '停在当前版本，不再自动升级；点「立即更新」即解除。': 'Stay on this version and skip auto-upgrades; “Update now” releases the pin.',
+        '已固定': 'Pinned',
         '↻ 立即更新': '↻ Update now',
         '↩ 回滚上一版': '↩ Revert to previous',
         '我的规则（优先）': 'My rules (priority)',
@@ -683,11 +686,19 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
+        // —— 5.9.8 更新说明 / 更新弹窗 ——
+        '本次更新：规则包更新会提示、可固定版本；等待放大的圆点换成彩球；悬浮球气泡不再挂住。': 'This update: rule-pack updates are announced and can be pinned; the waiting dots became colour bubbles; floating-ball tooltips no longer get stuck.',
+        '🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。': '🌐 Rule-pack updates are announced: a light toast at the bottom shows “updated to v… · N more sites” with one-click undo; the gear dot only lights up when there really is a new pack.',
+        '📌 可以固定当前版本：开启后完全不联网校验，点「立即更新」才解除；回滚会把固定挪到回滚后的版本。': '📌 Pin the current version: once pinned no update checks go out until you press “Update now”; rolling back moves the pin to the older version too.',
+        '🔎 本版新增：规则页直接列出这次新增的站点，隔了几版才更新也看得准。': '🔎 New in this pack: the rules page lists the sites added in this pack, accurate even if you skipped several releases.',
+        '⏱️ 校验从一周改成一天，新包最快一天送到；没变化时返回 304，几乎不耗流量。': '⏱️ Checks now run daily instead of weekly, so new packs arrive within a day; unchanged packs answer 304 and cost almost no traffic.',
+        '✨ 等待放大时换成 6 颗彩球自由漂移，同色会黏在一起，动起来更像在加载。': '✨ While waiting to zoom, six colour bubbles drift and blend instead of three dots, which reads more like loading.',
+        '🐞 气泡不再挂住：快速甩出窗口、切换应用、页面弹层盖上来都会收起，超过 6 秒也会自动收。': '🐞 Tooltips no longer get stuck: they collapse when you fling the pointer out of the window, switch apps or a layer covers the page, and after 6 seconds at most.',
+        '🖱️ 悬浮区不再吃点击：球与齿轮之间的空白不再挡住页面按钮。': '🖱️ The dock no longer swallows clicks: the gap between the ball and the gear no longer blocks page buttons.',
+        '规则包更新到 v2026120802（232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。': 'Rule pack updated to v2026120802 (232 sites / 241 rules); no new permissions or license changes (still GPL-3.0).',
+        '规则包': 'Rule pack',
+        '等待与交互': 'Waiting & interaction',
         // —— 5.9.7 更新说明 / 更新弹窗 ——
-        '本次更新：配置面板换新、放大与动图优化、悬浮球与规则包修复。': 'This update: a settings-panel UI refresh, smoother zoom and animated images, plus floating-ball and rule-pack fixes.',
-        '🎛️ 配置面板换新：8 分区圆泡导航，面板 UI 更新，切页更顺；保存、重置、清空都有反馈。': '🎛️ Settings panel refresh: 8-section bubble navigation and a UI update, with smoother page switching and clear feedback for save, reset and clear.',
-        '⚡ 放大更顺、动图更稳：优化入场帧率；GIF 跳过黑边裁剪，高清动图也能正常升级。': '⚡ Smoother zoom, steadier animations: faster entrance rendering; GIFs skip black-bar cropping and HD animations can upgrade normally.',
-        '🐞 修复：规则包自动更新后的面板报错已修；悬浮球不再压住面板。': '🐞 Fixes: the panel error after automatic rule-pack updates is gone, and the floating ball no longer covers the panel.',
         '🎛️ 8 个分区换成数字圆泡导航，三张白卡 + 每页小脸，面板 UI 更新；切页按方向淡入，导航胶囊跟随，左右方向键可循环。': '🎛️ The 8 sections now use numbered bubble navigation, three white cards and a character face per page, with a UI update; pages fade in by direction, the nav pill follows, and ←/→ cycle through sections.',
         '✅ 保存、恢复本站默认（二次确认）、清空历史（可撤销）都有明确状态反馈；卡片入场、开关、折叠、悬停眯眼等动效补齐，并适配减少动态效果偏好。': '✅ Save, reset this site (with confirmation) and clear history (undoable) now give clear feedback; card entrance, switches, folding and hover-squint motions are filled in, with reduced-motion support.',
         '⚡ 外壳与信息栏移除高开销毛玻璃，反馈截图改为按需编码，入场期间关闭容器过渡，放大弹出更顺。': '⚡ The shell and info bar no longer use costly frosted glass; feedback screenshots are encoded on demand and container transitions are off during entrance, so the preview appears more smoothly.',
@@ -1003,17 +1014,122 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
     // ★ 悬停等待指示器：停稳后继续等待 300ms 才出现，使用轻量的“三点聚焦”动画（增强可见度）。
     // 不拦截鼠标事件；进入 SHOWING/ACTIVE/FADING、切图或取消等待时立即隐藏。
+    // #region WAIT_INDICATOR
+    // ★ 等待指示器：光标下的一簇彩色小球。
+    // 走法参考演示片：每颗球各自沿一条慢速正弦轨道漂移；同色相遇时黏成一颗花生，
+    // 异色只叠不放，边缘保持清楚。整个循环用整数频率，最后一帧接回第一帧不跳。
+    const WAIT_BALLS = [
+        { c: 'red',   r: 1.85, ax: 4.85, ay: 3.35, n1: 1, n2: 1, p1: 0.40, p2: 5.83 },
+        { c: 'blue',  r: 1.70, ax: 4.75, ay: 4.05, n1: 2, n2: 2, p1: 3.11, p2: 2.65 },
+        { c: 'red',   r: 1.90, ax: 3.35, ay: 3.55, n1: 1, n2: 2, p1: 0.54, p2: 5.35 },
+        { c: 'green', r: 1.50, ax: 4.15, ay: 3.50, n1: 2, n2: 1, p1: 0.65, p2: 5.63 },
+        { c: 'red',   r: 1.80, ax: 2.95, ay: 3.40, n1: 2, n2: 1, p1: 5.21, p2: 2.69 },
+        { c: 'blue',  r: 1.65, ax: 3.85, ay: 4.45, n1: 1, n2: 2, p1: 5.55, p2: 4.31 },
+    ];
+    const WAIT_CYCLE_MS = 3200;
+    const WAIT_SIZE = 64;              // 指示器方框边长（px），光标下方居中
+    const WAIT_OFFSET_X = -19;         // 相对光标的左移量：指针主体朝右下展开，球簇要往左让开
+    const WAIT_OFFSET_Y = 34;          // 相对光标的下移量，避免盖住指针
     let hoverWaitIndicator = null;
     let hoverWaitIndicatorTimer = null;
+    let waitRaf = 0;
+    let waitStart = 0;
+    let waitEls = null;
+
+    function waitGooFilter(id) {
+        return '<filter id="' + id + '" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">'
+            + '<feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="b"/>'
+            + '<feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="m"/>'
+            + '<feComposite in="SourceGraphic" in2="m" operator="atop"/>'
+            + '</filter>';
+    }
+    function waitSvgMarkup() {
+        const order = ['red', 'green', 'blue'];
+        const groups = order.map(function (c) {
+            const els = WAIT_BALLS.map(function (b, i) {
+                return b.c === c ? '<ellipse data-i="' + i + '" fill="url(#iz-wait-grad-' + c + ')"></ellipse>' : '';
+            }).join('');
+            return '<g filter="url(#iz-wait-goo-' + c + ')">' + els + '</g>';
+        }).join('');
+        const shadows = WAIT_BALLS.map(function (b, i) {
+            return '<ellipse data-s="' + i + '" fill="#0b0d12"></ellipse>';
+        }).join('');
+        const grads = [
+            ['red', '#FF7A62', '#F84B3C', '#D9372A'],
+            ['blue', '#6E8BFF', '#2A55F5', '#1739C8'],
+            ['green', '#57DDB6', '#16BE8B', '#059669'],
+        ].map(function (g) {
+            return '<radialGradient id="iz-wait-grad-' + g[0] + '" cx="34%" cy="28%" r="78%">'
+                + '<stop offset="0%" stop-color="' + g[1] + '"/>'
+                + '<stop offset="48%" stop-color="' + g[2] + '"/>'
+                + '<stop offset="100%" stop-color="' + g[3] + '"/>'
+                + '</radialGradient>';
+        }).join('');
+        return '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+            + '<defs>'
+            + '<filter id="iz-wait-soft" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">'
+            + '<feGaussianBlur stdDeviation="0.55"/></filter>'
+            + waitGooFilter('iz-wait-goo-red') + waitGooFilter('iz-wait-goo-green') + waitGooFilter('iz-wait-goo-blue')
+            + grads
+            + '</defs>'
+            + '<g filter="url(#iz-wait-soft)" opacity="0.2">' + shadows + '</g>'
+            + groups
+            + '</svg>';
+    }
+    function paintWaitIndicator(t) {
+        if (!waitEls || !waitEls.balls.length) return;
+        const k = ((t % WAIT_CYCLE_MS) + WAIT_CYCLE_MS) % WAIT_CYCLE_MS / WAIT_CYCLE_MS;
+        for (let i = 0; i < WAIT_BALLS.length; i++) {
+            const b = WAIT_BALLS[i];
+            const cx = 12 + b.ax * Math.sin(2 * Math.PI * b.n1 * k + b.p1);
+            const cy = 12 + b.ay * Math.sin(2 * Math.PI * b.n2 * k + b.p2);
+            const e = waitEls.balls[i];
+            if (e) {
+                e.setAttribute('cx', cx.toFixed(3));
+                e.setAttribute('cy', cy.toFixed(3));
+                e.setAttribute('rx', b.r.toFixed(3));
+                e.setAttribute('ry', b.r.toFixed(3));
+            }
+            const sh = waitEls.shadows[i];
+            if (sh) {
+                sh.setAttribute('cx', cx.toFixed(3));
+                sh.setAttribute('cy', (cy + 0.55).toFixed(3));
+                sh.setAttribute('rx', b.r.toFixed(3));
+                sh.setAttribute('ry', (b.r * 0.92).toFixed(3));
+            }
+        }
+    }
+    function waitReducedMotion() {
+        try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+    }
     function ensureHoverWaitIndicator() {
         if (hoverWaitIndicator && hoverWaitIndicator.isConnected) return hoverWaitIndicator;
         const el = document.createElement('div');
         el.id = 'hoverWaitIndicator';
         el.setAttribute('aria-hidden', 'true');
-        el.innerHTML = '<i></i><i></i><i></i>';
+        el.innerHTML = waitSvgMarkup();
         document.documentElement.appendChild(el);
+        const byIndex = function (attr) {
+            return Array.from(el.querySelectorAll('ellipse[' + attr + ']'))
+                .sort(function (a, b) { return Number(a.getAttribute(attr)) - Number(b.getAttribute(attr)); });
+        };
+        waitEls = { balls: byIndex('data-i'), shadows: byIndex('data-s') };
         hoverWaitIndicator = el;
+        paintWaitIndicator(0);
         return el;
+    }
+    function startWaitAnim() {
+        if (waitRaf) return;
+        waitStart = performance.now();
+        const step = function (now) {
+            paintWaitIndicator(now - waitStart);
+            waitRaf = requestAnimationFrame(step);
+        };
+        waitRaf = requestAnimationFrame(step);
+    }
+    function stopWaitAnim() {
+        if (waitRaf) cancelAnimationFrame(waitRaf);
+        waitRaf = 0;
     }
     function positionHoverWaitIndicator(x, y) {
         const el = ensureHoverWaitIndicator();
@@ -1022,14 +1138,18 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     }
     function showHoverWaitIndicator(x, y, duration) {
         const el = ensureHoverWaitIndicator();
-        positionHoverWaitIndicator(x, y + 18);
-        el.style.setProperty('--hover-wait-duration', Math.max(80, duration || config.delay || 800) + 'ms');
+        positionHoverWaitIndicator(x + WAIT_OFFSET_X, y + WAIT_OFFSET_Y);
         el.classList.add('show');
+        // 系统开了「减少动态效果」时停在最舒展的一帧，不做循环动画
+        if (waitReducedMotion()) { paintWaitIndicator(WAIT_CYCLE_MS * 0.42); return; }
+        startWaitAnim();
     }
     function hideHoverWaitIndicator() {
         if (hoverWaitIndicatorTimer) { clearTimeout(hoverWaitIndicatorTimer); hoverWaitIndicatorTimer = null; }
         if (hoverWaitIndicator) hoverWaitIndicator.classList.remove('show');
+        stopWaitAnim();
     }
+    // #endregion WAIT_INDICATOR
     function scheduleHoverWaitIndicator(img) {
         hideHoverWaitIndicator();
         if (!img || !img.isConnected) return;
@@ -1075,6 +1195,23 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         el.className = 'hv-toast ' + variant + (type === 'ok' ? '' : ' ' + type);
         el.querySelector('.hv-t-ic').textContent = type === 'ok' ? '✓' : '!';
         el.querySelector('.hv-t-tx').textContent = message;
+        // 可选的行动按钮（目前只有规则包更新提示的「回滚」用到）：上一条提示留下的按钮先清掉，
+        // 否则连着两条提示时，新提示会带着旧按钮和旧回调。
+        const staleAct = el.querySelector('.hv-t-act');
+        if (staleAct) staleAct.remove();
+        if (opt.action && opt.action.label && typeof opt.action.onClick === 'function') {
+            const actBtn = document.createElement('button');
+            actBtn.type = 'button';
+            actBtn.className = 'hv-t-act';
+            actBtn.textContent = opt.action.label;
+            actBtn.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                el.classList.remove('on');
+                try { opt.action.onClick(); } catch (e) { }
+            });
+            el.appendChild(actBtn);
+        }
         void el.offsetWidth;                        // 强制重排，让连续提示也能重播进入动画
         el.classList.add('on');
         clearTimeout(el._t);
@@ -2560,6 +2697,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     const RULE_PACK_URL = 'https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/rules/index.json';
     const RULE_PACK_URL_PREFIX = 'https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/rules/';
     const RULE_PACK_KEY = 'image_zoom_rule_pack_current';
+    // 用户钉住的规则包版本（0 = 不钉）。全局偏好，所有站点共用：
+    // 「回滚」只能撑到下一次校验，用户要真的停在某一版就得靠这个。
+    const RULE_PACK_PIN_KEY = 'image_zoom_rule_pack_pin';
     const RULE_PACK_PREV_KEY = 'image_zoom_rule_pack_prev';
     const RULE_PACK_META_KEY = 'image_zoom_rule_pack_meta';
     const RULE_PACK_MAX_STEPS = 60;      // 单条规则最多几步，防止恶意/失控数据
@@ -2581,7 +2721,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 本地规则包「陈旧」阈值：超过它才在启动时后台重校验一次。
     // 云端规则不常变，本地已有通过验签的整包就不必每次启动联网再探一次
     // ——既省流量，也让首屏悬停不必等一个网络往返。
-    const RULE_PACK_STALE_MS = 7 * 24 * 60 * 60 * 1000;
+    // ★ 2026-12：7 天 → 24 小时。index 只有 37 KB（gzip 14 KB），带 If-None-Match 的 304
+    //   几乎不耗流量；而 7 天的代价是新规则要一周才铺到老用户（多数人每天开的是同一批站）。
+    const RULE_PACK_STALE_MS = 24 * 60 * 60 * 1000;
     // 缓存按域名累积（否则访问 B 站会把 A 站的规则挤掉，回到 A 站又得重下），超出上限按最久未用淘汰。
     const RULE_PACK_MAX_CACHED_DOMAINS = 60;
 
@@ -2843,10 +2985,27 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         rebuildEffectiveRules();
     }
 
+    function pinnedPackVersion() {
+        try {
+            const v = Number(storageGet(RULE_PACK_PIN_KEY, 0));
+            return Number.isFinite(v) && v > 0 ? v : 0;
+        } catch (e) { return 0; }
+    }
+    function setPinnedPackVersion(v) {
+        const n = Number(v) || 0;
+        try { storageSet(RULE_PACK_PIN_KEY, n > 0 ? n : 0); } catch (e) { }
+    }
+    // 钉住的版本就是当前缓存里的版本 → 真正生效；钉了别的版本（换设备/清过缓存）就不算
+    function packIsPinned() {
+        const pin = pinnedPackVersion(), cur = rulePackState.current;
+        return !!(pin && cur && Number(cur.version) === pin);
+    }
+
     // 启动时是否需要后台重校验规则包。
     // 本地已有「本站命中」且未过陈旧阈值的整包时返回 false —— 云端规则不常变，
     // 没必要每次开页都联网探一次；只有「本站规则从没取到过」或「太久没校验」才拉。
     function rulePackNeedsRefresh() {
+        if (packIsPinned()) return false;           // 用户钉住了当前版本：不自动升
         const cur = rulePackState.current;
         const cached = (cur && Array.isArray(cur.domains)) ? cur.domains : [];
         const cachedMatch = cached.some(function (e) { return e && e.domain && packDomainMatches(currentDomain, e.domain); });
@@ -2990,6 +3149,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     const o = f.obj;
                     return { domain: String(o.domain || ''), label: String(o.label || ''), clean: Array.isArray(o.clean) ? o.clean.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], hd: Array.isArray(o.hd) ? o.hd.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], source: Array.isArray(o.source) ? o.source.slice(0, SOURCE_RULE_MAX_PER_DOMAIN) : [] };
                 }).filter(function (e) { return e.domain; });
+                if (manual) setPinnedPackVersion(0);   // 手动点了「立即更新」＝明确要最新版，解除固定
                 const old = rulePackState.current;
                 const oldMeta = rulePackState.meta || {};
                 const oldStamps = (oldMeta.domainStamps && typeof oldMeta.domainStamps === 'object') ? oldMeta.domainStamps : {};
@@ -3017,13 +3177,21 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // ★ 回滚点：把「当前」挪到「上一版」再覆盖
                 if (old) storageSet(RULE_PACK_PREV_KEY, old);
                 storageSet(RULE_PACK_KEY, next);
-                const meta = { fetchedAt: now, source: 'remote', version: version, at: next.updatedAt, domains: merged.map(function (d) { return d.domain; }), verified: true, indexEtag: (res && res.etag) || '', domainStamps: stamps };
+                const hl = (Array.isArray(index.highlights) ? index.highlights : []).slice(0, 12)
+                    .map(function (h) {
+                        if (!h || typeof h.domain !== 'string' || !h.domain) return null;
+                        return { domain: h.domain.slice(0, 64), label: (typeof h.label === 'string' ? h.label : '').slice(0, 24) || h.domain.slice(0, 64) };
+                    })
+                    .filter(Boolean);
+                const meta = { fetchedAt: now, source: 'remote', version: version, at: next.updatedAt, domainTotal: index.domains.length, domains: merged.map(function (d) { return d.domain; }), verified: true, indexEtag: (res && res.etag) || '', domainStamps: stamps, highlights: hl, highlightNote: (typeof index.highlightNote === 'string' ? index.highlightNote : '').slice(0, 120) };
                 storageSet(RULE_PACK_META_KEY, meta);
                 rulePackState.current = next;
                 rulePackState.meta = meta;
                 const eff = rebuildEffectiveRules();
                 rulePackState.loading = false;
-                return { ok: true, version: version, domains: meta.domains, clean: eff.clean, hd: eff.hd };
+                return { ok: true, version: version, domains: meta.domains, clean: eff.clean, hd: eff.hd,
+                    prevVersion: Number(prevMeta.version) || 0, domainTotal: index.domains.length,
+                    prevDomainTotal: Number(prevMeta.domainTotal) || 0 };
             });
         }).catch(function (e) {
             rulePackState.loading = false;
@@ -3042,11 +3210,75 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         storageSet(RULE_PACK_KEY, prev);
         if (cur) storageSet(RULE_PACK_PREV_KEY, cur);
         rulePackState.current = prev;
+        if (pinnedPackVersion()) setPinnedPackVersion(prev.version || 0);
         const meta = Object.assign({}, rulePackState.meta || {}, { source: 'rollback', version: prev.version || 0, rolledBackAt: Date.now() });
         rulePackState.meta = meta;
         storageSet(RULE_PACK_META_KEY, meta);
         rebuildEffectiveRules();
         return { ok: true, version: prev.version || 0 };
+    }
+
+    // ★ 规则包更新提示（2026-12）：自动更新一直是静默的，用户看不出「规则包又涨了」。
+    //   现在只有「确实有旧版本且版本变了」才轻提示一次，并在齿轮上留一个未读小点；
+    //   首装/首次建缓存不提示（没有旧版本可比，弹了只是噪音），失败照旧静默。
+    const RULE_PACK_DOT_KEY = 'image_zoom_rule_pack_dot';   // 全局偏好：待看的规则包版本
+    function readPackDot() {
+        try {
+            const v = storageGet(RULE_PACK_DOT_KEY, null);
+            return (v && typeof v === 'object' && Number(v.version)) ? v : null;
+        } catch (e) { return null; }
+    }
+    function writePackDot(val) {
+        try { storageSet(RULE_PACK_DOT_KEY, val); } catch (e) { }
+    }
+    function syncPackDot() {
+        const dot = document.getElementById('izPackNewDot');
+        if (!dot) return;
+        const pend = readPackDot();
+        // 小点只是「有新版本没看过」的指示：它是 pointer-events:none，title 根本弹不出来，
+        // 具体版本号留给提示条和面板状态行，别在这里放死代码。
+        dot.classList.toggle('on', !!(pend && pend.version));
+    }
+    function clearPackDot() {
+        if (readPackDot()) writePackDot(null);
+        syncPackDot();
+    }
+    function isConfigPanelOpen() {
+        const o = document.getElementById('izModalOverlay');
+        return !!(o && o.style.display === 'flex');
+    }
+    // 自动更新后的唯一提示入口
+    function announceRulePackUpdate(res) {
+        if (!res || !res.ok || res.unchanged) return;
+        const version = Number(res.version) || 0;
+        const prevVersion = Number(res.prevVersion) || 0;
+        if (!version || !prevVersion || version === prevVersion) return;   // 首装 / 版本没变 → 不打扰
+        if (isConfigPanelOpen()) return;    // 面板开着：状态行自己就变了，不再叠一层提示
+        writePackDot({ version: version, at: Date.now() });
+        syncPackDot();
+        const en = isEnUI();
+        const prevTotal = Number(res.prevDomainTotal) || 0;
+        const total = Number(res.domainTotal) || 0;
+        const delta = (prevTotal && total) ? (total - prevTotal) : 0;
+        let tail = '';
+        if (delta > 0) tail = en ? (' · ' + delta + ' more sites') : (' · 新增 ' + delta + ' 站');
+        else if (delta < 0) tail = en ? (' · ' + (-delta) + ' sites removed') : (' · 移除 ' + (-delta) + ' 站');
+        // 从旧版本升上来的第一次更新：老缓存里没记站点总数，算不出「新增几站」。
+        // 这时退成「共 232 站」——比什么都不说有用，也不用等下次更新才好看。
+        else if (total) tail = en ? (' · ' + total + ' sites') : (' · 共 ' + total + ' 站');
+        hvToast((en ? 'Rule pack updated to v' : '规则包已更新到 v') + version + tail, {
+            variant: 'bottom', duration: 5200,
+            action: {
+                label: en ? 'Undo' : '回滚',
+                onClick: function () {
+                    const r = rollbackRulePack();
+                    if (r && r.ok) hvToast((en ? 'Rolled back to v' : '已回滚到 v') + r.version, { variant: 'bottom', duration: 2600 });
+                    else hvToast(en ? 'Rollback failed' : '回滚失败', { variant: 'bottom', type: 'warn', duration: 2600 });
+                    clearPackDot();
+                    refreshPackStatusIfOpen();
+                }
+            }
+        });
     }
 
 
@@ -7276,7 +7508,8 @@ const bilibiliVolumeModule = (function() {
             s.textContent = `
                 #zoomDockZone{position:fixed;right:0;top:50%;transform:translateY(-50%);width:110px;height:120px;z-index:100000;pointer-events:none}
                 #zoomDockZone.iz-dock-suppressed{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-                #zoomDockZone.open{pointer-events:auto}
+                /* 整块 110×120 的悬浮区永远是「透明」的：pointer-events 只给球和齿轮，
+                   否则展开时右边缘这一条会变成 110px 宽的死区——点击全部被 zone 吞掉。 */
                 #zoomDock{position:absolute;right:-20px;top:10px;width:44px;height:44px;border-radius:22px 0 0 22px;background:rgba(52,211,153,.20)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(52,211,153,.32)!important;border-right:none;box-shadow:0 2px 8px rgba(0,0,0,.18)!important;display:flex;align-items:center;justify-content:center;padding-left:2px;transition:right .35s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,background .3s ease;opacity:.6;pointer-events:auto;cursor:pointer;z-index:100001}
                 #zoomDockZone.open #zoomDock{right:0;opacity:1}
                 #zoomDock.off{background:rgba(239,68,68,.20)!important;border-color:rgba(239,68,68,.32)!important}
@@ -7294,6 +7527,14 @@ const bilibiliVolumeModule = (function() {
                 #zoomSettings:hover{background:rgba(30,36,64,.85)!important;border-color:rgba(251,191,36,.35)!important;box-shadow:0 4px 28px rgba(251,191,36,.18)}
                 #zoomSettings .icon-svg--gear{width:16px;height:16px;stroke:rgba(255,255,255,.9);stroke-width:2;fill:none;transition:stroke .3s,transform .6s ease;pointer-events:none}
                 #zoomSettings:hover .icon-svg--gear{stroke:#fbbf24;transform:rotate(60deg)}
+                /* 规则包有新版本时的未读小点：柔粉渐变 + 呼吸光圈，打开面板即熄 */
+                #zoomSettings #izPackNewDot{position:absolute;top:-3px;right:3px;width:9px;height:9px;border-radius:50%;
+                  background:linear-gradient(135deg,#fda4af,#f472b6);border:1.5px solid rgba(20,24,44,.92);
+                  opacity:0;transform:scale(.4);pointer-events:none;
+                  transition:opacity .2s ease,transform .26s cubic-bezier(.34,1.56,.64,1)}
+                #zoomSettings #izPackNewDot.on{opacity:1;transform:scale(1);animation:izPackDotPulse 2.4s ease-in-out infinite}
+                @keyframes izPackDotPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.4)}50%{box-shadow:0 0 0 4px rgba(244,114,182,0)}}
+                @media (prefers-reduced-motion: reduce){#zoomSettings #izPackNewDot.on{animation:none}}
                 .zoom-bubble-tip{position:fixed;background:rgba(20,20,40,.80);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.90);padding:6px 16px;border-radius:10px;font-size:12px;font-weight:450;letter-spacing:.3px;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease;z-index:100003;box-shadow:0 8px 30px rgba(0,0,0,.4)}
                 .zoom-bubble-tip::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:rgba(20,20,40,.80);border-right:0}
                 .zoom-bubble-tip.visible{opacity:1;transition-delay:.16s}
@@ -7344,6 +7585,10 @@ const bilibiliVolumeModule = (function() {
                   font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563eb,#3d7bf7);
                   box-shadow:0 2px 8px -2px rgba(37,99,235,.55)}
                 .hv-toast .hv-t-tx{min-width:0}
+                .hv-toast .hv-t-act{margin-left:4px;padding:4px 10px;border-radius:999px;border:1px solid rgba(37,99,235,.35);
+                  background:rgba(37,99,235,.08);color:#1d4ed8;font:inherit;font-size:12px;font-weight:700;
+                  cursor:pointer;pointer-events:auto;transition:background .18s ease,transform .18s ease}
+                .hv-toast .hv-t-act:hover{background:rgba(37,99,235,.16);transform:translateY(-1px)}
                 .hv-toast.err .hv-t-ic{background:linear-gradient(135deg,#dc2626,#f87171);box-shadow:0 2px 8px -2px rgba(220,38,38,.5)}
                 .hv-toast.warn .hv-t-ic{background:linear-gradient(135deg,#b45309,#f59e0b);box-shadow:0 2px 8px -2px rgba(180,83,9,.5)}
                 .hv-toast.mid{left:50%;top:50%;transform:translate(-50%,-50%) translateY(10px) scale(.95)}
@@ -7771,6 +8016,8 @@ const bilibiliVolumeModule = (function() {
                 #izUpdateNotice .iz-update-body{padding:0 18px 14px 18px;font-size:12.5px;line-height:1.75;color:var(--iz-tx-muted)}
                 #izUpdateNotice .iz-update-item{padding:8px 10px;background:var(--iz-bg-4);border:1px solid var(--iz-bd-1);border-radius:var(--iz-r-sm);margin-top:7px}
                 #izUpdateNotice .iz-update-item:first-child{margin-top:0}
+                #izUpdateNotice .iz-update-footer{display:flex;align-items:center;justify-content:flex-end;padding:12px 18px 14px;border-top:1px solid var(--iz-bd-1);background-color:var(--iz-bg-2)}
+                #izUpdateNotice .iz-update-ok{min-width:104px;padding:9px 22px;font-size:13.5px}
                 @keyframes izUpdateSlide{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
                 @keyframes izUpdateFadeOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
                 #izIntroOverlay.anim-in{animation:izOverlayFade .35s ease}
@@ -8185,13 +8432,9 @@ const bilibiliVolumeModule = (function() {
         const style = document.createElement('style');
         style.textContent = `
             .image-zoom-container img{object-fit:contain}
-            #hoverWaitIndicator{position:fixed;left:0;top:0;width:20px;height:14px;transform:translate(-50%,-50%);z-index:2147483646;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease;filter:drop-shadow(0 1px 5px rgba(0,0,0,.28))}
+            #hoverWaitIndicator{position:fixed;left:0;top:0;width:64px;height:64px;transform:translate(-50%,-50%);z-index:2147483646;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease}
             #hoverWaitIndicator.show{opacity:1;visibility:visible}
-            #hoverWaitIndicator i{position:absolute;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:rgba(255,255,255,.98);box-shadow:0 0 6px rgba(125,211,252,.95),0 0 10px rgba(125,211,252,.38);animation:hoverWaitFocus 1s cubic-bezier(.45,0,.55,1) infinite}
-            #hoverWaitIndicator i:nth-child(1){left:1px;animation-delay:0s}
-            #hoverWaitIndicator i:nth-child(2){left:8px;width:5px;height:5px;margin-top:-2.5px;animation-delay:.14s}
-            #hoverWaitIndicator i:nth-child(3){left:15px;animation-delay:.28s}
-            @keyframes hoverWaitFocus{0%,100%{transform:translateY(1px) scale(.72);opacity:.42}38%{transform:translateY(-1px) scale(1.12);opacity:1}58%{transform:translateY(0) scale(.9);opacity:.82}}
+            #hoverWaitIndicator svg{width:100%;height:100%;display:block;overflow:visible}
             /* 保留网页原本的鼠标光标，不由脚本覆盖 */
         `;
         document.head.appendChild(style);
@@ -8204,7 +8447,24 @@ const bilibiliVolumeModule = (function() {
 
     let toggleButton = null, gearButton = null, dockZone = null, dockTip = null, settingsTip = null;
     let dockCloseApi = null;   // 当前 dock 的收起入口，供“鼠标移出窗口”等全局兜底调用
+    let dockLeaveApi = null;   // 带缓冲的「准备收起」入口，供指针兜底复用同一套 200ms 计时
     let dockExitBound = false;
+    let dockPointerBound = false;  // 「指针不在 dock 上就收气泡」的兜底只绑一次
+    let dockAbort = null;          // 本次 dock 的 document 级拖拽监听，重建/隐藏时统一撤销
+
+    // 指针是否还压在球或齿轮上（含 6px 容差）。open 时球会向右滑，rect 跟着变，所以每次现算。
+    // 不按整块 dockZone 判：那块 110×120 里大半是空的，拿它当「悬停中」会让气泡跟着空区域一起挂着。
+    function dockContainsPoint(x, y) {
+        const pad = 6;
+        const hit = function (el) {
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+        };
+        // zone 本身也算「还在 dock 上」：球与齿轮之间那几像素缝、以及球下方的空档，
+        // 指针慢慢挪过去时不该算离开。zone 仍是 pointer-events:none，点击照样穿透。
+        return hit(toggleButton) || hit(gearButton) || hit(dockZone);
+    }
 
     // 悬浮区高 120px：除了 44px 的球，下方还有齿轮。只按球的高度限制 top，
     // 拖到窗口底部时齿轮会掉出视口，设置入口就点不到了。
@@ -8227,6 +8487,13 @@ const bilibiliVolumeModule = (function() {
         // 防御性去重：万一仍走到这里两次，先清掉旧的，避免出现两个控制球
         const stale = document.getElementById('zoomDockZone');
         if (stale && stale.parentNode) stale.parentNode.removeChild(stale);
+        // 旧气泡也要一起清：只删 zone 的话，上一轮里「正亮着」的两个 .zoom-bubble-tip 会留在
+        // body 上没人管——新 dock 的 closeDock 收的是新节点，旧的就一直挂在屏幕上。
+        document.querySelectorAll('.zoom-bubble-tip').forEach(function (el) {
+            if (el.parentNode) el.parentNode.removeChild(el);
+        });
+        if (dockAbort) { dockAbort.abort(); }
+        dockAbort = new AbortController();
         dockZone = document.createElement('div');
         dockZone.id = 'zoomDockZone';
 
@@ -8237,7 +8504,7 @@ const bilibiliVolumeModule = (function() {
 
         gearButton = document.createElement('div');
         gearButton.id = 'zoomSettings';
-        gearButton.innerHTML = `<svg class="icon-svg--gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+        gearButton.innerHTML = `<svg class="icon-svg--gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span id="izPackNewDot" aria-hidden="true"></span>`;
         gearButton.title = '打开配置面板';
 
         dockZone.appendChild(toggleButton);
@@ -8256,6 +8523,7 @@ const bilibiliVolumeModule = (function() {
         document.body.appendChild(dockZone);
         document.body.appendChild(dockTip);
         document.body.appendChild(settingsTip);
+        syncPackDot();       // 上次没看的小点，刷新后继续亮着
 
         const savedTop = storageGet(`image_zoom_dock_top_${currentDomain}`);
         if (savedTop !== undefined && savedTop !== null) {
@@ -8263,7 +8531,7 @@ const bilibiliVolumeModule = (function() {
             dockZone.style.top = clampDockTop(savedTop) + 'px';
         }
 
-        let leaveTimer = null, positionTimer = null;
+        let leaveTimer = null, positionTimer = null, tipWatchdog = null;
 
         // 只负责定位，不负责显示。之前这里顺手 add('visible')，
         // 320ms 后的“补定位”会在鼠标已经离开、气泡已收起后又把它点亮。
@@ -8283,9 +8551,18 @@ const bilibiliVolumeModule = (function() {
             positionTips();
             dockTip.classList.add('visible');
             settingsTip.classList.add('visible');
+            // 看门狗：鼠标停在球上不动、或浏览器压根没派发 mouseleave（快速移出窗口、
+            // 指针被别的窗口/输入法抢走）时，气泡到点自己退场，不会一直挂在那儿。
+            clearTimeout(tipWatchdog);
+            tipWatchdog = setTimeout(function () {
+                tipWatchdog = null;
+                hideTips();
+            }, 6000);
         }
 
         function hideTips() {
+            clearTimeout(tipWatchdog);
+            tipWatchdog = null;
             if (dockTip) dockTip.classList.remove('visible');
             if (settingsTip) settingsTip.classList.remove('visible');
         }
@@ -8297,6 +8574,7 @@ const bilibiliVolumeModule = (function() {
             hideTips();
         }
         dockCloseApi = closeDock;
+        dockLeaveApi = scheduleClose;
 
         function openDock() {
             if (!dockZone) return;
@@ -8329,15 +8607,16 @@ const bilibiliVolumeModule = (function() {
             }
         }
 
+        // 悬停/移开都挂在球和齿轮自己身上：zone 不再吃指针事件，鼠标从球滑到齿轮之间那 8px
+        // 缝隙时靠 200ms 缓冲接住，慢慢挪也不会把齿轮收掉。
+        function scheduleClose() {
+            clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(closeDock, 200);
+        }
         toggleButton.addEventListener('mouseenter', openDock);
-        dockZone.addEventListener('mouseenter', () => {
-            clearTimeout(leaveTimer);
-            leaveTimer = null;
-        });
-        dockZone.addEventListener('mouseleave', () => {
-            clearTimeout(leaveTimer);
-            leaveTimer = setTimeout(closeDock, 160);
-        });
+        toggleButton.addEventListener('mouseleave', scheduleClose);
+        gearButton.addEventListener('mouseenter', openDock);
+        gearButton.addEventListener('mouseleave', scheduleClose);
 
         // 兜底：鼠标快速移出窗口、切换应用或标签页隐藏时，mouseleave 有时不会到达 dockZone。
         // 这些事件统一收起，避免气泡卡在屏幕上。
@@ -8357,7 +8636,18 @@ const bilibiliVolumeModule = (function() {
             document.addEventListener('visibilitychange', function () {
                 if (document.hidden && dockCloseApi) dockCloseApi();
             });
+            // 最强兜底：不依赖 mouseleave。气泡亮着时，只要指针落在 dock 区域外（哪怕因为
+            // 页面重排、iframe 盖上来、快速甩出窗口导致 mouseleave 没派发），就立刻收起。
+            if (!dockPointerBound && typeof document.addEventListener === 'function') {
+                dockPointerBound = true;
+                document.addEventListener('pointermove', function (e) {
+                    if (!dockTip || !dockTip.classList.contains('visible')) return;
+                    if (dockContainsPoint(e.clientX, e.clientY)) return;
+                    if (dockLeaveApi) dockLeaveApi();   // 带缓冲：球↔齿轮之间那点缝隙不算离开
+                }, { passive: true, capture: true });
+            }
             window.addEventListener('resize', function () {
+                if (dockCloseApi) dockCloseApi();     // 位置全变了，气泡留在原处就是「挂着」
                 if (!dockZone) return;
                 const top = parseFloat(dockZone.style.top);
                 if (Number.isFinite(top)) dockZone.style.top = clampDockTop(top) + 'px';
@@ -8417,7 +8707,7 @@ const bilibiliVolumeModule = (function() {
                     document.body.classList.add('zoom-dock-dragging');
                 }
                 if (hasMoved) syncY(startTop + delta);
-            });
+            }, { signal: dockAbort.signal });
 
             document.addEventListener('mouseup', function() {
                 if (!isDragging) return;
@@ -8429,7 +8719,7 @@ const bilibiliVolumeModule = (function() {
                     dragJustEnded = true;
                     setTimeout(() => { dragJustEnded = false; }, 50);
                 }
-            });
+            }, { signal: dockAbort.signal });
         })();
 
         updateButtonState();
@@ -8446,6 +8736,10 @@ const bilibiliVolumeModule = (function() {
         if (!IS_TOP) return;
         if (isDockHidden()) {
             if (dockCloseApi) { dockCloseApi(); dockCloseApi = null; }
+            dockLeaveApi = null;
+            if (dockAbort) { dockAbort.abort(); dockAbort = null; }
+            // 指针兜底那条监听不在这里解绑：它读的是模块级 dockTip，隐藏后自然空转；
+            // 解绑再重绑反而会随「隐藏/显示」次数叠加出多条。
             [dockZone, dockTip, settingsTip].forEach(function (el) {
                 if (el && el.parentNode) el.parentNode.removeChild(el);
             });
@@ -8702,22 +8996,20 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：配置面板换新、放大与动图优化、悬浮球与规则包修复。</p>
-                            <div class="izn-hgroup"><h4>配置面板</h4><ul>
-                                <li>🎛️ 8 个分区换成数字圆泡导航，三张白卡 + 每页小脸，面板 UI 更新；切页按方向淡入，导航胶囊跟随，左右方向键可循环。</li>
-                                <li>✅ 保存、恢复本站默认（二次确认）、清空历史（可撤销）都有明确状态反馈；卡片入场、开关、折叠、悬停眯眼等动效补齐，并适配减少动态效果偏好。</li>
+                            <p class="izn-hnew">本次更新：规则包更新会提示、可固定版本；等待放大的圆点换成彩球；悬浮球气泡不再挂住。</p>
+                            <div class="izn-hgroup"><h4>规则包</h4><ul>
+                                <li>🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。</li>
+                                <li>📌 可以固定当前版本：开启后完全不联网校验，点「立即更新」才解除；回滚会把固定挪到回滚后的版本。</li>
+                                <li>🔎 本版新增：规则页直接列出这次新增的站点，隔了几版才更新也看得准。</li>
+                                <li>⏱️ 校验从一周改成一天，新包最快一天送到；没变化时返回 304，几乎不耗流量。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>放大与动图</h4><ul>
-                                <li>⚡ 外壳与信息栏移除高开销毛玻璃，反馈截图改为按需编码，入场期间关闭容器过渡，放大弹出更顺。</li>
-                                <li>🎞️ GIF 跳过黑边裁剪；高清候选只接受动图地址，并补齐 blob / 动画 WebP / APNG / AVIF 文件头探测，高分辨率动图可正常升级，不再被静态图顶掉。</li>
-                                <li>🐞 修复滚轮模式黑边裁剪的作用域错误。</li>
-                            </ul></div>
-                            <div class="izn-hgroup"><h4>悬浮球与修复</h4><ul>
-                                <li>🧲 悬浮球气泡收起、齿轮限制在视口内、面板打开时自动隐藏，避免压住面板。</li>
-                                <li>🐞 规则包自动更新后刷新面板状态不再抛 ReferenceError；补齐英文状态提示与历史撤销。</li>
+                            <div class="izn-hgroup"><h4>等待与交互</h4><ul>
+                                <li>✨ 等待放大时换成 6 颗彩球自由漂移，同色会黏在一起，动起来更像在加载。</li>
+                                <li>🐞 气泡不再挂住：快速甩出窗口、切换应用、页面弹层盖上来都会收起，超过 6 秒也会自动收。</li>
+                                <li>🖱️ 悬浮区不再吃点击：球与齿轮之间的空白不再挡住页面按钮。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>规则包未变（仍是 224 站 / 229 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
+                                <li>规则包更新到 v2026120802（232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
                     </div>
@@ -8765,9 +9057,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🎛️ 配置面板换新：8 分区圆泡导航，面板 UI 更新，切页更顺；保存、重置、清空都有反馈。</div>
-                    <div class="iz-update-item">⚡ 放大更顺、动图更稳：优化入场帧率；GIF 跳过黑边裁剪，高清动图也能正常升级。</div>
-                    <div class="iz-update-item">🐞 修复：规则包自动更新后的面板报错已修；悬浮球不再压住面板。</div>
+                    <div class="iz-update-item">🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。</div>
+                    <div class="iz-update-item">📌 可以固定当前版本：开启后完全不联网校验，点「立即更新」才解除；回滚会把固定挪到回滚后的版本。</div>
+                    <div class="iz-update-item">✨ 等待放大时换成 6 颗彩球自由漂移，同色会黏在一起，动起来更像在加载。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -9549,7 +9841,11 @@ const bilibiliVolumeModule = (function() {
                                         <div class="iz-switch-grid" style="margin-bottom:8px">
                                             <div class="iz-switch-card" id="izPackAutoWrap" role="switch" tabindex="0" aria-checked="${config.rulePackAuto ? 'true' : 'false'}">
                                                 <div class="iz-toggle ${config.rulePackAuto ? 'active' : ''}" id="izPackAutoToggle"><div class="iz-knob"></div></div>
-                                                <div class="iz-switch-text"><div class="iz-switch-title">自动更新</div><div class="iz-switch-sub">下载后固定在本地；只有没取到本站规则、或超过一周未校验时才后台重探。</div></div>
+                                                <div class="iz-switch-text"><div class="iz-switch-title">自动更新</div><div class="iz-switch-sub">本地缓存优先；本站没取到规则或超过一天未校验时才后台重探。</div></div>
+                                            </div>
+                                            <div class="iz-switch-card" id="izPackPinWrap" role="switch" tabindex="0" aria-checked="false">
+                                                <div class="iz-toggle" id="izPackPinToggle"><div class="iz-knob"></div></div>
+                                                <div class="iz-switch-text"><div class="iz-switch-title">固定当前版本</div><div class="iz-switch-sub">停在当前版本，不再自动升级；点「立即更新」即解除。</div></div>
                                             </div>
                                         </div>
                                         <div class="iz-exclusion-box" style="padding:9px 10px;">
@@ -9557,6 +9853,7 @@ const bilibiliVolumeModule = (function() {
                                                 <div class="iz-status-text"><span class="iz-dot on" id="izPackDot"></span><span id="izPackStatus">读取中…</span></div>
                                             </div>
                                             <div class="iz-exclusion-note" id="izPackNote">规则包只提供「正则 → 替换」的数据，不执行任何代码。</div>
+                                            <div class="iz-exclusion-note" id="izPackHigh" style="display:none"></div>
                                         </div>
                                         <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
                                             <button class="iz-btn-sm" id="izPackUpdateBtn">↻ 立即更新</button>
@@ -10050,9 +10347,27 @@ const bilibiliVolumeModule = (function() {
                 if (meta.verified) sig = en ? '　🔒 Signature verified' : '　🔒 签名校验通过';
                 else if (meta.lastError && /^sig-|^hash-/.test(meta.lastError)) sig = (en ? '　⚠ Signature check failed (' : '　⚠ 签名校验未通过（') + meta.lastError + (en ? ')' : '）');
                 const err = meta.lastError ? ((en ? '　Last update failed: ' : '　上次更新失败：') + meta.lastError) : '';
+                const pin = pinnedPackVersion();
+                const pinTxt = pin ? ((en ? '　📌 Pinned v' : '　📌 已固定 v') + pin) : '';
                 note.textContent = (en
                     ? 'The rule pack only supplies rule data (URL rewrite / original-source lookup); no code is executed.'
-                    : '规则包只提供规则数据（URL 改写 / 原图来源），不执行任何代码。') + sig + extra + err;
+                    : '规则包只提供规则数据（URL 改写 / 原图来源），不执行任何代码。') + sig + extra + err + pinTxt;
+                const high = $('izPackHigh');
+                if (high) {
+                    const all = (Array.isArray(meta.highlights) ? meta.highlights : []).filter(function (h) { return h && h.domain; });
+                    if (all.length) {
+                        const shown = all.slice(0, 8).map(function (h) { return h.label || h.domain; });
+                        const rest = all.length - shown.length;
+                        high.textContent = (en ? 'New in this pack: ' : '本版新增：') + shown.join(en ? ', ' : '、')
+                            + (rest > 0 ? (en ? ' +' + rest + ' more' : ' 等 ' + all.length + ' 站') : '')
+                            + (meta.highlightNote ? '　' + meta.highlightNote : '');
+                        high.style.display = '';
+                    } else {
+                        high.textContent = '';
+                        high.style.display = 'none';
+                    }
+                }
+                try { renderPackPin(); } catch (e) { }
             }
             refreshPackStatusIfOpen = renderPackStatus;
             renderPackStatus();
@@ -10064,6 +10379,32 @@ const bilibiliVolumeModule = (function() {
                     packAutoWrap.setAttribute('aria-checked', config.rulePackAuto ? 'true' : 'false');
                     saveConfig();
                 });
+            }
+            const packPinWrap = $('izPackPinWrap'), packPinToggle = $('izPackPinToggle');
+            if (packPinWrap && packPinToggle) {
+                renderPackPin = function () {
+                    const on = packIsPinned();
+                    packPinToggle.classList.toggle('active', on);
+                    packPinWrap.setAttribute('aria-checked', on ? 'true' : 'false');
+                };
+                packPinWrap.addEventListener('click', () => {
+                    const en = isEnUI();
+                    if (!packIsPinned()) {
+                        const cur = rulePackState.current;
+                        if (!cur || !cur.version) {
+                            showToast(en ? 'No rule pack loaded yet — update once first' : '规则包还没加载，先点「立即更新」再固定');
+                            return;
+                        }
+                        setPinnedPackVersion(cur.version);
+                        showToast(en ? ('Pinned v' + cur.version + ' — auto-upgrade is off') : ('已固定 v' + cur.version + '，不再自动升级'));
+                    } else {
+                        setPinnedPackVersion(0);
+                        showToast(en ? 'Pinning released — auto-update is back on' : '已解除固定，恢复自动更新');
+                    }
+                    renderPackPin();
+                    renderPackStatus();
+                });
+                renderPackPin();
             }
             const packUpdateBtn = $('izPackUpdateBtn');
             if (packUpdateBtn) {
@@ -11430,6 +11771,7 @@ const bilibiliVolumeModule = (function() {
         overlay.__izReturnFocus = document.activeElement;
         // 每次打开面板都把「总览」与「全部控件」校正为真实状态（统一入口见 syncPanelFromState）。
         if (overlay.__izCancelSwitch) overlay.__izCancelSwitch();
+        clearPackDot();      // 进来就算「看过了」
         if (overlay.__iznGo) overlay.__iznGo('overview', true);
         const syncAll = () => { if (overlay.__izSyncAll) overlay.__izSyncAll(); else if (overlay.__iznSync) overlay.__iznSync(); };
         syncAll();
@@ -11450,6 +11792,8 @@ const bilibiliVolumeModule = (function() {
     // 就会一直显示打开那一刻的过期快照（如仍写着「本站无专属规则」）→ 留一个钩子让自动路径也能刷新。
     // 钩子属于模块作用域：createConfigPanel 里赋值、mainInit 的自动更新回调里调用。
     let refreshPackStatusIfOpen = function () { };
+    // 面板里「固定当前版本」开关的渲染钩子：createConfigPanel 里赋值，renderPackStatus / 回滚后调用
+    let renderPackPin = function () { };
 
     // 12. 主初始化
     // 颜色标记：🟢 性能/结构优化区 · 🟡 兼容性相关区（改动需重点测试）· 🔴 hover 放大核心链路（避免直接重构）。
@@ -11536,7 +11880,7 @@ const bilibiliVolumeModule = (function() {
                 lastMouse.y = y;
                 lastMouse.t = Date.now();
                 if (hoverWaitIndicator && hoverWaitIndicator.classList.contains('show')) {
-                    positionHoverWaitIndicator(x, y + 22);
+                    positionHoverWaitIndicator(x + WAIT_OFFSET_X, y + WAIT_OFFSET_Y);
                 }
                 pointerInWindow = true;
                 browserWindowFocused = true;
@@ -11569,7 +11913,12 @@ const bilibiliVolumeModule = (function() {
         //   云端规则不常变，每开一页都探一次既浪费流量，也会让首屏悬停落在「包还没就绪」的窗口里。
         //   需要立刻取新的场景仍有手动「↻ 立即更新」。
         if (config.rulePackAuto && rulePackNeedsRefresh()) {
-            setTimeout(function () { updateRulePack(false).then(function () { refreshPackStatusIfOpen(); }); }, 1500);
+            setTimeout(function () {
+                updateRulePack(false).then(function (r) {
+                    refreshPackStatusIfOpen();
+                    try { announceRulePackUpdate(r); } catch (e) { }
+                });
+            }, 1500);
         }
         keymapModule.init();   // ★ 键位系统：Esc 关闭 / +/- 缩放 / 0 原始尺寸
         startObserver();
