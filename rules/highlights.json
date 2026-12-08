@@ -1,37 +1,4 @@
 {
   "note": "",
-  "items": [
-    {
-      "domain": "sspai.com",
-      "label": "少数派"
-    },
-    {
-      "domain": "jiemian.com",
-      "label": "界面新闻"
-    },
-    {
-      "domain": "thepaper.cn",
-      "label": "澎湃新闻"
-    },
-    {
-      "domain": "jd.com",
-      "label": "京东"
-    },
-    {
-      "domain": "tmall.com",
-      "label": "天猫"
-    },
-    {
-      "domain": "yangkeduo.com",
-      "label": "拼多多"
-    },
-    {
-      "domain": "douyin.com",
-      "label": "抖音"
-    },
-    {
-      "domain": "y.qq.com",
-      "label": "QQ音乐"
-    }
-  ]
+  "items": []
 }
