@@ -13,6 +13,12 @@ S5 打开面板即读过 ：带着未读小点刷新页面，小点还在；点�
 S6 固定版本不升级 ：钉住当前版本后，即使缓存已过陈旧阈值也完全不联网
 S7 固定开关可用   ：面板里点「固定当前版本」→ 写入固定版本；再点「立即更新」→ 自动解除
 S8 老用户首次更新 ：旧缓存没有站点总数时，提示退化为「共 232 站」
+S10 同一版只提示一次：第一次拉包弹提示，之后重开同一页即使 meta 落后也不再弹（去重落在独立键上）
+S11 回滚后不重复弹：点过「回滚」之后下一页自动升回同一版，也不再弹提示、不再劝回滚
+S12 源站回旧版静默：本地版本比云端新时，自动校验既不降级也不提示（手动「立即更新」才强制跟随）
+S13 回滚要粘住     ：点过回滚后下一页不会再自动升回这一版，本地停在回滚后的版本
+S14 跳过只挡一版   ：被回滚掉的是 v2026120802 时，换成更新的 v2026120902 仍会照常自动升级
+S15 立即更新解跳过 ：面板点「立即更新」→ 跳过记录清空、包跟到云端最新
 
 另做几条静态断言：陈旧阈值已从 7 天缩到 24 小时；小点、toast 按钮、固定开关的样式/DOM 都在。
 
@@ -106,7 +112,7 @@ def static_checks(source):
     return problems
 
 
-def seed(page, pack, meta, dot=None, pin=None):
+def seed(page, pack, meta, dot=None, pin=None, notice=None, skip=None):
     """按 gm-shim 的存储格式预置缓存（键前缀 gm:，值 JSON）。"""
     def js(obj):
         return json.dumps(obj, ensure_ascii=False)
@@ -124,6 +130,10 @@ def seed(page, pack, meta, dot=None, pin=None):
         script.append(f"  S.setItem('gm:image_zoom_rule_pack_dot', {json.dumps(js(dot))});")
     if pin is not None:
         script.append(f"  S.setItem('gm:image_zoom_rule_pack_pin', {json.dumps(js(pin))});")
+    if notice is not None:
+        script.append(f"  S.setItem('gm:image_zoom_rule_pack_notice', {json.dumps(js(notice))});")
+    if skip is not None:
+        script.append(f"  S.setItem('gm:image_zoom_rule_pack_skip', {json.dumps(js(skip))});")
     script.append("})();")
     page.add_init_script('\n'.join(script))
 
@@ -142,6 +152,8 @@ def read_state(page):
         pack: g('image_zoom_rule_pack_current'),
         meta: g('image_zoom_rule_pack_meta'),
         pendingDot: g('image_zoom_rule_pack_dot'),
+        notice: g('image_zoom_rule_pack_notice'),
+        skip: g('image_zoom_rule_pack_skip'),
         pin: g('image_zoom_rule_pack_pin'),
         pinOn: (() => { const w = document.getElementById('izPackPinWrap'); return !!(w && w.getAttribute('aria-checked') === 'true'); })(),
         status: ((document.getElementById('izPackStatus') || {}).textContent || '').trim()
@@ -150,7 +162,7 @@ def read_state(page):
 
 
 def boot(browser, args, user_js_source, shim, seed_pack=None, seed_meta=None, seed_dot=None,
-         seed_pin=None, open_panel=False, wait_ms=9000, counter=None):
+         seed_pin=None, seed_notice=None, seed_skip=None, open_panel=False, wait_ms=9000, counter=None):
     """开一个新上下文跑一次页面，返回 (errors, state_history, page_handle_done)。"""
     ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, locale='zh-CN')
     page = ctx.new_page()
@@ -173,7 +185,7 @@ def boot(browser, args, user_js_source, shim, seed_pack=None, seed_meta=None, se
         route.abort()
 
     page.route('**/*', handle)
-    seed(page, seed_pack, seed_meta, seed_dot, seed_pin)
+    seed(page, seed_pack, seed_meta, seed_dot, seed_pin, seed_notice, seed_skip)
     page.add_init_script(shim)
     page.add_init_script(';(function boot(){\n'
                          '  if (!document.documentElement) { setTimeout(boot, 0); return; }\n'
@@ -260,6 +272,218 @@ def highlights_case(browser, args, source, shim, expected_label):
     if expected_label not in text:
         problems.append('S9 「本版新增」里没有「%s」，读到「%s」' % (expected_label, text[:80]))
     print('[S9] 本版新增：%r' % text[:80])
+    ctx.close()
+    return problems
+
+
+SEED_ONCE_TPL = """
+(function(){
+  if (localStorage.getItem('__hv_seeded_once')) return;
+  const S = localStorage;
+  S.setItem('gm:image_zoom_intro_seen', 'true');
+  S.setItem('gm:image_zoom_rule_pack_current', %s);
+  S.setItem('gm:image_zoom_rule_pack_meta', %s);
+  S.setItem('__hv_seeded_once', '1');
+})();
+"""
+
+
+def repeat_case(browser, args, source, shim, pack_version, expect_toast):
+    """S10 / S11：同一版本只提示一次；点过回滚后自动升回同一版也不再弹。"""
+    problems = []
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, locale='zh-CN')
+    page = ctx.new_page()
+    errs = []
+    page.on('pageerror', lambda e: errs.append(str(e).split('\n')[0][:240]))
+    counter = {'index': 0}
+
+    def handle(route):
+        url = route.request.url
+        if '/rules/index.json' in url:
+            counter['index'] += 1
+        if url.startswith('https://www.52pojie.cn/'):
+            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=PAGE_HTML)
+            return
+        if 'hover-image-zoom' in url and '/rules/' in url:
+            serve_rule_file(route, url)
+            return
+        route.abort()
+
+    page.route('**/*', handle)
+    page.add_init_script(SEED_ONCE_TPL % (
+        json.dumps(json.dumps(old_pack(), ensure_ascii=False)),
+        json.dumps(json.dumps(old_meta(), ensure_ascii=False))))
+    page.add_init_script(shim)
+    page.add_init_script(';(function boot(){\n'
+                         '  if (!document.documentElement) { setTimeout(boot, 0); return; }\n'
+                         + source + '\n})();')
+
+    def open_page():
+        page.goto('https://www.52pojie.cn/thread-regression.html',
+                  wait_until='domcontentloaded', timeout=args.timeout * 1000)
+        page.wait_for_selector('#zoomSettings', timeout=6000)
+        text = ''
+        deadline = time.time() + 9
+        while time.time() < deadline:
+            st = read_state(page)
+            if st['toastOn'] and expect_toast in st['toast']:
+                text = st['toast']
+                break
+            page.wait_for_timeout(250)
+        return text
+
+    first = open_page()
+    if errs:
+        problems.append('S10 有 pageerror：' + errs[0])
+    if expect_toast not in first:
+        problems.append('S10 第一次拉包没提示，读到「%s」' % (first or '（空）')[:80])
+    st = read_state(page)
+    if not (st['notice'] or {}).get('version') == pack_version:
+        problems.append('S10 没写下去重键，读到 %r' % (st['notice'],))
+
+    # 第二次开同一页：把 meta 人为退回旧版，模拟 meta 落后（写入被打断 / 多标签页 / 回滚）
+    page.evaluate("""(oldMeta) => {
+      window.GM_setValue('image_zoom_rule_pack_meta', oldMeta);
+    }""", old_meta())
+    page.goto('https://www.52pojie.cn/thread-regression.html?again=1',
+              wait_until='domcontentloaded', timeout=args.timeout * 1000)
+    page.wait_for_selector('#zoomSettings', timeout=6000)
+    page.wait_for_timeout(7000)
+    st2 = read_state(page)
+    if st2['toastOn'] and expect_toast in st2['toast']:
+        problems.append('S10 meta 落后时又弹了同一版提示：「%s」' % st2['toast'][:60])
+    if (st2['pack'] or {}).get('version') != pack_version:
+        problems.append('S10 去重后规则包没照常更新，current=%r' % ((st2['pack'] or {}).get('version'),))
+    print('[S10] 同版只提示一次：第一次=%r 第二次=%r 去重键=%r' % (
+        first[:40], st2['toast'][:40], (st2['notice'] or {}).get('version')))
+
+    # S11：回滚后下一页自动升回同一版 → 不再弹提示，且回滚要粘住
+    page.evaluate("""(args) => {
+      window.GM_setValue('image_zoom_rule_pack_current', args.pack);
+      window.GM_setValue('image_zoom_rule_pack_meta', args.meta);
+      window.GM_setValue('image_zoom_rule_pack_notice', null);
+      window.GM_setValue('image_zoom_rule_pack_skip', null);
+    }""", {'pack': old_pack(), 'meta': old_meta()})
+    page.goto('https://www.52pojie.cn/thread-regression.html?roll=1',
+              wait_until='domcontentloaded', timeout=args.timeout * 1000)
+    page.wait_for_selector('#zoomSettings', timeout=6000)
+    clicked = False
+    deadline = time.time() + 9
+    while time.time() < deadline and not clicked:
+        clicked = page.evaluate("""() => {
+          const a = document.querySelector('#hvToastEl .hv-t-act');
+          if (!a) return false;
+          a.click();
+          return true;
+        }""")
+        page.wait_for_timeout(200)
+    if not clicked:
+        problems.append('S11 回滚场景没等到带「回滚」的提示')
+    st_rolled = read_state(page)
+    if not st_rolled['skip']:
+        problems.append('S11 回滚后没记下跳过版本')
+    page.goto('https://www.52pojie.cn/thread-regression.html?rolled=1',
+              wait_until='domcontentloaded', timeout=args.timeout * 1000)
+    page.wait_for_selector('#zoomSettings', timeout=6000)
+    page.wait_for_timeout(7000)
+    st3 = read_state(page)
+    if st3['toastOn'] and ('规则包已更新到' in st3['toast'] or 'Rule pack updated' in st3['toast']):
+        problems.append('S11 回滚后再升回同一版又提示了：「%s」' % st3['toast'][:60])
+    if (st3['pack'] or {}).get('version') != OLD_VERSION:
+        problems.append('S13 回滚没粘住：重开后包又变成 %r（应停在 v%s）'
+                        % ((st3['pack'] or {}).get('version'), OLD_VERSION))
+    print('[S11] 回滚后重开：提示=%r 包=%r' % (st3['toast'][:40], (st3['pack'] or {}).get('version')))
+    if errs:
+        problems.append('S10/S11 有 pageerror（后段）：' + errs[-1])
+    ctx.close()
+    return problems
+
+
+def downgrade_case(browser, args, source, shim, pack_version):
+    """S12：本地版本比云端新 → 不降级、不提示。"""
+    problems = []
+    newer = pack_version + 100
+    errs, hist = boot(browser, args, source, shim,
+                      seed_pack={'version': newer, 'updatedAt': '2027-01-01T00:00:00+08:00', 'domains': []},
+                      seed_meta=old_meta(version=newer), wait_ms=9000)
+    st = hist[-1]
+    if errs:
+        problems.append('S12 有 pageerror：' + errs[0])
+    toasts = [h for h in hist if h['toastOn'] and h['toast']]
+    if toasts:
+        problems.append('S12 源站回旧版却提示了：「%s」' % toasts[0]['toast'][:60])
+    if (st['pack'] or {}).get('version') != newer:
+        problems.append('S12 自动校验把本地降级了：current=%r' % ((st['pack'] or {}).get('version'),))
+    print('[S12] 源站旧版：包=%r 提示=%r' % ((st['pack'] or {}).get('version'), st['toast'][:40]))
+    return problems
+
+
+def skip_cases(browser, args, source, shim, pack_version):
+    """S14 / S15：跳过只挡被回滚的那一版；手动「立即更新」解除跳过。"""
+    problems = []
+
+    # S14：跳过的是「更旧的那版」→ 云端有新版本时照常升级
+    errs, hist = boot(browser, args, source, shim, seed_pack=old_pack(), seed_meta=old_meta(),
+                      seed_skip={'version': OLD_VERSION, 'at': int(time.time() * 1000)}, wait_ms=9000)
+    st14 = hist[-1]
+    if errs:
+        problems.append('S14 有 pageerror：' + errs[0])
+    if (st14['pack'] or {}).get('version') != pack_version:
+        problems.append('S14 跳过旧版后没有升级到新版：%r' % ((st14['pack'] or {}).get('version'),))
+    print('[S14] 跳过旧版不挡新版：包=%r' % ((st14['pack'] or {}).get('version'),))
+
+    # S15：skip 正好等于云端版本 → 不自动升；点「立即更新」→ 升上去且 skip 清空
+    ctx = browser.new_context(viewport={'width': 1440, 'height': 900}, locale='zh-CN')
+    page = ctx.new_page()
+    errs15 = []
+    page.on('pageerror', lambda e: errs15.append(str(e).split('\n')[0][:240]))
+
+    def handle(route):
+        url = route.request.url
+        if url.startswith('https://www.52pojie.cn/'):
+            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=PAGE_HTML)
+            return
+        if 'hover-image-zoom' in url and '/rules/' in url:
+            serve_rule_file(route, url)
+            return
+        route.abort()
+
+    page.route('**/*', handle)
+    seed(page, old_pack(), old_meta(), skip={'version': pack_version, 'at': int(time.time() * 1000)})
+    page.add_init_script(shim)
+    page.add_init_script(';(function boot(){\n'
+                         '  if (!document.documentElement) { setTimeout(boot, 0); return; }\n'
+                         + source + '\n})();')
+    page.goto('https://www.52pojie.cn/thread-regression.html',
+              wait_until='domcontentloaded', timeout=args.timeout * 1000)
+    page.wait_for_selector('#zoomSettings', timeout=6000)
+    page.wait_for_timeout(7000)
+    before = read_state(page)
+    before_toast = [h for h in [before] if h['toastOn'] and h['toast']]
+    if (before['pack'] or {}).get('version') != OLD_VERSION:
+        problems.append('S15 被跳过的版本还是被自动升上去了：%r' % ((before['pack'] or {}).get('version'),))
+    if before_toast:
+        problems.append('S15 跳过的版本又弹提示了：「%s」' % before_toast[0]['toast'][:60])
+    page.evaluate("() => document.querySelector('#zoomSettings').click()")
+    page.wait_for_selector('#izConfigPanel', state='attached', timeout=5000)
+    page.evaluate("() => { const el = document.querySelector('[data-view=rules]'); if (el) el.click(); }")
+    page.wait_for_timeout(300)
+    page.evaluate("() => document.getElementById('izPackUpdateBtn').click()")
+    deadline = time.time() + 12
+    after = read_state(page)
+    while time.time() < deadline:
+        after = read_state(page)
+        if (after['pack'] or {}).get('version') == pack_version:
+            break
+        page.wait_for_timeout(250)
+    if (after['pack'] or {}).get('version') != pack_version:
+        problems.append('S15 手动「立即更新」没升上去：%r' % ((after['pack'] or {}).get('version'),))
+    if after['skip']:
+        problems.append('S15 手动「立即更新」没清掉跳过记录：%r' % (after['skip'],))
+    if errs15:
+        problems.append('S15 有 pageerror：' + errs15[0])
+    print('[S15] 立即更新解跳过：升级前=%r 之后=%r skip=%r' % (
+        (before['pack'] or {}).get('version'), (after['pack'] or {}).get('version'), after['skip']))
     ctx.close()
     return problems
 
@@ -395,6 +619,15 @@ def main():
         print('[S5] 打开面板即读过：开前=%s 开后=%s' % (dot_before, after['dotOn']))
         ctx.close()
 
+        # ---------- S10 / S11 同一版本只提示一次 ----------
+        problems += repeat_case(browser, args, source, shim, pack_version, expect_toast)
+
+        # ---------- S12 源站回旧版：静默且不降级 ----------
+        problems += downgrade_case(browser, args, source, shim, pack_version)
+
+        # ---------- S13–S15 回滚粘住 / 只挡一版 / 立即更新解跳过 ----------
+        problems += skip_cases(browser, args, source, shim, pack_version)
+
         # ---------- S6 钉住当前版本：完全不联网 ----------
         counter = {'index': 0}
         errs, hist = boot(browser, args, source, shim,
@@ -437,12 +670,14 @@ def main():
         browser.close()
 
     print('\n脚本版本: %s | 规则包版本: %s（%d 站）' % (version, pack_version, pack_total))
+    print('\nPASS：首装静默 / 版本变了提示可回滚 / 版本没变静默 / 打开面板即读过 / 固定版本不联网 /'
+          ' 固定开关与解除 / 老用户首次更新 / 本版新增 / 同版只提示一次 / 回滚粘住 / 源站回旧版静默 /'
+          ' 跳过只挡一版 / 立即更新解跳过')
     if problems:
         print('\nFAIL：')
         for x in problems:
             print('  - ' + x)
         sys.exit(1)
-    print('\nPASS：首装静默 / 版本变了提示可回滚 / 版本没变静默 / 打开面板即读过 / 固定版本不联网 / 固定开关与解除 / 老用户首次更新 / 本版新增')
 
 
 def pin_toggle_case(browser, args, source, shim, pack_version):

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.8
+// @version      5.9.9
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -45,7 +45,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.8';
+    return '5.9.9';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -377,6 +377,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '快捷键': 'Shortcut',
         '按一下切换本站开关（默认 g，可改绑；输入框内无效）': 'Press to toggle this site (default g, rebindable; ignored while typing)',
         '15 项': '15 items',
+        '16 项': '16 items',
         // —— 键位区里并列的「全局快捷键」两项 ——
         '按一下启用 / 停用本站悬停放大': 'Press to enable / disable hover preview on this site',
         '触发键（按一下才触发）': 'Trigger key (press-to-trigger)',
@@ -686,6 +687,19 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
+        // —— 锁定放大图（键位面板动作名 / 帮助分组标题）——
+        '锁定放大图': 'Lock preview',
+        '按一下：移开鼠标也不收；再按或点鼠标收起': 'Press once to keep it while the pointer leaves; press again or click to close',
+        '规则包与修复': 'Rule pack & fixes',
+        // —— 5.9.9 更新说明 / 更新弹窗 ——
+        '本次更新：放大图可以锁定不收；规则包更新提示不再重复弹。': 'This update: a preview can be locked in place; rule-pack notices no longer repeat.',
+        '🔒 预览显示时按 l（可改绑），右上角出现「已锁定」小标签；移开鼠标、滚页面、切应用都不收。': '🔒 Press l while a preview is showing (rebindable) and a small “Locked” chip appears; moving the pointer away, scrolling or switching apps no longer closes it.',
+        '🖱️ 再按一次 l、或按鼠标左/中/右键才收起；这次点击照常传给网页，不会吞事件。': '🖱️ Press l again, or any mouse button, to close; that click still reaches the page instead of being swallowed.',
+        '🎨 标签是矢量细描边挂锁 + 品牌淡蓝底，浅色/暗色各一套；键位面板同步多出「锁定放大图」（共 16 项）。': '🎨 The chip uses a stroked vector padlock on a light brand-blue tile, with light and dark variants; the keymap panel gains “Lock preview” for 16 items in total.',
+        '🔔 同一版本只提示一次：多标签同时加载、回滚后自动升回同一版，都不再重复弹。': '🔔 One notice per version: loading several tabs at once or auto-upgrading back to a rolled-back version no longer repeats the toast.',
+        '↩️ 回滚会粘住：被回滚掉的版本自动校验直接跳过，面板显示「已跳过 v…」，点「立即更新」可恢复。': '↩️ A rollback sticks: automatic checks skip the version you rolled away from, the panel shows “skipped v…”, and “Update now” restores it.',
+        '⏱️ 底部提示从 5.2 秒缩到 2.6 秒，回滚确认 3.2 秒缩到 2.2 秒，只提醒、不挡浏览。': '⏱️ The bottom toast shrank from 5.2s to 2.6s and the rollback confirmation from 3.2s to 2.2s — a reminder that no longer blocks reading.',
+        '规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。': 'Rule pack unchanged (v2026120802, 232 sites / 241 rules); no new permissions or license changes (still GPL-3.0).',
         // —— 5.9.8 更新说明 / 更新弹窗 ——
         '本次更新：规则包更新会提示、可固定版本；等待放大的圆点换成彩球；悬浮球气泡不再挂住。': 'This update: rule-pack updates are announced and can be pinned; the waiting dots became colour bubbles; floating-ball tooltips no longer get stuck.',
         '🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。': '🌐 Rule-pack updates are announced: a light toast at the bottom shows “updated to v… · N more sites” with one-click undo; the gear dot only lights up when there really is a new pack.',
@@ -1244,6 +1258,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 键位表默认值：动作名 → 按键列表（event.key 归一化后的小写形式）。新增动作在此加一项并注册实现。
     const KEYMAP_DEFAULTS = Object.freeze({
         close: ['Escape'],
+        lock: ['l'],             // ★ 锁定放大图：一次性豁免，移开鼠标也不收
         zoomIn: ['+', '='],
         zoomOut: ['-', '_'],
         resetZoom: ['0'],
@@ -1261,6 +1276,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 面板「键位」区展示用（顺序即展示顺序）
     const KEYMAP_ACTION_DEFS = [
         { key: 'close',      name: '关闭预览',     hint: '收起当前放大图' },
+        { key: 'lock',       name: '锁定放大图',   hint: '按一下：移开鼠标也不收；再按或点鼠标收起' },
         { key: 'zoomIn',     name: '放大',         hint: '按步进放大约 8%' },
         { key: 'zoomOut',    name: '缩小',         hint: '按步进缩小约 7.4%' },
         { key: 'resetZoom',  name: '重置缩放',     hint: '回到进入预览时的大小' },
@@ -3110,6 +3126,26 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             await verifyRulePackIndexSignature(index);
             const version = Number(index.version) || 0;
             const prevMeta = rulePackState.meta || {};
+            // ★ 用户回滚过的那一版不再自动升回（回滚要粘住）；出现更新版本才继续跟。
+            if (!manual) {
+                const skip = readPackSkip();
+                if (skip && version && version <= Number(skip.version)) {
+                    rulePackState.loading = false;
+                    const mSkip = Object.assign({}, prevMeta, { revalidatedAt: Date.now() });
+                    rulePackState.meta = mSkip;
+                    storageSet(RULE_PACK_META_KEY, mSkip);
+                    return { ok: true, unchanged: true, skipped: true, version: Number(prevMeta.version) || 0 };
+                }
+            }
+            // ★ 源站版本比本地还旧（发布回退 / 镜像滞后 / 拿到旧签名包）：自动校验一律不降级，
+            //   只把「刚校验过」的时间戳写回，本地继续用较新的那版。手动「立即更新」才允许强制跟随。
+            if (!manual && prevMeta.version && version && version < Number(prevMeta.version)) {
+                rulePackState.loading = false;
+                const mOld = Object.assign({}, prevMeta, { revalidatedAt: Date.now() });
+                rulePackState.meta = mOld;
+                storageSet(RULE_PACK_META_KEY, mOld);
+                return { ok: true, unchanged: true, version: Number(prevMeta.version) };
+            }
             // 只拉取「当前域名」相关的规则文件，避免整包下载
             const wanted = index.domains.filter(function (d) {
                 return typeof d === 'string' && packDomainMatches(currentDomain, d);
@@ -3149,7 +3185,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     const o = f.obj;
                     return { domain: String(o.domain || ''), label: String(o.label || ''), clean: Array.isArray(o.clean) ? o.clean.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], hd: Array.isArray(o.hd) ? o.hd.slice(0, RULE_PACK_MAX_PER_DOMAIN) : [], source: Array.isArray(o.source) ? o.source.slice(0, SOURCE_RULE_MAX_PER_DOMAIN) : [] };
                 }).filter(function (e) { return e.domain; });
-                if (manual) setPinnedPackVersion(0);   // 手动点了「立即更新」＝明确要最新版，解除固定
+                if (manual) { setPinnedPackVersion(0); clearPackSkip(); }   // 手动点了「立即更新」＝明确要最新版，解除固定与回滚跳过
                 const old = rulePackState.current;
                 const oldMeta = rulePackState.meta || {};
                 const oldStamps = (oldMeta.domainStamps && typeof oldMeta.domainStamps === 'object') ? oldMeta.domainStamps : {};
@@ -3211,6 +3247,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         if (cur) storageSet(RULE_PACK_PREV_KEY, cur);
         rulePackState.current = prev;
         if (pinnedPackVersion()) setPinnedPackVersion(prev.version || 0);
+        // 记下「不要这版」：自动校验不再升回它，出现更新版本时才继续跟。
+        // 反过来，如果用户是把包滚回被跳过的那一版（再点一次回滚），就等于主动要它，跳过记录作废。
+        const skipNow = readPackSkip();
+        if (cur && cur.version && Number(cur.version) > Number(prev.version || 0)) writePackSkip(cur.version);
+        else if (skipNow && Number(prev.version || 0) >= Number(skipNow.version)) clearPackSkip();
         const meta = Object.assign({}, rulePackState.meta || {}, { source: 'rollback', version: prev.version || 0, rolledBackAt: Date.now() });
         rulePackState.meta = meta;
         storageSet(RULE_PACK_META_KEY, meta);
@@ -3222,6 +3263,34 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     //   现在只有「确实有旧版本且版本变了」才轻提示一次，并在齿轮上留一个未读小点；
     //   首装/首次建缓存不提示（没有旧版本可比，弹了只是噪音），失败照旧静默。
     const RULE_PACK_DOT_KEY = 'image_zoom_rule_pack_dot';   // 全局偏好：待看的规则包版本
+    // ★ 提示去重（2026-12）：原先「要不要提示」只看实时 meta.version，meta 一旦落后于实际
+    //   （写入被打断、回滚后又被自动升回、多标签页同时拉包……）同一版就会每开一页再弹一次。
+    //   这里单独记「已经提示过的版本」，同一版本一辈子只弹一次；小点仍按未读状态走。
+    const RULE_PACK_NOTICE_KEY = 'image_zoom_rule_pack_notice';
+    // ★ 回滚要「粘住」：用户点过回滚 = 明确不要这一版。只跳过被回滚掉的那个版本号，
+    //   之后真出了更新的版本照样自动升级——这比「固定当前版本」（完全不联网）轻一档。
+    const RULE_PACK_SKIP_KEY = 'image_zoom_rule_pack_skip';
+    function readPackSkip() {
+        try {
+            const v = storageGet(RULE_PACK_SKIP_KEY, null);
+            return (v && typeof v === 'object' && Number(v.version)) ? v : null;
+        } catch (e) { return null; }
+    }
+    function writePackSkip(version) {
+        try { storageSet(RULE_PACK_SKIP_KEY, { version: Number(version) || 0, at: Date.now() }); } catch (e) { }
+    }
+    function clearPackSkip() {
+        try { if (readPackSkip()) storageSet(RULE_PACK_SKIP_KEY, null); } catch (e) { }
+    }
+    function readPackNotice() {
+        try {
+            const v = storageGet(RULE_PACK_NOTICE_KEY, null);
+            return (v && typeof v === 'object' && Number(v.version)) ? v : null;
+        } catch (e) { return null; }
+    }
+    function writePackNotice(version) {
+        try { storageSet(RULE_PACK_NOTICE_KEY, { version: Number(version) || 0, at: Date.now() }); } catch (e) { }
+    }
     function readPackDot() {
         try {
             const v = storageGet(RULE_PACK_DOT_KEY, null);
@@ -3253,9 +3322,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const version = Number(res.version) || 0;
         const prevVersion = Number(res.prevVersion) || 0;
         if (!version || !prevVersion || version === prevVersion) return;   // 首装 / 版本没变 → 不打扰
+        if (version < prevVersion) return;  // 源站回了旧版（发布回退/镜像滞后）：不提示、也不劝回滚
         if (isConfigPanelOpen()) return;    // 面板开着：状态行自己就变了，不再叠一层提示
         writePackDot({ version: version, at: Date.now() });
         syncPackDot();
+        // 同一版本只提示一次：不管上次用户是点了回滚还是没理它，都不再重播
+        const noticed = readPackNotice();
+        if (noticed && Number(noticed.version) === version) return;
+        writePackNotice(version);
         const en = isEnUI();
         const prevTotal = Number(res.prevDomainTotal) || 0;
         const total = Number(res.domainTotal) || 0;
@@ -3267,12 +3341,12 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         // 这时退成「共 232 站」——比什么都不说有用，也不用等下次更新才好看。
         else if (total) tail = en ? (' · ' + total + ' sites') : (' · 共 ' + total + ' 站');
         hvToast((en ? 'Rule pack updated to v' : '规则包已更新到 v') + version + tail, {
-            variant: 'bottom', duration: 5200,
+            variant: 'bottom', duration: 2600,
             action: {
                 label: en ? 'Undo' : '回滚',
                 onClick: function () {
                     const r = rollbackRulePack();
-                    if (r && r.ok) hvToast((en ? 'Rolled back to v' : '已回滚到 v') + r.version, { variant: 'bottom', duration: 2600 });
+                    if (r && r.ok) hvToast((en ? 'Rolled back to v' : '已回滚到 v') + r.version + (en ? ' · this version won\'t auto-return' : ' · 这一版不再自动升回'), { variant: 'bottom', duration: 2200 });
                     else hvToast(en ? 'Rollback failed' : '回滚失败', { variant: 'bottom', type: 'warn', duration: 2600 });
                     clearPackDot();
                     refreshPackStatusIfOpen();
@@ -4827,10 +4901,51 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     let placeOnce = null;          // 'around' | null
     let placeOnceAt = 0;
 
+    // ★「锁定放大图」：一次性豁免，只对**当前这一次显示**生效。
+    //   按一下锁定键 → 移开原图、滚动页面、切走应用都不再收起；再按一次、或任意鼠标键按下 → 收起。
+    //   图一旦收起（不管什么原因），锁定自动作废，下次放大要重新按。
+    function lockKeyName() {
+        try {
+            const list = (config && config.keymap && config.keymap.lock) || KEYMAP_DEFAULTS.lock;
+            return displayKeyName((list && list[0]) || 'l');
+        } catch (e) { return 'l'; }
+    }
+    // 锁定标签的小挂锁：细描边矢量，跟品牌蓝走，不用 emoji（emoji 在不同系统里字形差太多）
+    const LOCK_ICON_SVG = '<span class="hv-lock-ic"><svg viewBox="0 0 24 24" fill="none" '
+        + 'stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+        + '<rect x="4.9" y="10.1" width="14.2" height="10.7" rx="3"/>'
+        + '<path d="M8.5 10.1V7.5a3.5 3.5 0 0 1 7 0v2.6"/>'
+        + '<circle cx="12" cy="15.4" r="1.15" fill="currentColor" stroke="none"/>'
+        + '</svg></span>';
+    // 放大图右上角的常显轻标签：不遮挡画面，键位改了文案自动跟着变
+    function paintLockChip(inst, on) {
+        if (!inst || !inst.container) return;
+        const c = inst.container;
+        let chip = c.querySelector('.hv-lock-chip');
+        if (!on) { if (chip) chip.remove(); return; }
+        if (!chip) {
+            chip = document.createElement('div');
+            chip.className = 'hv-lock-chip';
+            chip.setAttribute('aria-hidden', 'true');
+            c.appendChild(chip);
+        }
+        const k = lockKeyName();
+        chip.innerHTML = LOCK_ICON_SVG
+            + '<span class="hv-lock-main">' + (isEnUI() ? 'Locked' : '已锁定') + '</span>'
+            + '<span class="hv-lock-sep"></span>'
+            + '<span class="hv-lock-hint">' + (isEnUI() ? 'press' : '再按')
+            + ' <span class="hv-lock-key">' + escapeHtml(k) + '</span> '
+            + (isEnUI() ? 'or click to close' : '或点击收起') + '</span>';
+        // 下一帧再上 on：容器本身是 opacity:0 淡入的，跟着一起出现更自然
+        requestAnimationFrame(function () { if (chip && chip.isConnected) chip.classList.add('on'); });
+    }
+
     const zoomFSM = (function() {
         const S = Object.freeze({ IDLE:'IDLE', PENDING:'PENDING', SHOWING:'SHOWING', ACTIVE:'ACTIVE', FADING:'FADING' });
         let state = S.IDLE;
         let instance = null;      // 唯一活实例
+        let lockOn = false;       // ★ 是否处于「锁定」状态
+        let lockInst = null;      // ★ 锁在哪一个实例上：实例换了（翻页/换图/新一次放大）锁定自然失效
         let oversizeHintShown = false;   // 固定倍数超屏说明每次开页只提示一次，避免每张图都弹
         let generation = 0;       // 代际计数：每次目标变化/离开/切换 +1，旧异步任务据此丢弃
         let currentAbort = null;  // 当前在途媒体加载的取消控制器（leave/switch 时 abort）
@@ -5761,6 +5876,17 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
         }
 
+        // 锁定是否真的在生效：必须仍显示着、且还是锁定的那一个实例
+        function lockActive() {
+            return !!(lockOn && instance && instance === lockInst && (state === S.SHOWING || state === S.ACTIVE));
+        }
+        function clearLock() {
+            if (!lockOn && !lockInst) return;
+            lockOn = false;
+            if (lockInst) paintLockChip(lockInst, false);
+            lockInst = null;
+        }
+
         const actions = {
             startPending(img) {
                 clearPending();
@@ -5879,6 +6005,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             },
             beginFade() {
                 clearPending();
+                clearLock();                        // ★ 一次性语义：图一收起，锁定立即作废
                 generation++;                       // ★ 离开/切换：立即作废在途任务（ADR-003）
                 if (currentAbort) { currentAbort.abort(); currentAbort = null; }
                 if (instance) {
@@ -6219,6 +6346,22 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const FSM = {
             get state() { return state; },
             hasActiveZoom() { return state === S.SHOWING || state === S.ACTIVE; },
+            isLocked() { return lockActive(); },
+            // 锁定 / 解锁都走这里：没有预览可锁时返回 false（不消费按键）
+            toggleLock() {
+                if (!(state === S.SHOWING || state === S.ACTIVE) || !instance) return false;
+                if (lockActive()) { FSM.dispatch('LOCK_OFF'); return true; }
+                lockOn = true;
+                lockInst = instance;
+                paintLockChip(instance, true);
+                return true;
+            },
+            // 鼠标任意键按下 → 解除锁定并收起（事件照常传给页面，不吞）
+            unlockByPointer() {
+                if (!lockActive()) return false;
+                FSM.dispatch('LOCK_OFF');
+                return true;
+            },
             // 当前显示的是否为「背景图来源」的预览。仅供背景图触发层判断「该不该由我来收」，
             // 避免它无条件收起时误伤用户正常的 <img> 预览。
             isBgActive() { return !!instance && instance.srcKind === 'bg' && (state === S.SHOWING || state === S.ACTIVE); },
@@ -6236,6 +6379,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // 文件管理器等原生窗口覆盖浏览器时，浏览器可能收到 mouseout + blur；
                 // 此时不能把“窗口失焦”误判成“鼠标离开原图”。
                 if (!pointerInWindow) {
+                    if (lockActive()) return;       // ★ 锁定时切走应用/光标出窗口都保持
                     if (!browserWindowFocused && !config.blurDismiss) return;
                     if (state === S.PENDING) actions.cancel();
                     else if ((state === S.SHOWING || state === S.ACTIVE) && instance) actions.beginFade();
@@ -6258,6 +6402,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 if (state === S.SHOWING || state === S.ACTIVE) {
                     if (!instance) { state = S.IDLE; holdSettleSession(); return; }
                     // 只要在原图区域内就保持；离开原图（即使在放大图上方）→ 淡出
+                    // ★ 锁定时即使离开原图（含滚动导致原图移走）也保持
+                    if (lockActive()) return;
                     const sRect = instance.sourceImg.isConnected ? instance.sourceImg.getBoundingClientRect() : null;
                     if (!galleryHoldAt && !inRect(x, y, sRect)) actions.beginFade();
                     return;
@@ -6282,6 +6428,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         }
                         if (state === S.SHOWING || state === S.ACTIVE) {
                             if (!instance) break;
+                            if (lockActive()) break;   // ★ 锁定期间移到别的缩略图：维持当前这张
                             if (img === instance.sourceImg) break; // 还是当前这张 → 保持不动
                             const zr = instance.container.getBoundingClientRect();
                             if (inRect(x, y, zr)) {
@@ -6303,6 +6450,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         break;
                     }
                     case 'HOVER_NONE': {
+                        if (lockActive()) break;      // ★ 锁定期间「光标离开原图」一律不收起
                         const x = payload.x, y = payload.y;
                         // force=true 时跳过"lastMouse 在原图矩形内"的保活检查：
                         // 鼠标离开浏览器/窗口失焦时 lastMouse 是陈旧坐标，光标实际已不在图上
@@ -6435,6 +6583,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         if (instance) { actions.applyFullscreenLayout(!!(payload && payload.on)); return true; }
                         return false;
                     }
+                    // 解除锁定并直接收起（再按锁定键 / 任意鼠标键按下）。
+                    // 不走 CLOSE：全屏下 CLOSE 会先退全屏，这里要的是「确实把图收起来」。
+                    case 'LOCK_OFF': {
+                        if (state === S.PENDING) { actions.cancel(); return true; }
+                        if (state === S.SHOWING || state === S.ACTIVE) { clearLock(); actions.beginFade(); return true; }
+                        clearLock();
+                        return false;
+                    }
                     // 主动关闭预览（Esc / 自定义键）
                     // 全屏状态下不拦截 Esc —— 交给浏览器先退出全屏，再按一次才关闭预览
                     case 'CLOSE': {
@@ -6457,6 +6613,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         break;
                     }
                     case 'RESET': {
+                        clearLock();
                         generation++;
                         if (currentAbort) { currentAbort.abort(); currentAbort = null; }
                         clearPending();
@@ -6525,6 +6682,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 if (videoPreviewModule.hide()) return true;
                 return zoomFSM.dispatch('CLOSE');
             },
+            // ★ 锁定放大图：锁定 / 解锁都走这一个动作（状态机里判定当前是否锁着）
+            lock:      function () { return zoomFSM.toggleLock(); },
             zoomIn:    function () { return zoomFSM.dispatch('ZOOM_IN'); },
             zoomOut:   function () { return zoomFSM.dispatch('ZOOM_OUT'); },
             resetZoom: function () { return zoomFSM.dispatch('ZOOM_RESET'); },
@@ -7039,6 +7198,16 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
         }, { capture: true });
         // 注：不再监听 keyup / blur —— 状态由「按键切换」得出，松手与切走窗口都不该改变它。
+    }
+
+    // ★ 锁定解除：任意鼠标键（左/中/右）按下 → 解除锁定并收起预览。
+    //   capture 阶段只听不拦：事件照常传给页面，点击行为不受影响。
+    function setupLockPointerDismiss() {
+        window.addEventListener('mousedown', function (e) {
+            if (e.button !== 0 && e.button !== 1 && e.button !== 2) return;
+            if (!zoomFSM.isLocked()) return;
+            zoomFSM.unlockByPointer();
+        }, true);
     }
 
     // ★「悬浮预览总开关」快捷键：按一下 = 切换本站总开关（等价点面板总开关 / 右下角控制球）。
@@ -7561,6 +7730,38 @@ const bilibiliVolumeModule = (function() {
                 .image-zoom-container .hv-capbar #izImageCaption{flex:1 1 100%;color:rgba(26,28,36,.55);
                   overflow:hidden;text-overflow:ellipsis;line-height:1.45;opacity:1!important}
                 .image-zoom-container.hv-nocap .hv-capbar{opacity:0!important}
+                /* ★ 锁定标签：放大图右上角的常显小卡；品牌蓝点缀，细描边挂锁，不挡画面、不吃点击 */
+                .image-zoom-container .hv-lock-chip{position:absolute;top:12px;right:12px;z-index:4;pointer-events:none;
+                  display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:13px;
+                  background:linear-gradient(168deg,rgba(255,255,255,.95),rgba(245,248,255,.88));
+                  border:1px solid rgba(37,99,235,.14);color:#16224a;white-space:nowrap;
+                  font:600 11.5px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+                  box-shadow:0 8px 22px -14px rgba(22,34,74,.5),0 1px 2px rgba(22,34,74,.06),
+                             inset 0 1px 0 rgba(255,255,255,.92);
+                  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+                  opacity:0;transform:translateY(-5px) scale(.98);
+                  transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .28s cubic-bezier(.16,1,.3,1)}
+                .image-zoom-container .hv-lock-chip .hv-lock-ic{width:19px;height:19px;flex:0 0 auto;
+                  display:grid;place-items:center;border-radius:6px;color:#2563eb;
+                  background:linear-gradient(150deg,rgba(37,99,235,.14),rgba(61,123,247,.06));
+                  box-shadow:inset 0 0 0 1px rgba(37,99,235,.12)}
+                .image-zoom-container .hv-lock-chip .hv-lock-ic svg{width:11.5px;height:11.5px;display:block}
+                .image-zoom-container .hv-lock-chip .hv-lock-main{font-weight:650;letter-spacing:.01em}
+                .image-zoom-container .hv-lock-chip .hv-lock-sep{width:1px;height:10px;margin:0 1px;
+                  background:rgba(22,34,74,.14)}
+                .image-zoom-container .hv-lock-chip .hv-lock-hint{display:inline-flex;align-items:center;gap:4px;
+                  font-weight:500;font-size:11px;color:rgba(22,34,74,.55)}
+                .image-zoom-container .hv-lock-chip .hv-lock-key{display:inline-grid;place-items:center;
+                  min-width:15px;height:15px;padding:0 4px;border-radius:4.5px;color:#2a3a63;
+                  background:rgba(255,255,255,.92);
+                  box-shadow:inset 0 0 0 1px rgba(22,34,74,.16),0 1px 0 rgba(22,34,74,.08);
+                  font:650 10px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+                .image-zoom-container .hv-lock-chip.on{opacity:1;transform:none}
+                .image-zoom-container .hv-lock-chip.on .hv-lock-ic svg{animation:hvLockPop .36s cubic-bezier(.16,1,.3,1) both}
+                @keyframes hvLockPop{0%{transform:scale(.78)}62%{transform:scale(1.07)}100%{transform:scale(1)}}
+                @media (prefers-reduced-motion:reduce){
+                  .image-zoom-container .hv-lock-chip.on .hv-lock-ic svg{animation:none}
+                }
                 @media (prefers-color-scheme: dark){
                   .image-zoom-container .hv-hull{background:linear-gradient(160deg,rgba(28,30,40,.84),rgba(20,22,30,.70));
                     border-color:rgba(255,255,255,.12);
@@ -7571,6 +7772,16 @@ const bilibiliVolumeModule = (function() {
                   .image-zoom-container .hv-capbar .hv-capname{color:#f6f7fb}
                   .image-zoom-container .hv-capbar #izImageInfo{color:rgba(236,238,244,.62)}
                   .image-zoom-container .hv-capbar #izImageCaption{color:rgba(236,238,244,.55)}
+                  .image-zoom-container .hv-lock-chip{background:linear-gradient(168deg,rgba(31,35,47,.95),rgba(24,27,37,.88));
+                    border-color:rgba(255,255,255,.10);color:#eef2fb;
+                    box-shadow:0 10px 26px -14px rgba(0,0,0,.82),inset 0 1px 0 rgba(255,255,255,.06)}
+                  .image-zoom-container .hv-lock-chip .hv-lock-ic{color:#9cb6ff;
+                    background:linear-gradient(150deg,rgba(96,140,255,.16),rgba(96,140,255,.06));
+                    box-shadow:inset 0 0 0 1px rgba(120,160,255,.18)}
+                  .image-zoom-container .hv-lock-chip .hv-lock-sep{background:rgba(255,255,255,.14)}
+                  .image-zoom-container .hv-lock-chip .hv-lock-hint{color:rgba(238,242,251,.60)}
+                  .image-zoom-container .hv-lock-chip .hv-lock-key{background:rgba(255,255,255,.10);color:#dfe7f8;
+                    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25)}
                 }
                 /* ===== 统一提示组件（hvToast）：白底/深底 + 品牌蓝图标 + 缩放淡入 ===== */
                 .hv-toast{position:fixed;z-index:1000001;display:flex;align-items:center;gap:10px;
@@ -8996,20 +9207,19 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：规则包更新会提示、可固定版本；等待放大的圆点换成彩球；悬浮球气泡不再挂住。</p>
-                            <div class="izn-hgroup"><h4>规则包</h4><ul>
-                                <li>🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。</li>
-                                <li>📌 可以固定当前版本：开启后完全不联网校验，点「立即更新」才解除；回滚会把固定挪到回滚后的版本。</li>
-                                <li>🔎 本版新增：规则页直接列出这次新增的站点，隔了几版才更新也看得准。</li>
-                                <li>⏱️ 校验从一周改成一天，新包最快一天送到；没变化时返回 304，几乎不耗流量。</li>
+                            <p class="izn-hnew">本次更新：放大图可以锁定不收；规则包更新提示不再重复弹。</p>
+                            <div class="izn-hgroup"><h4>锁定放大图</h4><ul>
+                                <li>🔒 预览显示时按 l（可改绑），右上角出现「已锁定」小标签；移开鼠标、滚页面、切应用都不收。</li>
+                                <li>🖱️ 再按一次 l、或按鼠标左/中/右键才收起；这次点击照常传给网页，不会吞事件。</li>
+                                <li>🎨 标签是矢量细描边挂锁 + 品牌淡蓝底，浅色/暗色各一套；键位面板同步多出「锁定放大图」（共 16 项）。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>等待与交互</h4><ul>
-                                <li>✨ 等待放大时换成 6 颗彩球自由漂移，同色会黏在一起，动起来更像在加载。</li>
-                                <li>🐞 气泡不再挂住：快速甩出窗口、切换应用、页面弹层盖上来都会收起，超过 6 秒也会自动收。</li>
-                                <li>🖱️ 悬浮区不再吃点击：球与齿轮之间的空白不再挡住页面按钮。</li>
+                            <div class="izn-hgroup"><h4>规则包与修复</h4><ul>
+                                <li>🔔 同一版本只提示一次：多标签同时加载、回滚后自动升回同一版，都不再重复弹。</li>
+                                <li>↩️ 回滚会粘住：被回滚掉的版本自动校验直接跳过，面板显示「已跳过 v…」，点「立即更新」可恢复。</li>
+                                <li>⏱️ 底部提示从 5.2 秒缩到 2.6 秒，回滚确认 3.2 秒缩到 2.2 秒，只提醒、不挡浏览。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
-                                <li>规则包更新到 v2026120802（232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
+                                <li>规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
                             </ul></div>
                         </div>
                     </div>
@@ -9057,9 +9267,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🌐 规则包更新会提示：拿到新包后底部轻提示「已更新到 v… · 新增 N 站」，可一键回滚；齿轮上的小点在真有新版时才亮。</div>
-                    <div class="iz-update-item">📌 可以固定当前版本：开启后完全不联网校验，点「立即更新」才解除；回滚会把固定挪到回滚后的版本。</div>
-                    <div class="iz-update-item">✨ 等待放大时换成 6 颗彩球自由漂移，同色会黏在一起，动起来更像在加载。</div>
+                    <div class="iz-update-item">🔒 放大图可以锁住了：预览时按 l，移开鼠标、滚页面、切应用都不收；再按一次或点鼠标才收起。</div>
+                    <div class="iz-update-item">🔔 规则包提示不再重复：同一版只提醒一次，回滚过的版本会自动跳过。</div>
+                    <div class="iz-update-item">⏱️ 提示时长缩到 2.6 秒，只提醒、不挡浏览。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -9487,7 +9697,7 @@ const bilibiliVolumeModule = (function() {
                         <div class="izn-nav-group">行为</div>
                         <button class="izn-nav-item" data-view="trigger"><span>⌁</span>触发与交互</button>
                         <button class="izn-nav-item" data-view="fixed"><span>⤢</span>固定模式参数<span class="izn-tag">5</span></button>
-                        <button class="izn-nav-item" data-view="keys"><span>⌨</span>键位<span class="izn-tag">15</span></button>
+                        <button class="izn-nav-item" data-view="keys"><span>⌨</span>键位<span class="izn-tag">16</span></button>
                         <div class="izn-nav-group">规则与数据</div>
                         <button class="izn-nav-item" data-view="rules"><span>⇄</span>图片规则</button>
                         <button class="izn-nav-item" data-view="sitefit"><span>◎</span>站点适配</button>
@@ -9745,7 +9955,7 @@ const bilibiliVolumeModule = (function() {
                             <div class="izn-sect">
                                 <div class="iz-collapse-header" id="izKeymapHeader" role="button" tabindex="0" aria-expanded="false" style="border-bottom:0">
                                     <div>
-                                        <div class="iz-left"><span class="iz-arrow open" id="izKeymapArrow">▶</span><span class="iz-header-name">快捷键</span><span class="iz-count">15 项</span></div>
+                                        <div class="iz-left"><span class="iz-arrow open" id="izKeymapArrow">▶</span><span class="iz-header-name">快捷键</span><span class="iz-count">16 项</span></div>
                                         <div class="iz-collapse-description">点右侧键帽再按新键即可改绑；按到已占用的键时，原动作自动让出</div>
                                     </div>
                                     <span style="font-size:12px;color:var(--iz-tx-muted);text-align:right;max-width:150px;" id="izKeymapHint">点击收起</span>
@@ -10349,9 +10559,12 @@ const bilibiliVolumeModule = (function() {
                 const err = meta.lastError ? ((en ? '　Last update failed: ' : '　上次更新失败：') + meta.lastError) : '';
                 const pin = pinnedPackVersion();
                 const pinTxt = pin ? ((en ? '　📌 Pinned v' : '　📌 已固定 v') + pin) : '';
+                const skip = readPackSkip();
+                const skipTxt = (skip && !pin) ? ((en ? '　↩ Skipped v' : '　↩ 已跳过 v') + skip.version
+                    + (en ? ' (update now to resume)' : '（点「立即更新」可恢复）')) : '';
                 note.textContent = (en
                     ? 'The rule pack only supplies rule data (URL rewrite / original-source lookup); no code is executed.'
-                    : '规则包只提供规则数据（URL 改写 / 原图来源），不执行任何代码。') + sig + extra + err + pinTxt;
+                    : '规则包只提供规则数据（URL 改写 / 原图来源），不执行任何代码。') + sig + extra + err + pinTxt + skipTxt;
                 const high = $('izPackHigh');
                 if (high) {
                     const all = (Array.isArray(meta.highlights) ? meta.highlights : []).filter(function (h) { return h && h.domain; });
@@ -11902,6 +12115,7 @@ const bilibiliVolumeModule = (function() {
         if (isEnabled) initImages();
         bilibiliVolumeModule.init();         setupGlobalHoverStream(); // ★ mouseover 流 + 停稳裁决器 双保险
         setupHoldTrigger();                  // ★ 按住键才触发：按住闸门键才允许触发，松开即收起
+        setupLockPointerDismiss();           // ★ 锁定的鼠标解除：任意鼠标键按下即收起
         setupMasterHotkey();                 // ★ 总开关快捷键：按一下启用 / 停用本站
         videoPreviewModule.init();           // ★ 视频悬停预览：滚动/失焦/变形即关闭
         setupHeartbeat();         // ★ 持续复核（PENDING/ACTIVE，带失败容忍，后台页暂停）
