@@ -22,5 +22,6 @@
 // @license      GPL-3.0
 // @homepageURL  https://github.com/YDGG123/hover-image-zoom
 // @supportURL   https://github.com/YDGG123/hover-image-zoom/issues
+// @updateURL    https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/hover-image-zoom.meta.js
 // @downloadURL  https://raw.githubusercontent.com/YDGG123/hover-image-zoom/main/hover-image-zoom.user.js
 // ==/UserScript==

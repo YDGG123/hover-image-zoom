@@ -58,3 +58,9 @@ jobs:
 
       - name: 悬浮球气泡收起回归（离线）
         run: python tools/regression/dock_tip_check.py
+
+      - name: 锁定放大图回归（离线）
+        run: python tools/regression/lock_check.py
+
+      - name: 跨 frame 仲裁回归（离线）
+        run: python tools/regression/arbiter_check.py
