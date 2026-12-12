@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.9.9
+// @version      5.10.0
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -46,7 +46,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.9.9';
+    return '5.10.0';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -738,6 +738,18 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '锁定放大图': 'Lock preview',
         '按一下：移开鼠标也不收；再按或点鼠标收起': 'Press once to keep it while the pointer leaves; press again or click to close',
         '规则包与修复': 'Rule pack & fixes',
+        // —— 5.10.0 更新说明 / 更新弹窗 ——
+        '本次更新：组件化页面的图片也能放大了；更新检查更轻。': 'This update: images inside web components zoom too, and update checks are lighter.',
+        '🧩 组件化页面里的图也能放大了：嵌套两层、加载后才创建、组件内后续新增都能接管。': '🧩 Images inside web components zoom now: two levels of nesting, created after load, or added later.',
+        '🚫 少数站点把组件设成 closed，拿不到就静默跳过：不报错，也不出错误的预览。': '🚫 A few sites use a closed root; we skip them silently — no errors, no bogus preview.',
+        '⚡ 检查更新只读 1.2 KB 的版本头，不再下载整个脚本。': '⚡ Update checks read a 1.2 KB header instead of downloading the whole script.',
+        '组件化页面': 'Web components',
+        '更新与验证': 'Updates & tests',
+        '🧩 越来越多新站用 Web Components 把图装进 shadow root，以前这类页面完全失效；现在能穿透 open shadow root 找图，也能判断光标落在哪张图上。': '🧩 More sites tuck images inside a shadow root, where this script used to do nothing; it now finds them through open roots and can tell which image the pointer is over.',
+        '🔍 嵌套两层、加载后才创建的组件、组件内后续新增的图片与子组件都能接管；单页最多接管 200 个 root，宿主移除后自动回收。': '🔍 Nested components, ones created after load, and images or child components added later are all handled; at most 200 roots per page, released when the host goes away.',
+        '🚫 少数站点把 root 设成 closed，浏览器不给外部引用，这类页面静默跳过：不报错，也不会弹出错误的预览。': '🚫 A few sites set the root to closed and browsers hand out no outside reference; those pages are skipped silently — no errors, no bogus preview.',
+        '⚡ 检查更新只读 1.2 KB 的版本头，不再为了比对版本下载整个脚本。': '⚡ Update checks read a 1.2 KB header instead of downloading the whole script just to compare versions.',
+        '🧪 跨 frame 仲裁与 Shadow DOM 补上离线回归用例，锁定用例也一并接入 CI。': '🧪 Offline regression tests now cover frame arbitration and Shadow DOM, and the lock tests joined CI.',
         // —— 5.9.9 更新说明 / 更新弹窗 ——
         '本次更新：放大图可以锁定不收；规则包更新提示不再重复弹。': 'This update: a preview can be locked in place; rule-pack notices no longer repeat.',
         '🔒 预览显示时按 l（可改绑），右上角出现「已锁定」小标签；移开鼠标、滚页面、切应用都不收。': '🔒 Press l while a preview is showing (rebindable) and a small “Locked” chip appears; moving the pointer away, scrolling or switching apps no longer closes it.',
@@ -9318,16 +9330,15 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：放大图可以锁定不收；规则包更新提示不再重复弹。</p>
-                            <div class="izn-hgroup"><h4>锁定放大图</h4><ul>
-                                <li>🔒 预览显示时按 l（可改绑），右上角出现「已锁定」小标签；移开鼠标、滚页面、切应用都不收。</li>
-                                <li>🖱️ 再按一次 l、或按鼠标左/中/右键才收起；这次点击照常传给网页，不会吞事件。</li>
-                                <li>🎨 标签是矢量细描边挂锁 + 品牌淡蓝底，浅色/暗色各一套；键位面板同步多出「锁定放大图」（共 16 项）。</li>
+                            <p class="izn-hnew">本次更新：组件化页面的图片也能放大了；更新检查更轻。</p>
+                            <div class="izn-hgroup"><h4>组件化页面</h4><ul>
+                                <li>🧩 越来越多新站用 Web Components 把图装进 shadow root，以前这类页面完全失效；现在能穿透 open shadow root 找图，也能判断光标落在哪张图上。</li>
+                                <li>🔍 嵌套两层、加载后才创建的组件、组件内后续新增的图片与子组件都能接管；单页最多接管 200 个 root，宿主移除后自动回收。</li>
+                                <li>🚫 少数站点把 root 设成 closed，浏览器不给外部引用，这类页面静默跳过：不报错，也不会弹出错误的预览。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>规则包与修复</h4><ul>
-                                <li>🔔 同一版本只提示一次：多标签同时加载、回滚后自动升回同一版，都不再重复弹。</li>
-                                <li>↩️ 回滚会粘住：被回滚掉的版本自动校验直接跳过，面板显示「已跳过 v…」，点「立即更新」可恢复。</li>
-                                <li>⏱️ 底部提示从 5.2 秒缩到 2.6 秒，回滚确认 3.2 秒缩到 2.2 秒，只提醒、不挡浏览。</li>
+                            <div class="izn-hgroup"><h4>更新与验证</h4><ul>
+                                <li>⚡ 检查更新只读 1.2 KB 的版本头，不再为了比对版本下载整个脚本。</li>
+                                <li>🧪 跨 frame 仲裁与 Shadow DOM 补上离线回归用例，锁定用例也一并接入 CI。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
                                 <li>规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
@@ -9378,9 +9389,9 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🔒 放大图可以锁住了：预览时按 l，移开鼠标、滚页面、切应用都不收；再按一次或点鼠标才收起。</div>
-                    <div class="iz-update-item">🔔 规则包提示不再重复：同一版只提醒一次，回滚过的版本会自动跳过。</div>
-                    <div class="iz-update-item">⏱️ 提示时长缩到 2.6 秒，只提醒、不挡浏览。</div>
+                    <div class="iz-update-item">🧩 组件化页面里的图也能放大了：嵌套两层、加载后才创建、组件内后续新增都能接管。</div>
+                    <div class="iz-update-item">🚫 少数站点把组件设成 closed，拿不到就静默跳过：不报错，也不出错误的预览。</div>
+                    <div class="iz-update-item">⚡ 检查更新只读 1.2 KB 的版本头，不再下载整个脚本。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>

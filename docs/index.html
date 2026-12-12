@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.9.9
+   悬景 HoverVista · 产品介绍站 v5.10.0
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -577,7 +577,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.9.9</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.10.0</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -612,7 +612,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     </a>
     <a class="mm-link" href="#changelog">
       <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="mm-txt"><b>更新日志</b><small>5.9.9 改了什么</small></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.10.0 改了什么</small></span>
       <span class="mm-arrow">→</span>
     </a>
     <a class="mm-link" href="rules.html">
@@ -632,7 +632,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.9.9 · 悬停即看 · 不打新页面</span>
+      <span class="eyebrow reveal">v5.10.0 · 悬停即看 · 不打新页面</span>
       <h1 class="reveal">鼠标停一下，<br>高清大图就<span class="grad">浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转，缩略图直接变高清图；移开就收起。</p>
       <p class="hero-sub reveal">GIF 照样动，背景图、图集、视频也能看。不改变原来的浏览习惯。</p>
@@ -1090,7 +1090,19 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.9.9<small>最新版本</small></div>
+        <div class="log-ver">v5.10.0<small>最新版本</small></div>
+        <div>
+          <h4>组件化页面的图也能放大了</h4>
+          <p>越来越多新站点用 Web Components 把图片装进 <b>shadow root</b> 里：普通选择器扫不进去，鼠标事件出了这道边界还会被「重定向」到外层的组件元素上，光把图找出来也没用——光标落在哪张图上这件事，本身也得重新判定。这一版把查找、命中、动态观察三层都换成了穿透版本。</p>
+          <p>覆盖范围：嵌套两层的组件、页面加载完之后才创建出来的组件、以及组件内部后续新增的图片和子组件，都能被接管。少数站点把 root 设成 <b>closed</b>，浏览器不给外部任何引用，这类页面静默跳过，不报错、也不会弹出错误的预览。</p>
+          <p>不拖慢普通页面：单页最多接管 200 个 root，宿主被移除后观察器自动回收。2000 行、约 6000 个元素的普通页面，脚本就绪耗时与上一版持平。</p>
+          <p>顺手把更新检查做轻了：检查更新只读 1.2 KB 的版本头，不再为了比对版本下载整个脚本。跨 frame 仲裁与 Shadow DOM 也补上了离线回归用例，锁定用例一并接入 CI。规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更。</p>
+        </div>
+      </div>
+      <details class="older">
+        <summary>查看更新历史</summary>
+      <div class="log">
+        <div class="log-ver">v5.9.9</div>
         <div>
           <h4>放大图可以锁住了</h4>
           <p>预览显示时按一下锁定键（默认 <span class="kbd">l</span>，可在键位面板改绑），放大图右上角出现「已锁定」小标签。此后移开原图、滚动页面、切到别的应用都不再收起，移到旁边另一张缩略图也不换图——想仔细看细节时，手可以彻底放开。</p>
@@ -1099,10 +1111,16 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
           <p>规则包提示也一起收口：新增独立的「已提示过」记录，同一版只提醒一次，多标签同时加载、回滚后自动升回同一版都不会重复弹；点过回滚的版本后续自动校验直接跳过，面板会显示「已跳过 v…」，点「立即更新」即可恢复。云端版本低于本地时静默且不覆盖本地包；底部提示从 5.2 秒缩到 2.6 秒，回滚确认从 3.2 秒缩到 2.2 秒，只提醒、不挡浏览。</p>
         </div>
       </div>
-      <details class="older">
-        <summary>查看更新历史</summary>
       <div class="log">
         <div class="log-ver">v5.9.8</div>
+        <div>
+          <h4>规则包更新会提示 · 等待动画换彩球</h4>
+          <p>云端规则包更新时会轻提示一次「已更新到 v… · 新增 N 站」，旁边带「回滚」一点就退回上一版；首装、版本没变、验签失败都不打扰。齿轮上真有新包时才亮一颗柔粉小点，打开面板即熄。</p>
+          <p>面板「云端规则包」新增「固定当前版本」，开启后连校验请求都不发；「本版新增」直接列出这版多了哪些站，老用户隔几版才更新也看得准。校验频率从一周改成一天。</p>
+          <p>等待放大时的三个点换成 6 颗彩球自由漂移、同色黏连；悬浮球气泡不再挂着不走，快速甩出窗口、指针被别的应用抢走、页面浮层盖上来都能收起，6 秒看门狗兜底。</p>
+          <p>规则包更新到 v2026120802（232 站 / 241 条）；无新增权限、无协议变更。</p>
+        </div>
+      </div>
       <div class="log">
         <div class="log-ver">v5.9.7</div>
         <div>

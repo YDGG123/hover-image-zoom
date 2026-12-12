@@ -8,11 +8,16 @@
 
 | 位置 | 说明 |
 | --- | --- |
-| `hover-image-zoom.user.js` | `@version` 与 `SCRIPT_VERSION` 兜底值 |
-| `hover-image-zoom.meta.js` | 由 `update-meta` 工作流自动生成，不要手改 |
-| `README.md` | 最新一条 `### vX.Y.Z` 更新日志标题 |
-| `docs/index.html` | "产品介绍站 vX.Y.Z" 与更新日志版本号 |
+| `hover-image-zoom.user.js` | `@version` 与 `SCRIPT_VERSION` 兜底值；另含应用内「更新说明」正文与英文词条 |
+| `hover-image-zoom.meta.js` | 由 `update-meta` 工作流自动生成；本地可用 `sed -n '/==UserScript==/,/==\/UserScript==/p'` 同步，不要手改 |
+| `README.md` | 首屏徽章版本 + 最新一条 `### vX.Y.Z` 更新日志 |
+| `CHANGELOG.md` | 最新一节 `## vX.Y.Z` |
+| `docs/index.html` | "产品介绍站 vX.Y.Z"、品牌角标、菜单文案、更新日志版本号 |
+| `docs/readme-gf.md` | 由 `node tools/build-mirror-docs.mjs` 从 README 生成，不要手改 |
 | `.github/ISSUE_TEMPLATE/broken-site.yml` | `placeholder` 里的示例版本号 |
+
+> 版本边界：一次发版只承载一个版本号下的改动。开发期不对外可见的小改（回归用例、CI、文档措辞）
+> 不单独升号，攒进下一个对外版本，避免发出一版「没有内容的 Release」。
 
 ## 2. 规则包口径必须自洽
 

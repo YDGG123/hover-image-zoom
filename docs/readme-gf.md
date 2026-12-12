@@ -2,7 +2,7 @@
 
 鼠标停在图片上，直接看到高清原图；移开就收起，不跳转、不打断阅读。
 
-![version](https://img.shields.io/badge/version-5.9.9-1f6feb) ![sites](https://img.shields.io/badge/sites-232-2ea44f) ![license](https://img.shields.io/badge/license-GPL--3.0-fe7d37) ![platform](https://img.shields.io/badge/platform-用户脚本-555)
+![version](https://img.shields.io/badge/version-5.10.0-1f6feb) ![sites](https://img.shields.io/badge/sites-232-2ea44f) ![license](https://img.shields.io/badge/license-GPL--3.0-fe7d37) ![platform](https://img.shields.io/badge/platform-用户脚本-555)
 
 ![演示：鼠标停在缩略图上，浮出高清大图](https://cdn.jsdelivr.net/gh/YDGG123/hover-image-zoom@main/ocs/images/readme-hero-home.gif)
 
@@ -27,7 +27,7 @@
 - 把缩略图换成原图：7 类尺寸识别 + `srcset` / `data-*`，只升不降
 - 停在图上就出图，移开就收起，滚轮还能放大
 - 232 个站点装完即用，没有专属规则的站走通用识别
-- 动态加载、图集、背景图、视频卡片都能预览
+- 动态加载、图集、背景图、视频卡片、组件化（Shadow DOM）页面都能预览
 
 **它不会**
 
@@ -135,6 +135,16 @@
 - **ScriptCat**：[scriptcat.org/zh-CN/script-show-page/7717](https://scriptcat.org/zh-CN/script-show-page/7717)
 
 ## 🔄 更新日志
+
+### v5.10.0
+> 组件化页面的图片也能放大了：脚本会穿过 open shadow root 找图、判断光标落点；更新检查同时做轻，只拉 1.2 KB 的 meta。
+
+- 🧩 **Shadow DOM 支持**：越来越多新站用 Web Components 把图包在 shadow root 里，以前这类页面完全失效。现在能穿透 open shadow root 找图、判断光标落在哪张图上；嵌套两层、加载后才创建的组件、root 内后续新增的图和子组件都能接管。
+- 🚫 **closed root 保持原样**：少数站点把 root 设成 `closed`，浏览器不给外部任何引用，这类页面静默跳过，不报错也不出错误预览。
+- 🛡️ **不拖慢普通页面**：单页最多接管 200 个 root，宿主移除后观察器自动回收；6000 元素的普通页面，初始化耗时与上一版持平。
+- ⚡ **更新检查更轻**：脚本头补上 `@updateURL`，检查更新只读 1.2 KB 的版本头，不再为比对版本下载整个脚本。
+- 🧪 **回归补齐**：新增跨 frame 仲裁与 Shadow DOM 两组离线用例，锁定用例一并接入 CI。
+- 规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更（GPL-3.0）。
 
 ### v5.9.9
 > 放大图可以锁住了：按一下锁定键，移开鼠标、滚页面、切应用都保留；再按一次或按鼠标才收起。规则包更新提示也一起收口，同一版只提醒一次。
