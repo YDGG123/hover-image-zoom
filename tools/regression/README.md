@@ -106,3 +106,28 @@ python3 tools/regression/arbiter_check.py
 页面结构：顶层页 `arb-case.test/top.html` 里并排两个同源 iframe，各自一张 600×400 的图。
 同源 iframe 共享 `localStorage`，`gm-shim.js` 正好把 GM 存储映射到它上面，因此仲裁走的仍是
 真实的多 frame 读写路径，不需要外网、也不需要真站点。
+
+# Shadow DOM 回归（`shadow_dom_check.py`）
+
+`shadow` 里的图片有两个坑：`document.querySelectorAll('img')` 扫不进去；鼠标事件出了边界会被
+**重定向到宿主**，`e.target` 变成宿主元素，`document.elementFromPoint` 也只返回宿主。所以光扫
+到图没用，还得把「光标下到底是什么」这件事整体改成穿透版本（`deepTarget` /
+`deepElementFromPoint` / `deepElementsFromPoint`）。
+
+| 场景 | 做法 | 期望 |
+| --- | --- | --- |
+| S1 嵌套两层 | custom element 套 custom element | 最内层的图能放大 |
+| S2 遮挡命中 | 图被同 root 内的透明覆盖层挡住 | 靠命中栈仍选中底下的图（验证 `elementsFromPoint` 穿透） |
+| S3 动态宿主 | 加载完才 `attachShadow` | 里面的图照样登记 |
+| S4 根内新增 | 往已有 root 追加图片、追加带 shadow 的子组件 | 观察器接管，能放大 |
+| S5 closed root | `attachShadow({mode:'closed'})` | 静默跳过：不报错、不出错误预览 |
+| S6 大体量 | 一页 60 个 root | 首个组件仍正常，无 pageerror |
+
+边界说明：**closed root 无解**（浏览器不给外部引用），只支持 open root；单页 root 数量上限
+`HV_SHADOW_MAX_ROOTS = 200`，超过就不再接管，避免组件化页面把观察器堆到几千个。
+
+```bash
+python3 tools/regression/shadow_dom_check.py
+```
+
+对改动前的脚本跑，S1~S4、S6 全红；S5 本来就该是 0，是防回归而非功能证明。

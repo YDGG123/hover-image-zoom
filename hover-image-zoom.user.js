@@ -51,6 +51,52 @@ const SCRIPT_VERSION = (function () {
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
 
+    // ===== Shadow DOM 穿透（open root 才可达；closed 由浏览器封死，外部脚本无解） =====
+    // shadow 内派发的鼠标事件出了边界会被重定向到宿主：document 上的监听照样触发，
+    // 但 e.target 变成 host。composedPath() 穿过边界给出真实路径，第一个即最内层目标。
+    function deepTarget(e) {
+        try {
+            if (e && typeof e.composedPath === 'function') {
+                const path = e.composedPath();
+                if (path && path.length && path[0] && path[0].nodeType) return path[0];
+            }
+        } catch (err) { }
+        return e ? e.target : null;
+    }
+
+    // document.elementFromPoint 落在 shadow 里只返回宿主，要逐层进 shadowRoot 才拿到最内层元素。
+    function deepElementFromPoint(x, y) {
+        let el = null;
+        try { el = document.elementFromPoint(x, y); } catch (e) { return null; }
+        let hops = 0;
+        while (el && el.shadowRoot && hops < 8) {
+            let inner = null;
+            try { inner = el.shadowRoot.elementFromPoint(x, y); } catch (e) { inner = null; }
+            if (!inner || inner === el) break;
+            el = inner;
+            hops++;
+        }
+        return el;
+    }
+
+    // elementsFromPoint 同理：每层只给到宿主，逐层下潜并把各层栈按「由内到外」拼起来。
+    function deepElementsFromPoint(x, y) {
+        const out = [];
+        let scope = document;
+        let hops = 0;
+        while (scope && hops < 8) {
+            let stack = [];
+            try { stack = scope.elementsFromPoint(x, y) || []; } catch (e) { break; }
+            if (!stack.length) break;
+            for (const el of stack) { if (el && out.indexOf(el) < 0) out.push(el); }
+            const top = stack[0];
+            if (!top || !top.shadowRoot) break;
+            scope = top.shadowRoot;
+            hops++;
+        }
+        return out;
+    }
+
     // 存储读写封装
     const storage = {
         get(key, defaultValue) {
@@ -4017,7 +4063,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (zoomFSM.hasActiveZoom()) return;
             const x = lastMouse.x, y = lastMouse.y;
             if (x < 0) return;
-            const el = document.elementFromPoint(x, y);
+            const el = deepElementFromPoint(x, y);
             if (!el || !el.closest) return;
 
             let wrapper = el.closest(rule.itemSelector);
@@ -4205,13 +4251,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         }
 
         document.addEventListener('mouseover', throttleLeading((e) => {
-            autoBgAt(e.clientX, e.clientY, e.target);
+            autoBgAt(e.clientX, e.clientY, deepTarget(e));
         }, 100), true);
 
         // ★ 按住触发键时唤醒：复用同一条识别逻辑（光标没动 ⇒ 没有 mouseover ⇒ 必须手动复算）
         pokeAutoBgHover = function () {
             if (lastMouse.x < 0) return;
-            const el = document.elementFromPoint(lastMouse.x, lastMouse.y);
+            const el = deepElementFromPoint(lastMouse.x, lastMouse.y);
             if (el) autoBgAt(lastMouse.x, lastMouse.y, el);
         };
 
@@ -4419,7 +4465,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 6. ★ 全局事件流 + 停稳裁决器（🔴 核心保护区：target resolve / zoom self filtering）
     function pickVisibleImgUnderPoint(x, y) {
         let stack = [];
-        try { stack = document.elementsFromPoint(x, y) || []; } catch (e) { }
+        try { stack = deepElementsFromPoint(x, y) || []; } catch (e) { }
         for (const el of stack) {
             // 🔴 防止自身放大层污染 elementsFromPoint 结果
             if (el && el.closest && el.closest('.image-zoom-container')) { continue; }
@@ -6730,7 +6776,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (!isEnabled) return;
             if (e.defaultPrevented) return;
             if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
+            if (isTypingTarget(deepTarget(e)) || isTypingTarget(document.activeElement)) return;
             // ★「按住键才触发」的触发键是闸门、不是动作：按住它时不参与动作快捷键解析
             //   （否则把触发键设成字母后，长按会自动重复触发同名动作）
             if (holdTrigger.enabled && holdKeyMatches(e)) return;
@@ -7115,7 +7161,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 lastMouse.y = e.clientY;
             }
             if (resumeBlockedUntilMouseMove) return;
-            resolveCursorTarget(e.clientX, e.clientY, e.target);
+            resolveCursorTarget(e.clientX, e.clientY, deepTarget(e));
         }, 60), true);
 
         // 流2：★ 停稳裁决器 —— 鼠标停止移动 ~120ms 后主动裁决一次。
@@ -7126,7 +7172,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (!pointerInWindow) return;   // ★ 光标已被其他窗口覆盖，不裁决
             const x = lastMouse.x, y = lastMouse.y;
             if (x < 0) return;
-            resolveCursorTarget(x, y, document.elementFromPoint(x, y));
+            resolveCursorTarget(x, y, deepElementFromPoint(x, y));
         }, 120);
         document.addEventListener('mousemove', () => { stopResolve(); }, { passive: true });
 
@@ -7187,13 +7233,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         window.addEventListener('keydown', (e) => {
             if (!holdTrigger.enabled || !holdKeyMatches(e)) return;
             if (masterHotkeyMatches(e)) return;                                  // 与总开关快捷键撞键时让总开关优先
-            if (isTyping(e.target) || isTyping(document.activeElement)) return;   // 输入框里按键不算触发
+            if (isTyping(deepTarget(e)) || isTyping(document.activeElement)) return;   // 输入框里按键不算触发
             if (e.repeat) return;                                                // 忽略键盘自动重复：一次物理按压只给一次许可
             holdArmed = true;                                                    // ★ 只「给许可」；没有取消方向，也不弹提示
             // 光标已在图上时「按键即刻生效」：立刻在当前光标处复裁一次，省去再动一下鼠标。
             // （若此刻光标不在图上，许可会挂着，等移到图上时由悬停流用掉。）
             if (pointerInWindow && lastMouse.x >= 0) {
-                resolveCursorTarget(lastMouse.x, lastMouse.y, document.elementFromPoint(lastMouse.x, lastMouse.y));
+                resolveCursorTarget(lastMouse.x, lastMouse.y, deepElementFromPoint(lastMouse.x, lastMouse.y));
                 // ★ 背景图自动识别是 mouseover 驱动的：光标不动就不会重跑 → 这里显式唤醒一次
                 try { if (typeof pokeAutoBgHover === 'function') pokeAutoBgHover(); } catch (err) { }
             }
@@ -7222,7 +7268,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         }
         window.addEventListener('keydown', (e) => {
             if (!masterHotkeyMatches(e)) return;
-            if (isTyping(e.target) || isTyping(document.activeElement)) return;   // 输入框里按键不算触发
+            if (isTyping(deepTarget(e)) || isTyping(document.activeElement)) return;   // 输入框里按键不算触发
             if (e.repeat) return;                                                // 忽略键盘自动重复：一次物理按压切一次
             toggleEnabled();            // ★ 复用总开关的正式链路：持久化 + 控制球状态 + 面板同步 + 关闭时 RESET
             showSaveToast(isEnabled ? '已启用本网站图片放大' : '已停用本网站图片放大');
@@ -7263,12 +7309,69 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         lazyImageObserver.observe(img);
     }
 
-    function initImages() {
-        if (isHomepageZoomDisabled()) return;
-        document.querySelectorAll('img:not(.image-zoom-processed)').forEach(observeImage);
+    // ===== Shadow DOM 发现：open root 才扫得到，closed 由浏览器封死 =====
+    // 每个 root 单独挂一个 MutationObserver（document 的观察器不跨 shadow 边界），
+    // 宿主断开后回收。root 数量设上限，避免「每个卡片一个组件」的页面把观察器堆到几千个。
+    const HV_SHADOW_MAX_ROOTS = 200;
+    const hvShadowRoots = [];                 // [{ root, host, observers: [] }]
+    const hvShadowSeen = (typeof WeakSet === 'function') ? new WeakSet() : null;
+
+    function hvShadowHostsIn(scope) {
+        const found = [];
+        if (!scope || !scope.querySelectorAll) return found;
+        let all = [];
+        try { all = scope.querySelectorAll('*'); } catch (e) { return found; }
+        for (let i = 0; i < all.length; i++) {
+            if (all[i].shadowRoot) found.push(all[i]);
+        }
+        return found;
     }
 
-    function startObserver() {
+    function hvRegisterShadowRoot(host) {
+        if (!host || !host.shadowRoot) return;
+        const root = host.shadowRoot;
+        if (hvShadowSeen && hvShadowSeen.has(root)) return;
+        if (!hvShadowSeen && hvShadowRoots.some(r => r.root === root)) return;
+        if (hvShadowRoots.length >= HV_SHADOW_MAX_ROOTS) return;
+        if (hvShadowSeen) hvShadowSeen.add(root);
+        const rec = { root: root, host: host, observers: [] };
+        hvShadowRoots.push(rec);
+        hvScanImages(root);
+        hvObserveImages(root, rec);
+    }
+
+    function hvRegisterShadowUnder(node) {
+        if (!node || node.nodeType !== Node.ELEMENT_NODE) return;
+        if (node.shadowRoot) hvRegisterShadowRoot(node);
+        // 无子元素时不必再遍历：减少「页面逐个 append 节点」场景下的重复扫描
+        if (!node.firstElementChild) return;
+        for (const host of hvShadowHostsIn(node)) hvRegisterShadowRoot(host);
+    }
+
+    function hvScanImages(scope) {
+        if (!scope || !scope.querySelectorAll) return;
+        let imgs = [];
+        try { imgs = scope.querySelectorAll('img:not(.image-zoom-processed)'); } catch (e) { return; }
+        for (let i = 0; i < imgs.length; i++) observeImage(imgs[i]);
+        for (const host of hvShadowHostsIn(scope)) hvRegisterShadowRoot(host);
+    }
+
+    function hvPruneShadowRoots() {
+        for (let i = hvShadowRoots.length - 1; i >= 0; i--) {
+            const rec = hvShadowRoots[i];
+            if (rec.host && rec.host.isConnected) continue;
+            for (const ob of rec.observers) { try { ob.disconnect(); } catch (e) { } }
+            if (hvShadowSeen) { try { hvShadowSeen.delete(rec.root); } catch (e) { } }
+            hvShadowRoots.splice(i, 1);
+        }
+    }
+
+    function initImages() {
+        if (isHomepageZoomDisabled()) return;
+        hvScanImages(document);
+    }
+
+    function hvObserveImages(scope, rec) {
         let processingQueue = false;
         let pendingMutations = null;
         const observer = new MutationObserver(mutations => {
@@ -7281,6 +7384,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
             processingQueue = true;
             const processBatch = (batch) => {
+                hvPruneShadowRoots();   // 宿主被移除的 root 及时摘掉观察器
                 const nodes = new Set();
                 // ★ 自有 UI 隔离：放大层容器及其内部节点不作为页面图片登记对象
                 const isOwnUI = (el) => !!(el.closest && el.closest('.image-zoom-container'));
@@ -7299,6 +7403,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                                 node.querySelectorAll('img:not(.image-zoom-processed)').forEach(i => {
                                     if (!isOwnUI(i)) nodes.add(i);
                                 });
+                                hvRegisterShadowUnder(node);   // shadow 里新增的宿主也要接管
                             }
                         });
                     }
@@ -7331,8 +7436,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             };
             run(mutations);
         });
-        observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'data-src', 'srcset'] });
+        observer.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'data-src', 'srcset'] });
+        if (rec) rec.observers.push(observer);
         return observer;
+    }
+
+    function startObserver() {
+        return hvObserveImages(document.body, null);
     }
 
 
@@ -7514,7 +7624,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (!zoomFSM.hasActiveZoom()) return;
 
             // 已有预览时，只要按下位置仍在「原图区域」内就视为点击原图/其链接（不依赖 event.target 必须是 img）。
-            const t = e.target;
+            const t = deepTarget(e);
             if (t && t.closest && t.closest('.image-zoom-container')) return;
 
             const sourceRect = zoomFSM.getSourceRect ? zoomFSM.getSourceRect() : null;
@@ -7540,7 +7650,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         }
 
         document.addEventListener('click', (e) => {
-            const t = e.target;
+            const t = deepTarget(e);
             if (!t || !t.closest) return;
             const trigger = t.closest(
                 'img,[data-fancybox],[data-lightbox],.zoomable,.lightbox,.gallery-item,.fancybox,' +
@@ -9490,7 +9600,7 @@ const bilibiliVolumeModule = (function() {
             const move = (e) => {
                 // 暂时藏起遮罩，让 elementFromPoint 穿透到页面真实元素
                 blocker.style.display = 'none';
-                const el = document.elementFromPoint(e.clientX, e.clientY);
+                const el = deepElementFromPoint(e.clientX, e.clientY);
                 blocker.style.display = 'block';
                 if (!el) return;
                 const d = deriveSelectors(el);
@@ -10884,8 +10994,9 @@ const bilibiliVolumeModule = (function() {
                 window.addEventListener('keydown', pickKeydown, true);
                 pickClick = function (e) {
                     // 自有 UI 不算选图（面板此时已关，防误触 dock/预览层）
-                    if (e.target && e.target.closest && e.target.closest('#zoomDockZone, #izModalOverlay, #izIntroOverlay, #izUpdateNotice, #izHelpModal, .image-zoom-container')) return;
-                    const url = extractPickUrl(e.target);
+                    const pickT = deepTarget(e);
+                    if (pickT && pickT.closest && pickT.closest('#zoomDockZone, #izModalOverlay, #izIntroOverlay, #izUpdateNotice, #izHelpModal, .image-zoom-container')) return;
+                    const url = extractPickUrl(pickT);
                     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();   // 别点进链接 / 别触发页面行为
                     closePickUi();
                     if (url) {
@@ -11291,7 +11402,7 @@ const bilibiliVolumeModule = (function() {
                     if (!holdTrigger.enabled) {
                         // 关掉后立即恢复正常悬停：在当前光标处复裁一次（若本来按着键，也顺手复位）
                         if (pointerInWindow && lastMouse.x >= 0) {
-                            resolveCursorTarget(lastMouse.x, lastMouse.y, document.elementFromPoint(lastMouse.x, lastMouse.y));
+                            resolveCursorTarget(lastMouse.x, lastMouse.y, deepElementFromPoint(lastMouse.x, lastMouse.y));
                         }
                     }
                     // ★ 开启时**不**收起已弹出的预览：本功能语义是「只拦新建」，
