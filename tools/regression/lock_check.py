@@ -9,13 +9,13 @@ L2 锁定保持    ：预览显示时按 L → 角落出现「已锁定」标签
 L3 页面滚动    ：锁定后滚动页面（原图已移出光标）仍然保持
 L4 切换应用    ：锁定后窗口失焦仍然保持
 L5 不换图      ：锁定后移到另一张缩略图上，仍显示原来那张
-L6 再按即收    ：再按一次 L → 收起
+L6 解锁不收图  ：再按一次 L 只解除锁定，预览仍在；移开鼠标才收起
 L7 点击即收    ：锁定后按下鼠标任意键 → 收起，且这次点击照常传到页面（不吞事件）
 L8 一次性      ：被鼠标键收起后，下一次放大要重新按 L 才锁；不按就照常移开即收
 L9 自定义键    ：把锁定键改成 K 后，K 生效、L 不再生效
 L10 Esc 兼容   ：锁定状态下 Esc 仍然直接关闭，并且锁定随之作废
 L11 总开关     ：关闭本站放大时预览与锁定一起清掉，重开后悬停照常
-L12 图集翻页   ：锁定时按 → 仍能翻页（换实例后锁定自动作废）
+L12 图集翻页   ：锁定时按 → 不翻页、锁定不掉；解锁后再按 → 正常翻到下一张
 L13 键位面板   ：多出「锁定放大图」一项，计数从 15 项变 16 项
 
 另做静态断言：默认键 l 已登记、动作表与键位面板条目在、锁定标签样式与鼠标解除监听在。
@@ -239,12 +239,20 @@ def main():
             problems.append('L5 锁定后移到另一张图，预览消失了')
         print('[L5] 不换图：仍为 IMG-ONE=%s' % ('IMG-ONE' in st['src']))
 
-        # ---------- L6 再按即收 ----------
+        # ---------- L6 解锁不收图：只解除锁定，预览留着 ----------
         page.keyboard.press('l')
+        page.wait_for_timeout(500)
+        st = state(page)
+        if not st['count']:
+            problems.append('L6 再按一次 L 把预览收掉了（应只解锁）')
+        if st['chipOn']:
+            problems.append('L6 再按一次 L 后锁定标签还在')
+        print('[L6] 解锁后：容器=%d 标签=%s（期望容器>0、标签关）' % (st['count'], st['chipOn']))
+        move_away(page)                                # 解锁后按普通规则：移开才收
         st = wait_until(page, lambda s: s['count'] == 0, timeout=3)
         if st['count']:
-            problems.append('L6 再按一次 L 没有收起')
-        print('[L6] 再按即收：容器=%d' % st['count'])
+            problems.append('L6 解锁后移开鼠标没有收起')
+        print('[L6] 解锁后移开：容器=%d' % st['count'])
 
         # ---------- L7 鼠标键即收（并验证点击不吞） ----------
         st = hover_a(page)
@@ -298,17 +306,25 @@ def main():
         move_away(page)
         wait_until(page, lambda s: s['count'] == 0, timeout=3)
 
-        # ---------- L12 锁定时图集翻页：翻页换实例，锁定随之作废 ----------
+        # ---------- L12 锁定时图集翻页：锁定期间不翻，解锁后才翻 ----------
         st = hover_a(page)
         page.keyboard.press('l')
         wait_until(page, lambda s: s['chipOn'], timeout=2)
         page.keyboard.press('ArrowRight')
+        page.wait_for_timeout(600)
+        st = state(page)
+        if 'IMG-TWO' in st['src']:
+            problems.append('L12 锁定期间方向键仍然翻页（锁住的那张被换走了）')
+        if not st['chipOn']:
+            problems.append('L12 锁定期间按方向键后锁定被取消（应保持）')
+        print('[L12] 锁定时按 →：仍是原图=%s 标签=%s' % ('IMG-ONE' in st['src'], st['chipOn']))
+        page.keyboard.press('l')                       # 解锁（预览保留）
+        wait_until(page, lambda s: not s['chipOn'], timeout=2)
+        page.keyboard.press('ArrowRight')
         st = wait_until(page, lambda s: 'IMG-TWO' in s['src'], timeout=5)
         if 'IMG-TWO' not in st['src']:
-            problems.append('L12 锁定状态下图集翻页失效：%r' % st['src'][:40])
-        if st['chipOn']:
-            problems.append('L12 翻页后锁定标签还挂着（应随实例作废）')
-        print('[L12] 翻页：新图=%s 标签=%s' % ('IMG-TWO' in st['src'], st['chipOn']))
+            problems.append('L12 解锁后翻页失效：%r' % st['src'][:40])
+        print('[L12] 解锁后按 →：新图=%s' % ('IMG-TWO' in st['src']))
         page.keyboard.press('Escape')
         wait_until(page, lambda s: s['count'] == 0, timeout=3)
 
@@ -362,8 +378,8 @@ def main():
         browser.close()
 
     print('\n脚本版本: %s' % ((re.search(r'^//\s*@version\s+(\S+)', source, re.M) or [None, '?'])[1]))
-    print('\nPASS：基线移开即收 / 锁定后移开保持 / 滚动保持 / 失焦保持 / 不换图 / 再按即收 /'
-          ' 点击即收且不吞点击 / 一次性 / 自定义键 / Esc 兼容')
+    print('\nPASS：基线移开即收 / 锁定后移开保持 / 滚动保持 / 失焦保持 / 不换图 / 再按只解锁 /'
+          ' 点击即收且不吞点击 / 一次性 / 自定义键 / Esc 兼容 / 锁定时不翻页 / 解锁不收图')
     if problems:
         print('\nFAIL：')
         for x in problems:

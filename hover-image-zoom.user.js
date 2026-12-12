@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         悬景 · HoverVista｜鼠标悬停图片自动放大预览
 // @namespace    https://github.com/YDGG123
-// @version      5.10.0
+// @version      5.11.0
 // @description  网页图片鼠标悬停自动放大工具：智能自适应、高清图后台升级、滚轮边界控制、配置备份与恢复
 // @author       益达哥哥
 // @match        *://*/*
@@ -46,7 +46,7 @@ const SCRIPT_VERSION = (function () {
     try {
         if (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) return GM_info.script.version;
     } catch (e) { }
-    return '5.10.0';
+    return '5.11.0';
 })();
 // 调试模式（URL 带 ?hvdebug=1）：把智能升级器的诊断信息显示在信息浮层里，便于端到端排查
 const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.search); } catch (e) { return false; } })();
@@ -245,7 +245,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '图片始终保持原始比例。': 'Aspect ratio is always preserved.',
         '与最大宽度一起限制大图的尺寸。': 'Works with max width to cap the preview size.',
         '越小越灵敏，越大越不容易误触发。': 'Smaller = snappier, larger = fewer accidental triggers.',
-        '图标、表情、按钮一般小于 100px。': 'Icons, emoji and buttons are usually under 100px.',
+        '按原图文件尺寸判断；头像、表情、图标一般小于 100px。': 'Judged by the original file size; avatars, emoji and icons are usually under 100px.',
         '内容超出屏幕时，滚轮每次移动的距离。': 'How far the wheel pans when the image is larger than the screen.',
         '再小也不会小于这个倍数。': 'Never scales below this multiplier.',
         '显示尺寸小于这个值的，按小图处理。': 'Images displayed smaller than this are treated as small images.',
@@ -354,7 +354,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '触发时机': 'Trigger',
         '停留多久才弹出': 'Hover delay',
         '立刻弹出': 'Instant',
-        '太小的图不放大': 'Skip tiny images',
+        '原图太小的不放大': 'Skip small originals',
         '多大的图算小图': 'Small-image threshold',
         '小图预览宽度': 'Small-image width',
         '小图预览高度': 'Small-image height',
@@ -592,7 +592,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '面板里的设置': 'the settings in the panel',
         // —— 介绍卡 / 帮助里的补漏项 ——
         '先看这里：本站是否生效、规则命中情况，以及最常见的几个问题该去哪里调。': 'Start here: whether it works on this site, which rules matched, and where to fix the most common issues.',
-        's 保存高清图 · c 复制图片地址 · r 旋转 · R 水平翻转 · f 全屏 · 0 重置大小 · Esc 关闭。都能在设置的「键位」里改成顺手的键。': 's save full-res · c copy image URL · r rotate · R flip · f fullscreen · 0 reset size · Esc close. Rebind any of them under “Keys”.',
+        's 保存高清图 · c 复制图片地址 · r 旋转 · R 水平翻转 · f 图片全屏 · 0 重置大小 · Esc 关闭。都能在设置的「键位」里改成顺手的键。': 's save full-res · c copy image URL · r rotate · R flip · f image fullscreen · 0 reset size · Esc close. Rebind any of them under “Keys”.',
         '打包 ZIP；放大图下方显示尺寸、格式、来源与图说。': 'pack a ZIP; size, format, source and caption appear below the preview.',
         '防盗链图片自动绕过；智能高清升级按需选档，省流量。': 'Hotlink-protected images are bypassed; HD upgrade picks a tier on demand to save bandwidth.',
         '——去「站点适配」点一下那张图，加条规则即可。': '— open “Site fit”, click that image and add a rule.',
@@ -640,7 +640,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '键位自定义': 'Custom keymap',
         '，或图片是': ', or the image is',
         '不再偏小': 'No longer too small',
-        '全屏 ·': 'fullscreen ·',
+        '图片全屏 ·': 'image fullscreen ·',
+        '正在取原图…': 'fetching original…',
         '图集里：': 'In a gallery:',
         '基本玩法': 'Basics',
         '翻页 ·': 'page ·',
@@ -729,15 +730,37 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         '：开启后悬停不再自动放大 —— 按一下触发键（默认 h）给一次「可放大」许可，移到图片上才弹出；许可用完要再按一下。适合图片密集、容易误触发的页面，也可当作「手动确认」模式。': ': hover no longer auto-zooms. Press the trigger key (default h) once to allow a single zoom — move onto an image and it pops. Press again next time. Handy on image-dense pages, or as a “confirm first” mode.',
         '：默认 g，按一下启用 / 停用本站的悬停放大（等价于点面板总开关或右下角控制球）；可改绑，输入框内不触发。': ': default g. Press to enable / disable hover preview on this site (same as the panel master switch or the floating ball). Rebindable; ignored while typing.',
         '：总开关快捷键就放在「启用图片放大」卡片里；「触发与交互」区也有一份「触发方式」；两项快捷键同时并进「键位」区（共 15 项）—— 在哪一处改都一样。': ': the master-switch shortcut now sits inside the “Enable zoom” card; the “Trigger” block also appears under “Trigger & interaction”; both shortcuts are listed under “Keys” (15 items) — edit them wherever you like.',
-        '：一次按键只放行一次显示 —— 预览弹出后移到别的图不再自动弹，图集翻页也要重新按一下（会给出提示）。': ': one key press allows exactly one preview. Once it shows, moving to another image no longer auto-pops, and gallery paging needs another press (you get a hint).',
+        '：一次按键只放行一次显示 —— 预览弹出后移到别的图不再自动弹，图集里按 ←/→ 翻页不受这条限制，可以一路翻。': ': one key press allows exactly one preview. Once it shows, moving to another image no longer auto-pops, Gallery paging with ←/→ is exempt, so you can flip through the set freely.',
         '：英文界面下少数提示仍显示中文，已修。': ': a few toasts still showed Chinese in the English UI — fixed.',
         ' —— 开启后悬停不再自动放大；按一下触发键（默认 h）给一次许可，移到图上即弹出，用完再按。': ' — hover no longer auto-zooms; press the trigger key (default h) to allow one zoom, move onto an image and it pops, press again next time.',
         ' —— 默认 g，一键启用 / 停用本站放大（等于点面板总开关或控制球），可改绑。': ' — default g; one key to enable / disable zoom on this site (same as the panel master switch or the ball). Rebindable.',
         ' —— 一次按键只放行一次显示：弹出后移到别的图不再自动弹、图集翻页也要重按（会给提示）；另修英文界面下少数提示显示中文。': ' — one key press allows exactly one preview: after it shows, moving to another image no longer auto-pops and gallery paging needs another press (with a hint); also fixed a few Chinese toasts in the English UI.',
         // —— 锁定放大图（键位面板动作名 / 帮助分组标题）——
         '锁定放大图': 'Lock preview',
-        '按一下：移开鼠标也不收；再按或点鼠标收起': 'Press once to keep it while the pointer leaves; press again or click to close',
+        '按一下：移开鼠标也不收；再按解除锁定（预览留着），点鼠标才收起': 'Press once to keep it while the pointer leaves; press again to unlock (preview stays), click to close',
         '规则包与修复': 'Rule pack & fixes',
+        // —— 5.11.0 更新说明 / 更新弹窗 ——
+        '本次更新：缩略图上压着东西也能放大，小图判定改按原图尺寸，F 键变成图片全屏，缩略图外套着链接时直接取原图。': 'This update: covers no longer block zoom, “skip tiny images” judges by the original size, F is now image-only fullscreen, and thumbnails wrapped in a link use the linked original.',
+        '🖼️ 缩略图上盖着半透明蒙层、压暗层或播放按钮时，也能正常放大了。': '🖼️ Thumbnails under a translucent scrim, a dimming layer or a play button now zoom normally.',
+        '🚫 带按钮、链接或长段文字的层，以及整块页面压暗的大蒙层，仍按遮挡处理。': '🚫 Layers with buttons, links or longer text — and page-wide dimming overlays — are still treated as blockers.',
+        '🧪 新增 7 条覆盖层离线用例，放行与拦截逐条核对。': '🧪 Seven new offline cases cover the overlay rules, checking every allow and every block.',
+        '盖着也能放大': 'Zoom through covers',
+        '小图判定': 'Small-image rule',
+        '🔍 「太小的图不放大」以前看的是页面上显示多大，现在看原图有多少像素：60px 的头像不会再弹成一片糊图，而显示只有 45px、原图 1200px 的缩略图反而能正常放大。': '🔍 “Skip tiny images” used to look at the displayed size and now looks at the original pixels: a 60px avatar no longer pops up as a blur, while a 45px thumbnail backed by a 1200px file now zooms normally.',
+        '🖼️ 缩略图上压着蒙层、播放按钮或角标时，也能正常放大了。': '🖼️ Scrims, play buttons and corner badges on top of a thumbnail no longer block zoom.',
+        '🔗 缩略图外套着链接、链接指向原图时，直接用那张原图，不再把小图硬放成糊图。': '🔗 When a thumbnail is wrapped in a link that points at the original, that original is used instead of blowing up the small image.',
+        '⏳ 换原图慢的时候，预览左上角会显示「正在取原图…」，换好自动消失。': '⏳ When the original is slow, “fetching original…” shows at the preview’s top-left and clears once it lands.',
+        '📑 预览打开后，←/→ 可直接翻页；锁定期间不翻页，再按一次锁定键只解锁、不收图。': '📑 Once a preview is open, ←/→ page straight through; while locked they do not page, and the lock key only unlocks without closing.',
+        '🔗 缩略图外面套着链接、链接指向原图时，直接拿链接那张原图放大（GreasyFork 截图、论坛附件、博客图集），不再拿小缩略图硬放成糊图。': '🔗 When a thumbnail is wrapped in a link that points at the original file (GreasyFork screenshots, forum attachments, blog galleries), the script now uses that original instead of blowing up the small thumbnail.',
+        '🖥️ F 键改成「图片全屏」：黑底沉浸，画面里只剩这张图和信息栏，而不是整个网页被放进浏览器全屏。': '🖥️ F now gives you an image-only fullscreen: a black backdrop with just the photo and its info bar, instead of putting the whole page into browser fullscreen.',
+        '⏳ 换原图要等网络：等待期间预览左上角会出现「正在取原图…」角标（转圈 + 扫光），换好自动消失，不用再猜它到底会不会换。': '⏳ Fetching the original takes a network round-trip: while it loads a “fetching original…” badge (spinner plus a light sweep) sits at the preview’s top-left and disappears once it lands — no more guessing.',
+        '📑 图集翻页不再受「按一下才触发」限制：预览已经打开时，←/→ 可以直接一路翻到底；锁定期间则相反，←/→ 不翻页（想翻先解锁）。锁定键再按一次只解锁，预览不会被一起收掉。': '📑 Gallery paging is no longer gated by “press-to-trigger”: once a preview is open, ←/→ flip straight through the set. While locked it is the opposite — ←/→ do not page, unlock first. Pressing the lock key again only unlocks; the preview stays.',
+        '📏 小 / 中 / 大档位和固定倍数完全没变。信息栏会分开写：「放大 N 倍」是比页面上那张缩略图大，「超出原图 N 倍」是比原图文件像素还大——后者画面偏糊是原图的极限，不是脚本出错。': '📏 The small / medium / large presets and the fixed multiplier are untouched. The info bar separates the two: “Enlarged N×” means bigger than the thumbnail on the page, “Beyond the original N×” means past the file’s own pixels — a soft image there is the file’s limit, not a bug.',
+        '🎚️ 门槛默认 100px，面板里可调，拉到 0 就不过滤；显示尺寸只保留 24px 的最低门槛，用来挡按钮上的小图标。': '🎚️ The threshold defaults to 100px and is adjustable; set it to 0 to skip nothing. A 24px floor on displayed size still filters tiny button icons.',
+        '测试与验证': 'Tests & verification',
+        '🖼️ 常见于视频站和图片站：缩略图上压着一层半透明蒙层、中间挂一个播放图标、角落贴一个「1/5」角标。以前这类层被当成「页面遮罩」，整张卡都没反应；现在只要这层贴在图上、里面没有按钮和链接，就能正常放大。': '🖼️ Common on video and image sites: a scrim, a play icon in the middle, a “1/5” badge in the corner. Such layers used to count as page overlays, so the whole card did nothing; now, as long as the layer sits on the image and holds no buttons or links, the preview works.',
+        '🎯 放行的条件很严：这层不是整页固定遮罩、面积不超过半屏、也不比图片大太多，而且几乎正好盖在这张图上——贴着图的一层算装饰，压住整块内容的才算遮挡。': '🎯 The allowance is strict: not a fixed full-page overlay, no more than half the screen, not much larger than the image, and almost exactly on top of it — a layer glued to the image is decoration, one covering a whole content block is an overlay.',
+        '🚫 带按钮（收藏 / 分享）、带链接、带长段文字的层仍然拦截；登录弹窗那类 fixed 全屏遮罩不动，免得放大弹窗背后的图。': '🚫 Layers with buttons (save / share), links or long text are still blocked; fixed full-screen masks such as login prompts stay as they are, so images behind a modal do not pop up.',
         // —— 5.10.0 更新说明 / 更新弹窗 ——
         '本次更新：组件化页面的图片也能放大了；更新检查更轻。': 'This update: images inside web components zoom too, and update checks are lighter.',
         '🧩 组件化页面里的图也能放大了：嵌套两层、加载后才创建、组件内后续新增都能接管。': '🧩 Images inside web components zoom now: two levels of nesting, created after load, or added later.',
@@ -836,10 +859,12 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         [/^规则包已更新到\s*v(\S+)$/, (m) => 'Rule pack updated to v' + m[1] + ' 🎉'],
         [/^已回滚到\s*v(\S+)$/, (m) => 'Rolled back to v' + m[1]],
         [/^预览尺寸：(.+)$/, (m) => 'Preview size: ' + m[1]],
+        [/^已锁定，先按 (.+) 解锁再翻页$/, (m) => 'Locked — press ' + m[1] + ' to unlock before paging'],
+        [/^放大 ([0-9.]+) 倍$/, (m) => 'Enlarged ' + m[1] + '×'],
+        [/^超出原图 ([0-9.]+) 倍$/, (m) => 'Beyond the original ' + m[1] + '×'],
         [/^已切到\s*(.+)模式$/, (m) => 'Switched to ' + m[1] + ' mode'],
         [/^触发键已设为「(.+)」$/, (m) => 'Trigger key set to ' + m[1]],
         [/^总开关快捷键已设为「(.+)」$/, (m) => 'Master switch shortcut set to ' + m[1]],
-        [/^已开启「按一下才触发」：翻页前先按一下 (.+)$/, (m) => '“Press-to-trigger” is on: press ' + m[1] + ' first to page']
     ];
     const I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'alt', 'data-tip'];
 
@@ -972,10 +997,22 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
     // 图集翻页保持：翻页后显示的是光标外的另一张图，保持期内让心跳跳过几何校验，光标移动超阈值即恢复。
     let galleryHoldAt = null;
+    // 解锁保持：按一次锁定键只解锁、不收图。解锁瞬间光标可能已经不在原图上（锁定期间挪开过），
+    // 若立刻按普通规则判定就会「一解锁就没了」—— 所以同样记一个位置，等指针真的移动再恢复判定。
+    let unlockHoldAt = null;
+    // 全屏保持：图片全屏是「独占画面」，用户为了看会移动鼠标、甚至把指针移到图外；
+    // 而浏览器真进全屏时视口会变大、原缩略图跟着重排挪位，光标往往已经不在它上面。
+    // 这两种情况都不能让心跳/指针裁决把预览收走 —— 全屏只由再按 F、Esc 或点空白主动退出。
+    let fsExitHoldAt = null;
     window.addEventListener('mousemove', (e) => {
-        if (!galleryHoldAt) return;
-        if (Math.abs(e.clientX - galleryHoldAt.x) > 4 || Math.abs(e.clientY - galleryHoldAt.y) > 4) {
+        if (galleryHoldAt && (Math.abs(e.clientX - galleryHoldAt.x) > 4 || Math.abs(e.clientY - galleryHoldAt.y) > 4)) {
             galleryHoldAt = null;
+        }
+        if (unlockHoldAt && (Math.abs(e.clientX - unlockHoldAt.x) > 4 || Math.abs(e.clientY - unlockHoldAt.y) > 4)) {
+            unlockHoldAt = null;
+        }
+        if (fsExitHoldAt && (Math.abs(e.clientX - fsExitHoldAt.x) > 4 || Math.abs(e.clientY - fsExitHoldAt.y) > 4)) {
+            fsExitHoldAt = null;
         }
     }, { capture: true, passive: true });
 
@@ -1335,7 +1372,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // 面板「键位」区展示用（顺序即展示顺序）
     const KEYMAP_ACTION_DEFS = [
         { key: 'close',      name: '关闭预览',     hint: '收起当前放大图' },
-        { key: 'lock',       name: '锁定放大图',   hint: '按一下：移开鼠标也不收；再按或点鼠标收起' },
+        { key: 'lock',       name: '锁定放大图',   hint: '按一下：移开鼠标也不收、也不能翻页；再按解除锁定（预览还留着），点鼠标才收起' },
         { key: 'zoomIn',     name: '放大',         hint: '按步进放大约 8%' },
         { key: 'zoomOut',    name: '缩小',         hint: '按步进缩小约 7.4%' },
         { key: 'resetZoom',  name: '重置缩放',     hint: '回到进入预览时的大小' },
@@ -1346,7 +1383,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         { key: 'flip',       name: '水平翻转',     hint: '再按一次还原' },
         { key: 'prevImage',  name: '上一张',       hint: '图集内往前翻' },
         { key: 'nextImage',  name: '下一张',       hint: '图集内往后翻' },
-        { key: 'fullscreen', name: '全屏',         hint: '再按一次退出' },
+        { key: 'fullscreen', name: '图片全屏',     hint: '黑底只看这张图，再按一次退出' },
         { key: 'galleryZip', name: '打包下载图集', hint: '图集模式下按 Z，把整组图打成 ZIP 下载' }
     ];
 
@@ -1398,7 +1435,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     //   开启后默认不触发。**短按**一下触发键 = 给一次「可放大」的许可（holdArmed），
     //   许可在**预览真正显示的那一刻当场用掉** ⇒ 一次按键只放行「一次显示」：
     //     · 预览显示后再移到别的图 / 悬停别的图 → 不弹（想再看要再按一下）；
-    //     · 图集里按 ←/→ 翻页也算「又一次显示」→ 同样要一次许可（被拦时给一条轻提示）；
+    //     · 图集里按 ←/→ 翻页**不受这条限制**：预览已经显示着，翻页只是换下一张，
+    //       不需要许可、也不消耗许可（否则连翻几张就得反复按键）；
     //     · 按了键却没真正显示过（划过太小的图 / 没停稳就移开）→ 许可**不消耗**，继续挂着等下次悬停。
     //   按键**只有「给许可」这一个方向，没有取消动作**；也不弹提示（翻页被拦那条除外，那是「被拦」的反馈）。
     //   闸门只拦「新建」：已显示的预览与按键状态无关，一律要移开鼠标才收回。
@@ -1459,16 +1497,6 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     function holdSettleSession() {
         if (holdShownSession) holdConsumeArmed();
     }
-    // ★ 图集翻页被「按一下才触发」拦下时的轻提示：翻页 = 又一次「新的显示」，同样要一次许可。
-    //   节流 1.5s（连按 ←/→ 不至于刷屏）；之所以给提示，是为了不让「按了没反应」被误当成坏了。
-    let holdBlockedToastAt = 0;
-    function notifyHoldBlockedGallery() {
-        const now = Date.now();
-        if (now - holdBlockedToastAt < 1500) return;
-        holdBlockedToastAt = now;
-        try { showSaveToast('已开启「按一下才触发」：翻页前先按一下 ' + displayKeyName(holdTrigger.key)); } catch (e) { }
-    }
-
     // ★「悬浮预览总开关」快捷键：一键启用 / 停用本站（等价点面板总开关，isEnabled / image_zoom_enabled_<域名>）。
     //   与 h 的「许可」无关：它不是许可，而是直接切总开关状态。
     //   装上即生效（常驻监听、默认 g、可改绑），输入框内不触发；切换时不主动弹预览，交给下一次悬停。
@@ -1549,7 +1577,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         previewPlacement: 'center', // 显示位置：center=屏幕居中（默认）/ around=原图周围不遮挡
         previewTransition: 'dock',  // 入场动效：dock 从原图弹出（默认）/ spotlight 从原图绽开 / fade 直接淡入
         zoomMode: 'adaptive',
-        minOriginalSize: 51,
+        minOriginalSize: 100,
         rulePackAuto: true,      // 规则包：仅在本地没取到本站规则或超过一周未校验时才后台重校验（失败静默降级到内置/缓存）
         userUrlRules: [],        // 用户自定义的图片地址变换规则（面板里增删改）
         keymap: normalizeKeymap(null)
@@ -1607,6 +1635,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         // ★ 旧默认(1200/980)一次性迁移到「跟随视口」(3000/3000)：老用户存储里存着旧默认值，
         //   不迁移的话改默认不生效。用户手动改成其它值的（含恰好 1200 但 maxHeight 非默认）不动。
         if (v.maxWidth === 1200 && v.maxHeight === 980) { v.maxWidth = 3000; v.maxHeight = 3000; }
+        // ★ 5.11.0「太小的图不放大」从「页面显示尺寸」改成「原图像素」，门槛随之从 51 → 100。
+        //   老用户存着旧默认 51，不迁移等于新口径形同虚设；手动设过其它值的不动。
+        if (v.minOriginalSize === 51) { v.minOriginalSize = 100; }
         v.wheelZoom = typeof v.wheelZoom === 'boolean' ? v.wheelZoom : true;
         v.showImageInfo = typeof v.showImageInfo === 'boolean' ? v.showImageInfo : true;
         v.keymap = normalizeKeymap(v.keymap);
@@ -1934,6 +1965,35 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
     }
 
+    // ★ 5.11.0 可放大尺寸判定：不再只看「页面上显示多大」，而是看「原图有多少像素」。
+    //   显示尺寸只留一条很低的门槛（挡按钮上的小图标）；真正决定放不放的是原图长边。
+    //   这样「显示 45px、原图 1200px」的缩略图能放大，「60px 头像（原图也 60px）」不会弹出糊图。
+    //   原图多大走 currentSourcePixelWidth()：srcset 的 w / x 描述符都换算成文件像素。
+    //   图还没加载完（拿不到原图尺寸）时退回旧的「按显示尺寸」判定，宁可漏一次也不乱弹。
+    const HV_DISPLAY_MIN = 24;
+    function imageFileLongSide(img) {
+        if (!img || img.tagName !== 'IMG') return 0;
+        const nw = Number(img.naturalWidth) || 0, nh = Number(img.naturalHeight) || 0;
+        if (!nw || !nh) return 0;
+        let fw = nw;
+        try {
+            const base = (typeof document !== 'undefined' && document.baseURI) || location.href;
+            fw = currentSourcePixelWidth(img, base) || nw;
+        } catch (e) { fw = nw; }
+        const fh = Math.round(fw * nh / nw);
+        return Math.max(fw, fh);
+    }
+
+    function isZoomableSize(img, rect) {
+        const r = rect || (img && img.getBoundingClientRect ? img.getBoundingClientRect() : null);
+        if (!r || r.width < HV_DISPLAY_MIN || r.height < HV_DISPLAY_MIN) return false;
+        const limit = Number(config && config.minOriginalSize) || 0;
+        if (limit <= 0) return true;
+        const px = imageFileLongSide(img);
+        if (px > 0) return px >= limit;                       // 知道原图像素：按原图判
+        return r.width >= limit && r.height >= limit;         // 还在加载：退回显示尺寸兜底
+    }
+
     // 覆盖物性质判定（只服务触发资格）：
     //   isMenuOverlay = 网站菜单/浮层 → 拦截；isBlankCover = 空白占位层 → 拦截；半透明哑遮罩 → 放行；
     //   canPierceBlocker = 装饰性空覆盖层 → 允许穿透继续找下层图片。
@@ -2064,7 +2124,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         try {
             if (getComputedStyle(el).position === 'fixed') return false;
             const anchor = el.closest('a');
-            if (!anchor) return false;
+            // 5.11.0：没有被 <a> 包住的卡片（div 卡片 + JS 点击）也纳入，按「装饰性蒙层」从严判定
+            if (!anchor) return isDecorativeCardCover(el, x, y);
             let img = null;
             for (const cand of anchor.querySelectorAll('img')) {
                 if (cand.closest && cand.closest('.image-zoom-container')) continue;
@@ -2077,6 +2138,50 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             const ow = Math.max(0, Math.min(r.right, ir.right) - Math.max(r.left, ir.left));
             const oh = Math.max(0, Math.min(r.bottom, ir.bottom) - Math.max(r.top, ir.top));
             return (ow * oh) >= 0.8 * ir.width * ir.height;
+        } catch (e) { return false; }
+    }
+
+    // ★ 5.11.0 装饰性卡片蒙层：缩略图上那类「渐变压暗层 / 播放按钮层 / 角标」，没有 <a> 包着，
+    //   改动前会被当成「页面遮罩」一票否决，整张卡都放不大。
+    //   这里从严放行：非 fixed、面积不超过半屏、不超过图片的 1.4 倍、几乎正好贴在这张图上，
+    //   层里只有一个播放图标或很短的一句标签。
+    //   带按钮/链接/表单的层、整块内容区压暗的大蒙层、fixed 全屏遮罩仍然拦截。
+    const HV_CARD_COVER_MAX_IMG = 24, HV_CARD_COVER_HOPS = 3, HV_CARD_COVER_MAX_LABEL = 24;
+    function isDecorativeCardCover(el, x, y) {
+        if (!el || !el.parentElement) return false;
+        try {
+            // 短标签（「1/5」「播放」「广告」）不改变「这层贴在缩略图上」的事实；长文本是内容层，仍算遮挡
+            const label = (el.textContent || '').replace(/\s+/g, ' ').trim();
+            if (label.length > HV_CARD_COVER_MAX_LABEL) return false;
+            // 播放按钮多用纯 svg，故放行 svg；视频/画布/表单/链接按钮仍然算「真交互」
+            if (el.querySelector && el.querySelector(
+                'button,a,input,select,textarea,form,video,canvas,iframe,[role="button"],[role="link"],[role="menuitem"]'
+            )) return false;
+            const r = el.getBoundingClientRect();
+            if (!r || r.width <= 0 || r.height <= 0) return false;
+            const area = r.width * r.height;
+            if (area > window.innerWidth * window.innerHeight * 0.5) return false;
+            let wrap = el.parentElement, hops = 0;
+            while (wrap && wrap !== document.body && hops < HV_CARD_COVER_HOPS) {
+                const imgs = wrap.querySelectorAll('img');
+                const limit = Math.min(imgs.length, HV_CARD_COVER_MAX_IMG);
+                for (let i = 0; i < limit; i++) {
+                    const im = imgs[i];
+                    if (!im || (im.closest && im.closest('.image-zoom-container'))) continue;
+                    const ir = im.getBoundingClientRect();
+                    if (!isZoomableSize(im, ir)) continue;
+                    if (!inRect(x, y, ir)) continue;
+                    if (!isImgVisibleNow(im)) continue;
+                    const ow = Math.max(0, Math.min(r.right, ir.right) - Math.max(r.left, ir.left));
+                    const oh = Math.max(0, Math.min(r.bottom, ir.bottom) - Math.max(r.top, ir.top));
+                    if ((ow * oh) < 0.9 * ir.width * ir.height) continue;   // 没盖住这张图
+                    if (area > ir.width * ir.height * 1.4) continue;        // 比图片大太多：整块蒙层
+                    return true;
+                }
+                wrap = wrap.parentElement;
+                hops++;
+            }
+            return false;
         } catch (e) { return false; }
     }
 
@@ -2097,7 +2202,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     function canTriggerNow(img, x, y) {
         if (!isImgVisibleNow(img)) return null;
         const r = img.getBoundingClientRect();
-        if (r.width < config.minOriginalSize || r.height < config.minOriginalSize) return null;
+        if (!isZoomableSize(img, r)) return null;
         if (isStripLikeImg(img)) return null;
 
         if (inRect(x, y, r)) {
@@ -2586,7 +2691,32 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             const declared = collectDeclarativeSources(img);
             for (let i = 0; i < declared.length && out.length < max; i++) push(declared[i]);
         } catch (e) { }
-        // 1) 懒加载 / 原图属性（每个属性最多贡献 1 个地址）
+        // 1) 缩略图外面套着链接、链接指向另一张图 —— 老式「点小图看大图」画廊（GreasyFork 的
+        //    用户截图、论坛附件、博客图集、维基文件页都是这套）：那个地址通常就是原图，
+        //    比任何尺寸变体都可信。只在「链里就这一张图、没有按钮控件、文字不多、地址看着
+        //    像图片文件」时采纳；探不通会被候选池自然丢掉，不会换错图。
+        try {
+            const a = img.closest ? img.closest('a[href]') : null;
+            if (a) {
+                const rawHref = a.getAttribute('href') || '';
+                const href = absUrl(rawHref, base);
+                const hrefHint = href ? sizeHintOf(href) : 0;
+                // 只认「地址本身像图片文件」的链接（含灯箱类属性/类名），否则整卡链接会把
+                // 商品页、文章页也拉进来探一遍 —— 那是白花流量，还容易误判。
+                const looksImg = !!href && (
+                    /\.(?:jpe?g|png|webp|gif|avif|bmp|svg)(?:[?#]|$)/i.test(href) ||
+                    !!(a.matches && a.matches('[data-fancybox],[data-lightbox],.lightbox,.fancybox,.pswp'))
+                );
+                const onlyImg = a.querySelectorAll('img').length === 1;
+                const textLen = (a.textContent || '').replace(/\s+/g, ' ').trim().length;
+                const hasUi = !!a.querySelector('button,input,select,textarea');
+                const samePage = href.split('#')[0] === String(location.href).split('#')[0];
+                // 链接地址自带「比源图更小」的尺寸提示时跳过：那是往小升级，不是原图。
+                const shrinking = srcPx > 0 && hrefHint > 0 && hrefHint < srcPx;
+                if (looksImg && onlyImg && !hasUi && textLen <= 60 && !samePage && !shrinking) push(href);
+            }
+        } catch (e) { }
+        // 2) 懒加载 / 原图属性（每个属性最多贡献 1 个地址）
         for (let i = 0; i < LAZY_SRC_ATTRS.length && out.length < max; i++) {
             let v = null;
             try { v = img.getAttribute(LAZY_SRC_ATTRS[i]); } catch (e) { continue; }
@@ -2600,7 +2730,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (srcPx > 0 && hint > 0 && hint < srcPx) continue;
             push(one);
         }
-        // 2) <picture> 里的 <source srcset>（站点为不同条件准备的替代源）
+        // 3) <picture> 里的 <source srcset>（站点为不同条件准备的替代源）
         try {
             const pic = img.closest ? img.closest('picture') : null;
             if (pic) {
@@ -2608,7 +2738,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 for (let i = 0; i < sources.length && out.length < max; i++) addSrcset(sources[i].getAttribute('srcset'), 2);
             }
         } catch (e) { }
-        // 3) <img> 自身 srcset
+        // 4) <img> 自身 srcset
         try { addSrcset(img.getAttribute('srcset'), 2); } catch (e) { }
         return out;
     }
@@ -4336,10 +4466,26 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         } catch (e) { return ''; }
     }
 
+    // 倍数标注跟着缩放刷新：滚轮每一档都重拼整块信息栏没必要，120ms 合并一次。
+    const upscaleBadgeTimers = new WeakMap();
+    function scheduleUpscaleBadge(inst) {
+        try {
+            if (!inst || !inst.container) return;
+            const prev = upscaleBadgeTimers.get(inst);
+            if (prev) clearTimeout(prev);
+            upscaleBadgeTimers.set(inst, setTimeout(() => {
+                upscaleBadgeTimers.delete(inst);
+                if (!inst.container || !inst.container.isConnected) return;
+                updateImageInfo(inst);
+            }, 120));
+        } catch (e) { }
+    }
+
     function updateImageInfo(inst) {
         try {
             const box = inst && inst.container;
             if (!box) return;
+            syncHdWaitChip(inst);   // 等待角标不依赖信息栏，先同步它
             const existing = box.querySelector('#izImageInfo');
             const barExisting = box.querySelector('.hv-capbar');
             if (!config.showImageInfo) {
@@ -4371,6 +4517,26 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (info.ext) parts.push(info.ext);
             if (info.host) parts.push(info.host);
             if (inst.usingHiRes) parts.push('原图');
+            // ★ 5.11.0：倍数分两种口径写，别让人误以为「在页面上看着变大」就等于「像素被拉伸」。
+            //   「放大 N 倍」= 预览比页面上那张缩略图大多少（看着变大了）；
+            //   「超出原图 N 倍」= 预览比原图文件像素还大（画面发虚就是这里的极限）。
+            //   两者都成立时只写后者，信息栏不被两句话挤满。
+            try {
+                // 显示宽度用「缩放基准 × 当前倍率」推算：信息栏可能在容器落位前就刷新，
+                // 这时 getBoundingClientRect() 还是 0，直接读会漏掉倍数。
+                const zoom = Number(inst.currentZoom) || 1;
+                const baseW = Number(inst.zoomBaseW) || 0;   // 1× 基准，即缩略图在页面上的宽
+                let shownW = baseW > 0 ? baseW * zoom : 0;
+                const liveW = imgEl.getBoundingClientRect().width || 0;
+                if (liveW > shownW) shownW = liveW;
+                const fmtZoom = (n) => (n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10));
+                if (w > 0 && shownW > 0) {
+                    const over = shownW / w;
+                    const grow = baseW > 0 ? shownW / baseW : 0;
+                    if (over >= 1.5) parts.push('超出原图 ' + fmtZoom(over) + ' 倍');
+                    else if (grow >= 1.5) parts.push('放大 ' + fmtZoom(grow) + ' 倍');
+                }
+            } catch (e) { }
             // ★ 诊断：显示「源缩略图尺寸 → 实际加载尺寸」与渲染策略（截图排障用，尺寸不同才显示）
             try {
                 const sw = inst.sourceImg ? Number(inst.sourceImg.naturalWidth) || 0 : 0;
@@ -4419,6 +4585,32 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
             updateCaption(inst, box, bar);
             syncCapbarPin(inst);
+        } catch (e) { }
+    }
+
+    // ★ 「正在取原图」角标：贴在预览图左上角，与右上角的锁定标对称。
+    //   为什么不在信息栏里写：信息栏一行灰字里混着尺寸、格式、域名、倍数，字重字号完全一样，
+    //   实测放在里面根本注意不到；而且关掉「显示图片信息」就什么都没有了。
+    //   角标是独立浮层：有转圈、有扫光、位置固定，扫一眼就知道还在换。
+    function syncHdWaitChip(inst) {
+        try {
+            const c = inst && inst.container;
+            if (!c || !c.isConnected) return;
+            const want = !!(inst.hdPending && !inst.usingHiRes && inst.hdWaitShown);
+            const old = c.querySelector('.hv-hdwait');
+            if (!want) { if (old) old.remove(); return; }
+            if (old) return;
+            const chip = document.createElement('span');
+            chip.className = 'hv-hdwait';
+            chip.setAttribute('aria-hidden', 'true');
+            const spin = document.createElement('i');
+            spin.className = 'hv-hdwait-spin';
+            chip.appendChild(spin);
+            const label = document.createElement('em');
+            label.className = 'hv-hdwait-txt';
+            label.textContent = trText('正在取原图…');
+            chip.appendChild(label);
+            c.appendChild(chip);
         } catch (e) { }
     }
 
@@ -4488,8 +4680,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
             if (!isImgVisibleNow(el)) continue;
             const r = el.getBoundingClientRect();
-            if (r.width >= config.minOriginalSize && r.height >= config.minOriginalSize &&
-                r.width >= 10 && r.height >= 10 && inRect(x, y, r)) {
+            if (isZoomableSize(el, r) && inRect(x, y, r)) {
                 return el;
             }
         }
@@ -4499,6 +4690,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // ★ 统一裁决：光标位置 (x,y) 下是什么？派发 HOVER / HOVER_NONE / 保持
     // 被 mouseover 流（事件坐标）和停稳裁决器（lastMouse 坐标）共用
     function resolveCursorTarget(x, y, t) {
+        // ★ 图集翻页刚切过去的一瞬间：预览里显示的不是光标下的那张图，而光标还停在原来的
+        //   缩略图上。这时任何指针裁决都会把「人没动」误判成「离开原图 / 换了目标」，
+        //   刚接续上的预览当场被取消（翻页后闪一下就没了）。等用户真的移动鼠标再恢复裁决。
+        //   galleryHoldAt 在指针移动超过 4px 时自动失效，不会长期停掉裁决。
+        if (galleryHoldAt || unlockHoldAt || fsExitHoldAt) return;
+        // ★ 图片全屏中：画面被预览独占，光标下已经没有「原图」可判，
+        //   此时任何几何裁决都会把「人想看看大图」误判成「离开原图」。
+        try { if (zoomFSM.isFsActive()) return; } catch (e) { }
         // 点图选图模式：不触发悬停预览（预览会挡住要点的那张图）
         if (urlPickMode) { zoomFSM.dispatch('HOVER_NONE', { x, y, force: true }); return; }
         if (!isEnabled) { noteHoverMiss('本站放大已关闭', t, true); zoomFSM.dispatch('DISMISS'); return; }
@@ -4580,7 +4779,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         if (candidates.length === 1) {
                             const cImg = candidates[0];
                             const cr = cImg.getBoundingClientRect();
-                            if (cr.width >= config.minOriginalSize && cr.height >= config.minOriginalSize) {
+                            if (isZoomableSize(cImg, cr)) {
                                 img = cImg;
                             }
                         }
@@ -4603,8 +4802,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // 否则将自举 HOVER → 对放大图再开实例（图上叠图）
                 if (im.closest && im.closest('.image-zoom-container')) continue;
                 const r = im.getBoundingClientRect();
-                if (r.width >= 80 && r.height >= 80 &&
-                    r.width >= config.minOriginalSize && r.height >= config.minOriginalSize &&
+                if (r.width >= 80 && r.height >= 80 && isZoomableSize(im, r) &&
                     inRect(x, y, r) && isImgVisibleNow(im) && !isImgClippedAway(im)) {
                     img = im;
                     break;
@@ -4946,8 +5144,31 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         return [img];
     }
 
+    // 图片全屏的底板：全屏时铺满屏幕，退出时淡出（元素常驻复用，避免反复建删）
+    function fsBackdrop() {
+        let el = document.getElementById('hvFsBackdrop');
+        if (!el) {
+            el = document.createElement('div');
+            el.id = 'hvFsBackdrop';
+            el.setAttribute('aria-hidden', 'true');
+            (document.body || document.documentElement).appendChild(el);
+        }
+        return el;
+    }
+
+    // 刚退出全屏的时刻：浏览器自己的 Esc 会先退全屏，再把这个 Esc 派发给页面，
+    // 若不认这一下，就会出现「一次 Esc 把全屏和预览一起关掉」。
+    let lastFsExitAt = 0;
+
     // 进出全屏时重算预览的缩放基准（zoomFSM 在后面才定义，所以包 try/catch 防 TDZ）
     document.addEventListener('fullscreenchange', () => {
+        try {
+            if (!document.fullscreenElement) {
+                lastFsExitAt = Date.now();
+                const bd = document.getElementById('hvFsBackdrop');
+                if (bd) bd.classList.remove('on');
+            }
+        } catch (e) { }
         try {
             if (!zoomFSM || !zoomFSM.hasActiveZoom()) return;
             zoomFSM.dispatch('FULLSCREEN_LAYOUT', { on: !!document.fullscreenElement });
@@ -4963,6 +5184,15 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     // ★「锁定放大图」：一次性豁免，只对**当前这一次显示**生效。
     //   按一下锁定键 → 移开原图、滚动页面、切走应用都不再收起；再按一次、或任意鼠标键按下 → 收起。
     //   图一旦收起（不管什么原因），锁定自动作废，下次放大要重新按。
+    // ★ 锁定期间按 ←/→ 的轻提示：节流 1.5s（连按不至于刷屏），顺带把解锁键名带上。
+    let lockBlockedToastAt = 0;
+    function notifyLockedGallery() {
+        const now = Date.now();
+        if (now - lockBlockedToastAt < 1500) return;
+        lockBlockedToastAt = now;
+        try { showSaveToast('已锁定，先按 ' + lockKeyName() + ' 解锁再翻页'); } catch (e) { }
+    }
+
     function lockKeyName() {
         try {
             const list = (config && config.keymap && config.keymap.lock) || KEYMAP_DEFAULTS.lock;
@@ -4992,9 +5222,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         chip.innerHTML = LOCK_ICON_SVG
             + '<span class="hv-lock-main">' + (isEnUI() ? 'Locked' : '已锁定') + '</span>'
             + '<span class="hv-lock-sep"></span>'
-            + '<span class="hv-lock-hint">' + (isEnUI() ? 'press' : '再按')
-            + ' <span class="hv-lock-key">' + escapeHtml(k) + '</span> '
-            + (isEnUI() ? 'or click to close' : '或点击收起') + '</span>';
+            + '<span class="hv-lock-hint">' + (isEnUI() ? 'press ' : '再按 ')
+            + '<span class="hv-lock-key">' + escapeHtml(k) + '</span> '
+            + (isEnUI() ? 'to unlock · click to close' : '解锁 · 点击收起') + '</span>';
         // 下一帧再上 on：容器本身是 opacity:0 淡入的，跟着一起出现更自然
         requestAnimationFrame(function () { if (chip && chip.isConnected) chip.classList.add('on'); });
     }
@@ -5003,6 +5233,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const S = Object.freeze({ IDLE:'IDLE', PENDING:'PENDING', SHOWING:'SHOWING', ACTIVE:'ACTIVE', FADING:'FADING' });
         let state = S.IDLE;
         let instance = null;      // 唯一活实例
+        // 按下 F 到 fullscreenchange 之间有一个空窗：真浏览器会先派 mouseout/blur（光标交给顶层），
+        // 若不认这段空窗，预览会在「已经按了 F、但全屏还没生效」的瞬间被收掉。带超时兜底，请求失败不长期冻结裁决。
+        let fsPendingUntil = 0;
         let lockOn = false;       // ★ 是否处于「锁定」状态
         let lockInst = null;      // ★ 锁在哪一个实例上：实例换了（翻页/换图/新一次放大）锁定自然失效
         let oversizeHintShown = false;   // 固定倍数超屏说明每次开页只提示一次，避免每张图都弹
@@ -5842,7 +6075,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         });
                     })();
                     gate.then(function (allow) {
-                        if (!allow) { dropCandidate(); return; }
+                        if (!allow) { inst.hdPending = false; updateImageInfo(inst); dropCandidate(); return; }
                         if (ac && ac.signal.aborted) { dropCandidate(); return; }
                         if (inst.generation !== generation || inst.__hdToken !== hdToken) { dropCandidate(); return; }
                         if (!zoomedImg.isConnected) { dropCandidate(); return; }
@@ -5854,13 +6087,29 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         // 作废所有还在路上的旧裁图：它们晚到时不能覆盖高清结果。
                         inst.__cropToken = (inst.__cropToken || 0) + 1;
                         inst.usingHiRes = true;
+                        inst.hdPending = false;
+                        inst.hdWaitShown = false;
+                        if (inst.hdWaitTimer) { clearTimeout(inst.hdWaitTimer); inst.hdWaitTimer = null; }
                         inst.infoSrc = finalUrl;
                         zoomedImg.src = blobUrl || finalUrl;
                         updateImageInfo(inst);
-                    }).catch(function () { dropCandidate(); });
+                    }).catch(function () { inst.hdPending = false; updateImageInfo(inst); dropCandidate(); });
                 };
                 if (hdCandidates.length) {
-                    if (HV_DEBUG) { inst.hdDiag = '最终结果' + hdPrimary.length + '·备选' + hdExtra.length; updateImageInfo(inst); }
+                    // ★ 5.11.0：换图要等网络，等待期间必须让人看见「在换」，否则容易被当成换不了。
+                    inst.hdPending = true;
+                    inst.hdWaitShown = false;
+                    inst.hdStartAt = Date.now();
+                    // 120ms 内就换完的（本地缓存命中）不闪一下提示
+                    if (inst.hdWaitTimer) clearTimeout(inst.hdWaitTimer);
+                    inst.hdWaitTimer = setTimeout(function () {
+                        inst.hdWaitTimer = null;
+                        if (inst.hdPending && !inst.usingHiRes) { inst.hdWaitShown = true; updateImageInfo(inst); }
+                    }, 120);
+                    // 源图动画判定与候选探测并行跑：原来要等候选探完才开始读头，白白多等 1~3 秒。
+                    try { ensureAnimationState(inst, zoomedImg); } catch (e) { }
+                    if (HV_DEBUG) { inst.hdDiag = '最终结果' + hdPrimary.length + '·备选' + hdExtra.length; }
+                    updateImageInfo(inst);
                     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
                     const availNow = Math.min(
                         Math.min(window.innerWidth - 60, config.maxWidth),
@@ -5886,7 +6135,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     const finishWith = (loaded, extra) => {
                         if (ac && ac.signal.aborted) return;
                         const best = pickBestCandidate(loaded, needMax, sourceLongSide);
-                        if (HV_DEBUG) { inst.hdDiag = hdCandidates.length + '候选·探成' + loaded.length + '·选' + (best ? Math.max(best.w, best.h) + 'px' : '无') + '·需' + needMax + '·源' + sourceLongSide + (extra || ''); }
+                        if (HV_DEBUG) { inst.hdDiag = hdCandidates.length + '候选·探成' + loaded.length + '·选' + (best ? Math.max(best.w, best.h) + 'px' : '无') + '·需' + needMax + '·源' + sourceLongSide + (extra || '') + '·' + (Date.now() - (inst.hdStartAt || Date.now())) + 'ms'; }
                         if (best) {
                             // 源图已确认是动画时，选完候选就开始读头（与 apply 里的源图闸门并行）；
                             // 源图状态尚未确定则不预探测，避免给静态图白跑一次。
@@ -5901,10 +6150,14 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         if (!loaded.length) {
                             gmFetchBlobUrl(hdCandidates[0])
                                 .then((blobUrl) => applyHiRes(hdCandidates[0], blobUrl))
-                                .catch(() => { if (HV_DEBUG) updateImageInfo(inst); /* 静默回退：保持源图预览 */ });
+                                .catch(() => {
+                                    inst.hdPending = false;   // 抓不到就撤掉「正在取原图」，静默回退到源图
+                                    updateImageInfo(inst);
+                                });
                             return;
                         }
-                        if (HV_DEBUG) updateImageInfo(inst);
+                        inst.hdPending = false;
+                        updateImageInfo(inst);
                     };
                     if (hdPrimary.length) {
                         probeCandidates(hdPrimary, 2500).then((loaded1) => {
@@ -5982,6 +6235,10 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 }
                 instance = inst;
                 state = S.SHOWING;
+                // 全屏看图时翻页：新实例也要按屏幕适配、钉在正中，否则会缩回页面里
+                if (document.fullscreenElement) {
+                    try { FSM.dispatch('FULLSCREEN_LAYOUT', { on: true }); } catch (e) { }
+                }
                 wheelManager.sync();
             },
             activate(inst) {
@@ -6062,7 +6319,11 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // 源图直连、高清候选、GM 兜底抓取全部失败：给出明确提示，避免用户「悬停后空白框一闪 / 无反应」却不知为何。
                 try { showToast('图片加载失败，已跳过'); } catch (e) { }
             },
-            beginFade() {
+            beginFade(force) {
+                // ★ 图片全屏期间，自动收起一律不生效：真浏览器进全屏会连着派 resize / mouseout /
+                //   blur / 站点重排等一串事件，任何一条都不该把用户正在看的图收掉。
+                //   只有明确动作（再按 Esc / 点空白 / 锁定后点鼠标）才带 force 真正收起。
+                if (!force && instance && (instance.fullscreen || (fsPendingUntil > 0 && Date.now() < fsPendingUntil))) return;
                 clearPending();
                 clearLock();                        // ★ 一次性语义：图一收起，锁定立即作废
                 generation++;                       // ★ 离开/切换：立即作废在途任务（ADR-003）
@@ -6074,7 +6335,19 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 state = S.FADING;
                 arbiterStopRenew();                 // ★ 预览开始淡出即释放仲裁
                 // ★ 许可在这里结束：淡出**完成**且没有被 startPending 接续（图集翻页 / 切图会接续 → 本次看还没结束）
-                setTimeout(() => { if (state === S.FADING) { state = S.IDLE; holdSettleSession(); } }, FADE_MS);
+                setTimeout(() => {
+                    if (state === S.FADING) {
+                        state = S.IDLE;
+                        holdSettleSession();
+                        // 图已经收干净：浏览器全屏也要退掉，别把页面留在全屏状态
+                        try {
+                            if (document.fullscreenElement) {
+                                const ex = document.exitFullscreen || document.webkitExitFullscreen;
+                                if (ex) { const pr = ex.call(document); if (pr && pr.catch) pr.catch(function () { }); }
+                            }
+                        } catch (e) { }
+                    }
+                }, FADE_MS);
                 wheelManager.sync();
             },
             // 最大倍率：按原图分辨率动态放宽，但不生成失控的超大 DOM（拿不到原图尺寸时用保守上限）
@@ -6190,6 +6463,9 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 } catch (e) { }
                 // 尺寸变了，信息栏可能要改钉到屏幕底部（超出屏幕时仍可见）
                 syncCapbarPin(inst);
+                // ★ 倍数标注要跟着缩放走：原来只在创建与高清换图后刷新，
+                //   滚轮从 2 倍放到 3 倍，信息栏还写着 2 倍。
+                scheduleUpscaleBadge(inst);
                 return true;
             },
             // 乘法步进缩放（键盘 +/- 与滚轮共用同一条路径）
@@ -6289,7 +6565,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     showToast('第 ' + (next + 1) + ' 张不可用', 1000);
                     return true;
                 }
-                actions.beginFade();
+                actions.beginFade(true);       // 图集翻页是明确动作，全屏里也要能切
                 // ★ 记住翻页时的光标位置：本次预览显示的是"不在光标下"的另一张图，
                 // 需要让心跳的几何校验放行，否则新图一显示就被判为无效而取消。
                 galleryHoldAt = { x: lastMouse.x, y: lastMouse.y };
@@ -6309,25 +6585,37 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         const el = document.documentElement;
                         const req = el.requestFullscreen || el.webkitRequestFullscreen;
                         if (!req) { showToast('此环境不支持全屏', 1500); return true; }
+                        fsPendingUntil = Date.now() + 2500;
                         const p = req.call(el);
-                        if (p && p.catch) p.catch(function () { showToast('全屏被拒绝', 1500); });
+                        if (p && p.catch) p.catch(function () { fsPendingUntil = 0; showToast('全屏被拒绝', 1500); });
                     }
                 } catch (e) { showToast('全屏失败', 1500); }
                 return true;
             },
-            // 进出全屏时重算缩放基准：全屏下让图片按整个屏幕适配，退出时还原原基准与倍率
+            // ★ 图片全屏：不是「浏览器整页全屏」，而是把预览铺成沉浸式灯箱——
+            //   底板铺满屏幕挡住页面内容，图片按屏幕适配居中，信息栏贴在下面；
+            //   退出时把位置、基准、倍率原样还回去。浏览器全屏 API 仍会调（能盖住任务栏），
+            //   但画面里只看得到这一张图。
             applyFullscreenLayout(on) {
                 const inst = instance;
                 if (!inst) return;
+                const c = inst.container;
+                if (!c) return;
+                fsPendingUntil = 0;
                 if (on) {
                     if (inst.fsSaved) return;
-                    inst.fsSaved = { baseW: inst.zoomBaseW, baseH: inst.zoomBaseH, zoom: inst.currentZoom, ratio: inst.imageRatio };
+                    inst.fsSaved = {
+                        baseW: inst.zoomBaseW, baseH: inst.zoomBaseH, zoom: inst.currentZoom, ratio: inst.imageRatio,
+                        left: c.style.getPropertyValue('left'), top: c.style.getPropertyValue('top'),
+                        z: c.style.getPropertyValue('z-index')
+                    };
                     const zImg = inst.imgEl;
                     const natW = (zImg && zImg.naturalWidth) || inst.zoomBaseW || 1;
                     const natH = (zImg && zImg.naturalHeight) || inst.zoomBaseH || 1;
                     const ratio = (natW > 0 && natH > 0) ? (natW / natH) : (inst.imageRatio || 1.5);
-                    const vw = Math.max(100, window.innerWidth - 40);
-                    const vh = Math.max(100, window.innerHeight - 40);
+                    // 上下留白给信息栏：图片占满屏幕但不跟信息栏打架
+                    const vw = Math.max(120, window.innerWidth - 48);
+                    const vh = Math.max(120, window.innerHeight - 190);
                     let fw = vw, fh = vw / ratio;
                     if (fh > vh) { fh = vh; fw = fh * ratio; }
                     inst.zoomBaseW = Math.max(1, Math.round(fw));
@@ -6335,14 +6623,35 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     inst.imageRatio = ratio;
                     inst.currentZoom = 1;
                     inst.fullscreen = true;
+                    // 钉到屏幕正中：容器 left/top 原本是相对页面的锚点，滚动后会跑到屏幕外
+                    c.classList.add('hv-fs');
+                    c.style.setProperty('left', '50%', 'important');
+                    c.style.setProperty('top', '50%', 'important');
+                    // 全屏是「独占画面」：层级抬到页面浮层之上，否则站点的固定导航/弹窗会压在图上面
+                    c.style.setProperty('z-index', '2147483600', 'important');
+                    try {
+                        const bd = fsBackdrop();
+                        bd.style.zIndex = '2147483599';
+                        bd.classList.add('on');
+                    } catch (e) { }
                 } else {
                     if (!inst.fsSaved) return;
                     inst.zoomBaseW = inst.fsSaved.baseW;
                     inst.zoomBaseH = inst.fsSaved.baseH;
                     inst.imageRatio = inst.fsSaved.ratio;
                     inst.currentZoom = inst.fsSaved.zoom;
+                    try {
+                        if (inst.fsSaved.left) c.style.setProperty('left', inst.fsSaved.left, 'important');
+                        if (inst.fsSaved.top) c.style.setProperty('top', inst.fsSaved.top, 'important');
+                        if (inst.fsSaved.z) c.style.setProperty('z-index', inst.fsSaved.z, 'important');
+                    } catch (e) { }
                     inst.fsSaved = null;
                     inst.fullscreen = false;
+                    // 退出全屏后预览回到缩略图处，光标可能已经不在那儿（全屏时挪过鼠标）：
+                    // 记一个保持点，等指针真的移动再恢复正常裁决。
+                    fsExitHoldAt = { x: lastMouse.x, y: lastMouse.y, at: Date.now() };
+                    try { c.classList.remove('hv-fs'); } catch (e) { }
+                    try { const bd = document.getElementById('hvFsBackdrop'); if (bd) bd.classList.remove('on'); } catch (e) { }
                 }
                 actions.applyZoom(inst, inst.currentZoom, true);
             },
@@ -6405,11 +6714,24 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
         const FSM = {
             get state() { return state; },
             hasActiveZoom() { return state === S.SHOWING || state === S.ACTIVE; },
+            // 图片全屏（沉浸灯箱）是否开着：外面（指针裁决等）据此停掉几何判定
+            isFsActive() {
+                if (!instance) return false;
+                if (instance.fullscreen) return true;
+                return fsPendingUntil > 0 && Date.now() < fsPendingUntil;
+            },
             isLocked() { return lockActive(); },
             // 锁定 / 解锁都走这里：没有预览可锁时返回 false（不消费按键）
             toggleLock() {
                 if (!(state === S.SHOWING || state === S.ACTIVE) || !instance) return false;
-                if (lockActive()) { FSM.dispatch('LOCK_OFF'); return true; }
+                // ★ 再按一次只解锁，不收起预览：锁定是「别动这张」的开关，不是「关闭」。
+                //   解锁瞬间光标可能已不在原图上（锁定期间挪开过），记一个保持位置，
+                //   等指针移动超过 4px 再交回普通规则；收起仍归 Esc / 鼠标点击。
+                if (lockActive()) {
+                    clearLock();
+                    unlockHoldAt = { x: lastMouse.x, y: lastMouse.y };
+                    return true;
+                }
                 lockOn = true;
                 lockInst = instance;
                 paintLockChip(instance, true);
@@ -6438,6 +6760,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // 文件管理器等原生窗口覆盖浏览器时，浏览器可能收到 mouseout + blur；
                 // 此时不能把“窗口失焦”误判成“鼠标离开原图”。
                 if (!pointerInWindow) {
+                    if (this.isFsActive()) return;   // ★ 全屏中指针出窗口也保持
+                    if (fsExitHoldAt) return;        // ★ 刚退出全屏：等指针真的动了再判
                     if (lockActive()) return;       // ★ 锁定时切走应用/光标出窗口都保持
                     if (!browserWindowFocused && !config.blurDismiss) return;
                     if (state === S.PENDING) actions.cancel();
@@ -6463,6 +6787,12 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     // 只要在原图区域内就保持；离开原图（即使在放大图上方）→ 淡出
                     // ★ 锁定时即使离开原图（含滚动导致原图移走）也保持
                     if (lockActive()) return;
+                    // ★ 图片全屏：光标移开原图/视口重排都不收，只能主动退出
+                    if (this.isFsActive()) return;
+                    // ★ 刚解锁：先保持，等指针真的动了再按普通规则判定（否则「一解锁就收」）
+                    if (unlockHoldAt) return;
+                    // ★ 刚退出全屏：预览已还原到缩略图处，等指针真的动了再判定
+                    if (fsExitHoldAt) return;
                     const sRect = instance.sourceImg.isConnected ? instance.sourceImg.getBoundingClientRect() : null;
                     if (!galleryHoldAt && !inRect(x, y, sRect)) actions.beginFade();
                     return;
@@ -6510,6 +6840,10 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     }
                     case 'HOVER_NONE': {
                         if (lockActive()) break;      // ★ 锁定期间「光标离开原图」一律不收起
+                        // ★ 图片全屏中指针裁决一律不作数（含 mouseout/blur 的 force 派发；
+                        //   点空白会直接走 DISMISS，不经过这里）
+                        if (this.isFsActive()) break;
+                        if (fsExitHoldAt && !(payload && payload.force)) break;
                         const x = payload.x, y = payload.y;
                         // force=true 时跳过"lastMouse 在原图矩形内"的保活检查：
                         // 鼠标离开浏览器/窗口失焦时 lastMouse 是陈旧坐标，光标实际已不在图上
@@ -6610,12 +6944,13 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         return false;
                     }
                     // 图集翻页 / 全屏
-                    // ★「按一下才触发」下，翻页 = 又一次「新的显示」⇒ 与悬停新建走**同一道闸门**：
-                    //   没有许可就不翻（并给一条轻提示，避免「按了没反应」被当成坏了）；翻成功即用掉这次许可。
+                    // ★ 翻页不受「按一下才触发」限制：预览已经显示着，←/→ 只是在这组图里换下一张，
+                    //   既不检查许可、也不消耗许可 —— 否则连翻几张就得反复按键，「一路翻到底」就断了。
+                    // ★ 但锁定期间一律不翻：「锁定」的语义就是「这张别动」，翻页等于把它换走。
+                    //   按键吞掉并给一条轻提示，避免「按了没反应」被当成坏了。
                     case 'GALLERY_PREV': {
                         if ((state === S.ACTIVE || state === S.SHOWING) && instance && isEnabled) {
-                            if (holdTriggerBlocksNew()) { notifyHoldBlockedGallery(); return true; }
-                            holdConsumeArmed();
+                            if (lockActive()) { notifyLockedGallery(); return true; }
                             actions.switchGallery(-1);
                             return true;
                         }
@@ -6623,8 +6958,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                     }
                     case 'GALLERY_NEXT': {
                         if ((state === S.ACTIVE || state === S.SHOWING) && instance && isEnabled) {
-                            if (holdTriggerBlocksNew()) { notifyHoldBlockedGallery(); return true; }
-                            holdConsumeArmed();
+                            if (lockActive()) { notifyLockedGallery(); return true; }
                             actions.switchGallery(1);
                             return true;
                         }
@@ -6642,17 +6976,20 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                         if (instance) { actions.applyFullscreenLayout(!!(payload && payload.on)); return true; }
                         return false;
                     }
-                    // 解除锁定并直接收起（再按锁定键 / 任意鼠标键按下）。
+                    // 解除锁定并直接收起（鼠标任意键按下 / 需要强制清场的路径）。
+                    // 注意：锁定键本身走 toggleLock → clearLock，只解锁、不收图。
                     // 不走 CLOSE：全屏下 CLOSE 会先退全屏，这里要的是「确实把图收起来」。
                     case 'LOCK_OFF': {
                         if (state === S.PENDING) { actions.cancel(); return true; }
-                        if (state === S.SHOWING || state === S.ACTIVE) { clearLock(); actions.beginFade(); return true; }
+                        if (state === S.SHOWING || state === S.ACTIVE) { clearLock(); actions.beginFade(true); return true; }
                         clearLock();
                         return false;
                     }
                     // 主动关闭预览（Esc / 自定义键）
                     // 全屏状态下不拦截 Esc —— 交给浏览器先退出全屏，再按一次才关闭预览
                     case 'CLOSE': {
+                        // 浏览器自己的 Esc 会先退全屏、再把同一个 Esc 派给页面：那一下只算「退全屏」。
+                        if (Date.now() - lastFsExitAt < 400) { return true; }
                         // 全屏下 Esc 只退出全屏、不关预览。
                         // 某些环境（无窗口装饰/自动化）不会自动响应 Esc 退全屏，需显式退出。
                         if (document.fullscreenElement || document.webkitFullscreenElement) {
@@ -6663,12 +7000,12 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                             return true;
                         }
                         if (state === S.PENDING) { actions.cancel(); return true; }
-                        if (state === S.SHOWING || state === S.ACTIVE) { actions.beginFade(); return true; }
+                        if (state === S.SHOWING || state === S.ACTIVE) { actions.beginFade(true); return true; }
                         return false;
                     }
                     case 'DISMISS': {
                         if (state === S.PENDING) actions.cancel();
-                        else if (state === S.SHOWING || state === S.ACTIVE) actions.beginFade();
+                        else if (state === S.SHOWING || state === S.ACTIVE) actions.beginFade(!!(payload && payload.force));
                         break;
                     }
                     case 'RESET': {
@@ -7198,6 +7535,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
                 // 关闭「失焦收起」后 mouseout 不能单独收起：窗口切换时 mouseout 与 blur 顺序不定，
                 // 立即 HOVER_NONE 会把「切换应用」误判为「离开原图」。此模式只记录窗口外状态。
                 if (!config.blurDismiss) return;
+                try { if (zoomFSM.isFsActive()) return; } catch (e) { }
 
                 zoomFSM.dispatch('HOVER_NONE', { x: lastMouse.x, y: lastMouse.y, force: true });
             }
@@ -7208,6 +7546,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             browserWindowFocused = false;
             resumeBlockedUntilMouseMove = true;
             if (config.blurDismiss) {
+                try { if (zoomFSM.isFsActive()) return; } catch (e) { }
                 zoomFSM.dispatch('HOVER_NONE', { x: lastMouse.x, y: lastMouse.y, force: true });
             }
         });
@@ -7222,6 +7561,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             // 失焦期间没有主动收起时，切回浏览器后重新核对光标位置。
             // 如果光标仍在原图区域，继续保留；如果已经离开，则立即收起。
             if (!config.blurDismiss && zoomFSM.hasActiveZoom()) {
+                try { if (zoomFSM.isFsActive() || fsExitHoldAt) return; } catch (e) { }
                 const x = lastMouse.x, y = lastMouse.y;
                 if (x >= 0) {
                     const rect = zoomFSM.getSourceRect ? zoomFSM.getSourceRect() : null;
@@ -7266,6 +7606,21 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             if (e.button !== 0 && e.button !== 1 && e.button !== 2) return;
             if (!zoomFSM.isLocked()) return;
             zoomFSM.unlockByPointer();
+        }, true);
+    }
+
+    // ★ 图片全屏下点空白 = 收起预览。
+    //   全屏时指针裁决被冻结（移动鼠标不算「离开原图」），所以必须给鼠标留一个明确的退出方式；
+    //   否则点了空白只会像「什么都没发生」。点图内的按钮/信息栏不算。
+    function setupFullscreenBlankDismiss() {
+        document.addEventListener('pointerdown', function (e) {
+            let active = false;
+            try { active = zoomFSM.isFsActive(); } catch (err) { }
+            if (!active) return;
+            const t = deepTarget(e);
+            if (t && t.closest && (t.closest('.image-zoom-container') ||
+                t.closest('#zoomDockZone, #izModalOverlay, #izIntroOverlay, #izUpdateNotice, #izHelpModal'))) return;
+            zoomFSM.dispatch('DISMISS', { force: true });
         }, true);
     }
 
@@ -7454,7 +7809,7 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
     }
 
     function startObserver() {
-        return hvObserveImages(document.body, null);
+        return hvObserveImages(document.body || document.documentElement, null);
     }
 
 
@@ -7573,6 +7928,8 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
 
         const dismissIfOpen = () => {
             checkScheduled = false;
+            // 图片全屏中站点常因 :fullscreen 改变可见性，别把这种变化当成「站点灯箱开了」
+            try { if (zoomFSM.isFsActive() || fsExitHoldAt) return; } catch (e) { }
             if (isImageInLightboxMode()) zoomFSM.dispatch('DISMISS');
         };
 
@@ -7622,12 +7979,18 @@ const HV_DEBUG = (function () { try { return /[?&]hvdebug=1/.test(location.searc
             }
         });
 
-        observer.observe(document.body, {
-            subtree: true,
-            childList: true,
-            attributes: true,
-            attributeFilter: ['class', 'style', 'aria-hidden', 'aria-modal']
-        });
+        // body 理论上已经存在（@run-at document-end），但脚本被别的方式提前注入时可能还没有：
+        // observe(null) 会抛 TypeError 并让 mainInit 后半段（事件流、心跳）全部装不上。
+        // documentElement 一定存在，挂在它上面监听的覆盖面与 body 一致。
+        const lbRoot = document.body || document.documentElement;
+        if (lbRoot) {
+            observer.observe(lbRoot, {
+                subtree: true,
+                childList: true,
+                attributes: true,
+                attributeFilter: ['class', 'style', 'aria-hidden', 'aria-modal']
+            });
+        }
 
         // ★ 测试修复：点击图片打开帖子前，先立即结束当前放大状态。
         // 某些站点在 click 之前就会执行导航/新标签页逻辑，单靠 click 可能来不及。
@@ -7833,6 +8196,15 @@ const bilibiliVolumeModule = (function() {
                 body.zoom-dock-dragging,body.zoom-dock-dragging *{transition:none!important;cursor:grabbing!important;user-select:none!important}
                 body.zoom-dock-dragging #zoomDock{cursor:grabbing!important}
                 /* ===== 放大图外壳（hull）与信息栏（capbar）===== */
+                /* 图片全屏底板：铺满屏幕的纯色底，把页面其他内容挡在外面（F 键）。 */
+                #hvFsBackdrop{position:fixed;inset:0;background:#0a0b10;opacity:0;pointer-events:none;
+                  transition:opacity .22s ease;z-index:9998}
+                #hvFsBackdrop.on{opacity:1}
+                /* 全屏态：外壳在白底页面上负责托住图片，黑底上没有意义，反而像相框 */
+                .image-zoom-container.hv-fs .hv-hull{display:none!important}
+                .image-zoom-container.hv-fs .hv-capbar{left:50%!important;right:auto!important;top:auto!important;
+                  bottom:-52px!important;transform:translateX(-50%)!important;
+                  max-width:min(720px,calc(100vw - 80px))!important;white-space:normal!important}
                 .image-zoom-container .hv-hull{position:absolute;inset:-10px;border-radius:18px;z-index:0;pointer-events:none;
                   /* 外壳不做 backdrop-filter：它跟着 FLIP 逐帧缩放，模糊会强制每帧重算背景，是入场卡顿的主因。
                      底色略加实，静态观感与原来的雾面几乎一致。 */
@@ -7853,6 +8225,24 @@ const bilibiliVolumeModule = (function() {
                 .image-zoom-container .hv-capbar #izImageCaption{flex:1 1 100%;color:rgba(26,28,36,.55);
                   overflow:hidden;text-overflow:ellipsis;line-height:1.45;opacity:1!important}
                 .image-zoom-container.hv-nocap .hv-capbar{opacity:0!important}
+                /* ★ 换图等待角标：左上角独立浮层，转圈 + 扫光，与右上角锁定标对称 */
+                .image-zoom-container .hv-hdwait{position:absolute;left:12px;top:12px;z-index:4;pointer-events:none;
+                  display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:13px;
+                  background:linear-gradient(168deg,rgba(255,255,255,.96),rgba(243,247,255,.9));
+                  border:1px solid rgba(37,99,235,.16);color:#1d3163;
+                  box-shadow:0 10px 24px -14px rgba(12,14,20,.5),0 1px 4px rgba(12,14,20,.08);
+                  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+                  font:600 11.5px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+                  white-space:nowrap;overflow:hidden;animation:hvHdChipIn .2s ease-out both}
+                .image-zoom-container .hv-hdwait::after{content:'';position:absolute;inset:0;pointer-events:none;
+                  background:linear-gradient(100deg,transparent 22%,rgba(59,130,246,.18) 50%,transparent 78%);
+                  transform:translateX(-130%);animation:hvHdSweep 1.7s ease-in-out .1s infinite}
+                .image-zoom-container .hv-hdwait-spin{width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+                  border:1.6px solid rgba(59,130,246,.22);border-top-color:#3b82f6;animation:hvHdSpin .78s linear infinite}
+                .image-zoom-container .hv-hdwait-txt{font-style:normal}
+                @keyframes hvHdSpin{to{transform:rotate(360deg)}}
+                @keyframes hvHdSweep{0%{transform:translateX(-130%)}55%,100%{transform:translateX(130%)}}
+                @keyframes hvHdChipIn{from{opacity:0;transform:translateY(-3px) scale(.97)}to{opacity:1;transform:none}}
                 /* ★ 锁定标签：放大图右上角的常显小卡；品牌蓝点缀，细描边挂锁，不挡画面、不吃点击 */
                 .image-zoom-container .hv-lock-chip{position:absolute;top:12px;right:12px;z-index:4;pointer-events:none;
                   display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 7px;border-radius:13px;
@@ -9330,15 +9720,22 @@ const bilibiliVolumeModule = (function() {
                         </div>
                         <div class="izn-htab" data-tab="changelog">
                             <div class="izn-hverline"><span class="v">${UPDATE_VERSION}</span><span class="d">${/test/i.test(UPDATE_VERSION) ? '测试版' : '正式版'}</span><span class="iz-badge ok" style="margin-left:auto">🔒 规则包已验签</span></div>
-                            <p class="izn-hnew">本次更新：组件化页面的图片也能放大了；更新检查更轻。</p>
-                            <div class="izn-hgroup"><h4>组件化页面</h4><ul>
-                                <li>🧩 越来越多新站用 Web Components 把图装进 shadow root，以前这类页面完全失效；现在能穿透 open shadow root 找图，也能判断光标落在哪张图上。</li>
-                                <li>🔍 嵌套两层、加载后才创建的组件、组件内后续新增的图片与子组件都能接管；单页最多接管 200 个 root，宿主移除后自动回收。</li>
-                                <li>🚫 少数站点把 root 设成 closed，浏览器不给外部引用，这类页面静默跳过：不报错，也不会弹出错误的预览。</li>
+                            <p class="izn-hnew">本次更新：缩略图上压着东西也能放大，小图判定改按原图尺寸，F 键变成图片全屏，缩略图外套着链接时直接取原图。</p>
+                            <div class="izn-hgroup"><h4>盖着也能放大</h4><ul>
+                                <li>🖼️ 常见于视频站和图片站：缩略图上压着一层半透明蒙层、中间挂一个播放图标、角落贴一个「1/5」角标。以前这类层被当成「页面遮罩」，整张卡都没反应；现在只要这层贴在图上、里面没有按钮和链接，就能正常放大。</li>
+                                <li>🎯 放行的条件很严：这层不是整页固定遮罩、面积不超过半屏、也不比图片大太多，而且几乎正好盖在这张图上——贴着图的一层算装饰，压住整块内容的才算遮挡。</li>
+                                <li>🚫 带按钮（收藏 / 分享）、带链接、带长段文字的层仍然拦截；登录弹窗那类 fixed 全屏遮罩不动，免得放大弹窗背后的图。</li>
                             </ul></div>
-                            <div class="izn-hgroup"><h4>更新与验证</h4><ul>
-                                <li>⚡ 检查更新只读 1.2 KB 的版本头，不再为了比对版本下载整个脚本。</li>
-                                <li>🧪 跨 frame 仲裁与 Shadow DOM 补上离线回归用例，锁定用例也一并接入 CI。</li>
+                            <div class="izn-hgroup"><h4>小图判定</h4><ul>
+                                <li>🔍 「太小的图不放大」以前看的是页面上显示多大，现在看原图有多少像素：60px 的头像不会再弹成一片糊图，而显示只有 45px、原图 1200px 的缩略图反而能正常放大。</li>
+                                <li>📏 小 / 中 / 大档位和固定倍数完全没变。信息栏会分开写：「放大 N 倍」是比页面上那张缩略图大，「超出原图 N 倍」是比原图文件像素还大——后者画面偏糊是原图的极限，不是脚本出错。</li>
+                                <li>🎚️ 门槛默认 100px，面板里可调，拉到 0 就不过滤；显示尺寸只保留 24px 的最低门槛，用来挡按钮上的小图标。</li>
+                            </ul></div>
+                            <div class="izn-hgroup"><h4>原图与全屏</h4><ul>
+                                <li>🔗 缩略图外面套着链接、链接指向原图时，直接拿链接那张原图放大（GreasyFork 截图、论坛附件、博客图集），不再拿小缩略图硬放成糊图。</li>
+                                <li>🖥️ F 键改成「图片全屏」：黑底沉浸，画面里只剩这张图和信息栏，而不是整个网页被放进浏览器全屏。</li>
+                                <li>⏳ 换原图要等网络：等待期间预览左上角会出现「正在取原图…」角标（转圈 + 扫光），换好自动消失，不用再猜它到底会不会换。</li>
+                                <li>📑 图集翻页不再受「按一下才触发」限制：预览已经打开时，←/→ 可以直接一路翻到底；锁定期间则相反，←/→ 不翻页（想翻先解锁）。锁定键再按一次只解锁，预览不会被一起收掉。</li>
                             </ul></div>
                             <div class="izn-hgroup"><h4>兼容与隐私</h4><ul>
                                 <li>规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更（仍 GPL-3.0）。</li>
@@ -9389,9 +9786,10 @@ const bilibiliVolumeModule = (function() {
                     </div>
                 </div>
                 <div class="iz-update-body">
-                    <div class="iz-update-item">🧩 组件化页面里的图也能放大了：嵌套两层、加载后才创建、组件内后续新增都能接管。</div>
-                    <div class="iz-update-item">🚫 少数站点把组件设成 closed，拿不到就静默跳过：不报错，也不出错误的预览。</div>
-                    <div class="iz-update-item">⚡ 检查更新只读 1.2 KB 的版本头，不再下载整个脚本。</div>
+                    <div class="iz-update-item">🖼️ 缩略图上压着蒙层、播放按钮或角标时，也能正常放大了。</div>
+                    <div class="iz-update-item">🔗 缩略图外套着链接、链接指向原图时，直接用那张原图，不再把小图硬放成糊图。</div>
+                    <div class="iz-update-item">⏳ 换原图慢的时候，预览左上角会显示「正在取原图…」，换好自动消失。</div>
+                    <div class="iz-update-item">📑 预览打开后，←/→ 可直接翻页；锁定期间不翻页，再按一次锁定键只解锁、不收图。</div>
                 </div>
                 <div class="iz-update-footer">
                     <button class="iz-btn-primary-solid iz-update-ok" id="izUpdateOk">知道了</button>
@@ -9427,7 +9825,7 @@ const bilibiliVolumeModule = (function() {
 
     const COMMON_PARAM_DEFS = [
         { key: 'delay', label: '停留多久才弹出', unit: 'ms', min: 0, max: 2000, step: 100, tip: '越小越灵敏，越大越不容易误触发。', zeroText: '立刻弹出' },
-        { key: 'minOriginalSize', label: '太小的图不放大', unit: 'px', min: 0, max: 500, step: 5, tip: '图标、表情、按钮一般小于 100px。', zeroText: '不过滤' },
+        { key: 'minOriginalSize', label: '原图太小的不放大', unit: 'px', min: 0, max: 500, step: 5, tip: '按原图文件尺寸判断；头像、表情、图标一般小于 100px。', zeroText: '不过滤' },
         { key: 'maxWidth', label: '大图最大宽度', unit: 'px', min: 300, max: 3000, step: 100, tip: '图片始终保持原始比例。', markText: '跟随视口' },
         { key: 'maxHeight', label: '大图最大高度', unit: 'px', min: 300, max: 3000, step: 100, tip: '与最大宽度一起限制大图的尺寸。', markText: '跟随视口' },
         { key: 'scrollSpeed', label: '滚轮平移距离', unit: 'px', min: 5, max: 50, step: 1, tip: '内容超出屏幕时，滚轮每次移动的距离。' }
@@ -12231,6 +12629,13 @@ const bilibiliVolumeModule = (function() {
 
         window.addEventListener('resize', debounce(() => {
             invalidateLightboxState();
+            // ★ 进出浏览器全屏本身就会改变视口尺寸，会触发 resize。这不是「用户调了窗口大小」，
+            //   不能因此把正在看的图收掉（否则一按 F 进全屏，半秒后图自己没了）。
+            if (document.fullscreenElement || document.webkitFullscreenElement) return;
+            let fsOn = false;
+            try { fsOn = zoomFSM.isFsActive(); } catch (e) { }
+            if (fsOn) return;
+            if (fsExitHoldAt && Date.now() - (fsExitHoldAt.at || 0) < 1500) return;
             if (isEnabled) zoomFSM.dispatch('DISMISS');
         }, 250));
 
@@ -12238,7 +12643,8 @@ const bilibiliVolumeModule = (function() {
         if (isEnabled) initImages();
         bilibiliVolumeModule.init();         setupGlobalHoverStream(); // ★ mouseover 流 + 停稳裁决器 双保险
         setupHoldTrigger();                  // ★ 按住键才触发：按住闸门键才允许触发，松开即收起
-        setupLockPointerDismiss();           // ★ 锁定的鼠标解除：任意鼠标键按下即收起
+        setupLockPointerDismiss();
+        setupFullscreenBlankDismiss();           // ★ 锁定的鼠标解除：任意鼠标键按下即收起
         setupMasterHotkey();                 // ★ 总开关快捷键：按一下启用 / 停用本站
         videoPreviewModule.init();           // ★ 视频悬停预览：滚动/失焦/变形即关闭
         setupHeartbeat();         // ★ 持续复核（PENDING/ACTIVE，带失败容忍，后台页暂停）

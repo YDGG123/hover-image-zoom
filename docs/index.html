@@ -21,7 +21,7 @@
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Sora';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* ============================================================
-   悬景 HoverVista · 产品介绍站 v5.10.0
+   悬景 HoverVista · 产品介绍站 v5.11.0
    设计系统：暖纸底 + 品牌蓝单一强调色 · Sora 显示字 · 零依赖
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
@@ -577,7 +577,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <a class="brand" href="#top" aria-label="悬景 HoverVista">
       <svg class="brand-mark" viewBox="0 0 678 678" aria-hidden="true"><use href="#hvLogo"/></svg>
       <span class="brand-txt">
-        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.10.0</small></b>
+        <b class="brand-name">悬景<span class="brand-en">HoverVista</span><small>v5.11.0</small></b>
         <em class="brand-slogan">悬于图，景自现</em>
       </span>
     </a>
@@ -612,7 +612,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     </a>
     <a class="mm-link" href="#changelog">
       <span class="mm-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <span class="mm-txt"><b>更新日志</b><small>5.10.0 改了什么</small></span>
+      <span class="mm-txt"><b>更新日志</b><small>5.11.0 改了什么</small></span>
       <span class="mm-arrow">→</span>
     </a>
     <a class="mm-link" href="rules.html">
@@ -632,7 +632,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
 <header class="hero" id="top">
   <div class="shell hero-grid">
     <div>
-      <span class="eyebrow reveal">v5.10.0 · 悬停即看 · 不打新页面</span>
+      <span class="eyebrow reveal">v5.11.0 · 悬停即看 · 不打新页面</span>
       <h1 class="reveal">鼠标停一下，<br>高清大图就<span class="grad">浮出来</span></h1>
       <p class="lead reveal">不点开、不跳转，缩略图直接变高清图；移开就收起。</p>
       <p class="hero-sub reveal">GIF 照样动，背景图、图集、视频也能看。不改变原来的浏览习惯。</p>
@@ -1090,7 +1090,22 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
     <h2 class="h2 reveal">每个版本，<em>都算数</em></h2>
     <div class="logs reveal" style="margin-top:30px">
       <div class="log">
-        <div class="log-ver">v5.10.0<small>最新版本</small></div>
+        <div class="log-ver">v5.11.0<small>最新版本</small></div>
+        <div>
+          <h4>盖着一层也能放大 · 小图换了尺子</h4>
+          <p>视频站和图片站的缩略图上，常压着一层半透明渐变、中间挂一个播放图标、角落贴一个「1/5」角标。旧逻辑只问「这层有没有实色背景」，有就整层当成页面遮罩拦掉——卡片里明明有图，鼠标放上去却毫无反应。</p>
+          <p>这一版补了一条从严的放行判定：这层不是整页固定的遮罩、面积不超过半屏、不比图片大太多、几乎正好盖在这张图上，而且里面没有按钮和链接，就当作贴在图上的一层装饰，允许继续往下找图。</p>
+          <p>真正的界面照旧拦截：带按钮（收藏 / 分享）、带链接、带长段文字的层，以及登录弹窗那类全屏遮罩都不动，免得放大弹窗背后的图。链接卡片（整卡包在 <b>a</b> 里）沿用原来的判定，行为不变。</p>
+          <p>另一处改动在「太小的图不放大」：以前这把尺子量的是页面上显示多大，现在量原图有多少像素。60px 的头像不会再被弹成一片糊图；显示只有 45px、原图却有 1200px 的缩略图，反而能正常放大。小 / 中 / 大档位与固定倍数完全没动，信息栏把两种倍数分开写：「放大 N 倍」是比页面缩略图大，「超出原图 N 倍」是比原图文件像素还大，后者画面偏糊就是原图的极限；标注跟着滚轮实时变。</p>
+          <p>F 键也改了：以前按 F 是把整个网页放进浏览器全屏，页面内容全都还在；现在改成「图片全屏」——纯色底板铺满屏幕挡住页面，图片按屏幕适配居中，信息栏贴在底部，滚页面不会把图带走，全屏里照样能翻页；鼠标怎么移、窗口怎么变、页面怎么重排都不会让它自己退，只有再按 F、Esc 或点空白才结束，退出后尺寸和倍率回到原样。</p>
+          <p>另外，开了「按一下才触发」时，预览打开后按 ←/→ 可以直接翻页，不用再按触发键，翻页也不消耗许可——原来翻一次就用掉一次，连翻两张就得反复按。锁定则反过来：锁住的那张按 ←/→ 不再翻页（会提示先解锁），锁不会因为方向键被打破；锁定键再按一次只解锁，预览不会被一起收掉。</p>
+          <p>新增 7 条覆盖层、8 条小图判定、6 条翻页解禁离线用例；对改动前的脚本跑，放行与倍数标注那几条会直接变红。规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更。</p>
+        </div>
+      </div>
+      <details class="older">
+        <summary>查看更新历史</summary>
+      <div class="log">
+        <div class="log-ver">v5.10.0</div>
         <div>
           <h4>组件化页面的图也能放大了</h4>
           <p>越来越多新站点用 Web Components 把图片装进 <b>shadow root</b> 里：普通选择器扫不进去，鼠标事件出了这道边界还会被「重定向」到外层的组件元素上，光把图找出来也没用——光标落在哪张图上这件事，本身也得重新判定。这一版把查找、命中、动态观察三层都换成了穿透版本。</p>
@@ -1099,15 +1114,13 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
           <p>顺手把更新检查做轻了：检查更新只读 1.2 KB 的版本头，不再为了比对版本下载整个脚本。跨 frame 仲裁与 Shadow DOM 也补上了离线回归用例，锁定用例一并接入 CI。规则包未变（v2026120802，232 站 / 241 条）；无新增权限、无协议变更。</p>
         </div>
       </div>
-      <details class="older">
-        <summary>查看更新历史</summary>
       <div class="log">
         <div class="log-ver">v5.9.9</div>
         <div>
           <h4>放大图可以锁住了</h4>
           <p>预览显示时按一下锁定键（默认 <span class="kbd">l</span>，可在键位面板改绑），放大图右上角出现「已锁定」小标签。此后移开原图、滚动页面、切到别的应用都不再收起，移到旁边另一张缩略图也不换图——想仔细看细节时，手可以彻底放开。</p>
-          <p>再按一次同一个键，或按下鼠标左键 / 中键 / 右键才收起，这次点击照常传给网页，不会吞掉页面按钮。锁定是一次性的：图一旦收起（再按键、按鼠标、<span class="kbd">Esc</span>、关总开关、翻页都算），下次放大要重新按一次才锁。</p>
-          <p>标签也重画了：细描边矢量挂锁装在淡蓝品牌色小方框里，「已锁定」与「再按 l 或点击收起」分两层，键帽和面板里是同一套样式；浅色 / 暗色各一套，入场轻微下落 + 图标回弹，系统开「减少动态效果」时静止。键位面板随之从 15 项变 16 项。</p>
+          <p>再按一次同一个键只解除锁定，预览还留在原处（移开鼠标才收）；要立刻收起就按鼠标左键 / 中键 / 右键，这次点击照常传给网页，不会吞掉页面按钮。锁定是一次性的：图一旦收起（按鼠标、<span class="kbd">Esc</span>、关总开关都算），下次放大要重新按一次才锁；锁定期间 <span class="kbd">←</span> <span class="kbd">→</span> 不翻页，想翻先解锁。</p>
+          <p>标签也重画了：细描边矢量挂锁装在淡蓝品牌色小方框里，「已锁定」与「再按 l 解锁 · 点击收起」分两层，键帽和面板里是同一套样式；浅色 / 暗色各一套，入场轻微下落 + 图标回弹，系统开「减少动态效果」时静止。键位面板随之从 15 项变 16 项。</p>
           <p>规则包提示也一起收口：新增独立的「已提示过」记录，同一版只提醒一次，多标签同时加载、回滚后自动升回同一版都不会重复弹；点过回滚的版本后续自动校验直接跳过，面板会显示「已跳过 v…」，点「立即更新」即可恢复。云端版本低于本地时静默且不覆盖本地包；底部提示从 5.2 秒缩到 2.6 秒，回滚确认从 3.2 秒缩到 2.2 秒，只提醒、不挡浏览。</p>
         </div>
       </div>

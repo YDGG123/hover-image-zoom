@@ -67,3 +67,18 @@ jobs:
 
       - name: Shadow DOM 回归（离线）
         run: python tools/regression/shadow_dom_check.py
+
+      - name: 覆盖层放宽回归（离线）
+        run: python tools/regression/overlay_pass_check.py
+
+      - name: 小图判定回归（离线）
+        run: python tools/regression/small_image_check.py
+
+      - name: 翻页解禁回归（离线）
+        run: python tools/regression/hold_gallery_check.py
+
+      - name: 图片全屏回归（离线）
+        run: python tools/regression/fullscreen_check.py
+
+      - name: 缩略图外套链接回归（离线）
+        run: python tools/regression/anchor_source_check.py
