@@ -38,12 +38,22 @@ DOMAIN = 'anchor-case.test'
 
 def png(w, h, rgb):
     """造一张纯色 PNG：这里用位图而不是 SVG —— 脚本对「候选是不是动画」只认位图文件头，
-    SVG 会被判成读不出而放弃升级，测出来的结论不可信。"""
-    from PIL import Image
-    import io
-    buf = io.BytesIO()
-    Image.new('RGB', (w, h), rgb).save(buf, format='PNG')
-    return buf.getvalue()
+    SVG 会被判成读不出而放弃升级，测出来的结论不可信。
+
+    自己拼 PNG 字节（zlib + crc32），不依赖 Pillow：CI 上没装 PIL，之前这条用例
+    在推送后直接把 workflow 打红了。"""
+    import struct
+    import zlib
+
+    def chunk(tag, data):
+        return (struct.pack('>I', len(data)) + tag + data +
+                struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff))
+
+    row = b'\x00' + bytes(rgb) * w
+    raw = row * h
+    ihdr = struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)   # 8bit RGB，无隔行
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) +
+            chunk(b'IDAT', zlib.compress(raw, 9)) + chunk(b'IEND', b''))
 
 
 THUMB = png(200, 150, (74, 127, 99))
