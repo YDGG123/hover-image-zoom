@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "domain": "fox.com",
+  "label": "FOX（美剧与影视）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://fox.com/"
+    ]
+  },
+  "note": "第一方实测重写：删除地址尾部的缩小参数。旧 PhotoShow 派生规则未纳入。",
+  "hd": [
+    {
+      "id": "hv-fox-downsize",
+      "name": "去掉缩小参数（实测）",
+      "loop": true,
+      "match": "static-media\\.fox\\.com/",
+      "steps": [
+        [
+          "([?&])downsize=[^&]*$",
+          "i",
+          ""
+        ],
+        [
+          "[?&]downsize=[^&]*",
+          "i",
+          ""
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

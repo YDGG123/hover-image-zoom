@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 2,
+  "domain": "edition.cnn.com",
+  "label": "CNN（国际版）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://edition.cnn.com/"
+    ]
+  },
+  "note": "第一方实测重写：去掉裁切比例参数，把固定尺寸换成站点自动宽度。旧 PhotoShow 派生规则未纳入。",
+  "hd": [
+    {
+      "id": "hv-cnn-stellar-wauto",
+      "name": "去掉裁切比例并取自适应宽度（实测）",
+      "loop": true,
+      "match": "media\\.cnn\\.com/api/v1/images/",
+      "steps": [
+        [
+          "\\?c=\\d+x\\d+&",
+          "i",
+          "?"
+        ],
+        [
+          "&c=\\d+x\\d+",
+          "i",
+          ""
+        ],
+        [
+          "q=h_\\d+,w_\\d+(?:,\\w+)*",
+          "i",
+          "q=w_auto"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

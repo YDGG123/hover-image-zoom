@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "domain": "nohat.cc",
+  "label": "Nohat（免费素材）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://nohat.cc/"
+    ]
+  },
+  "note": "第一方实测重写：把缩略图尺寸数字调到站点最大值 1020，已经更大的不动。旧 PhotoShow 派生规则未纳入。证据来自同批次实测 5/5；复核时该站首页只返回站点标志，未再取到内容图。",
+  "hd": [
+    {
+      "id": "hv-nohat-thumb-1020",
+      "name": "缩略图尺寸升到 1020（实测）",
+      "loop": true,
+      "match": "gimgs\\.nohat\\.cc/thumb/",
+      "steps": [
+        [
+          "/thumb/f/(?:[1-9]\\d{0,2}|10[01]\\d)/",
+          "i",
+          "/thumb/f/1020/"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

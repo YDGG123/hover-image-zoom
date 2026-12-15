@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "domain": "myfonts.com",
+  "label": "MyFonts",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://myfonts.com/"
+    ]
+  },
+  "note": "第一方实测重写：去掉 Cloudflare 图片服务的尺寸参数段，取回原始图。旧 PhotoShow 派生规则未纳入。",
+  "hd": [
+    {
+      "id": "hv-myfonts-cf-image",
+      "name": "Cloudflare 图片服务尺寸参数（实测）",
+      "loop": true,
+      "match": "cdn\\.myfonts\\.net/cdn-cgi/image/",
+      "steps": [
+        [
+          "/cdn-cgi/image/[^/]+/(images/)",
+          "i",
+          "/cdn-cgi/image//$1"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}

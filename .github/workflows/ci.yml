@@ -27,6 +27,9 @@ jobs:
       - name: 规则包 v2 校验（公共包）
         run: node tools/rule-v2-check.mjs --public
 
+      - name: 规则替换串校验（与浏览器原生 replace 对拍）
+        run: node tools/rule-step-ref-check.mjs --selftest --gate
+
       - name: 版本与统计一致性检查
         run: node tools/version-check.mjs
 

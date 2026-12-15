@@ -8,6 +8,7 @@
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { captureGroupMap, analyzeReplacement } from './lib/step-ref.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const MANIFEST = join(ROOT, 'legacy/photoshow-4.92.2/MANIFEST.json');
@@ -115,34 +116,9 @@ function sampleUrl(pat) {
   return 'https://example.com/' + s.replace(/^\/+/, '');
 }
 
-function countGroups(pat) {
-  let n = 0;
-  for (let i = 0; i < pat.length; i++) {
-    const c = pat[i];
-    if (c === '\\') { i++; continue; }
-    if (c === '[') { const k = pat.indexOf(']', i); if (k > 0) { i = k; continue; } }
-    if (c === '(') {
-      if (pat[i + 1] !== '?') n++;
-      else if (pat[i + 2] === '<' && pat[i + 3] !== '=' && pat[i + 3] !== '!') n++;
-    }
-  }
-  return n;
-}
-function replacementRefs(rep) {
-  const refs = [];
-  for (let i = 0; i < rep.length; i++) {
-    if (rep[i] !== '$') continue;
-    if (rep[i + 1] === '{') {
-      const m = /^\{(\d+)\}/.exec(rep.slice(i + 1));
-      if (m) refs.push(Number(m[1]));
-      continue;
-    }
-    const m = /^\$(\d{1,2})/.exec(rep.slice(i));
-    if (m) refs.push(Number(m[1]));
-  }
-  return refs;
-}
-const hasAmbiguousRef = (rep) => /\$[1-9]\d/.test(rep);
+// 替换串判定统一交给 tools/lib/step-ref.mjs：口径对齐浏览器原生 String.replace。
+// 旧版本用「$1 后紧跟数字」当风险标记，把 $1800 这类「一位组号 + 数字字面量」全判成隐患，
+// 属误报；同时它推荐的 ${1} 写法在 JS 里并不被支持，照改反而会把地址改坏。
 
 const norm = (s) => String(s || '').replace(/^https?:/, '').replace(/\/+$/, '');
 function fileDomain(f) { return f.replace(/\.json$/, ''); }
@@ -203,6 +179,7 @@ const summary = {
   invalidRules: 0,
   replacementRiskSteps: 0,
   groupOverflowSteps: 0,
+  refStyleWarnSteps: 0,
   brandKeys: 0,
   domOnlyDomains: 0,
   noRuleDomains: 0,
@@ -228,21 +205,23 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
 
   const ruleRows = [];
   let domStructural = 0, domNoop = 0, domInconclusive = 0, domInvalid = 0;
-  let domRisk = 0, domOverflow = 0;
+  let domRisk = 0, domOverflow = 0, domStyle = 0;
 
   for (const r of hd) {
     const steps = Array.isArray(r.steps) ? r.steps : [];
     let matched = false, changed = false, invalid = false, inconclusive = false;
-    let risk = false, overflow = false;
+    let risk = false, overflow = false, styleWarn = false;
     if (!steps.length) invalid = true;
     for (const st of steps) {
       if (!Array.isArray(st) || typeof st[0] !== 'string') { invalid = true; continue; }
       let rx;
       try { rx = new RegExp(st[0], st[1] || ''); } catch { invalid = true; continue; }
-      const groups = countGroups(st[0]);
-      const refs = replacementRefs(st[2] || '');
-      if (hasAmbiguousRef(st[2] || '')) risk = true;
-      if (refs.some((n) => n > groups)) overflow = true;
+      // 与浏览器原生 replace 对齐：只有「$… 会被原样吐出」才算风险
+      const { count: groups, named } = captureGroupMap(st[0]);
+      const ref = analyzeReplacement(st[2] || '', { groupCount: groups, namedGroups: named });
+      if (ref.errors.length) risk = true;
+      if (ref.errors.length) overflow = true;
+      if (ref.styles.length) styleWarn = true;
       const sample = sampleUrl(st[0]);
       if (sample == null || !rx.test(sample)) { inconclusive = true; continue; }
       matched = true;
@@ -252,7 +231,7 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
     }
     let status;
     if (invalid) status = 'invalid';
-    else if (risk || overflow) status = 'replacement-risk';
+    else if (risk) status = 'replacement-risk';
     else if (changed) status = 'structural-pass';
     else if (matched) status = 'no-op';
     else status = inconclusive ? 'inconclusive' : 'no-op';
@@ -261,8 +240,9 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
     else if (status === 'no-op') { domNoop++; summary.noopRules++; }
     else if (status === 'invalid') { domInvalid++; summary.invalidRules++; }
     else if (status === 'inconclusive') { domInconclusive++; summary.inconclusiveRules++; }
-    if (risk || overflow) { domRisk++; domOverflow += overflow ? 1 : 0; summary.replacementRiskSteps++; }
-    summary.groupOverflowSteps += overflow ? 1 : 0;
+    if (risk) { domRisk++; summary.replacementRiskSteps++; }
+    if (overflow) { domOverflow++; summary.groupOverflowSteps++; }
+    if (styleWarn) { domStyle++; summary.refStyleWarnSteps++; }
 
     ruleRows.push({
       id: r.id || null,
@@ -272,6 +252,7 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
       status,
       replacementRisk: risk,
       groupOverflow: overflow,
+      refStyle: styleWarn,
     });
   }
 
@@ -301,6 +282,7 @@ for (const [domain, meta] of Object.entries(manifest.domains)) {
     invalid: domInvalid,
     replacementRisk: domRisk,
     groupOverflow: domOverflow,
+    refStyle: domStyle,
     rules: ruleRows,
   };
   domains.push(row);
@@ -327,7 +309,7 @@ md.push('');
 md.push(`- 仓库里仍是 **${summary.legacyDomains} 个 legacy 域 / ${summary.legacyRules} 条 legacy 规则**；真正经过真实页面/CDN 验证的 pilot 站点有 **${summary.pilotTotal} 个**，其中 **${summary.pilotOverlap} 个**与 legacy 同名，其余是新增站点。`);
 md.push(`- **${summary.structuralRules} 条**规则（${summary.structuralDomains} 个域）通过结构自测，是“可以先拿真实页面抽测”的候选，不是“已经可用”。`);
 md.push(`- **${summary.noopRules} 条**规则匹配样本但改不出不同 URL，属于死规则或仅作占位；**${summary.inconclusiveRules} 条**规则连样本都构造不出，暂不下结论。`);
-md.push(`- **${summary.replacementRiskSteps} 条**规则存在 \`$1\` 后紧跟数字的替换风险（例如 \`$1700b\` 可能被当成 \`$17\`），其中 **${summary.groupOverflowSteps} 条**引用了不存在的分组；这类规则应优先改成 \`\${1}700b\` 再测。`);
+md.push(`- **${summary.replacementRiskSteps} 条**规则的替换串会被浏览器原样吐出（\`\$0\`、越界组号、\`\${1}\` 这类花括号写法），必须先修再测；另有 **${summary.refStyleWarnSteps} 条**写法含糊但结果正确（如 \`$1700b\` 实际就是「分组1 + 700b」），不阻断抽测。`);
 md.push('');
 md.push('## 已通过真实验证的站点');
 md.push('');
@@ -347,13 +329,14 @@ md.push(`| 结构自测通过 | ${summary.structuralRules} 条 / ${summary.struc
 md.push(`| 匹配但无变化（死规则） | ${summary.noopRules} 条 |`);
 md.push(`| 样本构造不出（未下结论） | ${summary.inconclusiveRules} 条 |`);
 md.push(`| 正则/结构非法 | ${summary.invalidRules} 条 |`);
-md.push(`| 替换表达式风险 | ${summary.replacementRiskSteps} 条（分组越界 ${summary.groupOverflowSteps} 条） |`);
+md.push(`| 替换串真问题（会原样吐出） | ${summary.replacementRiskSteps} 条 |`);
+md.push(`| 替换串写法含糊（结果正确） | ${summary.refStyleWarnSteps} 条 |`);
 md.push(`| 品牌式键（无 TLD） | ${summary.brandKeys} 域 |`);
 md.push(`| 只有 source / 无 hd | ${summary.domOnlyDomains} 域 |`);
 md.push('');
 md.push('## 优先真实抽测（按结构通过条数排序，排除已 pilot、品牌键、暂缓与敏感域）');
 md.push('');
-md.push('| 域 | 规则数 | 结构通过 | 死规则 | 替换风险 |');
+md.push('| 域 | 规则数 | 结构通过 | 死规则 | 替换串真问题 |');
 md.push('|---|---:|---:|---:|---:|');
 for (const r of priority.slice(0, 35)) {
   md.push(`| \`${r.domain}\` | ${r.hd} | ${r.structural} | ${r.noop} | ${r.replacementRisk} |`);
@@ -372,7 +355,7 @@ md.push('');
 md.push('## 不能直接用的类别');
 md.push('');
 md.push('- **`no-op`**：正则能匹配样本，但替换后 URL 不变；先不要投入验证。');
-md.push('- **`replacement-risk`**：`$1` 后紧跟数字，容易错组；先修成 `${1}` 再测。');
+md.push('- **`replacement-risk`**：替换串会被浏览器原样吐出（`$0`、越界组号、`${1}` 这类花括号写法）。注意 `$1700b` 不属于这一类——原生 replace 会正确解析成「分组1 + 700b」，改成 `${1}700b` 反而会把地址写坏。');
 md.push('- **`inconclusive`**：样本生成器造不出匹配串，可能规则本身没问题，但必须用真实页面 URL 才能判断。');
 md.push('- **品牌式键**：如 `jd`、`tmall`、`ebay` 等没有 TLD 的域，必须先确认运行时域名匹配范围。');
 md.push('- **source-only**：依赖页面 DOM 选择器，不能用 CDN 直测替代。');
@@ -381,6 +364,7 @@ md.push('## 复现');
 md.push('');
 md.push('```bash');
 md.push('node tools/legacy-triage.mjs');
+md.push('node tools/rule-step-ref-check.mjs --selftest   # 替换串口径与浏览器原生 replace 对拍');
 md.push('```');
 md.push('');
 md.push(`完整逐域结果在 \`legacy/TRIAGE.json\`；其中包含规则级状态，便于下一轮按域抽测。`);
@@ -391,5 +375,5 @@ console.log(`legacy 规则: ${summary.legacyRules} (hd ${summary.hdRules} / sour
 console.log(`pilot 已验证域: ${summary.pilotDomains}`);
 console.log(`结构自测通过: ${summary.structuralRules} 条 / ${summary.structuralDomains} 域`);
 console.log(`死规则: ${summary.noopRules}；未下结论: ${summary.inconclusiveRules}；非法: ${summary.invalidRules}`);
-console.log(`替换风险: ${summary.replacementRiskSteps} 条（分组越界 ${summary.groupOverflowSteps}）`);
+console.log(`替换串: 真问题 ${summary.replacementRiskSteps} 条；写法含糊 ${summary.refStyleWarnSteps} 条`);
 console.log(`写出: legacy/TRIAGE.json, legacy/TRIAGE.md`);

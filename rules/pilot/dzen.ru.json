@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "domain": "dzen.ru",
+  "label": "Дзен（俄）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://dzen.ru/"
+    ]
+  },
+  "note": "第一方实测重写：把小的固定尺寸段换成站点上限 800×400。原图不可得，只能放大到该上限，更大的尺寸不动。旧 PhotoShow 派生规则未纳入。",
+  "hd": [
+    {
+      "id": "hv-dzen-800x400",
+      "name": "小图升到站点上限 800×400（实测）",
+      "loop": true,
+      "match": "dzeninfra\\.ru/get-ynews/",
+      "steps": [
+        [
+          "/(?:[1-7]\\d{2})x\\d{2,4}$",
+          "i",
+          "/800x400"
+        ]
+      ]
+    }
+  ],
+  "clean": []
+}
