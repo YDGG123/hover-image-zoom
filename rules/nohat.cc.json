@@ -1,42 +1,29 @@
 {
+  "schemaVersion": 2,
   "domain": "nohat.cc",
-  "label": "nohat.cc",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/nohat.cc.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Nohat（免费素材）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://nohat.cc/"
+    ]
+  },
+  "note": "第一方实测重写：把缩略图尺寸数字调到站点最大值 1020，已经更大的不动。旧 PhotoShow 派生规则未纳入。证据来自同批次实测 5/5；复核时该站首页只返回站点标志，未再取到内容图。",
   "hd": [
     {
-      "id": "ps-nohat.cc-1",
-      "name": "原图还原",
-      "loop": false,
+      "id": "hv-nohat-thumb-1020",
+      "name": "缩略图尺寸升到 1020（实测）",
+      "loop": true,
+      "match": "gimgs\\.nohat\\.cc/thumb/",
       "steps": [
         [
-          "(//.+?\\.nohat\\.me/\\w+?)_\\d{2,}(?:jpe?g|png|webp|gif|bmp|avif)",
-          "",
-          "$1.png"
-        ]
-      ]
-    },
-    {
-      "id": "ps-nohat.cc-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+?\\.nohat\\.cc/thumb/\\w+/)\\d+(/.+(?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$11020$2"
-        ]
-      ]
-    },
-    {
-      "id": "ps-nohat.cc-3",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//.+?\\.nohat\\.cc/imgs/\\w+/)\\d+((?:jpe?g|png|webp|gif|bmp|avif))",
-          "",
-          "$10$2"
+          "/thumb/f/(?:[1-9]\\d{0,2}|10[01]\\d)/",
+          "i",
+          "/thumb/f/1020/"
         ]
       ]
     }

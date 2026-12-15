@@ -1,7 +1,7 @@
 {
  "pack": "hovervista-rules",
- "version": 2026120802,
- "updatedAt": "2026-12-08T21:43:00+08:00",
+ "version": 2026121501,
+ "updatedAt": "2026-12-15T20:53:02+08:00",
  "domains": [
   "163.com",
   "1688.com",
@@ -56,6 +56,7 @@
   "douyin.com",
   "douyu.com",
   "dribbble.com",
+  "dzen.ru",
   "ebay.at",
   "ebay.be",
   "ebay.ch",
@@ -75,6 +76,8 @@
   "ebay.nl",
   "ebay.ph",
   "ebay.pl",
+  "edition.cnn.com",
+  "entamenext.com",
   "erji.net",
   "escapistmagazine.com",
   "events-gallery.ch",
@@ -86,6 +89,7 @@
   "fimgs.net",
   "flickr.com",
   "flipkart.com",
+  "fox.com",
   "fubiz.net",
   "funnyjunk.com",
   "g.denik.cz",
@@ -159,7 +163,9 @@
   "mim.p7s1.io",
   "modelsocietyimagecloud.blob.core.windows.net",
   "myanimelist.net",
+  "myfonts.com",
   "nofrag.com",
+  "nohat.cc",
   "nusabali.com",
   "onsugar.com",
   "pexels.com",
@@ -214,6 +220,7 @@
   "trrsf.com",
   "unsplash.com",
   "v.qq.com",
+  "video.qq.com",
   "viewbug.com",
   "vip-public.people.com.cn",
   "vnecdn.net",
@@ -290,6 +297,7 @@
   "douyin.com": "199d4464c3d5d0f5afe4043e86b57ba45336b50acfc7caca6ec1a7458ab6e5cf",
   "douyu.com": "13b0bd3429e54402d67e1b353fc7bda56a12c9a718b7d51cc1fe595ba9a8c226",
   "dribbble.com": "7a5cb79e9e9f49b946f01bd45ef53107748628998e965e852c276e501f13bb36",
+  "dzen.ru": "5d43e10d4f7b24b64723483114db04e18a8190b9aefa90ef9410351e7a73a696",
   "ebay.at": "6ecccf5d1ce556bb32c2460436305d6de50ef19eeeb84314945315917621ff6d",
   "ebay.be": "f8b7829a69e87bd70810f7b91775a6b5ee4f009cdde59ba94a61f017280104ad",
   "ebay.ch": "beb6fdee0c62630e6831d2bd1b7f52a4773b06ddbfde0beee1291ca86a3996f0",
@@ -309,6 +317,8 @@
   "ebay.nl": "845621849fe420a235ee5d4b242d96f00935203c8ca8b48b70269d5ac45d3c3f",
   "ebay.ph": "eb40bfd00da91ee693b74bd38a850dbbf2caa652f80a022ff0d38a62e26b321a",
   "ebay.pl": "ac4d60ef8d93a0beb347acc039b20a377775bcafc2c3f0396c4ee46eda13eb3c",
+  "edition.cnn.com": "fa7d23b1c1bd15b2fa9524a68eb9d6fe8f81d54c7562eac747417ad111a86456",
+  "entamenext.com": "ef8d76902d838ed0e68fe7730f8ea672ab062a41ee188d786534f3ebb80e8411",
   "erji.net": "064a24c1477c95ba30537c273d71cfce7940ace7545228db23b241800cc21334",
   "escapistmagazine.com": "db938d172852ae21d879b46340a28afd50957a92af9e2bbaeea1a124db06e7f0",
   "events-gallery.ch": "430dbc291498bfd2a6f034ec66e7c7371aac552431596d677d7774875af71c3e",
@@ -320,6 +330,7 @@
   "fimgs.net": "1cc6e31f31ecb1c818f4963a7b75eece2d1ebf4236450d500757f7dd1a4d15e6",
   "flickr.com": "d0cb799f91a4e17070e1c0a4ec3d2a51c1783c749dac7425ae4b612f503f23e6",
   "flipkart.com": "d3f4b7055b1fa14531a6766f133d5f5858ac607369b6daa998709abf96aa265b",
+  "fox.com": "ecf019f37d4141a28f7c07e53781abc2c1d1a215544cbd9e40fed30b2ab5cc43",
   "fubiz.net": "006c4fa3caaeac93970d6fb0bd6708bfb7cafd1fda9b8a99235501ec4116c249",
   "funnyjunk.com": "6231e8e70a2414654169cf6f0c56200005a5088c34ea1ab2f655651f6e406778",
   "g.denik.cz": "ac73ab44e421d541763a47195307902c9c18d304a726ca838b12805264b764fa",
@@ -393,7 +404,9 @@
   "mim.p7s1.io": "d67c0d25e5b23462f36035f033ec44c3d759304d250eeb989cbb7332934b6e16",
   "modelsocietyimagecloud.blob.core.windows.net": "38c1da5233787ed0d8f5a92a43c4787f23627cac999335af1db4d0e5d010f8c0",
   "myanimelist.net": "bfb263abb1bdadcefb365caf3afd44c014887260abd15b29d787d876770fb865",
+  "myfonts.com": "c20df3e279fd163884e639e0d911363dbb6e433b0df8f8b1dbc8909653e0a8aa",
   "nofrag.com": "3c972992504d8177bb93be2f7d510907590367b84e04e7bc5608e9db14191de7",
+  "nohat.cc": "6ee9b5d091a6948795796fd1fdf8726b15afde93c4025be5f1b89843688973bf",
   "nusabali.com": "f7d12703e8565688eeb2053b0719ee067c11093c73fb955ee490d409c2e24978",
   "onsugar.com": "e9c3e3a99a6e205e09daf24052b50cd866dbc009765590deb71864d08a087ea3",
   "pexels.com": "5f7fd5ee57d9d25dd53ff893c0ca170cffddddc793882eba7fd398a970c0c415",
@@ -448,6 +461,7 @@
   "trrsf.com": "3a716879e1ee22898dfb7c239429172405db6e4496b2f8ff81331fb47697b9fd",
   "unsplash.com": "793165fc906711bf23702fcc8c82a122df6caf41dafa0b87ad768e0e17c4be0d",
   "v.qq.com": "23a56ea22a2094c10e4ecd55e4cddab17603fe015099c74abf8cdb935522d00a",
+  "video.qq.com": "cc733177763ca808563d63e87e93a184a3f2153c727b4a4021b594edfe0e87c3",
   "viewbug.com": "b6062e4236a5b0073e1f16d1d1fa7e1338e59de490b9b8201e796b9aae0f6bd7",
   "vip-public.people.com.cn": "277c8a89296cf93be334389e84a1808bfc8cff377e4f03a4268265d009a3ab94",
   "vnecdn.net": "950e0ae6fbaf05c1f1a763879376ae7d279ba8670f69187ec379a5f2807ef252",
@@ -683,6 +697,10 @@
    "clean": 0,
    "hd": 1
   },
+  "dzen.ru": {
+   "clean": 0,
+   "hd": 1
+  },
   "ebay.at": {
    "clean": 0,
    "hd": 1
@@ -759,6 +777,14 @@
    "clean": 0,
    "hd": 1
   },
+  "edition.cnn.com": {
+   "clean": 0,
+   "hd": 1
+  },
+  "entamenext.com": {
+   "clean": 0,
+   "hd": 1
+  },
   "erji.net": {
    "clean": 0,
    "hd": 0
@@ -800,6 +826,10 @@
    "hd": 1
   },
   "flipkart.com": {
+   "clean": 0,
+   "hd": 1
+  },
+  "fox.com": {
    "clean": 0,
    "hd": 1
   },
@@ -1095,7 +1125,15 @@
    "clean": 0,
    "hd": 1
   },
+  "myfonts.com": {
+   "clean": 0,
+   "hd": 1
+  },
   "nofrag.com": {
+   "clean": 0,
+   "hd": 1
+  },
+  "nohat.cc": {
    "clean": 0,
    "hd": 1
   },
@@ -1315,6 +1353,10 @@
    "clean": 0,
    "hd": 1
   },
+  "video.qq.com": {
+   "clean": 0,
+   "hd": 1
+  },
   "viewbug.com": {
    "clean": 0,
    "hd": 1
@@ -1402,39 +1444,35 @@
  },
  "highlights": [
   {
-   "domain": "sspai.com",
-   "label": "少数派"
+   "domain": "dzen.ru",
+   "label": "dzen.ru"
   },
   {
-   "domain": "jiemian.com",
-   "label": "界面新闻"
+   "domain": "edition.cnn.com",
+   "label": "edition.cnn.com"
   },
   {
-   "domain": "thepaper.cn",
-   "label": "澎湃新闻"
+   "domain": "entamenext.com",
+   "label": "entamenext.com"
   },
   {
-   "domain": "jd.com",
-   "label": "京东"
+   "domain": "fox.com",
+   "label": "fox.com"
   },
   {
-   "domain": "tmall.com",
-   "label": "天猫"
+   "domain": "myfonts.com",
+   "label": "myfonts.com"
   },
   {
-   "domain": "yangkeduo.com",
-   "label": "拼多多"
+   "domain": "nohat.cc",
+   "label": "nohat.cc"
   },
   {
-   "domain": "douyin.com",
-   "label": "抖音"
-  },
-  {
-   "domain": "y.qq.com",
-   "label": "QQ音乐"
+   "domain": "video.qq.com",
+   "label": "video.qq.com"
   }
  ],
  "highlightNote": "",
  "alg": "ECDSA-P256-SHA256",
- "signature": "HViyCVKB9LJQ0Tlg7K8ad3wz+CcPOzTFMXNhDb3gjpc64XVYMKBJp7J/wscvZYPln1Leppj6KDoNZxNxONgZ/w=="
+ "signature": "outer5schpg4RWfkO04NEDS3ZesxCry0qj3rIjPhER8zHaDrMam5g9f0Ews6iPJM6cfHwqrLD3KPtQgzG2yG/g=="
 }

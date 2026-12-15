@@ -1,30 +1,29 @@
 {
+  "schemaVersion": 2,
   "domain": "dzen.ru",
-  "label": "dzen.ru",
-  "adaptedFrom": "PhotoShow 4.92.2 sites/dzen.ru.js",
-  "note": "改编自 PhotoShow 的 srcRegExp/processor（仅取字符串型 processor；函数型未采用）；@IMG@ 已展开为标准扩展名集合；未逐站实测",
+  "label": "Дзен（俄）",
+  "provenance": {
+    "origin": "first-party",
+    "sourceRef": "hovervista",
+    "license": "GPL-3.0-or-later",
+    "verified": "pass",
+    "verifiedAt": "2026-12-15",
+    "evidence": [
+      "https://dzen.ru/"
+    ]
+  },
+  "note": "第一方实测重写：把小的固定尺寸段换成站点上限 800×400。原图不可得，只能放大到该上限，更大的尺寸不动。旧 PhotoShow 派生规则未纳入。",
   "hd": [
     {
-      "id": "ps-dzen.ru-1",
-      "name": "原图还原",
-      "loop": false,
+      "id": "hv-dzen-800x400",
+      "name": "小图升到站点上限 800×400（实测）",
+      "loop": true,
+      "match": "dzeninfra\\.ru/get-ynews/",
       "steps": [
         [
-          "(//avatars\\.dzeninfra\\.ru/get-zen.+/)\\w+",
-          "",
-          "$1scale_2400"
-        ]
-      ]
-    },
-    {
-      "id": "ps-dzen.ru-2",
-      "name": "原图还原",
-      "loop": false,
-      "steps": [
-        [
-          "(//avatars\\.dzeninfra\\.ru/get-ynews/.+/)\\d+x\\d+",
-          "",
-          "$1800x400"
+          "/(?:[1-7]\\d{2})x\\d{2,4}$",
+          "i",
+          "/800x400"
         ]
       ]
     }
